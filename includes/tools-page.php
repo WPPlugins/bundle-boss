@@ -1,0 +1,220 @@
+<?php
+/**
+ * BundleBoss tools page — WooCommerce → BundleBoss.
+ * Export, import (with a per-bundle resolution report), and the
+ * delete-data-on-uninstall setting.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const BUNDLE_BOSS_UNINSTALL_OPTION = 'bundle_boss_delete_on_uninstall';
+
+add_action( 'admin_menu', 'bundle_boss_register_tools_page', 60 );
+
+function bundle_boss_register_tools_page() {
+	add_submenu_page(
+		'woocommerce',
+		__( 'BundleBoss', 'bundle-boss' ),
+		__( 'BundleBoss', 'bundle-boss' ),
+		'manage_woocommerce',
+		'bundle-boss-tools',
+		'bundle_boss_render_tools_page'
+	);
+}
+
+// -----------------------------------------------------------------
+// Export download
+// -----------------------------------------------------------------
+
+add_action( 'admin_post_bundle_boss_export', 'bundle_boss_handle_export' );
+
+function bundle_boss_handle_export() {
+	if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'bundle-boss' ) );
+	}
+	check_admin_referer( 'bundle_boss_export' );
+
+	$doc      = bundle_boss_export_all();
+	$filename = sprintf( 'bundle-boss-export-%s.json', gmdate( 'Y-m-d' ) );
+
+	nocache_headers();
+	header( 'Content-Type: application/json; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename=' . $filename );
+	echo wp_json_encode( $doc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+	exit;
+}
+
+// -----------------------------------------------------------------
+// Import upload
+// -----------------------------------------------------------------
+
+add_action( 'admin_post_bundle_boss_import', 'bundle_boss_handle_import' );
+
+function bundle_boss_handle_import() {
+	if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'bundle-boss' ) );
+	}
+	check_admin_referer( 'bundle_boss_import' );
+
+	$result = null;
+	$tmp_name = isset( $_FILES['bundle_boss_file']['tmp_name'] ) ? sanitize_text_field( wp_unslash( $_FILES['bundle_boss_file']['tmp_name'] ) ) : '';
+	if ( '' === $tmp_name || ! is_uploaded_file( $tmp_name ) ) {
+		$result = array(
+			'ok'      => false,
+			'message' => __( 'No file uploaded.', 'bundle-boss' ),
+		);
+	} else {
+		// Read the verified upload. WP_Filesystem targets known WP paths, not
+		// PHP's transient upload temp file, so file_get_contents is correct
+		// here; the bytes are validated as JSON on the next line.
+		$raw    = file_get_contents( $tmp_name ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading a verified ( is_uploaded_file ) upload temp file.
+		$doc    = json_decode( (string) $raw, true );
+		$result = is_array( $doc )
+			? bundle_boss_import( $doc )
+			: array(
+				'ok'      => false,
+				'message' => __( 'The file is not valid JSON.', 'bundle-boss' ),
+			);
+	}
+
+	set_transient( 'bundle_boss_import_result_' . get_current_user_id(), $result, 5 * MINUTE_IN_SECONDS );
+	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools&imported=1' ) );
+	exit;
+}
+
+// -----------------------------------------------------------------
+// Settings save (uninstall behaviour)
+// -----------------------------------------------------------------
+
+add_action( 'admin_post_bundle_boss_save_settings', 'bundle_boss_handle_save_settings' );
+
+function bundle_boss_handle_save_settings() {
+	if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'bundle-boss' ) );
+	}
+	check_admin_referer( 'bundle_boss_save_settings' );
+
+	update_option( BUNDLE_BOSS_UNINSTALL_OPTION, empty( $_POST['delete_on_uninstall'] ) ? 'no' : 'yes' );
+
+	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools&saved=1' ) );
+	exit;
+}
+
+// -----------------------------------------------------------------
+// Page
+// -----------------------------------------------------------------
+
+function bundle_boss_render_tools_page() {
+	$import_result = null;
+	if ( isset( $_GET['imported'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$import_result = get_transient( 'bundle_boss_import_result_' . get_current_user_id() );
+		delete_transient( 'bundle_boss_import_result_' . get_current_user_id() );
+	}
+	$delete_on_uninstall = 'yes' === get_option( BUNDLE_BOSS_UNINSTALL_OPTION, 'no' );
+	$bundle_count        = count(
+		wc_get_products(
+			array(
+				'type'   => 'bundle',
+				'status' => array( 'publish', 'draft', 'private' ),
+				'limit'  => -1,
+				'return' => 'ids',
+			)
+		)
+	);
+	?>
+	<div class="wrap">
+		<h1><?php esc_html_e( 'BundleBoss', 'bundle-boss' ); ?></h1>
+
+		<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'bundle-boss' ); ?></p></div>
+		<?php endif; ?>
+
+		<?php if ( $import_result ) : ?>
+			<?php if ( empty( $import_result['ok'] ) ) : ?>
+				<div class="notice notice-error"><p><?php echo esc_html( $import_result['message'] ?? __( 'Import failed.', 'bundle-boss' ) ); ?></p></div>
+			<?php else : ?>
+				<div class="notice notice-success"><p>
+					<?php
+					$created = count( array_filter( $import_result['bundles'], fn( $b ) => 'created' === $b['result'] ) );
+					$updated = count( array_filter( $import_result['bundles'], fn( $b ) => 'updated' === $b['result'] ) );
+					printf(
+						/* translators: 1: created count, 2: updated count */
+						esc_html__( 'Import finished: %1$d bundle(s) created, %2$d updated.', 'bundle-boss' ),
+						(int) $created,
+						(int) $updated
+					);
+					?>
+				</p></div>
+				<?php foreach ( $import_result['bundles'] as $report ) : ?>
+					<?php if ( ! empty( $report['notes'] ) ) : ?>
+					<div class="notice notice-warning"><p>
+						<strong><?php echo esc_html( $report['name'] ); ?>:</strong><br>
+						<?php echo wp_kses_post( implode( '<br>', array_map( 'esc_html', $report['notes'] ) ) ); ?>
+					</p></div>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			<?php endif; ?>
+		<?php endif; ?>
+
+		<?php if ( ! bundle_boss_premium_code_present() ) : ?>
+			<div class="bundle-boss-pro-callout">
+				<h2><?php esc_html_e( 'Upgrade to BundleBoss Pro', 'bundle-boss' ); ?></h2>
+				<p><?php esc_html_e( 'Pro adds step-by-step layouts, the variant quantity grid, the choice-slot builder and per-item personalisation. It is one plugin that does what several paid WooCommerce extensions do together.', 'bundle-boss' ); ?></p>
+				<p>
+					<a class="button button-primary" href="<?php echo esc_url( bundle_boss_pro_url() ); ?>" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( "See what's in Pro", 'bundle-boss' ); ?>
+					</a>
+				</p>
+			</div>
+		<?php endif; ?>
+
+		<h2><?php esc_html_e( 'Export', 'bundle-boss' ); ?></h2>
+		<p>
+			<?php
+			printf(
+				/* translators: %d: bundle count */
+				esc_html( _n( 'Download all %d bundle as a portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site.', 'Download all %d bundles as a portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site.', $bundle_count, 'bundle-boss' ) ),
+				(int) $bundle_count
+			);
+			?>
+		</p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="bundle_boss_export">
+			<?php wp_nonce_field( 'bundle_boss_export' ); ?>
+			<?php submit_button( __( 'Download export', 'bundle-boss' ), 'secondary', 'submit', false ); ?>
+		</form>
+
+		<hr style="margin:24px 0;">
+
+		<h2><?php esc_html_e( 'Import', 'bundle-boss' ); ?></h2>
+		<p><?php esc_html_e( 'Upload a BundleBoss export. Bundles are matched by slug: existing ones are updated, new ones are created as drafts of their exported status. Products are matched by SKU, then slug. Anything that cannot be found on this site is reported below, never guessed. Product images are not part of exports.', 'bundle-boss' ); ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+			<input type="hidden" name="action" value="bundle_boss_import">
+			<?php wp_nonce_field( 'bundle_boss_import' ); ?>
+			<input type="file" name="bundle_boss_file" accept=".json,application/json" required>
+			<?php submit_button( __( 'Import', 'bundle-boss' ), 'primary', 'submit', false ); ?>
+		</form>
+
+		<?php
+		// Modules add their own tool sections (Builder: competitor migration).
+		do_action( 'bundle_boss_tools_sections' );
+		?>
+
+		<hr style="margin:24px 0;">
+
+		<h2><?php esc_html_e( 'Data', 'bundle-boss' ); ?></h2>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="bundle_boss_save_settings">
+			<?php wp_nonce_field( 'bundle_boss_save_settings' ); ?>
+			<label>
+				<input type="checkbox" name="delete_on_uninstall" value="1" <?php checked( $delete_on_uninstall ); ?>>
+				<?php esc_html_e( 'Delete all BundleBoss data when the plugin is uninstalled', 'bundle-boss' ); ?>
+			</label>
+			<p class="description">
+				<?php esc_html_e( 'Off by default. Deactivating or uninstalling normally keeps every bundle safe. Turn this on only if you want uninstalling to permanently remove all bundle products, their configuration and plugin settings. Download an export first.', 'bundle-boss' ); ?>
+			</p>
+			<?php submit_button( __( 'Save settings', 'bundle-boss' ) ); ?>
+		</form>
+	</div>
+	<?php
+}

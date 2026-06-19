@@ -1,0 +1,1181 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+// -----------------------------------------------------------------
+// "Bundle" badge above the product title on bundle product pages.
+// -----------------------------------------------------------------
+
+add_action(
+	'woocommerce_single_product_summary',
+	function () {
+		global $product;
+		if ( $product && $product->is_type( 'bundle' ) ) {
+			echo '<span class="bundle-boss-product-badge">' . esc_html__( 'Bundle', 'bundle-boss' ) . '</span>';
+		}
+	},
+	4
+);
+
+// -----------------------------------------------------------------
+// Template loader — tell WC where to find our templates.
+// -----------------------------------------------------------------
+
+add_filter( 'woocommerce_locate_template', 'bundle_boss_locate_template', 10, 3 );
+
+function bundle_boss_locate_template( $template, $template_name, $template_path ) {
+	$plugin_template = BUNDLE_BOSS_PATH . 'templates/' . $template_name;
+	if ( file_exists( $plugin_template ) ) {
+		return $plugin_template;
+	}
+	return $template;
+}
+
+// -----------------------------------------------------------------
+// Inject stock_quantity into each variation's JS data so the
+// frontend picker can show low-stock badges and catch conflicts
+// before the customer even submits.
+// -----------------------------------------------------------------
+
+add_filter( 'woocommerce_available_variation', 'bundle_boss_inject_variation_stock', 10, 3 );
+
+function bundle_boss_inject_variation_stock( array $data, WC_Product_Variable $product, WC_Product_Variation $variation ): array {
+	$data['bundle_boss_stock_qty'] = $variation->managing_stock() ? $variation->get_stock_quantity() : null;
+	return $data;
+}
+
+// -----------------------------------------------------------------
+// Enqueue frontend assets on bundle product pages.
+// -----------------------------------------------------------------
+
+add_action( 'wp_enqueue_scripts', 'bundle_boss_frontend_enqueue' );
+
+// Cart/checkout get their own small stylesheet (the main bundle.css
+// only loads on bundle product pages).
+add_action( 'wp_enqueue_scripts', 'bundle_boss_cart_styles' );
+
+function bundle_boss_cart_styles() {
+	if ( ! function_exists( 'is_cart' ) || ( ! is_cart() && ! is_checkout() ) ) {
+		return;
+	}
+	wp_enqueue_style(
+		'bundle-boss-cart',
+		BUNDLE_BOSS_URL . 'css/cart.css',
+		array(),
+		bundle_boss_asset_version( 'css/cart.css' )
+	);
+	// The tier-upsell callout (rendered on woocommerce_before_cart) shares
+	// this stylesheet instead of printing an inline style block.
+	wp_add_inline_style( 'bundle-boss-cart', bundle_boss_tier_upsell_css() );
+}
+
+function bundle_boss_frontend_enqueue() {
+	if ( ! is_singular() ) {
+		return;
+	}
+	global $post;
+	$product = wc_get_product( $post->ID ?? 0 );
+	if ( ! $product || ! $product->is_type( 'bundle' ) ) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'bundle-boss-frontend',
+		BUNDLE_BOSS_URL . 'js/bundle.js',
+		array(),
+		bundle_boss_asset_version( 'js/bundle.js' ),
+		true
+	);
+
+	wp_localize_script(
+		'bundle-boss-frontend',
+		'bundleBoss',
+		array(
+			'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
+			'nonce'          => wp_create_nonce( 'bundle_boss_add_to_cart' ),
+			'cartUrl'        => wc_get_cart_url(),
+			'currencySymbol' => get_woocommerce_currency_symbol(),
+			'decimals'       => wc_get_price_decimals(),
+			'decimalSep'     => wc_get_price_decimal_separator(),
+			'thousandSep'    => wc_get_price_thousand_separator(),
+			'priceFormat'    => get_woocommerce_price_format(),
+			'i18n'           => array(
+				'unavailable'   => __( 'This combination is currently unavailable', 'bundle-boss' ),
+				'youSave'       => __( 'You save', 'bundle-boss' ),
+				'stockOne'      => __( 'Only 1 left', 'bundle-boss' ),
+				'stockLow'      => __( 'Only {n} left', 'bundle-boss' ),
+				'stockConflict' => __( 'Not enough stock for one or more of your selections.', 'bundle-boss' ),
+				'addedToCart'   => __( 'Bundle added to your cart.', 'bundle-boss' ),
+				'viewCart'      => __( 'View cart', 'bundle-boss' ),
+				'shareCopied'   => __( 'Link copied ✓', 'bundle-boss' ),
+				'shareManual'   => __( 'Copy this link:', 'bundle-boss' ),
+			),
+		)
+	);
+
+	wp_enqueue_style(
+		'bundle-boss-frontend',
+		BUNDLE_BOSS_URL . 'css/bundle.css',
+		array(),
+		bundle_boss_asset_version( 'css/bundle.css' )
+	);
+}
+
+// -----------------------------------------------------------------
+// Helpers used by the template.
+// -----------------------------------------------------------------
+
+/**
+ * Filter variation data to only include variations whose attributes
+ * are within the admin-set allowed set.
+ */
+function bundle_boss_filter_variations( array $variations, array $allowed ): array {
+	if ( empty( $allowed ) ) {
+		return $variations;
+	}
+	return array_values(
+		array_filter(
+			$variations,
+			function ( $v ) use ( $allowed ) {
+				foreach ( $v['attributes'] as $key => $value ) {
+					$attr = str_replace( 'attribute_', '', $key );
+					if ( isset( $allowed[ $attr ] ) && ! empty( $allowed[ $attr ] ) ) {
+						if ( ! in_array( $value, $allowed[ $attr ], true ) ) {
+							return false;
+						}
+					}
+				}
+				return true;
+			}
+		)
+	);
+}
+
+/**
+ * Normalise variation attribute values to slugs.
+ *
+ * get_available_variations() returns term slugs for global (taxonomy)
+ * attributes but raw, case-preserved text for custom (product-level)
+ * attributes (e.g. "White"). The configurator picker emits sanitize_title()
+ * slugs and matches them by strict equality, both client-side (findVariation
+ * in bundle.js) and in the allowlist filter above, so custom-attribute
+ * variations never matched and showed "this combination is unavailable".
+ * Slugging every value here fixes both paths and is a no-op for global
+ * attributes, whose values are already slugs. Empty ("any") values stay the
+ * wildcard the matcher expects.
+ *
+ * @param array $variations get_available_variations() output.
+ * @return array
+ */
+function bundle_boss_slugify_variation_attributes( array $variations ): array {
+	foreach ( $variations as &$variation ) {
+		if ( empty( $variation['attributes'] ) || ! is_array( $variation['attributes'] ) ) {
+			continue;
+		}
+		foreach ( $variation['attributes'] as $key => $value ) {
+			$variation['attributes'][ $key ] = ( '' === $value || null === $value )
+				? ''
+				: sanitize_title( (string) $value );
+		}
+	}
+	unset( $variation );
+	return $variations;
+}
+
+// bundle_boss_get_edit_prefill is defined in cart.php (reads from single cart item)
+
+// -----------------------------------------------------------------
+// Stock helpers used by the AJAX handler.
+// -----------------------------------------------------------------
+
+/**
+ * Count how many units of a specific variation (variation_id > 0) or
+ * simple product are already committed inside bundle cart items,
+ * skipping one cart item key (the item being replaced in edit mode).
+ */
+function bundle_boss_get_cart_selection_qty( int $variation_id, int $product_id, string $exclude_key = '' ): int {
+	if ( ! WC()->cart ) {
+		return 0;
+	}
+	$count = 0;
+	foreach ( WC()->cart->get_cart() as $key => $item ) {
+		if ( $key === $exclude_key || empty( $item['bundle_boss']['selections'] ) ) {
+			continue;
+		}
+		// Each selection is needed once per bundle — multiply by line qty.
+		$line_qty = max( 1, (int) ( $item['quantity'] ?? 1 ) );
+		foreach ( $item['bundle_boss']['selections'] as $sel ) {
+			if ( $variation_id > 0 ) {
+				if ( (int) ( $sel['variation_id'] ?? 0 ) === $variation_id ) {
+					$count += $line_qty;
+				}
+			} elseif ( (int) ( $sel['product_id'] ?? 0 ) === $product_id && empty( $sel['variation_id'] ) ) {
+					$count += $line_qty;
+			}
+		}
+	}
+	return $count;
+}
+
+/** Build a readable "Black / Medium" label from a variation's attributes. */
+function bundle_boss_variation_label( WC_Product_Variation $variation ): string {
+	$parts = array();
+	foreach ( $variation->get_variation_attributes() as $attr_slug => $val ) {
+		$tax     = str_replace( 'attribute_', '', $attr_slug );
+		$term    = get_term_by( 'slug', $val, $tax );
+		$parts[] = $term ? $term->name : $val;
+	}
+	return implode( ' / ', $parts );
+}
+
+// -----------------------------------------------------------------
+// AJAX: Add bundle to cart.
+// -----------------------------------------------------------------
+
+add_action( 'wp_ajax_bundle_boss_add_to_cart', 'bundle_boss_ajax_add_to_cart' );
+add_action( 'wp_ajax_nopriv_bundle_boss_add_to_cart', 'bundle_boss_ajax_add_to_cart' );
+
+/**
+ * Validate raw bundle selections against the stored bundle configuration
+ * and live stock. Returns the validated selections array, or a WP_Error
+ * describing the first problem found.
+ *
+ * Extracted from the AJAX handler so it can be unit-tested (wp_send_json
+ * exits the process, which makes the handler itself untestable).
+ *
+ * @return array|WP_Error
+ */
+/**
+ * Effective maximum units for a bundle item. A stored max_quantity of 0
+ * means "no limit", resolved to a practical ceiling: 999 for simple
+ * products, 20 for variable ones (every unit pre-renders a config row).
+ */
+function bundle_boss_item_effective_max( array $item, ?WC_Product $product = null ): int {
+	$min = (int) ( $item['min_quantity'] ?? $item['quantity'] ?? 1 );
+	$max = (int) ( $item['max_quantity'] ?? $item['quantity'] ?? 1 );
+	if ( $max > 0 ) {
+		return max( $min, $max );
+	}
+	$cap = ( $product && $product->is_type( 'variable' ) ) ? 20 : 999;
+	return max( $min, $cap );
+}
+
+function bundle_boss_validate_selections( WC_Product $product, array $raw_selections, string $edit_key = '' ) {
+	$bundle_items      = $product->get_bundle_items();
+	$validated         = array();
+	$submission_counts = array(); // variation_id/product_id => units used in THIS submission
+
+	// ---- Validate every selection against the stored bundle items ----
+	foreach ( $bundle_items as $item_index => $item ) {
+		$min_qty     = (int) ( $item['min_quantity'] ?? $item['quantity'] ?? 1 );
+		$is_optional = ! empty( $item['optional'] );
+		$allowed     = $item['allowed_attributes'] ?? array();
+
+		// Check if this optional item was explicitly excluded by the customer.
+		// Must run before product resolution: an excluded choice slot has no
+		// chosen product and that's fine.
+		$excluded = $is_optional && isset( $raw_selections[ $item_index ]['included'] )
+			&& $raw_selections[ $item_index ]['included'] === '0';
+		if ( $excluded ) {
+			continue;
+		}
+		if ( $is_optional && ! isset( $raw_selections[ $item_index ] ) ) {
+			continue; // optional, nothing submitted = excluded
+		}
+
+		// Modules may resolve the item's product (Builder: the customer's
+		// chosen product, pool-validated) or veto with a WP_Error.
+		$item_product = apply_filters(
+			'bundle_boss_resolve_item_product',
+			wc_get_product( bundle_boss_localize_product_id( (int) $item['product_id'] ) ),
+			$item,
+			$raw_selections[ $item_index ] ?? array(),
+			$item_index
+		);
+		if ( is_wp_error( $item_product ) ) {
+			return $item_product;
+		}
+		if ( ! $item_product ) {
+			return new WP_Error( 'bundle_boss', __( 'A bundle product could not be found.', 'bundle-boss' ) );
+		}
+
+		// Effective max needs the resolved product (unlimited caps differ
+		// for simple vs variable products).
+		$max_qty   = bundle_boss_item_effective_max( $item, $item_product );
+		$has_range = $max_qty > $min_qty;
+
+		// A module (the Pro quantity grid) may resolve this item's raw
+		// selection into quantity-bearing entries — one { variation_id, qty }
+		// per chosen variation — instead of per-unit slots. No subscriber (the
+		// free build, or any non-grid item) returns null, and the per-unit loop
+		// below runs exactly as before.
+		$grid = apply_filters(
+			'bundle_boss_resolve_item_selections',
+			null,
+			$item,
+			$raw_selections[ $item_index ] ?? array(),
+			$item_index,
+			$item_product
+		);
+		if ( is_wp_error( $grid ) ) {
+			return $grid;
+		}
+		if ( is_array( $grid ) ) {
+			$grid_total = 0;
+			foreach ( $grid as $grid_cand ) {
+				$grid_total += max( 0, (int) ( $grid_cand['qty'] ?? 0 ) );
+			}
+			// Optional item with nothing chosen = excluded (mirrors the
+			// per-unit optional handling above).
+			if ( $is_optional && 0 === $grid_total ) {
+				continue;
+			}
+			// The grid is not rendered per unit, so the per-unit "20" cap in
+			// bundle_boss_item_effective_max does not apply: use the item's own
+			// max (0 = unlimited).
+			$grid_max = (int) ( $item['max_quantity'] ?? $item['quantity'] ?? 0 );
+			$resolved = bundle_boss_validate_grid_selections(
+				$grid,
+				$item_index,
+				$item,
+				$item_product,
+				$min_qty,
+				$grid_max,
+				$submission_counts,
+				$edit_key
+			);
+			if ( is_wp_error( $resolved ) ) {
+				return $resolved;
+			}
+			foreach ( $resolved as $grid_entry ) {
+				$validated[] = $grid_entry;
+			}
+			continue;
+		}
+
+		if ( $item_product->is_type( 'variable' ) ) {
+
+			if ( $has_range ) {
+				// Count how many units were actually submitted with a variation_id.
+				$submitted = 0;
+				for ( $u = 0; $u < $max_qty; $u++ ) {
+					if ( ! empty( $raw_selections[ $item_index ][ $u ]['variation_id'] ) ) {
+						++$submitted;
+					}
+				}
+				if ( $submitted < $min_qty ) {
+					return new WP_Error(
+						'bundle_boss',
+						sprintf(
+						/* translators: 1: min qty, 2: product name */
+							_n( 'Please select at least %1$d item for %2$s.', 'Please select at least %1$d items for %2$s.', $min_qty, 'bundle-boss' ),
+							$min_qty,
+							$item_product->get_name()
+						)
+					);
+				}
+			}
+
+			$loop_max = $has_range ? $max_qty : $min_qty;
+
+			for ( $unit = 0; $unit < $loop_max; $unit++ ) {
+				$selection    = $raw_selections[ $item_index ][ $unit ] ?? array();
+				$variation_id = (int) ( $selection['variation_id'] ?? 0 );
+
+				if ( ! $variation_id ) {
+					if ( $has_range && $unit >= $min_qty ) {
+						continue; // customer chose fewer than max — OK
+					}
+					return new WP_Error(
+						'bundle_boss',
+						sprintf(
+							/* translators: %s: product name */
+							__( 'Please complete all selections for %s.', 'bundle-boss' ),
+							$item_product->get_name()
+						)
+					);
+				}
+
+				$variation = wc_get_product( $variation_id );
+				if ( ! $variation || $variation->get_parent_id() !== $item_product->get_id() ) {
+					return new WP_Error( 'bundle_boss', __( 'Invalid variation selected.', 'bundle-boss' ) );
+				}
+
+				if ( ! $variation->is_in_stock() ) {
+					return new WP_Error(
+						'bundle_boss',
+						sprintf(
+							/* translators: 1: product name, 2: variation label */
+							__( 'Sorry, "%1$s (%2$s)" is out of stock.', 'bundle-boss' ),
+							$item_product->get_name(),
+							bundle_boss_variation_label( $variation )
+						)
+					);
+				}
+
+				// Attribute allowlist check.
+				foreach ( $variation->get_variation_attributes() as $attr_slug => $value ) {
+					$slug = str_replace( 'attribute_', '', $attr_slug );
+					if ( ! empty( $allowed[ $slug ] ) && ! in_array( sanitize_title( $value ), $allowed[ $slug ], true ) ) {
+						return new WP_Error( 'bundle_boss', __( 'An invalid option was selected.', 'bundle-boss' ) );
+					}
+				}
+
+				$submission_counts[ $variation_id ] = ( $submission_counts[ $variation_id ] ?? 0 ) + 1;
+
+				if ( $variation->managing_stock() && ! $variation->backorders_allowed() ) {
+					$stock_qty = $variation->get_stock_quantity();
+					if ( $stock_qty !== null ) {
+						$in_cart   = bundle_boss_get_cart_selection_qty( $variation_id, 0, $edit_key );
+						$needed    = $submission_counts[ $variation_id ];
+						$available = (int) $stock_qty - $in_cart;
+						if ( $available < $needed ) {
+							$label = bundle_boss_variation_label( $variation );
+							return new WP_Error(
+								'bundle_boss',
+								max( 0, $available ) === 0
+								/* translators: 1: product name, 2: variation label */
+								? sprintf( __( 'Sorry, "%1$s (%2$s)" is out of stock.', 'bundle-boss' ), $item_product->get_name(), $label )
+								/* translators: 1: available units, 2: product name, 3: variation label */
+								: sprintf( __( 'Sorry, only %1$d of "%2$s (%3$s)" still available.', 'bundle-boss' ), max( 0, $available ), $item_product->get_name(), $label )
+							);
+						}
+					}
+				}
+
+				$validated[] = array(
+					'product_id'   => $item_product->get_id(),
+					'variation_id' => $variation_id,
+					'item_index'   => $item_index,
+					'unit_index'   => $unit,
+				);
+			}
+		} else {
+
+			// Simple product.
+			if ( ! $item_product->is_in_stock() ) {
+				return new WP_Error(
+					'bundle_boss',
+					sprintf(
+						/* translators: %s: product name */
+						__( 'Sorry, "%s" is out of stock.', 'bundle-boss' ),
+						$item_product->get_name()
+					)
+				);
+			}
+
+			$pid = $item_product->get_id();
+
+			// Determine chosen qty for range-enabled simple items.
+			if ( $has_range ) {
+				$chosen_qty = max( $min_qty, min( $max_qty, (int) ( $raw_selections[ $item_index ]['simple_qty'] ?? $min_qty ) ) );
+			} else {
+				$chosen_qty = $min_qty;
+			}
+
+			for ( $unit = 0; $unit < $chosen_qty; $unit++ ) {
+				$submission_counts[ $pid ] = ( $submission_counts[ $pid ] ?? 0 ) + 1;
+
+				if ( $item_product->managing_stock() && ! $item_product->backorders_allowed() ) {
+					$stock_qty = $item_product->get_stock_quantity();
+					if ( $stock_qty !== null ) {
+						$in_cart   = bundle_boss_get_cart_selection_qty( 0, $pid, $edit_key );
+						$needed    = $submission_counts[ $pid ];
+						$available = (int) $stock_qty - $in_cart;
+						if ( $available < $needed ) {
+							return new WP_Error(
+								'bundle_boss',
+								max( 0, $available ) === 0
+								/* translators: %s: product name */
+								? sprintf( __( 'Sorry, "%s" is out of stock.', 'bundle-boss' ), $item_product->get_name() )
+								/* translators: 1: available units, 2: product name */
+								: sprintf( __( 'Sorry, only %1$d of "%2$s" still available.', 'bundle-boss' ), max( 0, $available ), $item_product->get_name() )
+							);
+						}
+					}
+				}
+
+				$validated[] = array(
+					'product_id'   => $pid,
+					'variation_id' => 0,
+					'item_index'   => $item_index,
+					'unit_index'   => $unit,
+				);
+			}
+		}
+	}
+
+	// Modules may veto or adjust the validated set with cross-item
+	// knowledge (Builder: compatibility rules across choice slots).
+	$validated = apply_filters( 'bundle_boss_validated_selections', $validated, $product, $raw_selections );
+
+	return $validated;
+}
+
+/**
+ * Validate a quantity-bearing (grid) selection for one bundle item.
+ *
+ * The Pro quantity grid lets a customer split an item's quantity across
+ * several variations, each with its own count. Candidates arrive as
+ * [ [ 'variation_id' => int, 'qty' => int ], ... ] (parsed from the grid by
+ * the Builder via the bundle_boss_resolve_item_selections filter); this
+ * re-validates each on the server — variation ownership, the attribute
+ * allowlist, and live stock (against other cart lines too) — and that the
+ * total falls within the item's min/max. Returns quantity-bearing validated
+ * entries ({ product_id, variation_id, item_index, qty }) or a WP_Error.
+ *
+ * @param array      $candidates
+ * @param int        $item_index
+ * @param array      $item
+ * @param WC_Product $item_product
+ * @param int        $min_qty
+ * @param int        $max_qty            0 = no upper limit.
+ * @param array      $submission_counts  By reference; per-variation tally across the whole submission.
+ * @param string     $edit_key
+ * @return array|WP_Error
+ */
+function bundle_boss_validate_grid_selections( array $candidates, int $item_index, array $item, WC_Product $item_product, int $min_qty, int $max_qty, array &$submission_counts, string $edit_key = '' ) {
+	$allowed   = $item['allowed_attributes'] ?? array();
+	$validated = array();
+	$total     = 0;
+
+	foreach ( $candidates as $cand ) {
+		$variation_id = (int) ( $cand['variation_id'] ?? 0 );
+		$qty          = max( 0, (int) ( $cand['qty'] ?? 0 ) );
+		if ( ! $variation_id || $qty < 1 ) {
+			continue; // empty cell
+		}
+
+		$variation = wc_get_product( $variation_id );
+		if ( ! $variation || $variation->get_parent_id() !== $item_product->get_id() ) {
+			return new WP_Error( 'bundle_boss', __( 'Invalid variation selected.', 'bundle-boss' ) );
+		}
+
+		// Attribute allowlist check (same rule as the per-unit path).
+		foreach ( $variation->get_variation_attributes() as $attr_slug => $value ) {
+			$slug = str_replace( 'attribute_', '', $attr_slug );
+			if ( ! empty( $allowed[ $slug ] ) && ! in_array( sanitize_title( $value ), $allowed[ $slug ], true ) ) {
+				return new WP_Error( 'bundle_boss', __( 'An invalid option was selected.', 'bundle-boss' ) );
+			}
+		}
+
+		if ( ! $variation->is_in_stock() ) {
+			return new WP_Error(
+				'bundle_boss',
+				sprintf(
+					/* translators: 1: product name, 2: variation label */
+					__( 'Sorry, "%1$s (%2$s)" is out of stock.', 'bundle-boss' ),
+					$item_product->get_name(),
+					bundle_boss_variation_label( $variation )
+				)
+			);
+		}
+
+		$submission_counts[ $variation_id ] = ( $submission_counts[ $variation_id ] ?? 0 ) + $qty;
+
+		if ( $variation->managing_stock() && ! $variation->backorders_allowed() ) {
+			$stock_qty = $variation->get_stock_quantity();
+			if ( $stock_qty !== null ) {
+				$in_cart   = bundle_boss_get_cart_selection_qty( $variation_id, 0, $edit_key );
+				$needed    = $submission_counts[ $variation_id ];
+				$available = (int) $stock_qty - $in_cart;
+				if ( $available < $needed ) {
+					$label = bundle_boss_variation_label( $variation );
+					return new WP_Error(
+						'bundle_boss',
+						max( 0, $available ) === 0
+						/* translators: 1: product name, 2: variation label */
+						? sprintf( __( 'Sorry, "%1$s (%2$s)" is out of stock.', 'bundle-boss' ), $item_product->get_name(), $label )
+						/* translators: 1: available units, 2: product name, 3: variation label */
+						: sprintf( __( 'Sorry, only %1$d of "%2$s (%3$s)" still available.', 'bundle-boss' ), max( 0, $available ), $item_product->get_name(), $label )
+					);
+				}
+			}
+		}
+
+		$total      += $qty;
+		$validated[] = array(
+			'product_id'   => $item_product->get_id(),
+			'variation_id' => $variation_id,
+			'item_index'   => $item_index,
+			'qty'          => $qty,
+		);
+	}
+
+	if ( $total < $min_qty ) {
+		return new WP_Error(
+			'bundle_boss',
+			sprintf(
+				/* translators: 1: minimum qty, 2: product name */
+				_n( 'Please choose at least %1$d item for %2$s.', 'Please choose at least %1$d items for %2$s.', $min_qty, 'bundle-boss' ),
+				$min_qty,
+				$item_product->get_name()
+			)
+		);
+	}
+	if ( $max_qty > 0 && $total > $max_qty ) {
+		return new WP_Error(
+			'bundle_boss',
+			sprintf(
+				/* translators: 1: maximum qty, 2: product name */
+				_n( 'Please choose at most %1$d item for %2$s.', 'Please choose at most %1$d items for %2$s.', $max_qty, 'bundle-boss' ),
+				$max_qty,
+				$item_product->get_name()
+			)
+		);
+	}
+
+	return $validated;
+}
+
+// -----------------------------------------------------------------
+// Shareable build links — a build encoded as a URL-safe token
+// (?bb_build=…). Stateless by design: nothing is stored server-side,
+// so anonymous visitors can't write to the database and links never
+// expire or need cleanup. The token is only a prefill; everything is
+// re-validated against the live catalogue on render and at add-to-cart.
+// -----------------------------------------------------------------
+
+/**
+ * Decode a build token into a normalized build array, or null when the
+ * token is malformed or belongs to a different bundle.
+ *
+ * Token = base64url JSON: { v:1, b:bundle_id, i:{ index:{ c:chosen_id,
+ * q:qty, x:1 (optional excluded), u:{ unit:{ attr_slug:value } } } } }
+ *
+ * @return array{items: array<int, array{chosen:int, qty:int, excluded:bool, units:array}>}|null
+ */
+function bundle_boss_decode_build_token( string $token, int $bundle_id ): ?array {
+	if ( '' === $token || strlen( $token ) > 4000 ) {
+		return null;
+	}
+	$json = base64_decode( strtr( $token, '-_', '+/' ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- decoding our own URL-safe share token, validated below.
+	if ( false === $json ) {
+		return null;
+	}
+	$data = json_decode( $json, true );
+	if ( ! is_array( $data )
+		|| 1 !== (int) ( $data['v'] ?? 0 )
+		|| (int) ( $data['b'] ?? 0 ) !== $bundle_id
+		|| ! is_array( $data['i'] ?? null )
+	) {
+		return null;
+	}
+
+	$items = array();
+	foreach ( $data['i'] as $idx => $entry ) {
+		if ( ! is_array( $entry ) ) {
+			continue;
+		}
+		$norm = array(
+			'chosen'   => absint( $entry['c'] ?? 0 ),
+			'qty'      => absint( $entry['q'] ?? 0 ),
+			'excluded' => ! empty( $entry['x'] ),
+			'units'    => array(),
+		);
+		if ( is_array( $entry['u'] ?? null ) ) {
+			foreach ( $entry['u'] as $unit => $attrs ) {
+				if ( ! is_array( $attrs ) ) {
+					continue;
+				}
+				foreach ( $attrs as $attr => $value ) {
+					if ( ! is_string( $attr ) || ! is_string( $value ) ) {
+						continue;
+					}
+					$norm['units'][ absint( $unit ) ][ 'attribute_' . sanitize_title( $attr ) ] = sanitize_title( $value );
+				}
+			}
+		}
+		$items[ absint( $idx ) ] = $norm;
+	}
+	return array( 'items' => $items );
+}
+
+/** Variation prefill in the edit-prefill shape: [index][unit] = attrs. */
+function bundle_boss_get_share_prefill( array $build ): array {
+	$prefill = array();
+	foreach ( $build['items'] as $idx => $entry ) {
+		if ( ! empty( $entry['units'] ) ) {
+			$prefill[ $idx ] = $entry['units'];
+		}
+	}
+	return $prefill;
+}
+
+/** Quantity prefill: [index => qty] for slots the build sets a qty on. */
+function bundle_boss_get_share_qtys( array $build ): array {
+	$qtys = array();
+	foreach ( $build['items'] as $idx => $entry ) {
+		if ( $entry['qty'] > 0 ) {
+			$qtys[ $idx ] = $entry['qty'];
+		}
+	}
+	return $qtys;
+}
+
+/** Included item indexes (everything the build doesn't mark excluded). */
+function bundle_boss_get_share_included_items( array $build, array $bundle_items ): array {
+	$included = array();
+	foreach ( $bundle_items as $idx => $item ) {
+		if ( empty( $build['items'][ $idx ]['excluded'] ) ) {
+			$included[] = (int) $idx;
+		}
+	}
+	return $included;
+}
+
+/** Chosen-product map [index => product_id] from a build. */
+function bundle_boss_get_share_chosen( array $build ): array {
+	$chosen = array();
+	foreach ( $build['items'] as $idx => $entry ) {
+		if ( $entry['chosen'] > 0 ) {
+			$chosen[ $idx ] = $entry['chosen'];
+		}
+	}
+	return $chosen;
+}
+
+/**
+ * Render the configuration UI for one bundle item product — the qty stepper,
+ * "all the same" toggle and per-unit variation pickers (variable products),
+ * or the simple-item price block. Used by the product page template for
+ * fixed items and by the Builder's chooser endpoint for chosen products.
+ *
+ * @param int|string $item_index    Index within the bundle's items.
+ * @param WC_Product $item_product  The (fixed or chosen) product to configure.
+ * @param array      $item          The bundle item config row.
+ * @param array      $prefill_units Edit/share prefill: unit => attribute map.
+ * @param int        $prefill_qty   Edit/share quantity for simple range items
+ *                                  (variable units restore via $prefill_units).
+ */
+function bundle_boss_render_item_config( $item_index, WC_Product $item_product, array $item, array $prefill_units = array(), int $prefill_qty = 0, string $unit_layout = 'stacked' ) {
+	$min_qty   = (int) ( $item['min_quantity'] ?? $item['quantity'] ?? 1 );
+	$max_qty   = bundle_boss_item_effective_max( $item, $item_product );
+	$has_range = $max_qty > $min_qty;
+	$allowed   = $item['allowed_attributes'] ?? array();
+	$use_pills = ( ( $item['variation_display'] ?? 'pills' ) !== 'dropdown' );
+	$is_var    = $item_product->is_type( 'variable' );
+
+	// Opt-in per-bundle unit layouts, and only when an item is bought in
+	// quantity (single-unit + simple items always render as the stacked card).
+	$unit_table = ( 'table' === $unit_layout && $is_var && $max_qty > 1 );
+	$unit_cards = ( 'cards' === $unit_layout && $is_var && $max_qty > 1 );
+	// The grid is a different selection model rendered by the Builder; it
+	// replaces the per-unit blocks. With no renderer hooked (the free build), a
+	// 'grid' setting falls back to the stacked render, so nothing ever fatals.
+	$unit_grid  = ( 'grid' === $unit_layout && $is_var && $max_qty > 1 && has_action( 'bundle_boss_render_quantity_grid' ) );
+
+	if ( $is_var ) :
+		$variations    = bundle_boss_slugify_variation_attributes( $item_product->get_available_variations() );
+		$filtered_vars = bundle_boss_filter_variations( $variations, $allowed );
+		$attributes    = $item_product->get_variation_attributes();
+
+		if ( $has_range ) : ?>
+	<div class="bundle-item-qty-control bb-qty-row">
+		<span class="bb-qty-label"><?php esc_html_e( 'Quantity', 'bundle-boss' ); ?></span>
+		<div class="bb-stepper">
+			<button type="button" class="bb-qty-btn bb-qty-minus" aria-label="<?php esc_attr_e( 'Decrease quantity', 'bundle-boss' ); ?>">&#8722;</button>
+			<input type="number"
+					class="bundle-item-qty-spinner" aria-label="<?php esc_attr_e( 'Quantity', 'bundle-boss' ); ?>"
+					value="<?php echo esc_attr( $min_qty ); ?>"
+					min="<?php echo esc_attr( $min_qty ); ?>"
+					max="<?php echo esc_attr( $max_qty ); ?>"
+					step="1" readonly>
+			<button type="button" class="bb-qty-btn bb-qty-plus" aria-label="<?php esc_attr_e( 'Increase quantity', 'bundle-boss' ); ?>">&#43;</button>
+		</div>
+	</div>
+	<?php endif; ?>
+
+		<?php if ( $max_qty > 1 ) : ?>
+	<div class="bb-same-all-row">
+		<label class="bb-toggle bb-same-all-toggle">
+			<input type="checkbox" class="bb-same-all-check">
+			<span class="bb-toggle-track"><span class="bb-toggle-thumb"></span></span>
+			<span class="bb-same-all-text"><?php esc_html_e( 'All the same', 'bundle-boss' ); ?></span>
+		</label>
+	</div>
+	<?php endif; ?>
+
+	<?php
+	// Shared "Personalise all" options sit above the per-unit blocks (set once
+	// for the whole set), for every multi-unit layout (stacked, cards, table).
+	if ( $is_var && $max_qty > 1 ) {
+		do_action( 'bundle_boss_item_fields', $item_index, $item, $item_product );
+	}
+	if ( $unit_grid ) :
+			do_action( 'bundle_boss_render_quantity_grid', $item_index, $item_product, $item, $filtered_vars, $min_qty, $max_qty );
+		elseif ( $unit_table ) :
+		// Precompute each attribute's display options once; the header row and
+		// every unit row read from this so the columns stay in lockstep. The
+		// input names below are byte-identical to the stacked render, so cart,
+		// order, validation and pricing are unaffected by the layout choice.
+		$bb_attr_cols = array();
+		foreach ( $attributes as $bb_attr_name => $bb_options ) {
+			$bb_slug      = sanitize_title( $bb_attr_name );
+			$bb_allowed   = ! empty( $allowed[ $bb_slug ] ) ? $allowed[ $bb_slug ] : array();
+			$bb_disp_opts = empty( $bb_allowed )
+				? $bb_options
+				: array_filter( $bb_options, fn( $o ) => in_array( sanitize_title( $o ), $bb_allowed, true ) );
+			$bb_is_tax    = taxonomy_exists( $bb_attr_name );
+			$bb_labels    = array();
+			$bb_swatches  = array();
+			foreach ( $bb_disp_opts as $bb_opt ) {
+				if ( $bb_is_tax ) {
+					$bb_term              = get_term_by( 'slug', $bb_opt, $bb_attr_name );
+					$bb_labels[ $bb_opt ] = $bb_term ? $bb_term->name : $bb_opt;
+					if ( $bb_term ) {
+						$bb_sw = get_term_meta( $bb_term->term_id, 'bundle_boss_swatch_colour', true );
+						if ( $bb_sw ) {
+							$bb_swatches[ $bb_opt ] = $bb_sw;
+						}
+					}
+				} else {
+					$bb_labels[ $bb_opt ] = $bb_opt;
+				}
+			}
+			$bb_attr_cols[ $bb_attr_name ] = array(
+				'slug'     => $bb_slug,
+				'label'    => wc_attribute_label( $bb_attr_name ),
+				'options'  => $bb_disp_opts,
+				'labels'   => $bb_labels,
+				'swatches' => $bb_swatches,
+			);
+		}
+		?>
+	<div class="bb-units-table-wrap">
+	<table class="bundle-item-units bb-units-table"
+		data-item-index="<?php echo esc_attr( $item_index ); ?>"
+		data-product-id="<?php echo esc_attr( $item_product->get_id() ); ?>"
+		data-variations="<?php echo esc_attr( wp_json_encode( $filtered_vars ) ); ?>"
+		data-min-qty="<?php echo esc_attr( $min_qty ); ?>"
+		data-max-qty="<?php echo esc_attr( $max_qty ); ?>">
+		<thead>
+			<tr>
+				<th class="bb-col-num" scope="col">#</th>
+				<?php foreach ( $bb_attr_cols as $bb_col ) : ?>
+				<th class="bb-col-attr" scope="col"><?php echo esc_html( $bb_col['label'] ); ?></th>
+				<?php endforeach; ?>
+				<?php
+				/** Per-unit personalisation column headers (Builder fills these; no-op otherwise). */
+				do_action( 'bundle_boss_unit_field_headers', $item_index, $item, $item_product );
+				?>
+				<th class="bb-col-thumb" scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Preview', 'bundle-boss' ); ?></span></th>
+				<th class="bb-col-price" scope="col"><?php esc_html_e( 'Price', 'bundle-boss' ); ?></th>
+			</tr>
+		</thead>
+		<tbody>
+			<?php
+			for ( $unit = 0; $unit < $max_qty; $unit++ ) :
+				$unit_prefill = $prefill_units[ $unit ] ?? array();
+				$is_extra     = $unit >= $min_qty;
+				?>
+			<tr class="bundle-item-unit <?php echo $is_extra ? 'bundle-unit-extra' : ''; ?>"
+				data-unit="<?php echo esc_attr( $unit ); ?>"
+				<?php echo $is_extra ? 'style="display:none;"' : ''; ?>>
+				<td class="bb-col-num" data-label=""><?php echo esc_html( $unit + 1 ); ?></td>
+				<?php
+				foreach ( $bb_attr_cols as $bb_col ) :
+					$attr_slug    = $bb_col['slug'];
+					$display_opts = $bb_col['options'];
+					$opt_labels   = $bb_col['labels'];
+					$opt_swatches = $bb_col['swatches'];
+					$selected_val = $unit_prefill[ 'attribute_' . $attr_slug ] ?? '';
+					?>
+				<td class="bb-cell-attr" data-label="<?php echo esc_attr( $bb_col['label'] ); ?>">
+					<div class="bb-select-wrap">
+						<select name="bundle_selections[<?php echo esc_attr( $item_index ); ?>][<?php echo esc_attr( $unit ); ?>][attribute_<?php echo esc_attr( $attr_slug ); ?>]"
+								class="bundle-attr-select bb-dropdown"
+								data-attribute="attribute_<?php echo esc_attr( $attr_slug ); ?>">
+							<option value=""><?php esc_html_e( 'Choose…', 'bundle-boss' ); ?></option>
+							<?php foreach ( $display_opts as $opt ) : ?>
+								<option value="<?php echo esc_attr( sanitize_title( $opt ) ); ?>"
+									<?php selected( sanitize_title( $opt ), sanitize_title( $selected_val ) ); ?>>
+									<?php echo esc_html( $opt_labels[ $opt ] ); ?>
+								</option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+				</td>
+				<?php endforeach; ?>
+				<?php
+				/** Per-unit personalisation cells, one <td> per field (Builder; no-op otherwise). */
+				do_action( 'bundle_boss_unit_fields', $item_index, $unit, $item, $item_product, 'table-cell' );
+				?>
+				<td class="bb-col-thumb" data-label="">
+					<div class="bundle-unit-thumb bb-var-thumb"><img src="" alt="" style="display:none;"></div>
+				</td>
+				<td class="bb-col-price" data-label="<?php esc_attr_e( 'Price', 'bundle-boss' ); ?>">
+					<div class="bundle-item-price bb-unit-price"></div>
+					<div class="bundle-unit-stock bb-stock-badge" style="display:none;"></div>
+					<input type="hidden"
+							class="bundle-variation-id"
+							name="bundle_selections[<?php echo esc_attr( $item_index ); ?>][<?php echo esc_attr( $unit ); ?>][variation_id]"
+							value="">
+				</td>
+			</tr>
+			<?php endfor; ?>
+		</tbody>
+	</table>
+	</div>
+	<?php else : ?>
+	<div class="bundle-item-units<?php echo $unit_cards ? ' bb-units-cards' : ''; ?>"
+		data-item-index="<?php echo esc_attr( $item_index ); ?>"
+		data-product-id="<?php echo esc_attr( $item_product->get_id() ); ?>"
+		data-variations="<?php echo esc_attr( wp_json_encode( $filtered_vars ) ); ?>"
+		data-min-qty="<?php echo esc_attr( $min_qty ); ?>"
+		data-max-qty="<?php echo esc_attr( $max_qty ); ?>">
+
+		<?php
+		for ( $unit = 0; $unit < $max_qty; $unit++ ) :
+			$unit_prefill = $prefill_units[ $unit ] ?? array();
+			$is_extra     = $unit >= $min_qty;
+			?>
+		<div class="bundle-item-unit <?php echo $is_extra ? 'bundle-unit-extra' : ''; ?>"
+			data-unit="<?php echo esc_attr( $unit ); ?>"
+			<?php echo $is_extra ? 'style="display:none;"' : ''; ?>>
+
+			<?php if ( $max_qty > 1 ) : ?>
+			<div class="bb-unit-label"><?php /* translators: %d: unit number */ echo esc_html( sprintf( __( 'Item %d', 'bundle-boss' ), $unit + 1 ) ); ?></div>
+			<?php endif; ?>
+
+			<?php
+			foreach ( $attributes as $attr_name => $options ) :
+				$attr_slug    = sanitize_title( $attr_name );
+				$allowed_opts = ! empty( $allowed[ $attr_slug ] ) ? $allowed[ $attr_slug ] : array();
+				$display_opts = empty( $allowed_opts )
+					? $options
+					: array_filter( $options, fn( $o ) => in_array( sanitize_title( $o ), $allowed_opts, true ) );
+				$selected_val = $unit_prefill[ 'attribute_' . $attr_slug ] ?? '';
+
+				// Resolve taxonomy term slugs → display names (e.g. 'red' → 'Red')
+				// and collect swatch colours where set on the term.
+				$is_taxonomy  = taxonomy_exists( $attr_name );
+				$opt_labels   = array();
+				$opt_swatches = array();
+				foreach ( $display_opts as $_opt ) {
+					if ( $is_taxonomy ) {
+						$_term               = get_term_by( 'slug', $_opt, $attr_name );
+						$opt_labels[ $_opt ] = $_term ? $_term->name : $_opt;
+						if ( $_term ) {
+							$_sw = get_term_meta( $_term->term_id, 'bundle_boss_swatch_colour', true );
+							if ( $_sw ) {
+								$opt_swatches[ $_opt ] = $_sw;
+							}
+						}
+					} else {
+						$opt_labels[ $_opt ] = $_opt;
+					}
+				}
+				?>
+			<div class="bundle-item-attribute bb-attr-group">
+				<span class="bb-attr-name"><?php echo esc_html( wc_attribute_label( $attr_name ) ); ?></span>
+
+				<?php if ( $use_pills ) : ?>
+				<select name="bundle_selections[<?php echo esc_attr( $item_index ); ?>][<?php echo esc_attr( $unit ); ?>][attribute_<?php echo esc_attr( $attr_slug ); ?>]"
+						class="bundle-attr-select"
+						data-attribute="attribute_<?php echo esc_attr( $attr_slug ); ?>"
+						style="display:none;">
+					<option value=""></option>
+					<?php foreach ( $display_opts as $opt ) : ?>
+						<option value="<?php echo esc_attr( sanitize_title( $opt ) ); ?>"
+							<?php selected( sanitize_title( $opt ), sanitize_title( $selected_val ) ); ?>>
+							<?php echo esc_html( $opt_labels[ $opt ] ); ?>
+						</option>
+					<?php endforeach; ?>
+				</select>
+				<div class="bb-chips" data-for-select="attribute_<?php echo esc_attr( $attr_slug ); ?>">
+					<?php
+					foreach ( $display_opts as $opt ) :
+						$slug    = sanitize_title( $opt );
+						$is_sel  = $slug === sanitize_title( $selected_val );
+						$swatch  = $opt_swatches[ $opt ] ?? '';
+						if ( '' === $swatch ) {
+							$swatch = bundle_boss_swatch_from_name( $opt_labels[ $opt ] ?? $opt );
+						}
+						$classes = 'bb-chip' . ( $swatch ? ' bb-chip--swatch' : '' ) . ( $is_sel ? ' is-selected' : '' );
+						?>
+					<button type="button"
+							class="<?php echo esc_attr( $classes ); ?>"
+							data-value="<?php echo esc_attr( $slug ); ?>"
+							data-label="<?php echo esc_attr( $opt_labels[ $opt ] ); ?>"
+							aria-label="<?php echo esc_attr( $opt_labels[ $opt ] ); ?>"
+							aria-pressed="<?php echo $is_sel ? 'true' : 'false'; ?>">
+						<?php if ( $swatch ) : ?>
+						<span class="bb-swatch-dot" style="background:<?php echo esc_attr( $swatch ); ?>"></span>
+						<?php else : ?>
+							<?php echo esc_html( $opt_labels[ $opt ] ); ?>
+						<?php endif; ?>
+					</button>
+					<?php endforeach; ?>
+				</div>
+				<?php else : ?>
+				<div class="bb-select-wrap">
+					<select name="bundle_selections[<?php echo esc_attr( $item_index ); ?>][<?php echo esc_attr( $unit ); ?>][attribute_<?php echo esc_attr( $attr_slug ); ?>]"
+							class="bundle-attr-select bb-dropdown"
+							data-attribute="attribute_<?php echo esc_attr( $attr_slug ); ?>">
+						<option value=""><?php esc_html_e( 'Choose…', 'bundle-boss' ); ?></option>
+						<?php foreach ( $display_opts as $opt ) : ?>
+							<option value="<?php echo esc_attr( sanitize_title( $opt ) ); ?>"
+								<?php selected( sanitize_title( $opt ), sanitize_title( $selected_val ) ); ?>>
+								<?php echo esc_html( $opt_labels[ $opt ] ); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<?php endif; ?>
+			</div>
+			<?php endforeach; ?>
+
+			<?php
+			/**
+			 * Per-unit fields hook — Builder personalisation add-ons render here.
+			 * No-op with no subscriber and when this item defines no add-ons.
+			 */
+			do_action( 'bundle_boss_unit_fields', $item_index, $unit, $item, $item_product );
+			?>
+
+			<div class="bb-unit-footer">
+				<div class="bundle-unit-thumb bb-var-thumb">
+					<img src="" alt="" style="display:none;">
+				</div>
+				<div class="bundle-item-price bb-unit-price"></div>
+				<div class="bundle-unit-stock bb-stock-badge" style="display:none;"></div>
+			</div>
+
+			<?php if ( $max_qty > 1 ) : ?>
+			<div class="bb-unit-actions">
+				<button type="button" class="bb-apply-rest"><?php esc_html_e( 'Apply to the rest', 'bundle-boss' ); ?></button>
+			</div>
+			<?php endif; ?>
+
+			<input type="hidden"
+					class="bundle-variation-id"
+					name="bundle_selections[<?php echo esc_attr( $item_index ); ?>][<?php echo esc_attr( $unit ); ?>][variation_id]"
+					value="">
+
+		</div>
+		<?php endfor; ?>
+	</div>
+	<?php endif; ?>
+
+		<?php
+	else :
+		$price       = (float) $item_product->get_price();
+		$initial_qty = $prefill_qty > 0
+			? max( $min_qty, min( $max_qty, $prefill_qty ) )
+			: $min_qty;
+		?>
+		<?php if ( $has_range ) : ?>
+	<div class="bundle-item-qty-control bb-qty-row">
+		<span class="bb-qty-label"><?php esc_html_e( 'Quantity', 'bundle-boss' ); ?></span>
+		<div class="bb-stepper">
+			<button type="button" class="bb-qty-btn bb-qty-minus" aria-label="<?php esc_attr_e( 'Decrease quantity', 'bundle-boss' ); ?>">&#8722;</button>
+			<input type="number"
+					class="bundle-item-qty-spinner" aria-label="<?php esc_attr_e( 'Quantity', 'bundle-boss' ); ?>"
+					name="bundle_selections[<?php echo esc_attr( $item_index ); ?>][simple_qty]"
+					value="<?php echo esc_attr( $initial_qty ); ?>"
+					min="<?php echo esc_attr( $min_qty ); ?>"
+					max="<?php echo esc_attr( $max_qty ); ?>"
+					step="1" readonly>
+			<button type="button" class="bb-qty-btn bb-qty-plus" aria-label="<?php esc_attr_e( 'Increase quantity', 'bundle-boss' ); ?>">&#43;</button>
+		</div>
+	</div>
+	<?php endif; ?>
+	<div class="bundle-simple-item"
+		data-unit-price="<?php echo esc_attr( $price ); ?>"
+		data-min-quantity="<?php echo esc_attr( $min_qty ); ?>"
+		data-max-quantity="<?php echo esc_attr( $max_qty ); ?>"
+		data-quantity="<?php echo esc_attr( $initial_qty ); ?>">
+		<div class="bundle-item-price bb-simple-price">
+			<?php echo wp_kses_post( wc_price( $price * $initial_qty ) ); ?>
+		</div>
+	</div>
+		<?php
+	endif;
+
+	/**
+	 * Per-item fields hook: item-scope add-ons, and the only add-on hook for
+	 * simple items (which have no per-unit rendering). Multi-unit variable items
+	 * already render this above the units (shared options at the top), so fire it
+	 * here only otherwise (simple or single-unit). No-op with no subscriber.
+	 */
+	if ( ! ( $is_var && $max_qty > 1 ) ) {
+		do_action( 'bundle_boss_item_fields', $item_index, $item, $item_product );
+	}
+}
+
+function bundle_boss_ajax_add_to_cart() {
+	check_ajax_referer( 'bundle_boss_add_to_cart', 'nonce' );
+
+	$bundle_id = absint( wp_unslash( $_POST['bundle_id'] ?? 0 ) );
+	$product   = wc_get_product( $bundle_id );
+
+	if ( ! $product || ! $product->is_type( 'bundle' ) ) {
+		wp_send_json_error( array( 'message' => __( 'Invalid bundle.', 'bundle-boss' ) ) );
+	}
+
+	// Deep-sanitize on receipt (textarea-safe so multi-line add-on values
+	// survive); each selection is then re-validated and type-cast in
+	// bundle_boss_validate_selections().
+	$raw_selections = map_deep( wp_unslash( $_POST['bundle_selections'] ?? array() ), 'sanitize_textarea_field' );
+	if ( ! is_array( $raw_selections ) ) {
+		wp_send_json_error( array( 'message' => __( 'No selections received.', 'bundle-boss' ) ) );
+	}
+
+	// Edit key — needed for cart stock counting so we don't penalise the
+	// customer for stock already held by the item they're replacing.
+	$edit_key = sanitize_text_field( wp_unslash( $_POST['edit_key'] ?? '' ) );
+
+	$validated = bundle_boss_validate_selections( $product, $raw_selections, $edit_key );
+	if ( is_wp_error( $validated ) ) {
+		wp_send_json_error( array( 'message' => $validated->get_error_message() ) );
+	}
+
+	// ---- Developer hook: allow code to inspect/modify before cart add ----
+	do_action( 'bundle_boss_before_add_to_cart', $bundle_id, $validated );
+
+	// ---- Handle edit: remove the old single bundle cart item ----
+	if ( $edit_key ) {
+		WC()->cart->remove_cart_item( $edit_key );
+	}
+
+	// ---- Add ONE cart item for the whole bundle ----
+	$bundle_name = $product->get_name();
+	$discount    = $product->get_bundle_discount();
+
+	$added = WC()->cart->add_to_cart(
+		$bundle_id,
+		1,
+		0,
+		array(),
+		array(
+			'bundle_boss' => array(
+				'bundle_id'   => $bundle_id,
+				'bundle_name' => $bundle_name,
+				'discount'    => $discount,
+				'selections'  => $validated,
+			),
+		)
+	);
+
+	if ( ! $added ) {
+		$notices = wc_get_notices( 'error' );
+		$msg     = ! empty( $notices ) ? wp_strip_all_tags( $notices[0]['notice'] ) : __( 'Could not add bundle to cart.', 'bundle-boss' );
+		wc_clear_notices();
+		wp_send_json_error( array( 'message' => $msg ) );
+	}
+
+	// ---- Developer hook: fires after successful cart add ----
+	do_action( 'bundle_boss_after_add_to_cart', $added, $bundle_id, $validated );
+
+	wp_send_json_success(
+		array(
+			'cart_url'      => wc_get_cart_url(),
+			'cart_count'    => WC()->cart->get_cart_contents_count(),
+			// The new line's key — edit mode swaps its stale key for this one
+			// so a repeated Update replaces again instead of adding.
+			'cart_item_key' => $added,
+			/* translators: %s: bundle name */
+			'message'       => sprintf( __( '"%s" has been added to your cart.', 'bundle-boss' ), $bundle_name ),
+		)
+	);
+}

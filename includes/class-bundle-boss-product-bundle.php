@@ -1,0 +1,333 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Bundle_Boss_Product_Bundle
+ *
+ * Extends WC_Product so bundles appear in the WooCommerce catalogue,
+ * inherit price display, REST API, and order item handling.
+ *
+ * Bundle item shape:
+ *   product_id          int
+ *   quantity            int   (kept for backward compat; equals min_quantity when range not set)
+ *   min_quantity        int   (minimum units customer must choose; default 1)
+ *   max_quantity        int   (maximum units customer may choose; default = quantity)
+ *   optional            bool  (customer may skip this slot entirely)
+ *   allowed_attributes  array ( 'pa_colour' => ['black','grey'], ... )
+ */
+class Bundle_Boss_Product_Bundle extends WC_Product {
+
+	protected $product_type = 'bundle';
+
+	public function __construct( $product = 0 ) {
+		parent::__construct( $product );
+	}
+
+	public function get_type() {
+		return 'bundle';
+	}
+
+	// -----------------------------------------------------------------
+	// Bundle items
+	// -----------------------------------------------------------------
+
+	public function get_bundle_items(): array {
+		$items = $this->get_meta( '_bundle_items' );
+		return is_array( $items ) ? $items : array();
+	}
+
+	public function set_bundle_items( array $items ): void {
+		$this->update_meta_data( '_bundle_items', $items );
+	}
+
+	// -----------------------------------------------------------------
+	// Pricing mode: 'discount' (% off the sum of chosen items, default)
+	// or 'fixed' (one set price for the bundle regardless of choices).
+	// -----------------------------------------------------------------
+
+	public function get_bundle_pricing_mode(): string {
+		$mode = $this->get_meta( '_bundle_pricing_mode' );
+		return 'fixed' === $mode ? 'fixed' : 'discount';
+	}
+
+	public function set_bundle_pricing_mode( string $mode ): void {
+		$this->update_meta_data( '_bundle_pricing_mode', 'fixed' === $mode ? 'fixed' : 'discount' );
+	}
+
+	public function get_bundle_fixed_price(): float {
+		return (float) $this->get_meta( '_bundle_fixed_price' );
+	}
+
+	public function set_bundle_fixed_price( float $price ): void {
+		$this->update_meta_data( '_bundle_fixed_price', max( 0, $price ) );
+	}
+
+	// -----------------------------------------------------------------
+	// Discount %  (0–100, applied at base quantity)
+	// -----------------------------------------------------------------
+
+	public function get_bundle_discount(): float {
+		return (float) $this->get_meta( '_bundle_discount' );
+	}
+
+	public function set_bundle_discount( float $pct ): void {
+		$this->update_meta_data( '_bundle_discount', $pct );
+	}
+
+	// -----------------------------------------------------------------
+	// Shipping weight mode: 'auto' (sum of the chosen components'
+	// weights, computed per cart line) or 'manual' (use the weight
+	// set on the bundle's own Shipping tab). Default: auto.
+	// -----------------------------------------------------------------
+
+	public function get_bundle_weight_mode(): string {
+		$mode = $this->get_meta( '_bundle_weight_mode' );
+		return 'manual' === $mode ? 'manual' : 'auto';
+	}
+
+	public function set_bundle_weight_mode( string $mode ): void {
+		$this->update_meta_data( '_bundle_weight_mode', 'manual' === $mode ? 'manual' : 'auto' );
+	}
+
+	// -----------------------------------------------------------------
+	// Layout: 'list' | 'grid'
+	// -----------------------------------------------------------------
+
+	public function get_bundle_layout(): string {
+		$layout = $this->get_meta( '_bundle_layout' );
+		return in_array( $layout, array( 'list', 'grid', 'stepper' ), true ) ? $layout : 'list';
+	}
+
+	public function set_bundle_layout( string $layout ): void {
+		$this->update_meta_data( '_bundle_layout', in_array( $layout, array( 'list', 'grid', 'stepper' ), true ) ? $layout : 'list' );
+	}
+
+	// -----------------------------------------------------------------
+	// Unit layout: how the units of a multi-quantity item are arranged.
+	// 'stacked' (default) = one card per unit; 'table' = one row per unit.
+	// Orthogonal to the page layout above and purely presentational: the
+	// inputs and payload are identical either way.
+	// -----------------------------------------------------------------
+
+	public function get_bundle_unit_layout(): string {
+		$layout = $this->get_meta( '_bundle_unit_layout' );
+		return in_array( $layout, array( 'stacked', 'cards', 'table', 'grid' ), true ) ? $layout : 'stacked';
+	}
+
+	public function set_bundle_unit_layout( string $layout ): void {
+		$this->update_meta_data( '_bundle_unit_layout', in_array( $layout, array( 'stacked', 'cards', 'table', 'grid' ), true ) ? $layout : 'stacked' );
+	}
+
+	// Quantity-grid colour tiles: how the first attribute's options are shown
+	// (swatch dot / colour name / product photo).
+	public function get_bundle_grid_tile_style(): string {
+		$style = $this->get_meta( '_bundle_grid_tile_style' );
+		return in_array( $style, array( 'swatch', 'swatch_name', 'name', 'photo' ), true ) ? $style : 'swatch_name';
+	}
+
+	public function set_bundle_grid_tile_style( string $style ): void {
+		$this->update_meta_data( '_bundle_grid_tile_style', in_array( $style, array( 'swatch', 'swatch_name', 'name', 'photo' ), true ) ? $style : 'swatch_name' );
+	}
+
+	// -----------------------------------------------------------------
+	// Price tiers  [ [ 'min_qty' => int, 'discount_pct' => float ], ... ]
+	// When a customer has N of this bundle in their cart, the highest
+	// matching tier discount replaces the base discount.
+	// -----------------------------------------------------------------
+
+	public function get_bundle_price_tiers(): array {
+		$tiers = $this->get_meta( '_bundle_price_tiers' );
+		return is_array( $tiers ) ? $tiers : array();
+	}
+
+	public function set_bundle_price_tiers( array $tiers ): void {
+		$this->update_meta_data( '_bundle_price_tiers', $tiers );
+	}
+
+	/**
+	 * Returns the effective discount % for a given cart quantity.
+	 * Checks tiers first (highest matching wins); falls back to base discount.
+	 */
+	public function get_effective_discount( int $cart_qty = 1 ): float {
+		$tier = $this->get_tier_discount( $cart_qty );
+		if ( $tier !== null ) {
+			return $tier;
+		}
+		return $this->get_bundle_discount();
+	}
+
+	/**
+	 * Returns the matching tier discount % for a cart quantity, or null
+	 * when no tier matches. Unlike get_effective_discount() this does NOT
+	 * fall back to the base discount — needed for fixed pricing mode,
+	 * where tiers apply on top of the fixed price but the base % doesn't.
+	 */
+	public function get_tier_discount( int $cart_qty = 1 ): ?float {
+		$tiers = $this->get_bundle_price_tiers();
+		if ( ! empty( $tiers ) ) {
+			usort( $tiers, fn( $a, $b ) => (int) $b['min_qty'] <=> (int) $a['min_qty'] );
+			foreach ( $tiers as $tier ) {
+				if ( $cart_qty >= (int) $tier['min_qty'] ) {
+					return (float) $tier['discount_pct'];
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Returns the next tier the customer hasn't reached yet for a cart
+	 * quantity — [ 'min_qty' => int, 'discount_pct' => float ] — or null
+	 * when there is no higher tier. Tiers that wouldn't improve on the
+	 * currently effective discount are skipped.
+	 */
+	public function get_next_tier( int $cart_qty = 1 ): ?array {
+		// In fixed pricing mode only tiers discount the price — the base % is ignored.
+		$current = 'fixed' === $this->get_bundle_pricing_mode()
+			? ( $this->get_tier_discount( $cart_qty ) ?? 0.0 )
+			: $this->get_effective_discount( $cart_qty );
+		$next    = null;
+		foreach ( $this->get_bundle_price_tiers() as $tier ) {
+			$min = (int) $tier['min_qty'];
+			$pct = (float) $tier['discount_pct'];
+			if ( $min > $cart_qty && $pct > $current && ( null === $next || $min < $next['min_qty'] ) ) {
+				$next = array(
+					'min_qty'      => $min,
+					'discount_pct' => $pct,
+				);
+			}
+		}
+		return $next;
+	}
+
+	// -----------------------------------------------------------------
+	// "From £X" price
+	// -----------------------------------------------------------------
+
+	public function get_from_price(): float {
+		return (float) $this->get_meta( '_bundle_from_price' );
+	}
+
+	public function recalculate_from_price(): void {
+		// Fixed pricing: the from-price IS the fixed price.
+		if ( 'fixed' === $this->get_bundle_pricing_mode() ) {
+			$fixed = $this->get_bundle_fixed_price();
+			$fixed = (float) apply_filters( 'bundle_boss_from_price', round( $fixed, wc_get_price_decimals() ), $this );
+			$this->update_meta_data( '_bundle_from_price', $fixed );
+			return;
+		}
+
+		$total = 0.0;
+		foreach ( $this->get_bundle_items() as $item ) {
+			// Optional items don't contribute to from-price — customer may skip them.
+			if ( ! empty( $item['optional'] ) ) {
+				continue;
+			}
+			// Use min_quantity for the cheapest possible bundle total.
+			$qty = (int) ( $item['min_quantity'] ?? $item['quantity'] ?? 1 );
+
+			// Modules may supply the item's cheapest unit price (Builder:
+			// the cheapest candidate in a choice slot, slot discount applied).
+			$module_min = apply_filters( 'bundle_boss_item_unit_min_price', null, $item );
+			if ( null !== $module_min ) {
+				$total += (float) $module_min * $qty;
+				continue;
+			}
+
+			$product = wc_get_product( $item['product_id'] );
+			if ( ! $product ) {
+				continue;
+			}
+			$allowed = $item['allowed_attributes'] ?? array();
+
+			if ( $product->is_type( 'variable' ) ) {
+				$prices = $product->get_variation_prices()['price'] ?? array();
+				if ( empty( $prices ) ) {
+					continue;
+				}
+				$min    = ! empty( $allowed )
+					? $this->min_price_for_allowed( $product, $allowed )
+					: (float) min( $prices );
+				$total += $min * $qty;
+			} else {
+				$total += (float) $product->get_price() * $qty;
+			}
+		}
+
+		$discount = $this->get_bundle_discount();
+		if ( $discount > 0 ) {
+			$total = $total * ( 1 - $discount / 100 );
+		}
+
+		$total = (float) apply_filters( 'bundle_boss_from_price', round( $total, wc_get_price_decimals() ), $this );
+		$this->update_meta_data( '_bundle_from_price', $total );
+	}
+
+	private function min_price_for_allowed( WC_Product_Variable $product, array $allowed ): float {
+		$min = PHP_FLOAT_MAX;
+		foreach ( $product->get_available_variations() as $v ) {
+			$match = true;
+			foreach ( $v['attributes'] as $key => $value ) {
+				$attr = str_replace( 'attribute_', '', $key );
+				if ( isset( $allowed[ $attr ] ) && ! empty( $allowed[ $attr ] ) && ! in_array( $value, $allowed[ $attr ], true ) ) {
+					$match = false;
+					break;
+				}
+			}
+			if ( $match ) {
+				$price = (float) ( $v['display_price'] ?? 0 );
+				if ( $price < $min ) {
+					$min = $price;
+				}
+			}
+		}
+		return $min === PHP_FLOAT_MAX ? 0.0 : $min;
+	}
+
+	// -----------------------------------------------------------------
+	// WC price display
+	// -----------------------------------------------------------------
+
+	public function get_price_html( $deprecated = '' ): string {
+		$from = $this->get_from_price();
+		if ( $from <= 0 ) {
+			return '<span class="bundle-boss-no-price">' . esc_html__( 'Configure to see price', 'bundle-boss' ) . '</span>';
+		}
+		$price_html = wc_price( $from );
+		// Fixed pricing: the bundle costs exactly this — no "From" prefix.
+		if ( 'fixed' === $this->get_bundle_pricing_mode() ) {
+			return '<span class="bundle-boss-fixed-price">' . $price_html . '</span>';
+		}
+		return '<span class="bundle-boss-from-price">' . esc_html__( 'From', 'bundle-boss' ) . ' ' . $price_html . '</span>';
+	}
+
+	// -----------------------------------------------------------------
+	// Purchasability — delegates to WC when managing stock for bundle cap
+	// -----------------------------------------------------------------
+
+	public function is_purchasable(): bool {
+		if ( $this->managing_stock() && ! $this->is_in_stock() ) {
+			return false;
+		}
+		return $this->exists() && 'trash' !== $this->get_status();
+	}
+
+	public function is_in_stock(): bool {
+		if ( $this->managing_stock() ) {
+			return parent::is_in_stock();
+		}
+		return true;
+	}
+
+	// Bundles have no single "price" of their own — fall back to the
+	// from-price for sorting/filtering. BUT a price set at runtime
+	// (the cart sets the configured bundle price via set_price()) must
+	// win, otherwise cart line prices are silently discarded.
+	public function get_price( $context = 'view' ) {
+		$price = parent::get_price( $context );
+		if ( '' !== $price && null !== $price ) {
+			return $price;
+		}
+		return $this->get_from_price() ?: '';
+	}
+}

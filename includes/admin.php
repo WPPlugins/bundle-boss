@@ -1,0 +1,954 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Echo a WooCommerce help tip. wc_help_tip() returns fully escaped
+ * HTML; centralising the echo keeps every call site sniff-clean.
+ *
+ * @param string $text Plain-text tip content.
+ */
+function bundle_boss_help_tip( string $text ): void {
+	echo wc_help_tip( $text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_help_tip() returns escaped HTML.
+}
+
+// -----------------------------------------------------------------
+// Product data tabs
+// -----------------------------------------------------------------
+
+// (tab registration lives in product-type.php)
+
+// -----------------------------------------------------------------
+// Render the Bundle Items panel
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_product_data_panels', 'bundle_boss_render_items_panel' );
+
+function bundle_boss_render_items_panel() {
+	global $post;
+	$product      = wc_get_product( $post->ID );
+	$bundle_items = ( $product && $product->is_type( 'bundle' ) ) ? $product->get_bundle_items() : array();
+	$layout       = ( $product && $product->is_type( 'bundle' ) ) ? $product->get_bundle_layout() : 'list';
+	$unit_layout  = ( $product && $product->is_type( 'bundle' ) ) ? $product->get_bundle_unit_layout() : 'stacked';
+	$grid_tile    = ( $product && $product->is_type( 'bundle' ) ) ? $product->get_bundle_grid_tile_style() : 'swatch_name';
+	?>
+	<div id="bundle_items_data" class="panel woocommerce_options_panel">
+		<div class="options_group">
+
+			<div class="bundle-boss-panel-header">
+				<p class="description">
+					<?php esc_html_e( 'Add products to this bundle. For variable products, customers configure each unit independently.', 'bundle-boss' ); ?>
+				</p>
+				<span class="bundle-boss-layout-wrap">
+					<label for="_bundle_layout"><?php esc_html_e( 'Layout:', 'bundle-boss' ); ?></label>
+					<?php bundle_boss_help_tip( apply_filters( 'bundle_boss_layout_help', __( 'How the items are arranged on the product page. List stacks them top to bottom; Grid shows them as cards side by side.', 'bundle-boss' ) ) ); ?>
+					<select name="_bundle_layout" id="_bundle_layout">
+						<option value="list" <?php selected( $layout, 'list' ); ?>><?php esc_html_e( 'List', 'bundle-boss' ); ?></option>
+						<option value="grid" <?php selected( $layout, 'grid' ); ?>><?php esc_html_e( 'Grid', 'bundle-boss' ); ?></option>
+						<?php do_action( 'bundle_boss_layout_options', $layout ); ?>
+					</select>
+				</span>
+				<span class="bundle-boss-layout-wrap">
+					<label for="_bundle_unit_layout"><?php esc_html_e( 'Multiple items:', 'bundle-boss' ); ?></label>
+					<?php bundle_boss_help_tip( __( 'How an item a customer can buy several of is arranged. This only changes variable products with a quantity range; simple products and single-item slots always look the same. Stacked gives each unit its own card, Compact cards tightens that up, and Table lists the units as rows.', 'bundle-boss' ) ); ?>
+					<select name="_bundle_unit_layout" id="_bundle_unit_layout">
+						<?php
+						$bb_unit_layouts = apply_filters(
+							'bundle_boss_unit_layout_options',
+							array(
+								'stacked' => __( 'Stacked', 'bundle-boss' ),
+								'cards'   => __( 'Compact cards', 'bundle-boss' ),
+								'table'   => __( 'Table', 'bundle-boss' ),
+							)
+						);
+						foreach ( $bb_unit_layouts as $bb_lv => $bb_ll ) {
+							printf(
+								'<option value="%s" %s>%s</option>',
+								esc_attr( $bb_lv ),
+								selected( $unit_layout, $bb_lv, false ),
+								esc_html( $bb_ll )
+							);
+						}
+						?>
+					</select>
+				</span>
+				<?php do_action( 'bundle_boss_layout_settings', $grid_tile ); ?>
+				<?php if ( ! bundle_boss_premium_code_present() ) : ?>
+					<p class="description bundle-boss-pro-hint">
+						<?php
+						printf(
+							/* translators: %s: link to the Pro page */
+							esc_html__( 'Step-by-step and quantity-grid layouts are part of BundleBoss Pro. %s', 'bundle-boss' ),
+							'<a href="' . esc_url( bundle_boss_pro_url() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'See what is included.', 'bundle-boss' ) . '</a>'
+						);
+						?>
+					</p>
+				<?php endif; ?>
+			</div>
+
+			<div id="bundle-boss-items">
+				<?php foreach ( $bundle_items as $index => $item ) : ?>
+					<?php
+					// Modules (e.g. the Builder) may render non-fixed row types.
+					if ( ! apply_filters( 'bundle_boss_item_row_rendered', false, $index, $item ) ) {
+						bundle_boss_render_item_row( $index, $item );
+					}
+					?>
+				<?php endforeach; ?>
+			</div>
+
+			<p>
+				<button type="button" class="button" id="bundle-boss-add-item">
+					<?php esc_html_e( '+ Add Product', 'bundle-boss' ); ?>
+				</button>
+				<?php bundle_boss_help_tip( __( 'A product that is always part of the bundle. Customers pick its size/colour, not the product itself.', 'bundle-boss' ) ); ?>
+				<?php do_action( 'bundle_boss_after_add_item_button' ); ?>
+			</p>
+
+			<?php
+			// Modules render extra panel sections here (Builder: compatibility rules).
+			do_action( 'bundle_boss_after_items_panel', $bundle_items );
+			?>
+		</div>
+
+		<template id="bundle-boss-row-template">
+			<?php bundle_boss_render_item_row( '__INDEX__', array() ); ?>
+		</template>
+	</div>
+	<?php
+}
+
+function bundle_boss_render_item_row( $index, array $item = array() ) {
+	$product_id  = (int) ( $item['product_id'] ?? 0 );
+	$min_qty     = (int) ( $item['min_quantity'] ?? $item['quantity'] ?? 1 );
+	$max_qty     = (int) ( $item['max_quantity'] ?? $item['quantity'] ?? 1 );
+	$optional    = ! empty( $item['optional'] );
+	$allowed     = $item['allowed_attributes'] ?? array();
+	$var_display = $item['variation_display'] ?? 'pills';
+	$p           = $product_id ? wc_get_product( $product_id ) : null;
+	$is_variable = $p && $p->is_type( 'variable' );
+	// Simple products have no options to restrict or display — hide those controls.
+	$hide_options = $p && ! $is_variable;
+	?>
+	<div class="bundle-boss-item-row" data-index="<?php echo esc_attr( $index ); ?>">
+		<span class="bundle-boss-item-handle">&#9776;</span>
+
+		<span class="bundle-boss-select-wrap">
+			<select name="bundle_items[<?php echo esc_attr( $index ); ?>][product_id]"
+					class="bundle-boss-product-select bundle-boss-product-search">
+				<?php if ( $p ) : ?>
+					<option value="<?php echo esc_attr( $product_id ); ?>" selected>
+						<?php echo esc_html( sprintf( '%s (#%d)', $p->get_name(), $product_id ) ); ?>
+					</option>
+				<?php endif; ?>
+			</select>
+		</span>
+
+		<span class="bundle-boss-qty-label">
+			<?php esc_html_e( 'Min:', 'bundle-boss' ); ?>
+			<input type="number"
+					name="bundle_items[<?php echo esc_attr( $index ); ?>][min_quantity]"
+					class="bundle-boss-min-qty"
+					value="<?php echo esc_attr( $min_qty ); ?>"
+					min="1" step="1">
+			<?php esc_html_e( 'Max:', 'bundle-boss' ); ?>
+			<input type="number"
+					name="bundle_items[<?php echo esc_attr( $index ); ?>][max_quantity]"
+					class="bundle-boss-max-qty"
+					value="<?php echo esc_attr( $max_qty ?: '' ); ?>"
+					placeholder="∞"
+					min="0" step="1">
+			<?php bundle_boss_help_tip( __( 'How many of this product are in the bundle. Same number in both = always that many. Different numbers = the customer picks how many, e.g. Min 1, Max 3 means "choose 1 to 3". Leave Max empty for no limit.', 'bundle-boss' ) ); ?>
+		</span>
+
+		<label class="bundle-boss-optional-label">
+			<input type="checkbox"
+					name="bundle_items[<?php echo esc_attr( $index ); ?>][optional]"
+					value="1"
+					<?php checked( $optional ); ?>>
+			<?php esc_html_e( 'Optional', 'bundle-boss' ); ?>
+			<?php bundle_boss_help_tip( __( 'Tick this and customers get an on/off switch: they can buy the bundle without this item.', 'bundle-boss' ) ); ?>
+		</label>
+
+		<span class="bundle-boss-display-label<?php echo $hide_options ? ' is-hidden' : ''; ?>">
+			<?php esc_html_e( 'Options:', 'bundle-boss' ); ?>
+			<?php bundle_boss_help_tip( __( 'How size/colour choices look on the product page. Pills are tappable buttons; Dropdown is a select list.', 'bundle-boss' ) ); ?>
+			<select name="bundle_items[<?php echo esc_attr( $index ); ?>][variation_display]"
+					class="bundle-boss-var-display">
+				<option value="pills" <?php selected( $var_display, 'pills' ); ?>><?php esc_html_e( 'Pills', 'bundle-boss' ); ?></option>
+				<option value="dropdown" <?php selected( $var_display, 'dropdown' ); ?>><?php esc_html_e( 'Dropdown', 'bundle-boss' ); ?></option>
+			</select>
+		</span>
+
+		<button type="button" class="bb-row-trash bundle-boss-remove-item"
+				aria-label="<?php esc_attr_e( 'Remove product', 'bundle-boss' ); ?>"
+				title="<?php esc_attr_e( 'Remove product', 'bundle-boss' ); ?>">
+			<span class="dashicons dashicons-trash" aria-hidden="true"></span>
+		</button>
+
+		<div class="bundle-boss-allowed-variations-wrap<?php echo $is_variable ? '' : ' is-empty'; ?>"
+			data-index="<?php echo esc_attr( $index ); ?>">
+			<?php
+			if ( $is_variable ) {
+				bundle_boss_render_allowed_variations( $index, $p, $allowed );
+			}
+			?>
+		</div>
+
+		<?php
+		/**
+		 * Append per-item fields (Builder: personalisation config). No-op with
+		 * no subscriber; the row renders unchanged without it.
+		 */
+		do_action( 'bundle_boss_after_item_row_fields', $index, $item );
+		?>
+	</div>
+	<?php
+}
+
+function bundle_boss_render_allowed_variations( $index, WC_Product_Variable $product, array $allowed ) {
+	$attributes = $product->get_variation_attributes();
+	if ( empty( $attributes ) ) {
+		return;
+	}
+
+	echo '<p class="bundle-boss-allowed-label">'
+		. esc_html__( 'Restrict options', 'bundle-boss' )
+		. ' <span class="bundle-boss-allowed-hint">'
+		. esc_html__( '(leave all unselected to allow everything)', 'bundle-boss' )
+		. '</span></p>';
+	echo '<div class="bundle-boss-attr-row">';
+
+	foreach ( $attributes as $attr_name => $options ) {
+		$attr_slug   = sanitize_title( $attr_name );
+		$taxonomy    = strpos( $attr_name, 'pa_' ) === 0 ? $attr_name : '';
+		$saved       = $allowed[ $attr_slug ] ?? array();
+		$count       = count( $saved );
+		$status_text = $count > 0
+			/* translators: %d: number of selected options */
+			? sprintf( _n( '%d selected', '%d selected', $count, 'bundle-boss' ), $count )
+			: esc_html__( 'all', 'bundle-boss' );
+		$show_search = count( $options ) > 8;
+
+		echo '<div class="bundle-boss-attr-picker-wrap">';
+
+		// Trigger button
+		echo '<button type="button" class="bundle-boss-picker-trigger" aria-haspopup="true" aria-expanded="false">';
+		echo '<span class="bundle-boss-picker-attr-name">' . esc_html( wc_attribute_label( $attr_name ) ) . '</span>';
+		echo '<span class="bundle-boss-picker-status' . ( $count > 0 ? ' has-selection' : '' ) . '">'
+			. esc_html( $status_text ) . '</span>';
+		echo '<span class="bundle-boss-picker-arrow"></span>';
+		echo '</button>';
+
+		// Dropdown panel (hidden by default)
+		echo '<div class="bundle-boss-picker-dropdown" hidden>';
+
+		if ( $show_search ) {
+			echo '<div class="bundle-boss-picker-search-wrap">';
+			echo '<input type="text" class="bundle-boss-picker-search" placeholder="'
+				. esc_attr__( 'Filter…', 'bundle-boss' ) . '">';
+			echo '</div>';
+		}
+
+		echo '<div class="bundle-boss-attr-options">';
+
+		foreach ( $options as $option_slug ) {
+			$slug    = sanitize_title( $option_slug );
+			$display = $option_slug;
+			if ( $taxonomy ) {
+				$term = get_term_by( 'slug', $slug, $taxonomy );
+				if ( $term ) {
+					$display = $term->name;
+				}
+			}
+			$is_checked = in_array( $slug, $saved, true );
+			$field      = 'bundle_items[' . $index . '][allowed_attributes][' . $attr_slug . '][]';
+
+			echo '<label class="bundle-boss-option' . ( $is_checked ? ' is-checked' : '' ) . '">';
+			echo '<input type="checkbox" name="' . esc_attr( $field ) . '" value="' . esc_attr( $slug ) . '"'
+				. checked( $is_checked, true, false ) . '>';
+			echo '<span class="bundle-boss-option-check"></span>';
+			echo '<span class="bundle-boss-option-label">' . esc_html( $display ) . '</span>';
+			echo '</label>';
+		}
+
+		echo '</div></div></div>'; // .bundle-boss-attr-options / .bundle-boss-picker-dropdown / .bundle-boss-attr-picker-wrap
+	}
+
+	echo '</div>'; // .bundle-boss-attr-row
+}
+
+// -----------------------------------------------------------------
+// Render the Bundle Pricing panel
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_product_data_panels', 'bundle_boss_render_pricing_panel' );
+
+function bundle_boss_render_pricing_panel() {
+	global $post;
+	$product   = wc_get_product( $post->ID );
+	$is_bundle = $product && $product->is_type( 'bundle' );
+	$discount  = $is_bundle ? $product->get_bundle_discount() : 0;
+	$tiers     = $is_bundle ? $product->get_bundle_price_tiers() : array();
+	?>
+	<div id="bundle_pricing_data" class="panel woocommerce_options_panel">
+
+		<!-- Pricing mode + base discount / fixed price -->
+		<div class="options_group">
+			<?php
+			$pricing_mode = $is_bundle ? $product->get_bundle_pricing_mode() : 'discount';
+			$fixed_price  = $is_bundle ? $product->get_bundle_fixed_price() : 0;
+			woocommerce_wp_select(
+				array(
+					'id'          => '_bundle_pricing_mode',
+					'label'       => __( 'Pricing mode', 'bundle-boss' ),
+					'description' => __( 'Percentage discount: price is the sum of chosen items minus a discount. Fixed price: the bundle always costs the same, whatever the customer picks.', 'bundle-boss' ),
+					'desc_tip'    => true,
+					'options'     => array(
+						'discount' => __( 'Percentage discount', 'bundle-boss' ),
+						'fixed'    => __( 'Fixed bundle price', 'bundle-boss' ),
+					),
+					'value'       => $pricing_mode,
+				)
+			);
+			woocommerce_wp_text_input(
+				array(
+					'id'                => '_bundle_discount',
+					'label'             => __( 'Bundle Discount (%)', 'bundle-boss' ),
+					'description'       => __( 'Applied to the sum of all chosen prices. 0 = no discount.', 'bundle-boss' ),
+					'desc_tip'          => true,
+					'type'              => 'number',
+					'custom_attributes' => array(
+						'min'  => 0,
+						'max'  => 100,
+						'step' => 0.01,
+					),
+					'value'             => $discount,
+					'wrapper_class'     => 'bb-show-if-mode-discount',
+				)
+			);
+			woocommerce_wp_text_input(
+				array(
+					'id'                => '_bundle_fixed_price',
+					/* translators: %s: currency symbol */
+					'label'             => sprintf( __( 'Bundle price (%s)', 'bundle-boss' ), get_woocommerce_currency_symbol() ),
+					'description'       => __( 'The bundle always sells for this price, regardless of which options the customer chooses.', 'bundle-boss' ),
+					'desc_tip'          => true,
+					'type'              => 'number',
+					'custom_attributes' => array(
+						'min'  => 0,
+						'step' => 0.01,
+					),
+					'value'             => $fixed_price ?: '',
+					'wrapper_class'     => 'bb-show-if-mode-fixed',
+				)
+			);
+			?>
+		</div>
+
+		<!-- Quantity discounts (tiers) -->
+		<div class="options_group">
+			<p class="form-field bundle-boss-tiers-heading">
+				<strong><?php esc_html_e( 'Quantity Discounts', 'bundle-boss' ); ?></strong>
+				<span class="description"><?php esc_html_e( 'Reward buying multiple bundles. In discount mode this replaces the base discount; in fixed-price mode it is applied to the fixed price.', 'bundle-boss' ); ?></span>
+			</p>
+			<div id="bundle-boss-tiers">
+				<?php foreach ( $tiers as $ti => $tier ) : ?>
+				<div class="bundle-boss-tier-row">
+					<span><?php esc_html_e( 'Buy', 'bundle-boss' ); ?></span>
+					<input type="number"
+							name="_bundle_price_tiers[<?php echo esc_attr( $ti ); ?>][min_qty]"
+							value="<?php echo esc_attr( (int) $tier['min_qty'] ); ?>"
+							min="2" step="1" class="bundle-boss-tier-qty">
+					<span><?php esc_html_e( 'or more:', 'bundle-boss' ); ?></span>
+					<input type="number"
+							name="_bundle_price_tiers[<?php echo esc_attr( $ti ); ?>][discount_pct]"
+							value="<?php echo esc_attr( (float) $tier['discount_pct'] ); ?>"
+							min="0" max="100" step="0.01" class="bundle-boss-tier-pct">
+					<span>%</span>
+					<button type="button" class="bb-row-trash bundle-boss-remove-tier"
+							aria-label="<?php esc_attr_e( 'Remove tier', 'bundle-boss' ); ?>"
+							title="<?php esc_attr_e( 'Remove tier', 'bundle-boss' ); ?>">
+						<span class="dashicons dashicons-trash" aria-hidden="true"></span>
+					</button>
+				</div>
+				<?php endforeach; ?>
+			</div>
+			<p>
+				<button type="button" class="button" id="bundle-boss-add-tier"><?php esc_html_e( '+ Add Tier', 'bundle-boss' ); ?></button>
+			</p>
+		</div>
+
+
+	</div>
+	<?php
+}
+
+// -----------------------------------------------------------------
+// Render the Bundle Promotions panel
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_product_data_panels', 'bundle_boss_render_promotions_panel' );
+
+function bundle_boss_render_promotions_panel() {
+	global $post;
+	$product   = wc_get_product( $post->ID );
+	$is_bundle = $product && $product->is_type( 'bundle' );
+
+	// Stored as a single datetime string (YYYY-MM-DDTHH:MM or empty);
+	// rendered with flatpickr (single field per moment).
+	$raw_start = $is_bundle ? $product->get_meta( '_bundle_sale_start' ) : '';
+	$raw_end   = $is_bundle ? $product->get_meta( '_bundle_sale_end' ) : '';
+	?>
+	<div id="bundle_promotions_data" class="panel woocommerce_options_panel">
+
+		<!-- Sale countdown timer -->
+		<div class="options_group">
+			<p class="form-field bundle-boss-tiers-heading">
+				<strong><?php esc_html_e( 'Sale Countdown Timer', 'bundle-boss' ); ?></strong>
+				<span class="description"><?php esc_html_e( 'Shows a live countdown bar on the product page while the sale is active.', 'bundle-boss' ); ?></span>
+			</p>
+
+			<p class="form-field bb-datetime-field">
+				<label><?php esc_html_e( 'Sale starts', 'bundle-boss' ); ?></label>
+				<span class="bb-datetime-wrap">
+					<input type="text" name="_bundle_sale_start"
+							value="<?php echo esc_attr( $raw_start ); ?>"
+							class="bb-datetime-input"
+							placeholder="<?php esc_attr_e( 'Select date & time…', 'bundle-boss' ); ?>"
+							autocomplete="off">
+					<span class="description"><?php esc_html_e( 'Leave blank to start immediately.', 'bundle-boss' ); ?></span>
+				</span>
+			</p>
+
+			<p class="form-field bb-datetime-field">
+				<label><?php esc_html_e( 'Sale ends', 'bundle-boss' ); ?></label>
+				<span class="bb-datetime-wrap">
+					<input type="text" name="_bundle_sale_end"
+							value="<?php echo esc_attr( $raw_end ); ?>"
+							class="bb-datetime-input"
+							placeholder="<?php esc_attr_e( 'Select date & time…', 'bundle-boss' ); ?>"
+							autocomplete="off">
+					<span class="description"><?php esc_html_e( 'Countdown runs to this moment.', 'bundle-boss' ); ?></span>
+				</span>
+			</p>
+		</div>
+
+		<!-- You Might Also Like -->
+		<div class="options_group">
+			<p class="form-field bundle-boss-tiers-heading">
+				<strong><?php esc_html_e( 'You Might Also Like', 'bundle-boss' ); ?></strong>
+				<span class="description"><?php esc_html_e( 'Other bundles shown in a carousel below this product. Drives cross-sells between bundle pages.', 'bundle-boss' ); ?></span>
+			</p>
+			<p class="form-field">
+				<label for="_bundle_related_ids"><?php esc_html_e( 'Related bundles', 'bundle-boss' ); ?></label>
+				<select id="_bundle_related_ids"
+						name="_bundle_related_ids[]"
+						class="wc-product-search"
+						multiple="multiple"
+						style="width:50%;"
+						data-placeholder="<?php esc_attr_e( 'Search for a bundle…', 'bundle-boss' ); ?>"
+						data-action="woocommerce_json_search_products"
+						data-exclude="<?php echo esc_attr( $post->ID ); ?>">
+					<?php
+					$related_ids = $product ? (array) $product->get_meta( '_bundle_related_ids' ) : array();
+					foreach ( array_filter( array_map( 'absint', $related_ids ) ) as $rid ) {
+						$rp = wc_get_product( $rid );
+						if ( $rp ) {
+							echo '<option value="' . esc_attr( $rid ) . '" selected>'
+								. esc_html( $rp->get_name() . ' (#' . $rid . ')' )
+								. '</option>';
+						}
+					}
+					?>
+				</select>
+			</p>
+		</div>
+
+	</div>
+	<?php
+}
+
+// -----------------------------------------------------------------
+// Help tab: links to the online guides (free core)
+// -----------------------------------------------------------------
+
+/** Base URL of the public documentation, filterable for white-labelling. */
+function bundle_boss_docs_url( string $path = '' ): string {
+	$base = apply_filters( 'bundle_boss_docs_base_url', 'https://getbundleboss.com/docs/' );
+	return '' === $path ? $base : trailingslashit( $base ) . ltrim( $path, '/' );
+}
+
+// A "Docs" link on the Plugins list row, where people instinctively look.
+add_filter( 'plugin_action_links_' . plugin_basename( BUNDLE_BOSS_FILE ), 'bundle_boss_plugin_action_links' );
+
+function bundle_boss_plugin_action_links( $links ) {
+	$links[] = sprintf(
+		'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+		esc_url( bundle_boss_docs_url() ),
+		esc_html__( 'Docs', 'bundle-boss' )
+	);
+	return $links;
+}
+
+// A "Help" tab in the bundle product data panel (only shows for bundles via
+// the show_if_bundle class on the tab). Opens a small panel of guide links so
+// the docs are reachable from exactly where a merchant builds a bundle.
+add_action( 'woocommerce_product_data_panels', 'bundle_boss_render_help_panel' );
+
+function bundle_boss_render_help_panel() {
+	$links = array(
+		'getting-started/' => __( 'Build your first bundle', 'bundle-boss' ),
+		'bundle-items/'    => __( 'Bundle items & quantities', 'bundle-boss' ),
+		'pricing/'         => __( 'Pricing & discounts', 'bundle-boss' ),
+		'layouts/'         => __( 'Layouts: which one to use', 'bundle-boss' ),
+		'swatches/'        => __( 'Colour swatches', 'bundle-boss' ),
+		'theming/'         => __( 'Colours & branding', 'bundle-boss' ),
+	);
+	// Add-ons (the Builder) append guides for their own features.
+	$links = apply_filters( 'bundle_boss_help_links', $links );
+	?>
+	<div id="bundle_help_data" class="panel woocommerce_options_panel">
+		<div class="options_group">
+			<p class="form-field bundle-boss-tiers-heading">
+				<strong><?php esc_html_e( 'Guides & how-tos', 'bundle-boss' ); ?></strong>
+				<span class="description"><?php esc_html_e( 'Step-by-step help for every feature. Each link opens in a new tab.', 'bundle-boss' ); ?></span>
+			</p>
+			<ul class="bundle-boss-help-links">
+				<?php foreach ( $links as $path => $label ) : ?>
+					<li>
+						<a href="<?php echo esc_url( bundle_boss_docs_url( $path ) ); ?>" target="_blank" rel="noopener noreferrer">
+							<?php echo esc_html( $label ); ?> <span aria-hidden="true">&#8599;</span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="bundle-boss-help-cta">
+				<a class="button" href="<?php echo esc_url( bundle_boss_docs_url() ); ?>" target="_blank" rel="noopener noreferrer">
+					<?php esc_html_e( 'See all guides', 'bundle-boss' ); ?>
+				</a>
+			</p>
+		</div>
+	</div>
+	<?php
+}
+
+// -----------------------------------------------------------------
+// Stock cap in the General tab
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_product_options_general_product_data', 'bundle_boss_render_stock_cap' );
+
+function bundle_boss_render_stock_cap() {
+	global $post;
+	$product          = wc_get_product( $post->ID );
+	$is_bundle        = $product && $product->is_type( 'bundle' );
+	$managing         = $is_bundle && $product->managing_stock();
+	$stock_qty        = $managing ? (string) $product->get_stock_quantity() : '';
+	$low_stock_amount = $is_bundle ? (string) $product->get_low_stock_amount() : '';
+	?>
+	<div class="options_group show_if_bundle">
+		<?php
+		woocommerce_wp_checkbox(
+			array(
+				'id'          => '_bundle_manage_stock',
+				'label'       => __( 'Limit total bundles available', 'bundle-boss' ),
+				'description' => __( 'Enable stock tracking for this bundle: prevents overselling.', 'bundle-boss' ),
+				'desc_tip'    => true,
+				'value'       => $managing ? 'yes' : 'no',
+			)
+		);
+		?>
+		<div id="bundle-boss-stock-cap-wrap" <?php echo $managing ? '' : 'style="display:none;"'; ?>>
+			<?php
+			// Field names deliberately differ from WC core's _stock / _low_stock_amount:
+			// WC renders its (hidden) Inventory tab inputs in the same form, and
+			// duplicate names mean the stale hidden value wins in $_POST.
+			woocommerce_wp_text_input(
+				array(
+					'id'                => '_bundle_stock',
+					'label'             => __( 'Stock quantity', 'bundle-boss' ),
+					'description'       => __( 'Total number of this bundle that can be sold.', 'bundle-boss' ),
+					'desc_tip'          => true,
+					'type'              => 'number',
+					'custom_attributes' => array(
+						'min'  => 0,
+						'step' => 1,
+					),
+					'value'             => $stock_qty,
+				)
+			);
+			woocommerce_wp_text_input(
+				array(
+					'id'                => '_bundle_low_stock',
+					'label'             => __( 'Low stock threshold', 'bundle-boss' ),
+					'placeholder'       => (string) get_option( 'woocommerce_notify_low_stock_amount', 2 ),
+					'description'       => __( 'Send a low stock notification when stock reaches this level. Leave blank to use the store default.', 'bundle-boss' ),
+					'desc_tip'          => true,
+					'type'              => 'number',
+					'custom_attributes' => array(
+						'min'  => -1,
+						'step' => 1,
+					),
+					'value'             => $low_stock_amount,
+				)
+			);
+			?>
+		</div>
+	</div>
+	<?php
+}
+
+// -----------------------------------------------------------------
+// Shipping tab: bundle weight mode
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_product_options_shipping', 'bundle_boss_render_weight_mode' );
+
+function bundle_boss_render_weight_mode() {
+	global $post;
+	$product   = wc_get_product( $post->ID );
+	$is_bundle = $product && $product->is_type( 'bundle' );
+	echo '<div class="show_if_bundle">';
+	woocommerce_wp_select(
+		array(
+			'id'          => '_bundle_weight_mode',
+			'label'       => __( 'Bundle weight', 'bundle-boss' ),
+			'description' => __( 'Automatic: shipping weight is the sum of the weights of the products the customer picked. Manual: always use the weight entered above.', 'bundle-boss' ),
+			'desc_tip'    => true,
+			'options'     => array(
+				'auto'   => __( 'Automatic: sum of chosen products', 'bundle-boss' ),
+				'manual' => __( 'Manual: use the weight set above', 'bundle-boss' ),
+			),
+			'value'       => $is_bundle ? $product->get_bundle_weight_mode() : 'auto',
+		)
+	);
+	echo '</div>';
+}
+
+// -----------------------------------------------------------------
+// Save
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_process_product_meta', 'bundle_boss_save_product_meta' );
+
+function bundle_boss_save_product_meta( $post_id ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce verifies the product-edit nonce before woocommerce_process_product_meta fires.
+	// On the first save of a NEW product whose type is being changed to "bundle",
+	// wc_get_product() can return a stale cached object of the previous type
+	// (e.g. WC_Product_Simple), so an is_type('bundle') guard wrongly bails and
+	// drops the bundle items. Trust the posted product-type for this save; only
+	// fall back to the stored type when none is posted (quick/bulk edit). Then
+	// load a fresh bundle object so the object cache can't mislead us.
+	$posted_type = isset( $_POST['product-type'] ) ? sanitize_key( wp_unslash( $_POST['product-type'] ) ) : '';
+	if ( '' !== $posted_type ) {
+		if ( 'bundle' !== $posted_type ) {
+			return;
+		}
+	} else {
+		$existing = wc_get_product( $post_id );
+		if ( ! $existing || ! $existing->is_type( 'bundle' ) ) {
+			return;
+		}
+	}
+	$product = wc_get_product_object( 'bundle', $post_id );
+	if ( ! $product ) {
+		return;
+	}
+
+	// Layout.
+	$layout = isset( $_POST['_bundle_layout'] ) ? sanitize_text_field( wp_unslash( $_POST['_bundle_layout'] ) ) : 'list';
+	$product->set_bundle_layout( $layout );
+
+	// Unit layout (how a multi-quantity item is arranged: stacked cards or a table).
+	$unit_layout = isset( $_POST['_bundle_unit_layout'] ) ? sanitize_text_field( wp_unslash( $_POST['_bundle_unit_layout'] ) ) : 'stacked';
+	$product->set_bundle_unit_layout( $unit_layout );
+
+	// Quantity-grid colour tiles (swatch / name / photo).
+	$grid_tile = isset( $_POST['_bundle_grid_tile_style'] ) ? sanitize_text_field( wp_unslash( $_POST['_bundle_grid_tile_style'] ) ) : 'swatch_name';
+	$product->set_bundle_grid_tile_style( $grid_tile );
+
+	// Weight mode (WC core saves the weight/dimensions fields themselves).
+	$product->set_bundle_weight_mode( 'manual' === sanitize_key( wp_unslash( $_POST['_bundle_weight_mode'] ?? '' ) ) ? 'manual' : 'auto' );
+
+	// Pricing mode + fixed price.
+	$pricing_mode = 'fixed' === sanitize_key( wp_unslash( $_POST['_bundle_pricing_mode'] ?? '' ) ) ? 'fixed' : 'discount';
+	$product->set_bundle_pricing_mode( $pricing_mode );
+	$fixed_price = isset( $_POST['_bundle_fixed_price'] ) ? (float) $_POST['_bundle_fixed_price'] : 0;
+	$product->set_bundle_fixed_price( max( 0, $fixed_price ) );
+
+	// Base discount.
+	$discount = isset( $_POST['_bundle_discount'] ) ? (float) $_POST['_bundle_discount'] : 0;
+	$discount = max( 0, min( 100, $discount ) );
+	$product->set_bundle_discount( $discount );
+
+	// Price tiers.
+	$raw_tiers = isset( $_POST['_bundle_price_tiers'] ) && is_array( $_POST['_bundle_price_tiers'] )
+		? map_deep( wp_unslash( $_POST['_bundle_price_tiers'] ), 'sanitize_text_field' ) : array();
+	$tiers     = array();
+	foreach ( $raw_tiers as $t ) {
+		$min_qty      = max( 2, (int) ( $t['min_qty'] ?? 2 ) );
+		$discount_pct = max( 0, min( 100, (float) ( $t['discount_pct'] ?? 0 ) ) );
+		$tiers[]      = array(
+			'min_qty'      => $min_qty,
+			'discount_pct' => $discount_pct,
+		);
+	}
+	usort( $tiers, fn( $a, $b ) => $a['min_qty'] <=> $b['min_qty'] );
+	$product->set_bundle_price_tiers( $tiers );
+
+	// Sale period — single datetime string per field (flatpickr submits
+	// YYYY-MM-DDTHH:MM); anything malformed is discarded.
+	$bb_sanitize_datetime = function ( string $value ): string {
+		$value = sanitize_text_field( $value );
+		return preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $value ) ? $value : '';
+	};
+	$sale_start           = $bb_sanitize_datetime( sanitize_text_field( wp_unslash( $_POST['_bundle_sale_start'] ?? '' ) ) );
+	$sale_end             = $bb_sanitize_datetime( sanitize_text_field( wp_unslash( $_POST['_bundle_sale_end'] ?? '' ) ) );
+	$prev_end             = (string) $product->get_meta( '_bundle_sale_end' );
+	$product->update_meta_data( '_bundle_sale_start', $sale_start );
+	$product->update_meta_data( '_bundle_sale_end', $sale_end );
+
+	// Progress-bar anchor: with an end but no explicit start, the bar
+	// measures from the moment the sale went live — i.e. this save. Kept
+	// across later saves while the same sale runs; cleared when a real
+	// start exists or the sale is removed; re-anchored when a finished
+	// sale is replaced by a new one.
+	$anchor = (string) $product->get_meta( '_bundle_sale_anchor' );
+	if ( ! $sale_end || $sale_start ) {
+		$product->update_meta_data( '_bundle_sale_anchor', '' );
+	} elseif ( ! $anchor || ( $prev_end && strtotime( $prev_end ) < current_time( 'timestamp' ) ) ) { // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- sale fields are site-local naive datetimes; this deliberately pairs with strtotime() on them.
+		$product->update_meta_data( '_bundle_sale_anchor', current_time( 'Y-m-d\TH:i' ) );
+	}
+
+	// Related bundles.
+	$related_raw = isset( $_POST['_bundle_related_ids'] ) ? map_deep( (array) wp_unslash( $_POST['_bundle_related_ids'] ), 'absint' ) : array();
+	$related_ids = array_values( array_filter( array_map( 'absint', $related_raw ) ) );
+	$product->update_meta_data( '_bundle_related_ids', $related_ids );
+
+	// Bundle items.
+	$raw_items = isset( $_POST['bundle_items'] ) && is_array( $_POST['bundle_items'] )
+		? map_deep( wp_unslash( $_POST['bundle_items'] ), 'sanitize_textarea_field' ) : array();
+
+	$items = array();
+	foreach ( $raw_items as $item ) {
+		// Modules may claim and sanitize an entire raw row (e.g. choice slots).
+		$claimed = apply_filters( 'bundle_boss_sanitize_item_row', null, $item );
+		if ( is_array( $claimed ) ) {
+			$items[] = apply_filters( 'bundle_boss_save_item', $claimed, $item );
+			continue;
+		}
+
+		$product_id = (int) ( $item['product_id'] ?? 0 );
+		if ( ! $product_id ) {
+			continue;
+		}
+		$min_qty = max( 1, (int) ( $item['min_quantity'] ?? 1 ) );
+		// Blank (or 0) max means "no limit".
+		$raw_max     = $item['max_quantity'] ?? '';
+		$max_qty     = ( '' === $raw_max || 0 === (int) $raw_max ) ? 0 : max( $min_qty, (int) $raw_max );
+		$optional    = ! empty( $item['optional'] );
+		$var_display = ( ( $item['variation_display'] ?? '' ) === 'dropdown' ) ? 'dropdown' : 'pills';
+
+		$allowed = array();
+		if ( ! empty( $item['allowed_attributes'] ) && is_array( $item['allowed_attributes'] ) ) {
+			foreach ( $item['allowed_attributes'] as $attr_slug => $values ) {
+				$attr_slug             = sanitize_title( $attr_slug );
+				$allowed[ $attr_slug ] = array_map( 'sanitize_title', (array) $values );
+			}
+		}
+
+		$built = array(
+			'product_id'         => $product_id,
+			'quantity'           => $min_qty,
+			'min_quantity'       => $min_qty,
+			'max_quantity'       => $max_qty,
+			'optional'           => $optional,
+			'allowed_attributes' => $allowed,
+			'variation_display'  => $var_display,
+		);
+
+		// Modules may enrich the saved item (Builder: personalisation add-ons).
+		$items[] = apply_filters( 'bundle_boss_save_item', $built, $item );
+	}
+
+	$product->set_bundle_items( $items );
+	$product->recalculate_from_price();
+	$product->save();
+}
+
+// -----------------------------------------------------------------
+// Stock cap: set props on WC's product object just before WC saves it.
+// This hook fires inside WC_Meta_Box_Product_Data::save() after WC has
+// applied its own (hidden, stale) Inventory tab fields — so our values
+// win, get persisted in WC's single save(), and the product meta lookup
+// table stays in sync. Avoids the "stock has not been updated because
+// the value has changed since editing" error caused by out-of-band
+// meta writes.
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_admin_process_product_object', 'bundle_boss_process_stock_props' );
+
+function bundle_boss_process_stock_props( $product ) {
+	if ( ! $product->is_type( 'bundle' ) ) {
+		return;
+	}
+
+	if ( ! empty( $_POST['_bundle_manage_stock'] ) ) {
+		$stock_qty = max( 0, absint( wp_unslash( $_POST['_bundle_stock'] ?? 0 ) ) );
+		$product->set_manage_stock( true );
+		$product->set_stock_quantity( $stock_qty );
+		$product->set_stock_status( $stock_qty > 0 ? 'instock' : 'outofstock' );
+
+		$low_stock_raw = trim( sanitize_text_field( wp_unslash( $_POST['_bundle_low_stock'] ?? '' ) ) );
+		$product->set_low_stock_amount( $low_stock_raw !== '' ? (int) $low_stock_raw : '' );
+	} else {
+		$product->set_manage_stock( false );
+		$product->set_stock_status( 'instock' );
+	}
+}
+// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+// -----------------------------------------------------------------
+// Admin scripts + styles
+// -----------------------------------------------------------------
+
+add_action( 'admin_enqueue_scripts', 'bundle_boss_admin_enqueue' );
+
+function bundle_boss_admin_enqueue( $hook ) {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		return;
+	}
+	global $post;
+	if ( ! $post || $post->post_type !== 'product' ) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'bundle-boss-flatpickr',
+		BUNDLE_BOSS_URL . 'js/vendor/flatpickr.min.js',
+		array(),
+		'4.6.13',
+		true
+	);
+
+	wp_enqueue_style(
+		'bundle-boss-flatpickr',
+		BUNDLE_BOSS_URL . 'css/vendor/flatpickr.min.css',
+		array(),
+		'4.6.13'
+	);
+
+	wp_enqueue_script(
+		'bundle-boss-admin',
+		BUNDLE_BOSS_URL . 'js/admin.js',
+		array( 'jquery', 'select2', 'jquery-ui-sortable', 'bundle-boss-flatpickr' ),
+		bundle_boss_asset_version( 'js/admin.js' ),
+		true
+	);
+
+	wp_localize_script(
+		'bundle-boss-admin',
+		'bundleBossAdmin',
+		array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'bundle_boss_admin' ),
+			'i18n'    => array(
+				'searchProduct' => __( 'Search for a product…', 'bundle-boss' ),
+				'all'           => __( 'all', 'bundle-boss' ),
+			),
+		)
+	);
+
+	wp_enqueue_style(
+		'bundle-boss-admin',
+		BUNDLE_BOSS_URL . 'css/admin.css',
+		array(),
+		bundle_boss_asset_version( 'css/admin.css' )
+	);
+}
+
+// -----------------------------------------------------------------
+// AJAX: product search (used by Select2 in admin row)
+// -----------------------------------------------------------------
+
+add_action( 'wp_ajax_bundle_boss_search_products', 'bundle_boss_ajax_search_products' );
+
+function bundle_boss_search_products( string $term, int $page = 1 ): array {
+	// Whitespace-only input passes Select2's client-side minimum length;
+	// without this guard an empty 's' would match the whole catalogue.
+	if ( mb_strlen( trim( $term ) ) < 2 ) {
+		return array(
+			'results' => array(),
+			'more'    => false,
+		);
+	}
+
+	$query = wc_get_products(
+		array(
+			'status'   => 'publish',
+			'limit'    => 30,
+			'page'     => max( 1, $page ),
+			'paginate' => true,
+			'type'     => array( 'simple', 'variable' ),
+			's'        => trim( $term ),
+		)
+	);
+
+	$results = array_map(
+		function ( $p ) {
+			return array(
+				'id'   => $p->get_id(),
+				'text' => sprintf( '%s (#%d, %s)', $p->get_name(), $p->get_id(), $p->get_type() ),
+			);
+		},
+		$query->products
+	);
+
+	return array(
+		'results' => $results,
+		'more'    => max( 1, $page ) < (int) $query->max_num_pages,
+	);
+}
+
+function bundle_boss_ajax_search_products() {
+	check_ajax_referer( 'bundle_boss_admin', 'nonce' );
+	if ( ! current_user_can( 'edit_products' ) ) {
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'bundle-boss' ) ), 403 );
+	}
+
+	$term = sanitize_text_field( wp_unslash( $_GET['term'] ?? '' ) );
+	$page = absint( wp_unslash( $_GET['page'] ?? 1 ) );
+
+	wp_send_json_success( bundle_boss_search_products( $term, $page ) );
+}
+
+// -----------------------------------------------------------------
+// AJAX: load allowed-variations HTML when admin selects a product
+// -----------------------------------------------------------------
+
+add_action( 'wp_ajax_bundle_boss_get_variations_ui', 'bundle_boss_ajax_get_variations_ui' );
+
+function bundle_boss_ajax_get_variations_ui() {
+	check_ajax_referer( 'bundle_boss_admin', 'nonce' );
+	if ( ! current_user_can( 'edit_products' ) ) {
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'bundle-boss' ) ), 403 );
+	}
+
+	$product_id = absint( wp_unslash( $_POST['product_id'] ?? 0 ) );
+	$index      = sanitize_text_field( wp_unslash( $_POST['index'] ?? '0' ) );
+
+	if ( ! $product_id ) {
+		wp_send_json_success( array( 'html' => '' ) );
+	}
+
+	$product = wc_get_product( $product_id );
+	if ( ! $product || ! $product->is_type( 'variable' ) ) {
+		wp_send_json_success( array( 'html' => '' ) );
+	}
+
+	ob_start();
+	bundle_boss_render_allowed_variations( $index, $product, array() );
+	$html = ob_get_clean();
+
+	wp_send_json_success( array( 'html' => $html ) );
+}

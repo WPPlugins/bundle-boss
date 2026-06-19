@@ -1,0 +1,24 @@
+<wpml-config>
+	<!--
+	Translated bundles: settings fields copy to every translation and
+	stay in sync; _bundle_items copies ONCE so translators can localize
+	slot labels in the translated bundle without their edits being
+	overwritten on the next original-language save. Product/term IDs
+	inside the meta stay in the original language — the plugin maps them
+	to the browsed language at render time via wpml_object_id (see
+	includes/multilingual.php).
+	-->
+	<custom-fields>
+		<custom-field action="copy-once">_bundle_items</custom-field>
+		<custom-field action="copy">_bundle_compat_rules</custom-field>
+		<custom-field action="copy">_bundle_layout</custom-field>
+		<custom-field action="copy">_bundle_pricing_mode</custom-field>
+		<custom-field action="copy">_bundle_discount</custom-field>
+		<custom-field action="copy">_bundle_fixed_price</custom-field>
+		<custom-field action="copy">_bundle_price_tiers</custom-field>
+		<custom-field action="copy">_bundle_weight_mode</custom-field>
+		<custom-field action="copy">_bundle_sale_start</custom-field>
+		<custom-field action="copy">_bundle_sale_end</custom-field>
+		<custom-field action="copy">_bundle_related_ids</custom-field>
+	</custom-fields>
+</wpml-config>

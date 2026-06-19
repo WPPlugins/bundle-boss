@@ -1,0 +1,23 @@
+/* Bundle Boss — cart page styles (enqueued on cart/checkout only). */
+
+/* Cart line meta: aligned label/value pairs instead of ragged
+   wrapping (scoped to bundle rows via bundle-boss-cart-item). */
+.bundle-boss-cart-item dl.variation {
+	display: grid;
+	grid-template-columns: max-content auto;
+	column-gap: 10px;
+	row-gap: 2px;
+	margin: 8px 0 0;
+}
+.bundle-boss-cart-item dl.variation dt,
+.bundle-boss-cart-item dl.variation dd {
+	margin: 0;
+	padding: 0;
+	font-size: 0.85em;
+	line-height: 1.5;
+	text-align: left;
+}
+.bundle-boss-cart-item dl.variation dd p {
+	display: inline;
+	margin: 0;
+}

@@ -1,0 +1,104 @@
+<?php
+/**
+ * Cart & Checkout Blocks support.
+ *
+ * The server side needs no special handling: the Store API shares the
+ * cart (pricing via woocommerce_before_calculate_totals), renders item
+ * meta through woocommerce_get_item_data, links items through
+ * woocommerce_cart_item_permalink, runs woocommerce_check_cart_items
+ * for checkout revalidation and builds orders with the classic
+ * create_order_line_items — all pinned by tests/Integration/StoreApiTest.
+ *
+ * What lives here is the part blocks can't inherit: the
+ * progress-to-discount nudge, which the classic cart renders with a
+ * PHP hook that block carts never fire. The tier data is exposed on
+ * the Store API cart response under extensions['bundle-boss'], and a
+ * small build-free script (js/blocks-cart.js) renders it into the
+ * cart's ExperimentalOrderMeta slot.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// -----------------------------------------------------------------
+// Expose tier-upsell data on the Store API cart response.
+// -----------------------------------------------------------------
+
+// woocommerce_blocks_loaded fires during plugins_loaded at priority 10
+// — before this plugin boots at 20 — so by the time this file loads the
+// action has usually already run. Register directly in that case.
+if ( did_action( 'woocommerce_blocks_loaded' ) ) {
+	bundle_boss_register_store_api_data();
+} else {
+	add_action( 'woocommerce_blocks_loaded', 'bundle_boss_register_store_api_data' );
+}
+
+function bundle_boss_register_store_api_data() {
+	if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) ) {
+		return;
+	}
+
+	woocommerce_store_api_register_endpoint_data(
+		array(
+			'endpoint'        => \Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema::IDENTIFIER,
+			'namespace'       => 'bundle-boss',
+			'data_callback'   => 'bundle_boss_store_api_cart_data',
+			'schema_callback' => 'bundle_boss_store_api_cart_schema',
+			'schema_type'     => ARRAY_A,
+		)
+	);
+}
+
+function bundle_boss_store_api_cart_data(): array {
+	$upsells = array();
+	foreach ( bundle_boss_tier_upsell_data() as $c ) {
+		$upsells[] = array(
+			'message'         => sprintf(
+				/* translators: 1: quantity needed, 2: bundle name, 3: discount percentage */
+				__( 'Add %1$d more %2$s to unlock %3$s%% off.', 'bundle-boss' ),
+				(int) $c['needed'],
+				$c['name'],
+				rtrim( rtrim( number_format( (float) $c['pct'], 2 ), '0' ), '.' )
+			),
+			'url'             => $c['url'],
+			'add_url'         => $c['add_url'],
+			'percent'         => (int) $c['percent'],
+			'add_label'       => __( '+ Add 1 more (same configuration)', 'bundle-boss' ),
+			'configure_label' => __( 'or configure a different one', 'bundle-boss' ),
+		);
+	}
+	return array( 'upsells' => $upsells );
+}
+
+function bundle_boss_store_api_cart_schema(): array {
+	return array(
+		'upsells' => array(
+			'description' => __( 'Tier-discount upsell callouts for bundles in the cart.', 'bundle-boss' ),
+			'type'        => 'array',
+			'readonly'    => true,
+		),
+	);
+}
+
+// -----------------------------------------------------------------
+// Front-end assets for pages using the Cart block.
+// -----------------------------------------------------------------
+
+add_action( 'wp_enqueue_scripts', 'bundle_boss_blocks_cart_assets', 20 );
+
+function bundle_boss_blocks_cart_assets() {
+	if ( ! function_exists( 'has_block' ) || ! has_block( 'woocommerce/cart' ) ) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'bundle-boss-blocks-cart',
+		BUNDLE_BOSS_URL . 'js/blocks-cart.js',
+		array( 'wp-element', 'wp-plugins', 'wc-blocks-checkout' ),
+		bundle_boss_asset_version( 'js/blocks-cart.js' ),
+		true
+	);
+
+	wp_register_style( 'bundle-boss-blocks-cart', false, array(), BUNDLE_BOSS_VERSION );
+	wp_enqueue_style( 'bundle-boss-blocks-cart' );
+	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_tier_upsell_css() );
+}

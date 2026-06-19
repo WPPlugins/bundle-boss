@@ -1,0 +1,912 @@
+/* ── Shared input style for all Bundle Boss number/text inputs ── */
+
+.bundle-boss-qty-label input[type="number"],
+.bundle-boss-min-qty,
+.bundle-boss-max-qty,
+.bundle-boss-tier-qty,
+.bundle-boss-tier-pct,
+#bundle-boss-stock-cap-wrap input[type="number"],
+#bundle-boss-stock-cap-wrap input[type="text"] {
+    border: 1.5px solid #c3c4c7 !important;
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    background: #fff !important;
+    color: #1e1e1e !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06) !important;
+    transition: border-color 0.12s, box-shadow 0.12s !important;
+    outline: none !important;
+}
+
+.bundle-boss-qty-label input[type="number"]:focus,
+.bundle-boss-min-qty:focus,
+.bundle-boss-max-qty:focus,
+.bundle-boss-tier-qty:focus,
+.bundle-boss-tier-pct:focus,
+#bundle-boss-stock-cap-wrap input[type="number"]:focus,
+#bundle-boss-stock-cap-wrap input[type="text"]:focus {
+    border-color: #2271b1 !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.04), 0 0 0 2px rgba(34,113,177,0.14) !important;
+}
+
+/* ── Item row ─────────────────────────────────────────────────── */
+
+.bundle-boss-item-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.bundle-boss-item-handle {
+    cursor: grab;
+    color: #aaa;
+    flex-shrink: 0;
+}
+
+.bundle-boss-item-handle:active {
+    cursor: grabbing;
+}
+
+.bundle-boss-sort-placeholder {
+    background: #e8f0fe;
+    border: 2px dashed #2271b1;
+    border-radius: 4px;
+    visibility: visible !important;
+}
+
+.bundle-boss-item-row.ui-sortable-helper {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    opacity: 0.95;
+}
+
+.bundle-boss-select-wrap {
+    flex: 1 1 220px;
+    min-width: 160px;
+}
+
+.bundle-boss-select-wrap .select2-container {
+    width: 100% !important;
+}
+
+/* Hide the original select once Select2 takes over */
+.bundle-boss-product-select.select2-hidden-accessible {
+    display: none !important;
+}
+
+.bundle-boss-qty-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.bundle-boss-qty-label input[type="number"] {
+    width: 56px;
+}
+
+.bundle-boss-remove-item {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* ── Allowed-options section ──────────────────────────────────── */
+
+.bundle-boss-allowed-variations-wrap {
+    flex-basis: 100%;
+    margin-top: 10px;
+    padding: 10px 12px 12px;
+    background: #f0f6ff;
+    border: 1px solid #c5d9f0;
+    border-radius: 4px;
+}
+
+/* Simple products: nothing to restrict, nothing to display-pick. */
+.bundle-boss-allowed-variations-wrap.is-empty,
+.bundle-boss-display-label.is-hidden {
+    display: none;
+}
+
+.bundle-boss-allowed-label {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1d4480;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.bundle-boss-allowed-hint {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #3f6da8;
+    font-size: 11px;
+}
+
+.bundle-boss-attr-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+/* ── Per-attribute dropdown trigger ──────────────────────────── */
+
+.bundle-boss-attr-picker-wrap {
+    position: relative;
+}
+
+.bundle-boss-picker-trigger {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px 5px 11px;
+    background: #fff;
+    border: 1.5px solid #8c8f94 !important;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: border-color 0.12s, box-shadow 0.12s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.bundle-boss-picker-trigger:hover {
+    border-color: #2271b1 !important;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.bundle-boss-picker-trigger.is-open {
+    border-color: #2271b1 !important;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.bundle-boss-picker-attr-name {
+    font-weight: 700;
+    color: #1d4480;
+}
+
+.bundle-boss-picker-status {
+    font-size: 11px;
+    color: #646970;
+    background: #f0f0f0;
+    padding: 1px 7px 2px;
+    border-radius: 10px;
+}
+
+.bundle-boss-picker-status.has-selection {
+    background: #d0e6ff;
+    color: #1d4480;
+    font-weight: 600;
+}
+
+/* Down-arrow via border trick */
+.bundle-boss-picker-arrow {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #888;
+    margin-left: 2px;
+    transition: transform 0.15s;
+}
+
+.bundle-boss-picker-trigger.is-open .bundle-boss-picker-arrow {
+    transform: rotate(180deg);
+}
+
+/* ── Floating dropdown panel ──────────────────────────────────── */
+
+.bundle-boss-picker-dropdown {
+    position: fixed; /* overridden per-instance by JS; fixed escapes overflow:hidden panels */
+    z-index: 999999;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.13);
+    min-width: 180px;
+    max-width: 300px;
+}
+
+.bundle-boss-picker-search-wrap {
+    padding: 8px 8px 6px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.bundle-boss-picker-search {
+    width: 100% !important;
+    padding: 4px 8px !important;
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    box-shadow: none !important;
+}
+
+/* ── Option list inside dropdown ──────────────────────────────── */
+
+.bundle-boss-attr-options {
+    display: flex !important;
+    flex-direction: column;
+    /* WooCommerce's options-panel CSS shrink-wraps this flex column to its
+       content width (≈8px) once a search box sits above it, hiding the option
+       labels in an invisible sliver. Hold it to the dropdown's full width. */
+    width: 100% !important;
+    box-sizing: border-box !important;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+/* WC admin forces display:block, float, width on all labels */
+.bundle-boss-option {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 7px 14px !important;
+    cursor: pointer !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #3c434a !important;
+    line-height: 1.4 !important;
+    transition: background 0.08s;
+    width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: transparent;
+    user-select: none;
+}
+
+.bundle-boss-option:hover {
+    background: #f0f6ff !important;
+    color: #135e96 !important;
+}
+
+.bundle-boss-option.is-checked {
+    background: #f5f9ff !important;
+}
+
+.bundle-boss-option.is-checked .bundle-boss-option-label {
+    color: #1d4480;
+    font-weight: 500;
+}
+
+/* Hide native checkbox */
+.bundle-boss-option input[type="checkbox"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+
+/* Custom checkbox box */
+.bundle-boss-option-check {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #8c8f94;
+    border-radius: 3px;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s, border-color 0.1s;
+    pointer-events: none;
+}
+
+.bundle-boss-option:hover .bundle-boss-option-check {
+    border-color: #2271b1;
+}
+
+.bundle-boss-option.is-checked .bundle-boss-option-check {
+    background: #2271b1;
+    border-color: #2271b1;
+}
+
+/* Checkmark */
+.bundle-boss-option.is-checked .bundle-boss-option-check::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 7px;
+    border: 2px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(42deg) translate(0, -1px);
+}
+
+.bundle-boss-option-label {
+    flex: 1;
+    pointer-events: none;
+}
+
+/* ── Panel header (description + layout selector) ────────────── */
+
+.bundle-boss-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 8px 12px 4px;
+}
+
+.bundle-boss-panel-header .description {
+    flex: 1 1 340px;
+    min-width: 0; /* let it shrink instead of overrunning the layout control */
+    margin: 0;
+    padding: 0;
+}
+
+.bundle-boss-layout-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* WC's .woocommerce_options_panel styles ALL labels as float:left; width:150px,
+   which yanks "Layout:" out of this group and onto the description. Pin it back. */
+.bundle-boss-layout-wrap label {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.bundle-boss-layout-wrap .woocommerce-help-tip {
+    float: none;
+    margin: 0;
+}
+
+/* ── Optional checkbox & display mode ────────────────────────── */
+
+.bundle-boss-display-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    color: #50575e;
+}
+
+.bundle-boss-var-display {
+    font-size: 12px;
+    padding: 2px 20px 2px 6px !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.bundle-boss-optional-label {
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: auto !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* ── Product search (Select2) ────────────────────────────────── */
+
+.bundle-boss-product-select.select2-hidden-accessible {
+    display: none !important;
+}
+
+/* ── Min / Max qty inputs ─────────────────────────────────────── */
+
+.bundle-boss-qty-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.bundle-boss-min-qty,
+.bundle-boss-max-qty {
+    width: 52px !important;
+}
+
+/* ── Tier rows ────────────────────────────────────────────────── */
+
+.bundle-boss-tiers-heading {
+    padding: 6px 12px 2px !important;
+}
+
+.bundle-boss-tiers-heading .description {
+    display: block;
+    margin-top: 2px;
+}
+
+.bundle-boss-tier-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.bundle-boss-tier-qty {
+    width: 56px !important;
+}
+
+.bundle-boss-tier-pct {
+    width: 64px !important;
+}
+
+/* ── General tab: stock cap sub-fields ───────────────────────── */
+
+#bundle-boss-stock-cap-wrap {
+    border-left: 3px solid #e0e4ea;
+    margin-left: 162px;
+    padding-left: 10px;
+    margin-bottom: 4px;
+}
+
+#bundle-boss-stock-cap-wrap .form-field label {
+    width: 120px !important;
+}
+
+#bundle-boss-stock-cap-wrap input[type="number"] {
+    width: 110px !important;
+}
+
+/* ── Tab icons ────────────────────────────────────────────────── */
+
+#woocommerce-product-data ul.wc-tabs li.bundle_items_tab a::before {
+    font-family: Dashicons;
+    content: '\f174';
+}
+#woocommerce-product-data ul.wc-tabs li.bundle_pricing_tab a::before {
+    font-family: Dashicons;
+    content: '\f531';
+}
+#woocommerce-product-data ul.wc-tabs li.bundle_promotions_tab a::before {
+    font-family: Dashicons;
+    content: '\f511';
+}
+
+/* ── Sale Period datetime field (flatpickr) ───────────────────── */
+
+.bb-datetime-field {
+    align-items: flex-start !important;
+}
+
+.bb-datetime-field > label {
+    margin-top: 6px;
+}
+
+.bb-datetime-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+}
+
+.bb-datetime-input {
+    border: 1.5px solid #c3c4c7 !important;
+    border-radius: 6px !important;
+    padding: 5px 9px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    background: #fff !important;
+    color: #1e1e1e !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06) !important;
+    transition: border-color 0.12s, box-shadow 0.12s !important;
+    outline: none !important;
+    height: auto !important;
+    width: 220px !important;
+    cursor: pointer;
+}
+
+.bb-datetime-input:focus {
+    border-color: #2271b1 !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.04), 0 0 0 2px rgba(34,113,177,0.14) !important;
+}
+
+/* Tint flatpickr to the WP admin accent. */
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+    background: #2271b1;
+    border-color: #2271b1;
+}
+
+.bb-datetime-wrap .description {
+    flex-basis: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    color: #646970;
+}
+
+/* ── Builder: choice slot rows ────────────────────────────────── */
+
+.bundle-boss-choice-row {
+    /* Accent as an inset shadow — a 3px border-left + border-radius leaves
+       a white sliver at the rounded corners. */
+    box-shadow: inset 3px 0 0 #7c3aed;
+}
+
+.bundle-boss-choice-badge {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 2px 9px;
+    background: #f3ecfe;
+    color: #6d28d9;
+    border: 1px solid #ddd0fb;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.bundle-boss-slot-label-wrap {
+    flex: 1;
+    min-width: 160px;
+}
+
+.bundle-boss-slot-label {
+    width: 100% !important;
+}
+
+.bundle-boss-choice-config {
+    flex-basis: 100%;
+    margin-top: 10px;
+    padding: 10px 12px 12px;
+    background: #faf7ff;
+    border: 1px solid #ddd0fb;
+    border-radius: 4px;
+}
+
+.bundle-boss-choice-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bundle-boss-choice-extra {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12px;
+    color: #50575e;
+}
+
+.bundle-boss-choice-discount {
+    width: 80px !important;
+}
+
+/* ── Builder: compatibility rules ─────────────────────────────── */
+
+#bundle-boss-compat {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.bundle-boss-rule-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 14px;
+    margin: 0 12px 10px;
+    background: #faf7ff;
+    border: 1px solid #ddd0fb;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.bb-rule-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bb-rule-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.bb-rule-kw {
+    flex-shrink: 0;
+    width: 36px;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6d28d9;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.bb-rule-conn {
+    color: #50575e;
+}
+
+.bundle-boss-rule-slot,
+.bundle-boss-rule-action {
+    max-width: 170px;
+}
+
+.bb-rule-qty input[type="number"] {
+    width: 64px;
+}
+
+.bb-rule-side {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.bundle-boss-rule-mode {
+    font-weight: 600;
+    max-width: 170px;
+}
+
+#bundle-boss-compat > p:last-of-type,
+#bundle-boss-compat .bundle-boss-compat-empty {
+    margin-left: 12px;
+}
+
+#bundle-boss-add-rule {
+    margin-left: 12px;
+}
+
+/* ── Neutralise WC panel label styles inside Bundle Boss boxes ───
+   The options panel floats every label into a 150px column, which
+   threw our choice-config and rule-row controls out of their boxes. */
+
+.bundle-boss-choice-config label,
+.bundle-boss-choice-extra label,
+.bundle-boss-rule-row label,
+.bundle-boss-item-row label {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+}
+
+.bundle-boss-choice-config select,
+.bundle-boss-choice-extra select {
+    width: auto !important;
+    float: none !important;
+}
+
+/* Help tips: hug their label, never float into the panel column. */
+.bundle-boss-item-row .woocommerce-help-tip,
+.bundle-boss-choice-config .woocommerce-help-tip,
+#bundle-boss-compat .woocommerce-help-tip,
+#bundle_items_data .woocommerce-help-tip {
+    float: none !important;
+    margin: 0 0 0 3px !important;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Row delete: shared trash icon button (items, slots, tiers, rules). */
+
+.bb-row-trash {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #8c8f94;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+}
+
+.bb-row-trash .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.bb-row-trash:hover {
+    background: #d63638;
+    color: #fff;
+}
+
+.bb-row-trash:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+/* ── Choice slot image controls: their own breathing room ──────────── */
+.bundle-boss-slot-image {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px dashed #e0e0e6;
+}
+.bundle-boss-slot-image-label {
+	font-weight: 600;
+	color: #50575e;
+}
+.bundle-boss-slot-image-preview {
+	display: none;
+	width: 40px;
+	height: 40px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+	background: #f6f7f7;
+}
+.bundle-boss-slot-image-preview.has-image {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.bundle-boss-slot-image-preview img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.bundle-boss-slot-image-remove {
+	color: #b32d2e;
+}
+.bundle-boss-slot-hero {
+	margin-left: auto;
+	color: #50575e;
+}
+.bundle-boss-slot-image-hide {
+	color: #50575e;
+}
+
+/* the remove control is an x on the thumbnail's corner */
+.bundle-boss-slot-image-preview { position: relative; }
+.bundle-boss-slot-image-remove {
+	position: absolute;
+	top: 1px;
+	right: 1px;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba( 20, 20, 30, 0.72 );
+	color: #fff;
+	font-size: 13px;
+	line-height: 15px;
+	text-align: center;
+	cursor: pointer;
+}
+.bundle-boss-slot-image-remove:hover {
+	background: #b32d2e;
+}
+
+/* ── Personalisation field repeater (item rows) ────────────────────── */
+.bb-personalisation-admin {
+	flex-basis: 100%;
+	margin: 8px 0 2px;
+	border-top: 1px dashed #dcdcde;
+	padding-top: 8px;
+}
+.bb-personalisation-summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: #2c3338;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	list-style: none;
+}
+.bb-personalisation-summary::-webkit-details-marker { display: none; }
+.bb-personalisation-summary .dashicons { color: #7c3aed; font-size: 17px; width: 17px; height: 17px; }
+.bb-personalisation-count { color: #646970; font-weight: 400; }
+
+.bb-addon-defs { margin: 10px 0; display: grid; gap: 8px; }
+
+/* Each field as a calm card rather than a cramped row. */
+.bb-addon-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 10px 12px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 3px solid #7c3aed;
+	border-radius: 6px;
+}
+.bb-addon-handle { color: #c3c4c7; cursor: grab; padding-top: 4px; }
+.bb-addon-handle:active { cursor: grabbing; }
+.bb-addon-row-placeholder { border: 2px dashed #c3a0ff; background: #faf7ff; border-radius: 6px; visibility: visible !important; }
+.bb-addon-main { flex: 1 1 auto; display: grid; gap: 8px; min-width: 0; }
+.bb-addon-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bb-addon-flabel { flex: 1 1 220px; min-width: 140px; }
+.bb-addon-ftype { flex: 0 0 auto; min-width: 120px; }
+.bb-addon-settings { font-size: 12px; color: #50575e; }
+.bb-addon-settings > * { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.bb-addon-req-wrap { gap: 3px; }
+.bb-addon-fee-input { width: 70px; }
+.bb-addon-maxlen { width: 60px; }
+.bb-addon-maxsize { width: 60px; }
+
+/* Hide the per-unit/once choice unless the item can hold more than one. */
+.bb-personalisation-admin:not(.is-multi) .bb-addon-scope-wrap { display: none !important; }
+
+/* Options list — replaces the old pipe-delimited textarea. */
+.bb-addon-options-block {
+	background: #f6f7f7;
+	border: 1px solid #e8e8e8;
+	border-radius: 5px;
+	padding: 8px 10px;
+}
+.bb-addon-options-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: #646970; margin-bottom: 6px; }
+.bb-addon-options-list { display: grid; gap: 5px; margin-bottom: 6px; }
+.bb-addon-option { display: flex; align-items: center; gap: 6px; }
+.bb-addon-opt-label { flex: 1 1 auto; }
+.bb-addon-opt-fee-wrap { font-size: 12px; color: #50575e; display: inline-flex; align-items: center; gap: 3px; }
+.bb-addon-opt-fee { width: 70px; }
+.bb-addon-option-remove { border: 0; background: none; cursor: pointer; color: #b32d2e; font-size: 18px; line-height: 1; padding: 0 4px; }
+.bb-addon-option-add { font-size: 12px; }
+
+.bb-addon-add-wrap { display: inline-block; margin-top: 4px; }
+.bb-addon-add { max-width: 220px; }
+.bb-addon-row .bb-addon-remove { flex: 0 0 auto; }
+
+/* ── Help tab: links to the online guides ─────────────────────── */
+#woocommerce-product-data ul.wc-tabs li.bundle_help_tab a::before {
+    font-family: Dashicons;
+    content: '\f223';
+}
+.bundle-boss-help-links {
+    margin: 6px 0 2px;
+    padding: 0 12px 0 30px;
+    list-style: disc;
+    font-size: 13px;
+}
+.bundle-boss-help-links li { margin: 6px 0; }
+.bundle-boss-help-cta { padding: 6px 12px 12px; margin: 0; }
+
+/* ── Free-build upgrade prompts (plain links to the Pro page; no locked UI) ─ */
+.bundle-boss-pro-callout {
+    margin: 16px 0;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-left: 4px solid #2563eb;
+    border-radius: 4px;
+    max-width: 720px;
+}
+.bundle-boss-pro-callout h2 { margin-top: 0; }
+.bundle-boss-pro-callout p { margin: 8px 0 12px; max-width: 60em; }
+.bundle-boss-pro-hint { margin-top: 8px; }

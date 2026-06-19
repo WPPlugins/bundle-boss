@@ -1,0 +1,578 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+// -----------------------------------------------------------------
+// Prevent WC from merging identical bundle cart items.
+// -----------------------------------------------------------------
+
+add_filter(
+	'woocommerce_add_cart_item_data',
+	function ( $data ) {
+		if ( ! empty( $data['bundle_boss'] ) ) {
+			$data['bundle_boss']['unique'] = wp_generate_uuid4();
+		}
+		return $data;
+	}
+);
+
+// -----------------------------------------------------------------
+// Dynamically set bundle price before totals are calculated.
+// Recalculates from live variation prices each time so price
+// stays current if the admin changes a product price.
+// -----------------------------------------------------------------
+
+// -----------------------------------------------------------------
+// A bundle can only enter the cart configured. Anything that adds the
+// product directly — express-checkout buttons, Store API add-item,
+// "order again" — skips the configurator and would create a line with
+// no components, no pick list and the wrong price. Throwing here makes
+// WooCommerce surface the message as a normal cart notice.
+// -----------------------------------------------------------------
+
+add_filter( 'woocommerce_add_cart_item_data', 'bundle_boss_require_configuration', 10, 2 );
+
+function bundle_boss_require_configuration( $cart_item_data, $product_id ) {
+	$product = wc_get_product( $product_id );
+	if ( $product && $product->is_type( 'bundle' ) && empty( $cart_item_data['bundle_boss'] ) ) {
+		throw new Exception(
+			esc_html__( 'This bundle needs to be configured first. Please choose its contents on the product page.', 'bundle-boss' )
+		);
+	}
+	return $cart_item_data;
+}
+
+add_action( 'woocommerce_before_calculate_totals', 'bundle_boss_set_cart_item_price', 10, 1 );
+
+function bundle_boss_set_cart_item_price( $cart ) {
+	if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
+		return;
+	}
+
+	// Count how many of each bundle product are in the cart (for tiered
+	// pricing). Sums line quantities — a single line with qty 3 counts as 3.
+	$bundle_cart_counts = array();
+	foreach ( $cart->get_cart() as $item ) {
+		if ( ! empty( $item['bundle_boss']['bundle_id'] ) ) {
+			$bid                        = (int) $item['bundle_boss']['bundle_id'];
+			$bundle_cart_counts[ $bid ] = ( $bundle_cart_counts[ $bid ] ?? 0 ) + max( 1, (int) ( $item['quantity'] ?? 1 ) );
+		}
+	}
+
+	foreach ( $cart->get_cart() as $item ) {
+		if ( empty( $item['bundle_boss']['selections'] ) ) {
+			continue;
+		}
+		$bid      = (int) ( $item['bundle_boss']['bundle_id'] ?? 0 );
+		$cart_qty = $bundle_cart_counts[ $bid ] ?? 1;
+		$bundle   = $bid ? wc_get_product( $bid ) : null;
+
+		if ( $bundle && $bundle->is_type( 'bundle' ) && 'fixed' === $bundle->get_bundle_pricing_mode() ) {
+			// Fixed pricing: the configured price, with tier discounts
+			// (and only tier discounts) applied on top.
+			$price = $bundle->get_bundle_fixed_price();
+			$tier  = $bundle->get_tier_discount( $cart_qty );
+			if ( $tier !== null && $tier > 0 ) {
+				$price = round( $price * ( 1 - $tier / 100 ), wc_get_price_decimals() );
+			}
+			$price = (float) apply_filters( 'bundle_boss_cart_item_price', $price, $item['bundle_boss']['selections'], $tier ?? 0.0 );
+		} else {
+			$discount = $bundle ? $bundle->get_effective_discount( $cart_qty ) : (float) ( $item['bundle_boss']['discount'] ?? 0 );
+			$price    = bundle_boss_calc_selections_price( $item['bundle_boss']['selections'], $discount, $bundle );
+		}
+
+		$item['data']->set_price( $price );
+
+		// Shipping weight: in auto mode the bundle line weighs as much as
+		// the components the customer picked (WC multiplies by line qty).
+		if ( $bundle && $bundle->is_type( 'bundle' ) && 'auto' === $bundle->get_bundle_weight_mode() ) {
+			$weight = 0.0;
+			foreach ( $item['bundle_boss']['selections'] as $sel ) {
+				$component = ! empty( $sel['variation_id'] )
+					? wc_get_product( $sel['variation_id'] )
+					: wc_get_product( $sel['product_id'] ?? 0 );
+				if ( $component ) {
+					$weight += (float) $component->get_weight() * max( 1, (int) ( $sel['qty'] ?? 1 ) );
+				}
+			}
+			if ( $weight > 0 ) {
+				$item['data']->set_weight( $weight );
+			}
+		}
+	}
+}
+
+function bundle_boss_calc_selections_price( array $selections, float $discount, $bundle = null ): float {
+	$total = 0.0;
+	foreach ( $selections as $sel ) {
+		$component = ! empty( $sel['variation_id'] )
+			? wc_get_product( $sel['variation_id'] )
+			: wc_get_product( $sel['product_id'] ?? 0 );
+
+		$unit = $component ? (float) $component->get_price() : 0.0;
+
+		// Modules may adjust a single selection's unit price (Builder:
+		// per-slot choice discounts) before bundle-level pricing applies.
+		$unit = (float) apply_filters( 'bundle_boss_selection_unit_price', $unit, $sel, $bundle );
+
+		// A grid selection carries a quantity (one entry per chosen variation);
+		// per-unit selections have no qty and count as a single unit.
+		$total += $unit * max( 1, (int) ( $sel['qty'] ?? 1 ) );
+	}
+	$price = $discount > 0 ? round( $total * ( 1 - $discount / 100 ), wc_get_price_decimals() ) : $total;
+	return (float) apply_filters( 'bundle_boss_cart_item_price', $price, $selections, $discount );
+}
+
+// -----------------------------------------------------------------
+// Re-validate component stock on the cart and checkout pages.
+// Stock can change between add-to-cart and checkout (other shoppers,
+// admin edits) — this blocks checkout instead of overselling.
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_check_cart_items', 'bundle_boss_validate_cart_component_stock' );
+
+function bundle_boss_validate_cart_component_stock() {
+	if ( ! WC()->cart ) {
+		return;
+	}
+
+	// Aggregate demand per component across ALL bundle lines in the cart.
+	$demand = array(); // product/variation id => units needed
+	foreach ( WC()->cart->get_cart() as $item ) {
+		if ( empty( $item['bundle_boss']['selections'] ) ) {
+			continue;
+		}
+		$line_qty = max( 1, (int) ( $item['quantity'] ?? 1 ) );
+		foreach ( $item['bundle_boss']['selections'] as $sel ) {
+			$pid = ! empty( $sel['variation_id'] ) ? (int) $sel['variation_id'] : (int) ( $sel['product_id'] ?? 0 );
+			if ( $pid ) {
+				// A grid selection demands line_qty * its own carried quantity.
+				$demand[ $pid ] = ( $demand[ $pid ] ?? 0 ) + $line_qty * max( 1, (int) ( $sel['qty'] ?? 1 ) );
+			}
+		}
+	}
+
+	foreach ( $demand as $pid => $qty ) {
+		$product = wc_get_product( $pid );
+
+		if ( ! $product || 'publish' !== get_post_status( $product->is_type( 'variation' ) ? $product->get_parent_id() : $pid ) ) {
+			wc_add_notice(
+				__( 'A product inside one of your bundles is no longer available. Please edit the bundle.', 'bundle-boss' ),
+				'error'
+			);
+			continue;
+		}
+
+		if ( ! $product->is_in_stock() ) {
+			wc_add_notice(
+				sprintf(
+				/* translators: %s: product name */
+					__( '"%s" (part of a bundle in your cart) is out of stock. Please edit the bundle.', 'bundle-boss' ),
+					$product->get_name()
+				),
+				'error'
+			);
+			continue;
+		}
+
+		if ( $product->managing_stock() && ! $product->backorders_allowed() ) {
+			$stock = $product->get_stock_quantity();
+			if ( $stock !== null && (int) $stock < $qty ) {
+				wc_add_notice(
+					sprintf(
+					/* translators: 1: product name, 2: needed qty, 3: available qty */
+						__( 'Not enough stock for "%1$s": your bundles need %2$d but only %3$d available. Please edit the bundle.', 'bundle-boss' ),
+						$product->get_name(),
+						$qty,
+						max( 0, (int) $stock )
+					),
+					'error'
+				);
+			}
+		}
+	}
+}
+
+// -----------------------------------------------------------------
+// Show selections as item data lines below the product name in cart.
+// -----------------------------------------------------------------
+
+add_filter( 'woocommerce_get_item_data', 'bundle_boss_cart_item_data', 10, 2 );
+
+function bundle_boss_cart_item_data( $data, $cart_item ) {
+	if ( empty( $cart_item['bundle_boss']['selections'] ) ) {
+		return $data;
+	}
+
+	$discount = $cart_item['bundle_boss']['discount'] ?? 0;
+
+	foreach ( $cart_item['bundle_boss']['selections'] as $sel ) {
+		// A grid selection carries a quantity (one line per chosen variation);
+		// per-unit selections have no qty and read as a single unit.
+		$qty = max( 1, (int) ( $sel['qty'] ?? 1 ) );
+
+		if ( ! empty( $sel['variation_id'] ) ) {
+			$var     = wc_get_product( $sel['variation_id'] );
+			$product = wc_get_product( $sel['product_id'] );
+			if ( ! $var || ! $product ) {
+				continue;
+			}
+			$attr_parts = array();
+			foreach ( $var->get_variation_attributes() as $attr_slug => $val ) {
+				$tax          = str_replace( 'attribute_', '', $attr_slug );
+				$term         = get_term_by( 'slug', $val, $tax );
+				$attr_parts[] = $term ? $term->name : $val;
+			}
+			// Show the chosen options and the unit price, so every component
+			// line carries a price (simple items below do the same).
+			$label = implode( ' / ', $attr_parts );
+			$price = wc_price( (float) $var->get_price() );
+			$value = $label ? $label . ' · ' . $price : $price;
+			if ( $qty > 1 ) {
+				// Grid line: show "each × N" alongside the chosen options.
+				$value = ( $label ? $label . ' · ' : '' ) . sprintf(
+					/* translators: 1: unit price, 2: quantity */
+					__( '%1$s each × %2$d', 'bundle-boss' ),
+					$price,
+					$qty
+				);
+			}
+			$data[] = array(
+				'name'  => $product->get_name(),
+				'value' => $value,
+			);
+		} elseif ( ! empty( $sel['product_id'] ) ) {
+			$product = wc_get_product( $sel['product_id'] );
+			if ( $product ) {
+				$price = wc_price( (float) $product->get_price() );
+				$value = $price;
+				if ( $qty > 1 ) {
+					$value = sprintf(
+						/* translators: 1: unit price, 2: quantity */
+						__( '%1$s each × %2$d', 'bundle-boss' ),
+						$price,
+						$qty
+					);
+				}
+				$data[] = array(
+					'name'  => $product->get_name(),
+					'value' => $value,
+				);
+			}
+		}
+
+		// Modules may append per-selection lines (Builder: personalisation
+		// add-ons). Pass-through when nothing is hooked.
+		$data = apply_filters( 'bundle_boss_selection_cart_lines', $data, $sel, $cart_item );
+	}
+
+	// Show active discount — may differ from stored discount when tiers apply.
+	$bid         = (int) ( $cart_item['bundle_boss']['bundle_id'] ?? 0 );
+	$bundle      = $bid ? wc_get_product( $bid ) : null;
+	$cart_counts = array();
+	if ( WC()->cart ) {
+		foreach ( WC()->cart->get_cart() as $ci ) {
+			if ( ! empty( $ci['bundle_boss']['bundle_id'] ) ) {
+				$b                 = (int) $ci['bundle_boss']['bundle_id'];
+				$cart_counts[ $b ] = ( $cart_counts[ $b ] ?? 0 ) + max( 1, (int) ( $ci['quantity'] ?? 1 ) );
+			}
+		}
+	}
+	$cart_qty = $cart_counts[ $bid ] ?? 1;
+
+	if ( $bundle && $bundle->is_type( 'bundle' ) && 'fixed' === $bundle->get_bundle_pricing_mode() ) {
+		// Fixed mode: only a matching tier discount is worth showing.
+		$tier = $bundle->get_tier_discount( $cart_qty );
+		if ( $tier !== null && $tier > 0 ) {
+			$data[] = array(
+				'name'  => __( 'Multi-bundle discount', 'bundle-boss' ),
+				'value' => $tier . '%',
+			);
+		}
+		return $data;
+	}
+
+	$active_discount = $bundle ? $bundle->get_effective_discount( $cart_qty ) : $discount;
+
+	if ( $active_discount > 0 ) {
+		$data[] = array(
+			'name'  => __( 'Bundle discount', 'bundle-boss' ),
+			'value' => $active_discount . '%',
+		);
+	}
+
+	return $data;
+}
+
+// Bundle rows get a class so the cart meta styling stays scoped.
+add_filter(
+	'woocommerce_cart_item_class',
+	function ( $classes, $cart_item ) {
+		if ( ! empty( $cart_item['bundle_boss'] ) ) {
+			$classes .= ' bundle-boss-cart-item';
+		}
+		return $classes;
+	},
+	10,
+	2
+);
+
+// -----------------------------------------------------------------
+// Point the cart item's title link at the bundle in edit mode — in
+// the classic cart, the mini-cart AND the block cart (the Store API
+// item schema applies this same filter).
+// -----------------------------------------------------------------
+
+add_filter( 'woocommerce_cart_item_permalink', 'bundle_boss_cart_item_permalink', 10, 3 );
+
+function bundle_boss_cart_item_permalink( $permalink, $cart_item, $cart_item_key ) {
+	if ( empty( $permalink ) || empty( $cart_item['bundle_boss']['bundle_id'] ) ) {
+		return $permalink;
+	}
+	return add_query_arg(
+		'bb_edit_key',
+		$cart_item_key,
+		get_permalink( (int) $cart_item['bundle_boss']['bundle_id'] )
+	);
+}
+
+// -----------------------------------------------------------------
+// Add "Edit bundle" link to the cart item name.
+// -----------------------------------------------------------------
+
+add_filter( 'woocommerce_cart_item_name', 'bundle_boss_cart_item_name', 10, 3 );
+
+function bundle_boss_cart_item_name( $name, $cart_item, $cart_item_key ) {
+	if ( empty( $cart_item['bundle_boss'] ) || ! is_cart() ) {
+		return $name;
+	}
+
+	$edit_url = add_query_arg(
+		array( 'bb_edit_key' => $cart_item_key ),
+		get_permalink( (int) $cart_item['bundle_boss']['bundle_id'] )
+	);
+
+	$edit_link = ' <small>(<a href="' . esc_url( $edit_url ) . '" class="bundle-boss-edit-bundle">'
+		. esc_html__( 'Edit', 'bundle-boss' )
+		. '</a>)</small>';
+
+	// Append to the link — works for both plain-text and <a href> calls.
+	return $name . $edit_link;
+}
+
+// -----------------------------------------------------------------
+// Edit prefill helper — reads selections from the single cart item.
+// $cart_item_key is the WC cart hash (passed as bb_edit_key in URL).
+// -----------------------------------------------------------------
+
+function bundle_boss_get_edit_prefill( string $cart_item_key ): array {
+	if ( ! $cart_item_key || ! WC()->cart ) {
+		return array();
+	}
+	$item = WC()->cart->get_cart_item( $cart_item_key );
+	if ( empty( $item['bundle_boss']['selections'] ) ) {
+		return array();
+	}
+	$prefill = array();
+	foreach ( $item['bundle_boss']['selections'] as $sel ) {
+		if ( empty( $sel['variation_id'] ) ) {
+			continue;
+		}
+		$variation = wc_get_product( $sel['variation_id'] );
+		if ( $variation ) {
+			$prefill[ $sel['item_index'] ][ $sel['unit_index'] ] = $variation->get_variation_attributes();
+		}
+	}
+	return $prefill;
+}
+
+/**
+ * Units per item in the cart line being edited: [ item_index => qty ].
+ * Drives quantity-stepper restore for simple range items (variation
+ * units restore through bundle_boss_get_edit_prefill instead).
+ */
+function bundle_boss_get_edit_qtys( string $cart_item_key ): array {
+	if ( ! $cart_item_key || ! WC()->cart ) {
+		return array();
+	}
+	$item = WC()->cart->get_cart_item( $cart_item_key );
+	if ( empty( $item['bundle_boss']['selections'] ) ) {
+		return array();
+	}
+	$qtys = array();
+	foreach ( $item['bundle_boss']['selections'] as $sel ) {
+		$idx          = (int) $sel['item_index'];
+		$qtys[ $idx ] = ( $qtys[ $idx ] ?? 0 ) + 1;
+	}
+	return $qtys;
+}
+
+/**
+ * Item indexes present in the cart line being edited — an optional item
+ * absent from this list was excluded by the customer. Returns null when
+ * the edit key doesn't resolve (template falls back to defaults).
+ */
+function bundle_boss_get_edit_included_items( string $cart_item_key ): ?array {
+	if ( ! $cart_item_key || ! WC()->cart ) {
+		return null;
+	}
+	$item = WC()->cart->get_cart_item( $cart_item_key );
+	if ( empty( $item['bundle_boss']['selections'] ) ) {
+		return null;
+	}
+	return array_values(
+		array_unique(
+			array_map(
+				'intval',
+				array_column( $item['bundle_boss']['selections'], 'item_index' )
+			)
+		)
+	);
+}
+
+// -----------------------------------------------------------------
+// Progress-to-discount callout on the cart page.
+// "Add 1 more to unlock 15% off" with a progress bar, driven by the
+// bundle's quantity tiers. One callout per bundle with a reachable
+// next tier.
+// -----------------------------------------------------------------
+
+/**
+ * Increment the cart line quantity of the first line holding a bundle.
+ * Returns true when a line was found and bumped. Stock problems surface
+ * through the existing cart/checkout revalidation, same as a manual
+ * quantity change.
+ */
+function bundle_boss_increment_bundle_line( int $bundle_id ): bool {
+	if ( ! WC()->cart ) {
+		return false;
+	}
+	foreach ( WC()->cart->get_cart() as $key => $item ) {
+		if ( (int) ( $item['bundle_boss']['bundle_id'] ?? 0 ) === $bundle_id ) {
+			WC()->cart->set_quantity( $key, (int) $item['quantity'] + 1 );
+			return true;
+		}
+	}
+	return false;
+}
+
+// "+1 same configuration" link on the upsell callout.
+add_action( 'wp_loaded', 'bundle_boss_handle_add_one_more', 20 );
+
+function bundle_boss_handle_add_one_more() {
+	if ( empty( $_GET['bb_add_one'] ) || empty( $_GET['_wpnonce'] ) ) {
+		return;
+	}
+	if ( ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'bb_add_one' ) ) {
+		return;
+	}
+	bundle_boss_increment_bundle_line( absint( $_GET['bb_add_one'] ) );
+	wp_safe_redirect( wc_get_cart_url() );
+	exit;
+}
+
+/**
+ * Tier-upsell callouts for every bundle in the cart that has a higher
+ * tier within reach. Shared by the classic cart renderer below and the
+ * Store API extension data (block cart).
+ */
+function bundle_boss_tier_upsell_data(): array {
+	if ( ! WC()->cart ) {
+		return array();
+	}
+
+	// Per-bundle quantities, same counting as the pricing logic.
+	$counts = array();
+	foreach ( WC()->cart->get_cart() as $item ) {
+		if ( ! empty( $item['bundle_boss']['bundle_id'] ) ) {
+			$bid            = (int) $item['bundle_boss']['bundle_id'];
+			$counts[ $bid ] = ( $counts[ $bid ] ?? 0 ) + max( 1, (int) ( $item['quantity'] ?? 1 ) );
+		}
+	}
+
+	$callouts = array();
+	foreach ( $counts as $bid => $qty ) {
+		$bundle = wc_get_product( $bid );
+		if ( ! $bundle || ! $bundle->is_type( 'bundle' ) ) {
+			continue;
+		}
+		$next = $bundle->get_next_tier( $qty );
+		if ( ! $next ) {
+			continue;
+		}
+		$callouts[] = array(
+			'name'    => $bundle->get_name(),
+			'url'     => get_permalink( $bid ),
+			// Raw URL (no entity-encoded ampersands): wp_nonce_url()'s
+			// esc_url() output breaks when piped through JSON into the
+			// block cart — "&#038;_wpnonce" parses as a fragment and the
+			// nonce never arrives. Escaping happens at output instead.
+			'add_url' => add_query_arg(
+				array(
+					'bb_add_one' => $bid,
+					'_wpnonce'   => wp_create_nonce( 'bb_add_one' ),
+				),
+				wc_get_cart_url()
+			),
+			'needed'  => $next['min_qty'] - $qty,
+			'pct'     => $next['discount_pct'],
+			'percent' => min( 100, (int) round( $qty / $next['min_qty'] * 100 ) ),
+		);
+	}
+
+	return $callouts;
+}
+
+/** The callout CSS, shared by the classic renderer and the block cart. */
+function bundle_boss_tier_upsell_css(): string {
+	return '.bb-upsell-callout{display:flex;flex-direction:column;gap:8px;background:#f0f7ee;border:1px solid #b6d7a8;border-radius:8px;padding:12px 16px;margin:0 0 16px;font-size:14px}'
+		. '.bb-upsell-callout a{font-weight:600;text-decoration:underline}'
+		. '.bb-upsell-bar{height:6px;background:#dbe9d3;border-radius:3px;overflow:hidden}'
+		. '.bb-upsell-bar-fill{height:100%;background:#5b9a45;border-radius:3px;transition:width .3s}'
+		. '.bb-upsell-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}'
+		. '.bb-upsell-add{display:inline-block;background:#5b9a45;color:#fff !important;border-radius:5px;padding:5px 12px;text-decoration:none !important;font-weight:600}'
+		. '.bb-upsell-add:hover{background:#4d8439;color:#fff}'
+		. '.bb-upsell-configure{font-weight:400 !important;color:#5f6f57}';
+}
+
+add_action( 'woocommerce_before_cart', 'bundle_boss_render_tier_upsell' );
+
+function bundle_boss_render_tier_upsell() {
+	$callouts = bundle_boss_tier_upsell_data();
+	if ( empty( $callouts ) ) {
+		return;
+	}
+	?>
+	<?php foreach ( $callouts as $c ) : ?>
+	<div class="bb-upsell-callout">
+		<span>
+			<?php
+			printf(
+				// (translators comment moved beside _n below)
+				esc_html(
+					/* translators: 1: quantity needed, 2: bundle name, 3: discount percentage */
+					_n(
+						'Add %1$d more %2$s to unlock %3$s%% off.',
+						'Add %1$d more %2$s to unlock %3$s%% off.',
+						$c['needed'],
+						'bundle-boss'
+					)
+				),
+				(int) $c['needed'],
+				'<a href="' . esc_url( $c['url'] ) . '">' . esc_html( $c['name'] ) . '</a>',
+				esc_html( rtrim( rtrim( number_format( $c['pct'], 2 ), '0' ), '.' ) )
+			);
+			?>
+		</span>
+		<span class="bb-upsell-bar"><span class="bb-upsell-bar-fill" style="width:<?php echo esc_attr( $c['percent'] ); ?>%"></span></span>
+		<span class="bb-upsell-actions">
+			<a class="bb-upsell-add" href="<?php echo esc_url( $c['add_url'] ); ?>">
+				<?php esc_html_e( '+ Add 1 more (same configuration)', 'bundle-boss' ); ?>
+			</a>
+			<a class="bb-upsell-configure" href="<?php echo esc_url( $c['url'] ); ?>">
+				<?php esc_html_e( 'or configure a different one', 'bundle-boss' ); ?>
+			</a>
+		</span>
+	</div>
+		<?php
+	endforeach;
+}

@@ -1,0 +1,400 @@
+<?php
+/**
+ * Bundle add-to-cart template.
+ * WooCommerce loads this automatically for products of type 'bundle'.
+ *
+ * @var Bundle_Boss_Product_Bundle $product  Available from WC global.
+ */
+defined( 'ABSPATH' ) || exit;
+
+// This template is rendered inside wc_get_template()'s function scope, so the
+// variables below are local, not globals; and its $_GET/$_POST reads are
+// read-only prefill that is re-validated at add-to-cart. Silence those two
+// false positives for the whole template.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.Security.NonceVerification.Recommended
+
+global $product;
+
+$bundle_items = $product->get_bundle_items();
+if ( empty( $bundle_items ) ) {
+	echo '<p>' . esc_html__( 'This bundle has no products configured yet.', 'bundle-boss' ) . '</p>';
+	return;
+}
+
+$discount = $product->get_bundle_discount();
+$layout   = bundle_boss_effective_layout( $product ); // 'list'/'grid' in core; add-ons may register more (e.g. step-by-step)
+$unit_layout = $product->get_bundle_unit_layout();      // 'stacked' | 'table' (per-unit arrangement)
+$tiers    = $product->get_bundle_price_tiers();
+$is_edit  = isset( $_GET['bb_edit_key'] ) && ! empty( $_GET['bb_edit_key'] );
+$edit_key = $is_edit ? sanitize_text_field( wp_unslash( $_GET['bb_edit_key'] ) ) : '';
+
+// Shared build link (?bb_build=token) — same prefill machinery as edit
+// mode, sourced from the URL instead of a cart line. Edit wins when both
+// are present. A stale or malformed token degrades to a fresh page.
+$share_token = isset( $_GET['bb_build'] ) ? sanitize_text_field( wp_unslash( $_GET['bb_build'] ) ) : '';
+$share_build = ( ! $is_edit && $share_token )
+	? bundle_boss_decode_build_token( $share_token, $product->get_id() )
+	: null;
+
+$prefill      = array();
+$prefill_qtys = array();
+// Item indexes the restored state actually contains — an optional item
+// missing from this list was excluded and must come back excluded.
+$edit_items = null;
+// Chosen product per choice slot to restore server-side.
+$restore_chosen = array();
+
+if ( $is_edit ) {
+	$prefill      = bundle_boss_get_edit_prefill( $edit_key );
+	$prefill_qtys = bundle_boss_get_edit_qtys( $edit_key );
+	$edit_items   = bundle_boss_get_edit_included_items( $edit_key );
+	if ( function_exists( 'bundle_boss_builder_get_edit_chosen' ) ) {
+		$restore_chosen = bundle_boss_builder_get_edit_chosen( $edit_key );
+	}
+} elseif ( $share_build ) {
+	$prefill        = bundle_boss_get_share_prefill( $share_build );
+	$prefill_qtys   = bundle_boss_get_share_qtys( $share_build );
+	$edit_items     = bundle_boss_get_share_included_items( $share_build, $bundle_items );
+	$restore_chosen = bundle_boss_get_share_chosen( $share_build );
+}
+
+$sale_end_str   = $product->get_meta( '_bundle_sale_end' );
+$sale_start_str = $product->get_meta( '_bundle_sale_start' );
+$sale_end_ts    = $sale_end_str ? strtotime( $sale_end_str ) : 0;
+$sale_start_ts  = $sale_start_str ? strtotime( $sale_start_str ) : 0;
+$now_ts         = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- sale fields are site-local naive datetimes; pairs with strtotime() on them.
+$sale_active    = $sale_end_ts > $now_ts && ( ! $sale_start_ts || $sale_start_ts <= $now_ts );
+// Progress bar reference: explicit start, else the anchor recorded when
+// the sale was saved. Without either the bar has no meaning and is hidden.
+$sale_anchor_str = $product->get_meta( '_bundle_sale_anchor' );
+$sale_bar_ts     = $sale_start_ts ?: ( $sale_anchor_str ? (int) strtotime( $sale_anchor_str ) : 0 );
+
+$related_ids = array_values(
+	array_filter(
+		array_map(
+			'bundle_boss_localize_product_id',
+			array_map( 'absint', (array) $product->get_meta( '_bundle_related_ids' ) )
+		)
+	)
+);
+?>
+
+<?php
+if ( $sale_active ) :
+	$elapsed_pct = ( $sale_bar_ts && $sale_end_ts > $sale_bar_ts )
+		? min( 100, max( 0, ( $now_ts - $sale_bar_ts ) / ( $sale_end_ts - $sale_bar_ts ) * 100 ) )
+		: 0;
+	?>
+<div class="bb-sale-ending"
+	data-end="<?php echo esc_attr( $sale_end_ts ); ?>"
+	data-start="<?php echo esc_attr( $sale_bar_ts ); ?>">
+	<div class="bb-sale-label"><?php esc_html_e( 'Sale Ending in', 'bundle-boss' ); ?></div>
+	<?php if ( $sale_bar_ts && $sale_end_ts > $sale_bar_ts ) : ?>
+	<div class="bb-sale-bar"><div class="bb-sale-bar-fill" style="width:<?php echo esc_attr( $elapsed_pct ); ?>%"></div></div>
+	<?php endif; ?>
+	<div class="bb-countdown">
+		<span class="bb-cd-seg"><span class="bb-cd-val bb-cd-days">00</span><span class="bb-cd-unit"><?php esc_html_e( 'Days', 'bundle-boss' ); ?></span></span>
+		<span class="bb-cd-sep">:</span>
+		<span class="bb-cd-seg"><span class="bb-cd-val bb-cd-hours">00</span><span class="bb-cd-unit"><?php esc_html_e( 'Hrs', 'bundle-boss' ); ?></span></span>
+		<span class="bb-cd-sep">:</span>
+		<span class="bb-cd-seg"><span class="bb-cd-val bb-cd-mins">00</span><span class="bb-cd-unit"><?php esc_html_e( 'Min', 'bundle-boss' ); ?></span></span>
+		<span class="bb-cd-sep">:</span>
+		<span class="bb-cd-seg"><span class="bb-cd-val bb-cd-secs">00</span><span class="bb-cd-unit"><?php esc_html_e( 'Sec', 'bundle-boss' ); ?></span></span>
+	</div>
+</div>
+<?php endif; ?>
+
+<?php
+$pricing_mode = $product->get_bundle_pricing_mode();
+$fixed_price  = $product->get_bundle_fixed_price();
+
+// Compatibility rule edges (source → target) so the chooser only
+// refreshes slots actually affected by a change.
+$compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
+	? array_map(
+		fn( $r ) => array(
+			's'    => (int) $r['source_item'],
+			't'    => (int) $r['target_item'],
+			'mode' => 'limit' === ( $r['action'] ?? '' ) ? 'limit' : $r['mode'],
+		),
+		bundle_boss_builder_get_rules( $product )
+	)
+	: array();
+?>
+<form class="bundle-boss-form"
+		id="bundle-boss-form"
+		data-product-id="<?php echo esc_attr( $product->get_id() ); ?>"
+		data-discount="<?php echo esc_attr( $discount ); ?>"
+		data-pricing-mode="<?php echo esc_attr( $pricing_mode ); ?>"
+		data-fixed-price="<?php echo esc_attr( $fixed_price ); ?>"
+		data-compat-edges="<?php echo esc_attr( wp_json_encode( $compat_edges ) ); ?>"
+		data-edit-key="<?php echo esc_attr( $edit_key ); ?>">
+
+	<?php wp_nonce_field( 'bundle_boss_add_to_cart', 'bundle_boss_nonce' ); ?>
+
+	<?php if ( ( 'discount' === $pricing_mode && $discount > 0 ) || ! empty( $tiers ) ) : ?>
+	<div class="bb-tiers">
+		<?php if ( 'discount' === $pricing_mode && $discount > 0 ) : ?>
+		<span class="bb-tier-pill">
+			<?php /* translators: %s: discount percentage */ echo esc_html( sprintf( __( '1 bundle: %s%% off', 'bundle-boss' ), $discount ) ); ?>
+		</span>
+		<?php endif; ?>
+		<?php foreach ( $tiers as $tier ) : ?>
+		<span class="bb-tier-pill">
+			<?php /* translators: 1: bundle quantity, 2: discount percentage */ echo esc_html( sprintf( __( '%1$d+ bundles: %2$s%% off', 'bundle-boss' ), (int) $tier['min_qty'], (float) $tier['discount_pct'] ) ); ?>
+		</span>
+		<?php endforeach; ?>
+	</div>
+	<?php endif; ?>
+
+	<?php do_action( 'bundle_boss_before_bundle_items', $layout, $bundle_items ); ?>
+
+	<div class="bundle-items bundle-layout-<?php echo esc_attr( $layout ); ?>">
+		<?php
+		foreach ( $bundle_items as $item_index => $item ) :
+			// Builder choice slots have no fixed product — the customer picks one.
+			$is_choice    = function_exists( 'bundle_boss_item_is_choice' ) && bundle_boss_item_is_choice( $item );
+			$item_product = $is_choice ? null : wc_get_product( bundle_boss_localize_product_id( (int) $item['product_id'] ) );
+			if ( ! $is_choice && ! $item_product ) {
+				continue;
+			}
+
+			$display_name = $is_choice
+				? ( ( $item['slot_label'] ?? '' ) ?: __( 'Your choice', 'bundle-boss' ) )
+				: $item_product->get_name();
+
+			// Edit/share restore: re-render the previously chosen product
+			// for choice slots when it is still in the pool.
+			$chosen_product = null;
+			if ( $is_choice && $restore_chosen && function_exists( 'bundle_boss_get_choice_pool' ) ) {
+				$chosen_id = $restore_chosen[ $item_index ] ?? 0;
+				if ( $chosen_id && in_array( $chosen_id, bundle_boss_get_choice_pool( $item ), true ) ) {
+					$chosen_product = wc_get_product( $chosen_id );
+				}
+			}
+
+			$min_qty     = (int) ( $item['min_quantity'] ?? $item['quantity'] ?? 1 );
+			$max_qty     = (int) ( $item['max_quantity'] ?? $item['quantity'] ?? 1 ); // 0 = no limit
+			$is_optional = ! empty( $item['optional'] );
+			$has_range   = 0 === $max_qty || $max_qty > $min_qty;
+			// Optional items default to included; in edit mode the cart line decides.
+			$is_included = ! $is_optional
+				|| null === $edit_items
+				|| in_array( $item_index, $edit_items, true );
+			?>
+		<div class="bundle-item <?php echo $is_optional ? 'bundle-item-optional' : ''; ?> <?php echo ! $is_included ? 'bundle-item-excluded' : ''; ?>"
+			data-item-index="<?php echo esc_attr( $item_index ); ?>"
+			data-optional="<?php echo esc_attr( $is_optional ? '1' : '0' ); ?>"
+			data-choice="<?php echo $is_choice ? '1' : '0'; ?>"
+			<?php if ( ! $is_choice ) : ?>
+			data-product-id="<?php echo esc_attr( $item_product->get_id() ); ?>"
+			<?php endif; ?>
+			<?php if ( $is_choice && (float) ( $item['choice_discount'] ?? 0 ) > 0 ) : ?>
+			data-choice-discount="<?php echo esc_attr( (float) $item['choice_discount'] ); ?>"
+			<?php endif; ?>
+			<?php if ( $is_choice && ! empty( $item['slot_hero'] ) ) : ?>
+			data-hero="1"
+			<?php endif; ?>
+			role="group"
+			aria-labelledby="bb-item-name-<?php echo esc_attr( $item_index ); ?>">
+
+			<div class="bb-card-header"
+				role="button"
+				tabindex="0"
+				aria-expanded="true"
+				aria-controls="bb-card-body-<?php echo esc_attr( $item_index ); ?>">
+				<div class="bb-card-header-left">
+					<span class="bb-step" aria-hidden="true"><?php echo esc_html( $item_index + 1 ); ?></span>
+					<div>
+						<div class="bb-item-name" id="bb-item-name-<?php echo esc_attr( $item_index ); ?>"><?php echo esc_html( $display_name ); ?></div>
+						<div class="bb-item-meta">
+							<?php if ( $is_choice && 0 === $max_qty ) : ?>
+								<?php /* translators: %d: minimum quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %d or more', 'bundle-boss' ), $min_qty ) ); ?>
+							<?php elseif ( $is_choice && $has_range ) : ?>
+								<?php /* translators: 1: min, 2: max quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %1$d to %2$d', 'bundle-boss' ), $min_qty, $max_qty ) ); ?>
+							<?php elseif ( $is_choice ) : ?>
+								<?php esc_html_e( 'Choose 1 option', 'bundle-boss' ); ?>
+							<?php elseif ( 0 === $max_qty ) : ?>
+								<?php /* translators: %d: minimum quantity */ echo esc_html( sprintf( __( 'Choose %d or more', 'bundle-boss' ), $min_qty ) ); ?>
+							<?php elseif ( $has_range ) : ?>
+								<?php /* translators: 1: minimum quantity, 2: maximum quantity */ echo esc_html( sprintf( __( 'Choose %1$d to %2$d', 'bundle-boss' ), $min_qty, $max_qty ) ); ?>
+							<?php else : ?>
+								<?php /* translators: %d: item quantity */ echo esc_html( sprintf( _n( '%d item', '%d items', $min_qty, 'bundle-boss' ), $min_qty ) ); ?>
+							<?php endif; ?>
+						</div>
+					</div>
+				</div>
+				<?php if ( $is_optional ) : ?>
+				<label class="bb-toggle">
+					<input type="checkbox" class="bundle-item-include-toggle" <?php checked( $is_included ); ?>
+							aria-label="<?php /* translators: %s: bundle item name */ echo esc_attr( sprintf( __( 'Include %s', 'bundle-boss' ), $display_name ) ); ?>">
+					<span class="bb-toggle-track"><span class="bb-toggle-thumb"></span></span>
+					<span class="bb-toggle-text"><?php esc_html_e( 'Optional', 'bundle-boss' ); ?></span>
+				</label>
+				<?php endif; ?>
+				<span class="bb-card-chevron" aria-hidden="true"></span>
+			</div>
+
+			<div class="bb-card-summary"></div>
+
+			<div class="bb-card-body bundle-item-inner" id="bb-card-body-<?php echo esc_attr( $item_index ); ?>">
+
+				<?php $slot_hide_image = $is_choice && ! empty( $item['slot_hide_image'] ); ?>
+				<?php if ( ! $slot_hide_image ) : ?>
+				<div class="bundle-item-image bb-product-image">
+					<?php
+					if ( $is_choice ) :
+						// Three states: chosen product's photo, the
+						// merchant's slot image, or the quiet dashed tile.
+						$slot_image_id = absint( $item['slot_image_id'] ?? 0 );
+						if ( $chosen_product && $chosen_product->get_image_id() ) {
+							$slot_img     = wp_get_attachment_image_url( $chosen_product->get_image_id(), 'woocommerce_thumbnail' );
+							$slot_has_img = true;
+						} elseif ( $slot_image_id ) {
+							$slot_img     = wp_get_attachment_image_url( $slot_image_id, 'woocommerce_thumbnail' );
+							$slot_has_img = (bool) $slot_img;
+						} else {
+							$slot_img     = wc_placeholder_img_src( 'woocommerce_thumbnail' );
+							$slot_has_img = false;
+						}
+						?>
+					<img src="<?php echo esc_url( $slot_img ); ?>"
+						alt="" class="bb-choice-thumb-img<?php echo $slot_has_img ? '' : ' bb-thumb-empty'; ?>">
+					<?php else : ?>
+						<?php echo wp_kses_post( $item_product->get_image( 'woocommerce_thumbnail' ) ); ?>
+					<?php endif; ?>
+				</div>
+				<?php endif; ?>
+
+				<div class="bundle-item-details bb-controls">
+					<?php if ( $is_choice ) : ?>
+						<?php
+						// Edit/share restores render server-side — hand the hero
+						// swap its full-size image so it can apply on load.
+						$hero_src = ( ! empty( $item['slot_hero'] ) && $chosen_product && $chosen_product->get_image_id() )
+							? wp_get_attachment_image_url( $chosen_product->get_image_id(), 'woocommerce_single' )
+							: '';
+						?>
+					<div class="bb-chooser" data-item-index="<?php echo esc_attr( $item_index ); ?>"
+						<?php echo $hero_src ? 'data-hero-src="' . esc_url( $hero_src ) . '"' : ''; ?>>
+						<input type="hidden" class="bundle-choice-chosen-id"
+								value="<?php echo esc_attr( $chosen_product ? $chosen_product->get_id() : '' ); ?>">
+
+						<div class="bb-chooser-search" hidden>
+							<input type="search" class="bb-chooser-search-input"
+									placeholder="<?php esc_attr_e( 'Search options…', 'bundle-boss' ); ?>"
+									aria-label="<?php esc_attr_e( 'Search options', 'bundle-boss' ); ?>">
+						</div>
+
+						<div class="bb-chooser-grid" aria-live="polite" <?php echo $chosen_product ? 'hidden' : ''; ?>>
+							<span class="bb-chooser-loading"><?php esc_html_e( 'Loading options…', 'bundle-boss' ); ?></span>
+						</div>
+
+						<div class="bb-chooser-pager" hidden>
+							<button type="button" class="bb-chooser-prev" aria-label="<?php esc_attr_e( 'Previous page', 'bundle-boss' ); ?>">&larr;</button>
+							<span class="bb-chooser-page"></span>
+							<button type="button" class="bb-chooser-next" aria-label="<?php esc_attr_e( 'Next page', 'bundle-boss' ); ?>">&rarr;</button>
+						</div>
+
+						<div class="bb-chosen-bar" <?php echo $chosen_product ? '' : 'hidden'; ?>>
+							<?php
+							$chosen_img = $chosen_product && $chosen_product->get_image_id()
+								? wp_get_attachment_image_url( $chosen_product->get_image_id(), 'woocommerce_thumbnail' )
+								: '';
+							?>
+							<img src="<?php echo esc_url( $chosen_img ); ?>" alt="" class="bb-chosen-thumb">
+							<span class="bb-chosen-name"><?php echo $chosen_product ? esc_html( $chosen_product->get_name() ) : ''; ?></span>
+							<span class="bb-chosen-price"><?php echo $chosen_product ? wp_kses_post( $chosen_product->get_price_html() ) : ''; ?></span>
+							<span class="bb-compat-warn" hidden></span>
+							<button type="button" class="button bb-chooser-change"><?php esc_html_e( 'Change', 'bundle-boss' ); ?></button>
+						</div>
+
+						<div class="bb-chooser-notice" hidden></div>
+
+						<div class="bb-chosen-config">
+						<?php
+						if ( $chosen_product ) {
+							bundle_boss_render_item_config( $item_index, $chosen_product, $item, $prefill[ $item_index ] ?? array(), $prefill_qtys[ $item_index ] ?? 0, $unit_layout );
+						}
+						?>
+						</div>
+					</div>
+					<?php else : ?>
+						<?php bundle_boss_render_item_config( $item_index, $item_product, $item, $prefill[ $item_index ] ?? array(), $prefill_qtys[ $item_index ] ?? 0, $unit_layout ); ?>
+					<?php endif; ?>
+				</div><!-- .bb-controls -->
+			</div><!-- .bb-card-body -->
+		</div><!-- .bundle-item -->
+		<?php endforeach; ?>
+	</div><!-- .bundle-items -->
+
+	<?php do_action( 'bundle_boss_after_bundle_items', $layout, $bundle_items ); ?>
+
+	<div class="bundle-summary">
+		<details class="bb-build-recap" hidden>
+			<summary><?php esc_html_e( "What's in this bundle", 'bundle-boss' ); ?></summary>
+			<ul class="bb-recap-list"></ul>
+		</details>
+		<div class="bb-summary-totals">
+			<?php if ( $discount > 0 || ! empty( $tiers ) ) : ?>
+			<div class="bundle-original-total" style="display:none;"></div>
+			<?php endif; ?>
+			<div class="bb-total-row">
+				<span class="bundle-total-label"><?php esc_html_e( 'Total', 'bundle-boss' ); ?></span>
+				<span class="bundle-total-amount"><?php echo wp_kses_post( wc_price( 'fixed' === $pricing_mode ? (float) $fixed_price : 0 ) ); ?></span>
+			</div>
+			<?php if ( $discount > 0 || ! empty( $tiers ) ) : ?>
+			<div class="bundle-savings" style="display:none;"></div>
+			<?php endif; ?>
+		</div>
+		<button type="submit" class="button alt bundle-add-to-cart" disabled>
+			<?php
+			echo $is_edit
+				? esc_html__( 'Update Bundle', 'bundle-boss' )
+				: esc_html__( 'Add Bundle to Cart', 'bundle-boss' );
+			?>
+		</button>
+	</div>
+
+	<?php
+	// Modules may add post-summary UI (Builder: the share-build button).
+	do_action( 'bundle_boss_after_summary', $product );
+	?>
+
+	<div class="bundle-stock-notice" style="display:none;"></div>
+	<div class="bundle-boss-success-notice" style="display:none;"></div>
+	<div class="bundle-boss-notices" style="display:none;"></div>
+
+</form>
+
+<?php
+if ( ! empty( $related_ids ) ) :
+	$related_products = array_filter( array_map( 'wc_get_product', $related_ids ) );
+	$related_products = array_filter( $related_products, fn( $rp ) => $rp && $rp->is_visible() );
+	?>
+<div class="bb-related">
+	<div class="bb-related-header">
+		<h3 class="bb-related-title"><?php esc_html_e( 'You Might Also Like', 'bundle-boss' ); ?></h3>
+		<div class="bb-related-nav">
+			<button type="button" class="bb-related-prev" aria-label="<?php esc_attr_e( 'Previous', 'bundle-boss' ); ?>">&#8592;</button>
+			<button type="button" class="bb-related-next" aria-label="<?php esc_attr_e( 'Next', 'bundle-boss' ); ?>">&#8594;</button>
+		</div>
+	</div>
+	<div class="bb-related-viewport">
+		<div class="bb-related-track">
+			<?php foreach ( $related_products as $rp ) : ?>
+			<a href="<?php echo esc_url( get_permalink( $rp->get_id() ) ); ?>" class="bb-related-card">
+				<div class="bb-related-img">
+					<?php echo wp_kses_post( $rp->get_image( 'woocommerce_thumbnail' ) ); ?>
+				</div>
+				<div class="bb-related-info">
+					<div class="bb-related-name"><?php echo esc_html( $rp->get_name() ); ?></div>
+					<div class="bb-related-price"><?php echo wp_kses_post( $rp->get_price_html() ); ?></div>
+				</div>
+				<span class="bb-related-cta"><?php esc_html_e( 'Configure →', 'bundle-boss' ); ?></span>
+			</a>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</div>
+<?php endif; ?>
