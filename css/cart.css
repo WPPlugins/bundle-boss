@@ -1,21 +1,40 @@
-/* Bundle Boss — cart page styles (enqueued on cart/checkout only). */
+/* Bundle Boss — cart line styles.
 
-/* Cart line meta: aligned label/value pairs instead of ragged
-   wrapping (scoped to bundle rows via bundle-boss-cart-item). */
+   A bundle cart line lists each component as a clean stacked entry: the
+   component name, then its chosen options / price muted underneath. Scoped to
+   bundle rows (.bundle-boss-cart-item) and theme-proofed with !important so a
+   theme that floats or inlines the dt/dd can't collapse the list back into a
+   single " / "-joined run-on. The classic cart, checkout and the mini-cart all
+   render this same dl.variation markup, so one rule covers them. */
 .bundle-boss-cart-item dl.variation {
-	display: grid;
-	grid-template-columns: max-content auto;
-	column-gap: 10px;
-	row-gap: 2px;
-	margin: 8px 0 0;
+	display: block !important;
+	margin: 8px 0 0 !important;
 }
+
 .bundle-boss-cart-item dl.variation dt,
 .bundle-boss-cart-item dl.variation dd {
-	margin: 0;
-	padding: 0;
+	display: block !important;
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-align: left !important;
 	font-size: 0.85em;
-	line-height: 1.5;
-	text-align: left;
+	line-height: 1.45;
+}
+
+/* Component name: its own line, emphasised. */
+.bundle-boss-cart-item dl.variation dt {
+	font-weight: 600;
+	margin-top: 6px !important;
+}
+.bundle-boss-cart-item dl.variation dt:first-of-type {
+	margin-top: 0 !important;
+}
+
+/* Options / price: muted, sits directly under the name. */
+.bundle-boss-cart-item dl.variation dd {
+	opacity: 0.72;
 }
 .bundle-boss-cart-item dl.variation dd p {
 	display: inline;

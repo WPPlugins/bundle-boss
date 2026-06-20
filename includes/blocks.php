@@ -62,7 +62,7 @@ function bundle_boss_store_api_cart_data(): array {
 			'url'             => $c['url'],
 			'add_url'         => $c['add_url'],
 			'percent'         => (int) $c['percent'],
-			'add_label'       => __( '+ Add 1 more (same configuration)', 'bundle-boss' ),
+			'add_label'       => __( '+ Add another like this', 'bundle-boss' ),
 			'configure_label' => __( 'or configure a different one', 'bundle-boss' ),
 		);
 	}
@@ -98,7 +98,41 @@ function bundle_boss_blocks_cart_assets() {
 		true
 	);
 
+	// The block cart renders our component item-data inline, separated by
+	// " / " — a run-on wall for a multi-component bundle. The block row carries
+	// no class we can target, so hand the script the bundle cart-item keys; it
+	// tags those rows and the scoped CSS below stacks their component list.
+	$bundle_keys = array();
+	if ( WC()->cart ) {
+		foreach ( WC()->cart->get_cart() as $key => $cart_item ) {
+			if ( ! empty( $cart_item['bundle_boss'] ) ) {
+				$bundle_keys[] = $key;
+			}
+		}
+	}
+	wp_localize_script(
+		'bundle-boss-blocks-cart',
+		'bundleBossBlockCart',
+		array( 'bundleKeys' => $bundle_keys )
+	);
+
 	wp_register_style( 'bundle-boss-blocks-cart', false, array(), BUNDLE_BOSS_VERSION );
 	wp_enqueue_style( 'bundle-boss-blocks-cart' );
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_tier_upsell_css() );
+	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_list_css() );
+}
+
+/**
+ * Stack a bundle row's component item-data in the block cart instead of the
+ * default inline " / "-joined run-on. Scoped to rows tagged .bundle-boss-cart-item
+ * by js/blocks-cart.js so non-bundle products keep their native rendering.
+ */
+function bundle_boss_block_cart_list_css(): string {
+	return '
+	.wc-block-cart-items__row.bundle-boss-cart-item .wc-block-components-product-details{display:block;margin:4px 0 0;}
+	.wc-block-cart-items__row.bundle-boss-cart-item .wc-block-components-product-details > span{display:block;margin:0 0 2px;}
+	.wc-block-cart-items__row.bundle-boss-cart-item .wc-block-components-product-details > span > span[aria-hidden="true"]{display:none;}
+	.wc-block-cart-items__row.bundle-boss-cart-item .wc-block-components-product-details__name{font-weight:600;}
+	.wc-block-cart-items__row.bundle-boss-cart-item .wc-block-components-product-details__value{opacity:.72;}
+	';
 }

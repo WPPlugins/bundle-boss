@@ -54,9 +54,34 @@ add_action( 'wp_enqueue_scripts', 'bundle_boss_frontend_enqueue' );
 add_action( 'wp_enqueue_scripts', 'bundle_boss_cart_styles' );
 
 function bundle_boss_cart_styles() {
-	if ( ! function_exists( 'is_cart' ) || ( ! is_cart() && ! is_checkout() ) ) {
+	if ( ! function_exists( 'is_cart' ) ) {
 		return;
 	}
+
+	$is_cart_page = is_cart() || is_checkout();
+
+	// The component-list styling has to reach the mini-cart too, which can
+	// render on any page. Load it on the cart/checkout, on a bundle's own
+	// product page (the mini-cart refreshes there right after an add), and on
+	// any page once a bundle is already sitting in the cart.
+	$needs_styles = $is_cart_page;
+	if ( ! $needs_styles && is_product() ) {
+		$product      = wc_get_product( get_queried_object_id() );
+		$needs_styles = $product && $product->is_type( 'bundle' );
+	}
+	if ( ! $needs_styles && WC()->cart ) {
+		foreach ( WC()->cart->get_cart() as $cart_item ) {
+			if ( ! empty( $cart_item['bundle_boss'] ) ) {
+				$needs_styles = true;
+				break;
+			}
+		}
+	}
+
+	if ( ! $needs_styles ) {
+		return;
+	}
+
 	wp_enqueue_style(
 		'bundle-boss-cart',
 		BUNDLE_BOSS_URL . 'css/cart.css',
@@ -64,8 +89,40 @@ function bundle_boss_cart_styles() {
 		bundle_boss_asset_version( 'css/cart.css' )
 	);
 	// The tier-upsell callout (rendered on woocommerce_before_cart) shares
-	// this stylesheet instead of printing an inline style block.
-	wp_add_inline_style( 'bundle-boss-cart', bundle_boss_tier_upsell_css() );
+	// this stylesheet instead of printing an inline style block. It only
+	// renders on the cart, so only add its CSS there.
+	if ( $is_cart_page ) {
+		wp_add_inline_style( 'bundle-boss-cart', bundle_boss_tier_upsell_css() );
+	}
+}
+
+/**
+ * How a bundle's main product image behaves on the configurator page:
+ * 'show' (default, unchanged) | 'hero' (the chosen colour swaps it) | 'hide'.
+ */
+function bundle_boss_main_image_mode( $product ): string {
+	if ( ! $product instanceof WC_Product || ! $product->is_type( 'bundle' ) ) {
+		return 'show';
+	}
+	$mode = $product->get_meta( '_bundle_main_image_mode' );
+	return in_array( $mode, array( 'hero', 'hide' ), true ) ? (string) $mode : 'show';
+}
+
+// Mark a bundle product page so the CSS can hide the main image, or the Builder
+// JS can swap it from the chosen colour. A 'show' bundle adds no class, so an
+// ordinary page is byte-identical to before.
+add_filter( 'body_class', 'bundle_boss_main_image_body_class' );
+
+function bundle_boss_main_image_body_class( $classes ) {
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$mode = bundle_boss_main_image_mode( wc_get_product( get_the_ID() ) );
+		if ( 'hide' === $mode ) {
+			$classes[] = 'bb-hide-main-image';
+		} elseif ( 'hero' === $mode ) {
+			$classes[] = 'bb-hero-main-image';
+		}
+	}
+	return $classes;
 }
 
 function bundle_boss_frontend_enqueue() {

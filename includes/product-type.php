@@ -70,15 +70,23 @@ add_filter(
 );
 
 // Hide irrelevant core tabs when bundle type is selected.
-// Shipping stays visible: physical bundles need weight/dimensions.
+// Shipping stays visible: physical bundles need weight/dimensions. The General
+// tab is hidden because a bundle has nothing to show there (its price lives in
+// Bundle Pricing); the bundle stock cap now renders in Inventory, its natural
+// home, so that tab stays visible.
 add_filter(
 	'woocommerce_product_data_tabs',
 	function ( $tabs ) {
-		$hide_for_bundle = array( 'inventory', 'linked_product', 'variations' );
+		$hide_for_bundle = array( 'general', 'linked_product', 'variations' );
 		foreach ( $hide_for_bundle as $tab ) {
 			if ( isset( $tabs[ $tab ] ) ) {
 				$tabs[ $tab ]['class'][] = 'hide_if_bundle';
 			}
+		}
+		// The bundle stock cap renders in the Inventory tab; its default
+		// show_if_* classes only cover core types, so opt the tab in for bundles.
+		if ( isset( $tabs['inventory'] ) ) {
+			$tabs['inventory']['class'][] = 'show_if_bundle';
 		}
 		return $tabs;
 	}

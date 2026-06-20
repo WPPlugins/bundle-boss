@@ -566,7 +566,7 @@ function bundle_boss_render_tier_upsell() {
 		<span class="bb-upsell-bar"><span class="bb-upsell-bar-fill" style="width:<?php echo esc_attr( $c['percent'] ); ?>%"></span></span>
 		<span class="bb-upsell-actions">
 			<a class="bb-upsell-add" href="<?php echo esc_url( $c['add_url'] ); ?>">
-				<?php esc_html_e( '+ Add 1 more (same configuration)', 'bundle-boss' ); ?>
+				<?php esc_html_e( '+ Add another like this', 'bundle-boss' ); ?>
 			</a>
 			<a class="bb-upsell-configure" href="<?php echo esc_url( $c['url'] ); ?>">
 				<?php esc_html_e( 'or configure a different one', 'bundle-boss' ); ?>

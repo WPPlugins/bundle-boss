@@ -896,17 +896,3 @@
 }
 .bundle-boss-help-links li { margin: 6px 0; }
 .bundle-boss-help-cta { padding: 6px 12px 12px; margin: 0; }
-
-/* ── Free-build upgrade prompts (plain links to the Pro page; no locked UI) ─ */
-.bundle-boss-pro-callout {
-    margin: 16px 0;
-    padding: 16px 20px;
-    background: #fff;
-    border: 1px solid #dcdcde;
-    border-left: 4px solid #2563eb;
-    border-radius: 4px;
-    max-width: 720px;
-}
-.bundle-boss-pro-callout h2 { margin-top: 0; }
-.bundle-boss-pro-callout p { margin: 8px 0 12px; max-width: 60em; }
-.bundle-boss-pro-hint { margin-top: 8px; }

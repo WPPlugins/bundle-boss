@@ -3,7 +3,7 @@
  * Plugin Name: BundleBoss
  * Plugin URI:  https://getbundleboss.com
  * Description: Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently.
- * Version:     4.4.11
+ * Version:     4.4.12
  * Author:      Stefanos Konstantinou
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,7 +17,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BUNDLE_BOSS_VERSION', '4.4.11' );
+/**
+ * Refuse to load a second copy. The free build and the premium build share
+ * the same function names, so if both are active the second include would
+ * fatal with "cannot redeclare". Bail quietly instead, and leave a notice
+ * telling the user to keep only one active. The normal upgrade path swaps the
+ * build in place (one copy), so this only guards the manual case where someone
+ * installs the premium zip alongside the still-active free version.
+ */
+if ( defined( 'BUNDLE_BOSS_VERSION' ) ) {
+	add_action(
+		'admin_notices',
+		static function () {
+			echo '<div class="notice notice-error"><p>';
+			echo esc_html__( 'Two copies of BundleBoss are active (the free version and BundleBoss Premium). Please keep only one active: deactivate the free version on the Plugins screen. Your bundles are safe.', 'bundle-boss' );
+			echo '</p></div>';
+		}
+	);
+	return;
+}
+
+define( 'BUNDLE_BOSS_VERSION', '4.4.12' );
 define( 'BUNDLE_BOSS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BUNDLE_BOSS_URL', plugin_dir_url( __FILE__ ) );
 define( 'BUNDLE_BOSS_FILE', __FILE__ );

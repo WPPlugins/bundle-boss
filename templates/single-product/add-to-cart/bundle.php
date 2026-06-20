@@ -212,6 +212,8 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 								<?php /* translators: %d: minimum quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %d or more', 'bundle-boss' ), $min_qty ) ); ?>
 							<?php elseif ( $is_choice && $has_range ) : ?>
 								<?php /* translators: 1: min, 2: max quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %1$d to %2$d', 'bundle-boss' ), $min_qty, $max_qty ) ); ?>
+							<?php elseif ( $is_choice && $min_qty > 1 ) : ?>
+								<?php /* translators: %d: fixed quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %d', 'bundle-boss' ), $min_qty ) ); ?>
 							<?php elseif ( $is_choice ) : ?>
 								<?php esc_html_e( 'Choose 1 option', 'bundle-boss' ); ?>
 							<?php elseif ( 0 === $max_qty ) : ?>
@@ -239,7 +241,7 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 
 			<div class="bb-card-body bundle-item-inner" id="bb-card-body-<?php echo esc_attr( $item_index ); ?>">
 
-				<?php $slot_hide_image = $is_choice && ! empty( $item['slot_hide_image'] ); ?>
+				<?php $slot_hide_image = ! empty( $item['slot_hide_image'] ); // hide this item's image (any item type) ?>
 				<?php if ( ! $slot_hide_image ) : ?>
 				<div class="bundle-item-image bb-product-image">
 					<?php

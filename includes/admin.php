@@ -30,6 +30,7 @@ function bundle_boss_render_items_panel() {
 	$layout       = ( $product && $product->is_type( 'bundle' ) ) ? $product->get_bundle_layout() : 'list';
 	$unit_layout  = ( $product && $product->is_type( 'bundle' ) ) ? $product->get_bundle_unit_layout() : 'stacked';
 	$grid_tile    = ( $product && $product->is_type( 'bundle' ) ) ? $product->get_bundle_grid_tile_style() : 'swatch_name';
+	$main_image   = ( $product && $product->is_type( 'bundle' ) ) ? bundle_boss_main_image_mode( $product ) : 'show';
 	?>
 	<div id="bundle_items_data" class="panel woocommerce_options_panel">
 		<div class="options_group">
@@ -72,17 +73,15 @@ function bundle_boss_render_items_panel() {
 					</select>
 				</span>
 				<?php do_action( 'bundle_boss_layout_settings', $grid_tile ); ?>
-				<?php if ( ! bundle_boss_premium_code_present() ) : ?>
-					<p class="description bundle-boss-pro-hint">
-						<?php
-						printf(
-							/* translators: %s: link to the Pro page */
-							esc_html__( 'Step-by-step and quantity-grid layouts are part of BundleBoss Pro. %s', 'bundle-boss' ),
-							'<a href="' . esc_url( bundle_boss_pro_url() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'See what is included.', 'bundle-boss' ) . '</a>'
-						);
-						?>
-					</p>
-				<?php endif; ?>
+				<span class="bundle-boss-layout-wrap">
+					<label for="_bundle_main_image_mode"><?php esc_html_e( 'Main image:', 'bundle-boss' ); ?></label>
+					<?php bundle_boss_help_tip( __( 'The big product photo at the top of the page. Show keeps it. Hide removes it, handy when the items below already show their own photos. Update from the chosen colour swaps it to match what the customer picks.', 'bundle-boss' ) ); ?>
+					<select name="_bundle_main_image_mode" id="_bundle_main_image_mode">
+						<option value="show" <?php selected( $main_image, 'show' ); ?>><?php esc_html_e( 'Show', 'bundle-boss' ); ?></option>
+						<?php do_action( 'bundle_boss_main_image_options', $main_image ); ?>
+						<option value="hide" <?php selected( $main_image, 'hide' ); ?>><?php esc_html_e( 'Hide', 'bundle-boss' ); ?></option>
+					</select>
+				</span>
 			</div>
 
 			<div id="bundle-boss-items">
@@ -167,6 +166,15 @@ function bundle_boss_render_item_row( $index, array $item = array() ) {
 					<?php checked( $optional ); ?>>
 			<?php esc_html_e( 'Optional', 'bundle-boss' ); ?>
 			<?php bundle_boss_help_tip( __( 'Tick this and customers get an on/off switch: they can buy the bundle without this item.', 'bundle-boss' ) ); ?>
+		</label>
+
+		<label class="bundle-boss-hideimg-label">
+			<input type="checkbox"
+					name="bundle_items[<?php echo esc_attr( $index ); ?>][slot_hide_image]"
+					value="1"
+					<?php checked( ! empty( $item['slot_hide_image'] ) ); ?>>
+			<?php esc_html_e( 'Hide image', 'bundle-boss' ); ?>
+			<?php bundle_boss_help_tip( __( "Hide this item's photo in the bundle, handy when the photo adds nothing or you want a tighter list.", 'bundle-boss' ) ); ?>
 		</label>
 
 		<span class="bundle-boss-display-label<?php echo $hide_options ? ' is-hidden' : ''; ?>">
@@ -533,10 +541,11 @@ function bundle_boss_render_help_panel() {
 }
 
 // -----------------------------------------------------------------
-// Stock cap in the General tab
+// Stock cap in the Inventory tab (its natural home — WooCommerce keeps all
+// stock controls there; the General tab is hidden for bundles, see product-type.php).
 // -----------------------------------------------------------------
 
-add_action( 'woocommerce_product_options_general_product_data', 'bundle_boss_render_stock_cap' );
+add_action( 'woocommerce_product_options_inventory_product_data', 'bundle_boss_render_stock_cap' );
 
 function bundle_boss_render_stock_cap() {
 	global $post;
@@ -667,6 +676,10 @@ function bundle_boss_save_product_meta( $post_id ) {
 	$grid_tile = isset( $_POST['_bundle_grid_tile_style'] ) ? sanitize_text_field( wp_unslash( $_POST['_bundle_grid_tile_style'] ) ) : 'swatch_name';
 	$product->set_bundle_grid_tile_style( $grid_tile );
 
+	// Main product image behaviour on the configurator page (show / hero / hide).
+	$main_image_mode = sanitize_key( wp_unslash( $_POST['_bundle_main_image_mode'] ?? 'show' ) );
+	$product->update_meta_data( '_bundle_main_image_mode', in_array( $main_image_mode, array( 'hero', 'hide' ), true ) ? $main_image_mode : 'show' );
+
 	// Weight mode (WC core saves the weight/dimensions fields themselves).
 	$product->set_bundle_weight_mode( 'manual' === sanitize_key( wp_unslash( $_POST['_bundle_weight_mode'] ?? '' ) ) ? 'manual' : 'auto' );
 
@@ -675,6 +688,12 @@ function bundle_boss_save_product_meta( $post_id ) {
 	$product->set_bundle_pricing_mode( $pricing_mode );
 	$fixed_price = isset( $_POST['_bundle_fixed_price'] ) ? (float) $_POST['_bundle_fixed_price'] : 0;
 	$product->set_bundle_fixed_price( max( 0, $fixed_price ) );
+	// A fixed-price bundle with no price would sell for nothing. The field is
+	// required client-side; this flags the case server-side too (JS off / programmatic)
+	// so the merchant sees a warning after the save completes.
+	if ( 'fixed' === $pricing_mode && $fixed_price <= 0 ) {
+		set_transient( 'bundle_boss_fixed_price_empty_' . get_current_user_id(), 1, MINUTE_IN_SECONDS );
+	}
 
 	// Base discount.
 	$discount = isset( $_POST['_bundle_discount'] ) ? (float) $_POST['_bundle_discount'] : 0;
@@ -747,6 +766,7 @@ function bundle_boss_save_product_meta( $post_id ) {
 		$raw_max     = $item['max_quantity'] ?? '';
 		$max_qty     = ( '' === $raw_max || 0 === (int) $raw_max ) ? 0 : max( $min_qty, (int) $raw_max );
 		$optional    = ! empty( $item['optional'] );
+		$hide_image  = ! empty( $item['slot_hide_image'] );
 		$var_display = ( ( $item['variation_display'] ?? '' ) === 'dropdown' ) ? 'dropdown' : 'pills';
 
 		$allowed = array();
@@ -763,6 +783,7 @@ function bundle_boss_save_product_meta( $post_id ) {
 			'min_quantity'       => $min_qty,
 			'max_quantity'       => $max_qty,
 			'optional'           => $optional,
+			'slot_hide_image'    => $hide_image,
 			'allowed_attributes' => $allowed,
 			'variation_display'  => $var_display,
 		);
@@ -871,38 +892,89 @@ function bundle_boss_admin_enqueue( $hook ) {
 // AJAX: product search (used by Select2 in admin row)
 // -----------------------------------------------------------------
 
+// -----------------------------------------------------------------
+// Admin notice: a Fixed-price bundle was saved with an empty price
+// -----------------------------------------------------------------
+
+add_action( 'admin_notices', 'bundle_boss_fixed_price_empty_notice' );
+
+function bundle_boss_fixed_price_empty_notice() {
+	$key = 'bundle_boss_fixed_price_empty_' . get_current_user_id();
+	if ( ! get_transient( $key ) ) {
+		return;
+	}
+	delete_transient( $key );
+	printf(
+		'<div class="notice notice-warning is-dismissible"><p><strong>%s</strong> %s</p></div>',
+		esc_html__( 'BundleBoss:', 'bundle-boss' ),
+		esc_html__( 'This bundle uses "Fixed bundle price" but the price is empty, so it would sell for nothing. Set a fixed price, or switch to "Percentage discount".', 'bundle-boss' )
+	);
+}
+
 add_action( 'wp_ajax_bundle_boss_search_products', 'bundle_boss_ajax_search_products' );
 
 function bundle_boss_search_products( string $term, int $page = 1 ): array {
+	$term = trim( $term );
 	// Whitespace-only input passes Select2's client-side minimum length;
-	// without this guard an empty 's' would match the whole catalogue.
-	if ( mb_strlen( trim( $term ) ) < 2 ) {
+	// without this guard an empty term would match the whole catalogue.
+	if ( mb_strlen( $term ) < 2 ) {
 		return array(
 			'results' => array(),
 			'more'    => false,
 		);
 	}
 
-	$query = wc_get_products(
+	// Match the product NAME or SKU only. WooCommerce's default 's' search also
+	// matches the description/excerpt, so a short term ("pa") pulls in products
+	// whose title does not contain it at all — confusing in a name picker.
+	$narrow = function ( $search, $wp_query ) use ( $term ) {
+		if ( ! $wp_query->get( 'bb_picker_search' ) ) {
+			return $search;
+		}
+		global $wpdb;
+		$like = '%' . $wpdb->esc_like( $term ) . '%';
+		return $wpdb->prepare(
+			" AND ( {$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.ID IN "
+			. "( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_sku' AND meta_value LIKE %s ) ) ",
+			$like,
+			$like
+		);
+	};
+	add_filter( 'posts_search', $narrow, 10, 2 );
+
+	$query = new WP_Query(
 		array(
-			'status'   => 'publish',
-			'limit'    => 30,
-			'page'     => max( 1, $page ),
-			'paginate' => true,
-			'type'     => array( 'simple', 'variable' ),
-			's'        => trim( $term ),
+			'post_type'        => 'product',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 30,
+			'paged'            => max( 1, $page ),
+			'orderby'          => 'title',
+			'order'            => 'ASC',
+			'fields'           => 'ids',
+			's'                => $term,
+			'bb_picker_search' => true,
+			'tax_query'        => array(
+				array(
+					'taxonomy' => 'product_type',
+					'field'    => 'slug',
+					'terms'    => array( 'simple', 'variable' ),
+				),
+			),
 		)
 	);
 
-	$results = array_map(
-		function ( $p ) {
-			return array(
+	remove_filter( 'posts_search', $narrow, 10 );
+
+	$results = array();
+	foreach ( $query->posts as $pid ) {
+		$p = wc_get_product( $pid );
+		if ( $p ) {
+			$results[] = array(
 				'id'   => $p->get_id(),
 				'text' => sprintf( '%s (#%d, %s)', $p->get_name(), $p->get_id(), $p->get_type() ),
 			);
-		},
-		$query->products
-	);
+		}
+	}
 
 	return array(
 		'results' => $results,

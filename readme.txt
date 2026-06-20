@@ -4,7 +4,7 @@ Tags: woocommerce, product bundles, bundle, upsell
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.4.11
+Stable tag: 4.4.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ BundleBoss adds a **configurable bundle** product type to WooCommerce. Unlike cl
 * **"All the same" toggle**: large quantities configured in one tap
 * **"Apply to the rest"**: configure one unit, then copy its picks to the others in a tap, each unit still editable
 * **Three unit layouts**: arrange a multi-quantity item's units as stacked cards, compact cards, or a comparison table, chosen per bundle
-* **Progress-to-discount nudge**: the cart shows "Add 1 more to unlock 15% off" with a progress bar and a one-click "+1 same configuration" button
+* **Progress-to-discount nudge**: the cart shows "Add 1 more to unlock 15% off" with a progress bar and a one-click button to add another identical bundle
 * **Colour swatches**: give attribute terms a colour and chips become swatch circles
 * **Two pricing modes**: percentage discount or fixed bundle price
 * **Quantity tier discounts**: "buy 3+, save 20%"
@@ -146,6 +146,15 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.4.12 =
+* New: a per-bundle Main image setting (Show, Hide, or update it from the customer's chosen colour).
+* New: hide the image on any individual bundle item.
+* The cart lists a bundle's contents as a clean, readable list on the classic cart, the mini-cart and the block cart.
+* The bundle stock setting moved to the Inventory tab, where WooCommerce keeps stock.
+* Phone polish: the summary bar sits correctly, colour tiles fit two or three across, and wide option tables scroll instead of clipping.
+* Clearer choice-slot labels, plus display fixes for the grid layout, empty choice slots and per-item personalisation.
+* Reliability: a guard against two active copies of the plugin, and a more dependable first-bundle tour.
 
 = 4.4.11 =
 * The free version is now fully self-contained: it bundles no third-party SDK and connects to no external service.

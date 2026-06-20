@@ -6,6 +6,52 @@
  * Deliberately build-free: plain createElement against the globals
  * WooCommerce registers (wp.element, wp.plugins, wc.blocksCheckout).
  */
+// Tag bundle rows in the block cart so the scoped CSS can stack their
+// component list (the block markup carries no class of its own). The keys are
+// stable for the page; the cart re-renders rows on quantity change, so re-tag
+// on DOM mutations. Pure DOM — independent of the wp/wc upsell slot below.
+( function () {
+    'use strict';
+
+    var data = window.bundleBossBlockCart;
+    if ( ! data || ! data.bundleKeys || ! data.bundleKeys.length ) {
+        return;
+    }
+    var keys = data.bundleKeys;
+
+    function tagRows() {
+        var rows = document.querySelectorAll( '.wc-block-cart-items__row[data-cart-item-key]' );
+        for ( var i = 0; i < rows.length; i++ ) {
+            if ( keys.indexOf( rows[ i ].getAttribute( 'data-cart-item-key' ) ) !== -1 ) {
+                rows[ i ].classList.add( 'bundle-boss-cart-item' );
+            }
+        }
+    }
+
+    function watch() {
+        tagRows();
+        var container = document.querySelector( '.wc-block-cart, .wp-block-woocommerce-cart' ) || document.body;
+        var pending = false;
+        var observer = new MutationObserver( function () {
+            if ( pending ) {
+                return;
+            }
+            pending = true;
+            window.requestAnimationFrame( function () {
+                pending = false;
+                tagRows();
+            } );
+        } );
+        observer.observe( container, { childList: true, subtree: true } );
+    }
+
+    if ( document.readyState === 'loading' ) {
+        document.addEventListener( 'DOMContentLoaded', watch );
+    } else {
+        watch();
+    }
+} )();
+
 ( function ( wp, wc ) {
     'use strict';
 

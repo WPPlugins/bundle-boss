@@ -156,18 +156,6 @@ function bundle_boss_render_tools_page() {
 			<?php endif; ?>
 		<?php endif; ?>
 
-		<?php if ( ! bundle_boss_premium_code_present() ) : ?>
-			<div class="bundle-boss-pro-callout">
-				<h2><?php esc_html_e( 'Upgrade to BundleBoss Pro', 'bundle-boss' ); ?></h2>
-				<p><?php esc_html_e( 'Pro adds step-by-step layouts, the variant quantity grid, the choice-slot builder and per-item personalisation. It is one plugin that does what several paid WooCommerce extensions do together.', 'bundle-boss' ); ?></p>
-				<p>
-					<a class="button button-primary" href="<?php echo esc_url( bundle_boss_pro_url() ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( "See what's in Pro", 'bundle-boss' ); ?>
-					</a>
-				</p>
-			</div>
-		<?php endif; ?>
-
 		<h2><?php esc_html_e( 'Export', 'bundle-boss' ); ?></h2>
 		<p>
 			<?php

@@ -113,15 +113,6 @@ function bundle_boss_premium_code_present() : bool {
     return file_exists( BUNDLE_BOSS_PATH . 'includes/builder/builder__premium_only.php' );
 }
 
-/**
- * The public URL of the Pro page. Filterable so the destination can change
- * without touching the upgrade links in admin. Used only by the free build's
- * upgrade prompts (which render when the premium code is absent).
- */
-function bundle_boss_pro_url() : string {
-    return apply_filters( 'bundle_boss_pro_url', 'https://getbundleboss.com/pricing/' );
-}
-
 // -----------------------------------------------------------------
 // Plan-aware helpers used by core
 // -----------------------------------------------------------------

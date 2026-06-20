@@ -79,7 +79,16 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    /* Clearance for the sticky summary bar: the last item rests above the
+       bar's docked position instead of flush against it. */
     margin-bottom: 16px;
+    padding-bottom: 18px;
+}
+
+/* So keyboard / anchored scrolling parks an item above the pinned summary
+   bar rather than tucked behind it. */
+.bundle-item {
+    scroll-margin-bottom: 92px;
 }
 
 /* Grid must size against its CONTAINER, not the viewport — themes put
@@ -93,6 +102,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 16px;
+    /* Each card sizes to its own content; without this, grid's default
+       align-items:stretch pads a short card (e.g. an optional simple item) to
+       match the tallest card in its row, leaving a large empty area below it. */
+    align-items: start;
 }
 
 /* ── Item card ───────────────────────────────────────────────── */
@@ -377,6 +390,29 @@ body.admin-bar .bb-card-header {
         height: 116px;
         aspect-ratio: auto;
         max-height: none;
+    }
+}
+
+/* A quantity grid needs the full card width to lay its colour tiles out as a
+   wrapping block. In the list layout the image sits in a fixed 116px left
+   column, which squeezes the tile grid to ~1 per row on a phone. When the form
+   is narrow, stack the image on top so the grid gets the whole width (2–3
+   tiles per row instead of one). Scoped with :has() so simple list items keep
+   their compact thumbnail-beside-controls layout. */
+@container (max-width: 499px) {
+    .bb-card-body.bundle-item-inner:has( .bb-quantity-grid ) {
+        flex-direction: column;
+    }
+    .bb-card-body.bundle-item-inner:has( .bb-quantity-grid ) .bb-product-image.bundle-item-image {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--bb-surface-alt);
+    }
+    .bb-card-body.bundle-item-inner:has( .bb-quantity-grid ) .bb-product-image.bundle-item-image img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 5 / 3;
+        max-height: 180px;
     }
 }
 
@@ -764,7 +800,13 @@ body.admin-bar .bb-card-header {
 
 .bundle-item-units.bb-units-table {
     display: table;
-    width: 100%;
+    /* Size columns to their content and only fill the column when there is
+       room (min-width). With a plain width:100% the table compressed to the
+       column and clipped the rightmost cells (Price/personalisation) once the
+       attributes + columns got wide; now it overflows into the scroll wrap
+       instead. Mobile reflows this to blocks, where min-width:100% is inert. */
+    width: auto;
+    min-width: 100%;
     border-collapse: collapse;
     margin: 4px 0 0;
 }
@@ -1157,7 +1199,10 @@ body.admin-bar .bb-card-header {
     bottom: 0;
     z-index: 10;
     margin-top: 8px;
-    box-shadow: 0 8px 26px rgba(60,40,20,0.13);
+    /* Pinned to the viewport bottom on tall configurators, so the elevation
+       has to cast UPWARD onto the content it floats over. A downward shadow
+       here read as a stray card dropped into the middle of the item list. */
+    box-shadow: 0 -6px 20px rgba(15,23,42,0.14);
 }
 
 .bb-summary-totals {
@@ -2165,7 +2210,9 @@ body.admin-bar .bundle-item {
 	color: #b9b9c6;
 	line-height: 1;
 }
-.bb-product-image .bb-thumb-empty { display: none; }
+/* Must out-specify `.bb-product-image.bundle-item-image img { display: block }`
+   above, or the placeholder leaks instead of the dashed "+" tile. */
+.bb-product-image.bundle-item-image img.bb-thumb-empty { display: none; }
 
 /* ── Personalisation add-on fields ─────────────────────────────────── */
 .bb-personalise {
@@ -2297,4 +2344,20 @@ textarea.bb-addon-input { min-height: 56px; resize: vertical; }
 .bb-addon-file-name { color: var(--bb-text); font-weight: 600; }
 .bb-addon-file-remove { border: 0; background: none; cursor: pointer; color: var(--bb-error); font-size: 16px; line-height: 1; padding: 0 2px; }
 .bb-addon-upload.is-uploading .bb-addon-file-status { color: var(--bb-accent); }
+
+/* ── Main image: hide mode ─────────────────────────────────────────
+   The merchant chose to drop the big gallery image on this bundle's page (the
+   configurator items carry their own photos). Hide the gallery and let the
+   summary, which holds the configurator, take the full width. Targets the
+   common WooCommerce theme structure; harmless where a theme differs. */
+body.bb-hide-main-image div.product .woocommerce-product-gallery {
+	display: none !important;
+}
+body.bb-hide-main-image div.product .summary,
+body.bb-hide-main-image div.product .entry-summary {
+	width: 100% !important;
+	max-width: none !important;
+	float: none !important;
+	margin-left: 0 !important;
+}
 
