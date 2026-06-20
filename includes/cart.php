@@ -41,6 +41,27 @@ function bundle_boss_require_configuration( $cart_item_data, $product_id ) {
 	return $cart_item_data;
 }
 
+// "Order again" (My Account → Orders) re-adds a past order's items to the cart.
+// WooCommerce re-adds the bundle product with no configuration, which the guard
+// above would reject ("needs to be configured first"). Copy the bundle's stored
+// selections back so re-ordering restores the exact configured bundle.
+add_filter( 'woocommerce_order_again_cart_item_data', 'bundle_boss_order_again_cart_item_data', 10, 3 );
+
+function bundle_boss_order_again_cart_item_data( $cart_item_data, $item, $order ) {
+	$selections = $item->get_meta( '_bundle_boss_selections' );
+	if ( empty( $selections ) || ! is_array( $selections ) ) {
+		return $cart_item_data;
+	}
+	$cart_item_data['bundle_boss'] = array(
+		'bundle_id'   => (int) $item->get_product_id(),
+		'bundle_name' => (string) $item->get_meta( '_bundle_boss_bundle_name' ),
+		'discount'    => (float) $item->get_meta( '_bundle_boss_discount' ),
+		'selections'  => $selections,
+		'unique'      => uniqid( 'reorder-', true ),
+	);
+	return $cart_item_data;
+}
+
 add_action( 'woocommerce_before_calculate_totals', 'bundle_boss_set_cart_item_price', 10, 1 );
 
 function bundle_boss_set_cart_item_price( $cart ) {

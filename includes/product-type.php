@@ -77,7 +77,7 @@ add_filter(
 add_filter(
 	'woocommerce_product_data_tabs',
 	function ( $tabs ) {
-		$hide_for_bundle = array( 'general', 'linked_product', 'variations' );
+		$hide_for_bundle = array( 'general', 'variations' );
 		foreach ( $hide_for_bundle as $tab ) {
 			if ( isset( $tabs[ $tab ] ) ) {
 				$tabs[ $tab ]['class'][] = 'hide_if_bundle';
@@ -87,6 +87,11 @@ add_filter(
 		// show_if_* classes only cover core types, so opt the tab in for bundles.
 		if ( isset( $tabs['inventory'] ) ) {
 			$tabs['inventory']['class'][] = 'show_if_bundle';
+				// Linked Products (upsells + cross-sells) — opt the tab in for bundles
+				// too; its grouped-products field stays hidden via show_if_grouped.
+				if ( isset( $tabs['linked_product'] ) ) {
+					$tabs['linked_product']['class'][] = 'show_if_bundle';
+				}
 		}
 		return $tabs;
 	}

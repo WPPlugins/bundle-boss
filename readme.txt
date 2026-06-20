@@ -4,7 +4,7 @@ Tags: woocommerce, product bundles, bundle, upsell
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.4.12
+Stable tag: 4.4.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,13 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.4.13 =
+* New: set a bundle's Tax status and Tax class, so a bundle can use a reduced or zero rate, or be tax exempt, just like any other product. Bundles still default to Taxable at the standard rate.
+* New: mark a bundle as Virtual when it ships nothing (digital or service bundles), which removes it from shipping.
+* New: a "Sold individually" option to limit a bundle to one per order.
+* New: Upsells and cross-sells for bundles, on the Linked Products tab.
+* Fix: "Order again" now rebuilds a bundle's saved configuration instead of asking the customer to set it up from scratch.
 
 = 4.4.12 =
 * New: a per-bundle Main image setting (Show, Hide, or update it from the customer's chosen colour).

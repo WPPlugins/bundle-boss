@@ -386,6 +386,36 @@ function bundle_boss_render_pricing_panel() {
 			</p>
 		</div>
 
+		<!-- Tax. Bundles hide WooCommerce's General tab, so status + class live
+		     here. The bundle line is taxed exactly like any product using these. -->
+		<div class="options_group">
+			<?php
+			woocommerce_wp_select(
+				array(
+					'id'          => '_tax_status',
+					'label'       => __( 'Tax status', 'bundle-boss' ),
+					'description' => __( 'Whether the bundle is taxed. Choose "None" to make it tax-exempt.', 'bundle-boss' ),
+					'desc_tip'    => true,
+					'options'     => array(
+						'taxable'  => __( 'Taxable', 'bundle-boss' ),
+						'shipping' => __( 'Shipping only', 'bundle-boss' ),
+						'none'     => _x( 'None', 'Tax status', 'bundle-boss' ),
+					),
+					'value'       => $is_bundle ? $product->get_tax_status() : 'taxable',
+				)
+			);
+			woocommerce_wp_select(
+				array(
+					'id'          => '_tax_class',
+					'label'       => __( 'Tax class', 'bundle-boss' ),
+					'description' => __( 'Which tax-rate table applies. Pick a reduced or zero-rate class for goods taxed below the standard rate. WooCommerce then applies the right rate for each customer\'s country.', 'bundle-boss' ),
+					'desc_tip'    => true,
+					'options'     => wc_get_product_tax_class_options(),
+					'value'       => $is_bundle ? $product->get_tax_class() : '',
+				)
+			);
+			?>
+		</div>
 
 	</div>
 	<?php
@@ -566,6 +596,18 @@ function bundle_boss_render_stock_cap() {
 				'value'       => $managing ? 'yes' : 'no',
 			)
 		);
+		// "Sold individually" — WC gates its own field to simple/variable and the
+		// bundle hides it, so expose our own (saved via set_sold_individually). A
+		// distinct name avoids the duplicate-name clash noted below.
+		woocommerce_wp_checkbox(
+			array(
+				'id'          => '_bundle_sold_individually',
+				'label'       => __( 'Sold individually', 'bundle-boss' ),
+				'description' => __( 'Limit purchases to one of this bundle per order.', 'bundle-boss' ),
+				'desc_tip'    => true,
+				'value'       => ( $is_bundle && $product->is_sold_individually() ) ? 'yes' : 'no',
+			)
+		);
 		?>
 		<div id="bundle-boss-stock-cap-wrap" <?php echo $managing ? '' : 'style="display:none;"'; ?>>
 			<?php
@@ -618,6 +660,16 @@ function bundle_boss_render_weight_mode() {
 	$product   = wc_get_product( $post->ID );
 	$is_bundle = $product && $product->is_type( 'bundle' );
 	echo '<div class="show_if_bundle">';
+	// Virtual: a digital/service bundle with nothing to ship. The bundle hides
+	// WooCommerce's top-of-page Virtual checkbox, so we expose it here.
+	woocommerce_wp_checkbox(
+		array(
+			'id'          => '_bundle_virtual',
+			'label'       => __( 'Virtual bundle', 'bundle-boss' ),
+			'description' => __( 'A digital or service bundle with nothing to ship. Skips shipping and delivery.', 'bundle-boss' ),
+			'value'       => ( $is_bundle && $product->is_virtual() ) ? 'yes' : 'no',
+		)
+	);
 	woocommerce_wp_select(
 		array(
 			'id'          => '_bundle_weight_mode',
@@ -637,6 +689,27 @@ function bundle_boss_render_weight_mode() {
 // -----------------------------------------------------------------
 // Save
 // -----------------------------------------------------------------
+
+// Tax + virtual run on the product object during WooCommerce's own save, so core
+// cannot override them afterwards. (Core only reads its standard _virtual field;
+// the bundle's Virtual toggle uses a custom name to avoid a duplicate-id clash
+// with the hidden top-of-page checkbox. The tax fields use WC's own _tax_status /
+// _tax_class names, so core also saves them — we set them here too for safety.)
+add_action( 'woocommerce_admin_process_product_object', 'bundle_boss_save_commerce_props' );
+
+function bundle_boss_save_commerce_props( $product ) {
+	if ( ! $product instanceof Bundle_Boss_Product_Bundle ) {
+		return;
+	}
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce verifies the product-edit nonce before this fires.
+	$tax_status = isset( $_POST['_tax_status'] ) ? sanitize_key( wp_unslash( $_POST['_tax_status'] ) ) : 'taxable';
+	$product->set_tax_status( in_array( $tax_status, array( 'taxable', 'shipping', 'none' ), true ) ? $tax_status : 'taxable' );
+	$tax_class = isset( $_POST['_tax_class'] ) ? sanitize_title( wp_unslash( $_POST['_tax_class'] ) ) : '';
+	$product->set_tax_class( in_array( $tax_class, array_keys( wc_get_product_tax_class_options() ), true ) ? $tax_class : '' );
+	$product->set_virtual( ! empty( $_POST['_bundle_virtual'] ) );
+	$product->set_sold_individually( ! empty( $_POST['_bundle_sold_individually'] ) );
+	// phpcs:enable WordPress.Security.NonceVerification.Missing
+}
 
 add_action( 'woocommerce_process_product_meta', 'bundle_boss_save_product_meta' );
 

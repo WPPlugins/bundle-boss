@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: BundleBoss 4.4.12\n"
+"Project-Id-Version: BundleBoss 4.4.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bundle-boss\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-20T00:22:09+00:00\n"
+"POT-Creation-Date: 2026-06-20T12:12:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bundle-boss\n"
@@ -172,7 +172,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin.php:237
-#: includes/admin.php:878
+#: includes/admin.php:951
 msgid "all"
 msgstr ""
 
@@ -239,152 +239,197 @@ msgstr ""
 msgid "+ Add Tier"
 msgstr ""
 
-#: includes/admin.php:415
+#: includes/admin.php:396
+msgid "Tax status"
+msgstr ""
+
+#: includes/admin.php:397
+msgid "Whether the bundle is taxed. Choose \"None\" to make it tax-exempt."
+msgstr ""
+
+#: includes/admin.php:400
+msgid "Taxable"
+msgstr ""
+
+#: includes/admin.php:401
+msgid "Shipping only"
+msgstr ""
+
+#: includes/admin.php:402
+msgctxt "Tax status"
+msgid "None"
+msgstr ""
+
+#: includes/admin.php:410
+msgid "Tax class"
+msgstr ""
+
+#: includes/admin.php:411
+msgid "Which tax-rate table applies. Pick a reduced or zero-rate class for goods taxed below the standard rate. WooCommerce then applies the right rate for each customer's country."
+msgstr ""
+
+#: includes/admin.php:445
 msgid "Sale Countdown Timer"
 msgstr ""
 
-#: includes/admin.php:416
+#: includes/admin.php:446
 msgid "Shows a live countdown bar on the product page while the sale is active."
 msgstr ""
 
-#: includes/admin.php:420
+#: includes/admin.php:450
 msgid "Sale starts"
 msgstr ""
 
-#: includes/admin.php:425
-#: includes/admin.php:437
+#: includes/admin.php:455
+#: includes/admin.php:467
 msgid "Select date & time…"
 msgstr ""
 
-#: includes/admin.php:427
+#: includes/admin.php:457
 msgid "Leave blank to start immediately."
 msgstr ""
 
-#: includes/admin.php:432
+#: includes/admin.php:462
 msgid "Sale ends"
 msgstr ""
 
-#: includes/admin.php:439
+#: includes/admin.php:469
 msgid "Countdown runs to this moment."
 msgstr ""
 
-#: includes/admin.php:447
+#: includes/admin.php:477
 #: templates/single-product/add-to-cart/bundle.php:379
 msgid "You Might Also Like"
 msgstr ""
 
-#: includes/admin.php:448
+#: includes/admin.php:478
 msgid "Other bundles shown in a carousel below this product. Drives cross-sells between bundle pages."
 msgstr ""
 
-#: includes/admin.php:451
+#: includes/admin.php:481
 msgid "Related bundles"
 msgstr ""
 
-#: includes/admin.php:457
+#: includes/admin.php:487
 msgid "Search for a bundle…"
 msgstr ""
 
-#: includes/admin.php:496
+#: includes/admin.php:526
 msgid "Docs"
 msgstr ""
 
-#: includes/admin.php:508
+#: includes/admin.php:538
 msgid "Build your first bundle"
 msgstr ""
 
-#: includes/admin.php:509
+#: includes/admin.php:539
 msgid "Bundle items & quantities"
 msgstr ""
 
-#: includes/admin.php:510
+#: includes/admin.php:540
 msgid "Pricing & discounts"
 msgstr ""
 
-#: includes/admin.php:511
+#: includes/admin.php:541
 msgid "Layouts: which one to use"
 msgstr ""
 
-#: includes/admin.php:512
+#: includes/admin.php:542
 msgid "Colour swatches"
 msgstr ""
 
-#: includes/admin.php:513
+#: includes/admin.php:543
 msgid "Colours & branding"
 msgstr ""
 
-#: includes/admin.php:521
+#: includes/admin.php:551
 msgid "Guides & how-tos"
 msgstr ""
 
-#: includes/admin.php:522
+#: includes/admin.php:552
 msgid "Step-by-step help for every feature. Each link opens in a new tab."
 msgstr ""
 
-#: includes/admin.php:535
+#: includes/admin.php:565
 msgid "See all guides"
 msgstr ""
 
-#: includes/admin.php:563
+#: includes/admin.php:593
 msgid "Limit total bundles available"
 msgstr ""
 
-#: includes/admin.php:564
+#: includes/admin.php:594
 msgid "Enable stock tracking for this bundle: prevents overselling."
 msgstr ""
 
-#: includes/admin.php:578
+#: includes/admin.php:605
+msgid "Sold individually"
+msgstr ""
+
+#: includes/admin.php:606
+msgid "Limit purchases to one of this bundle per order."
+msgstr ""
+
+#: includes/admin.php:620
 msgid "Stock quantity"
 msgstr ""
 
-#: includes/admin.php:579
+#: includes/admin.php:621
 msgid "Total number of this bundle that can be sold."
 msgstr ""
 
-#: includes/admin.php:592
+#: includes/admin.php:634
 msgid "Low stock threshold"
 msgstr ""
 
-#: includes/admin.php:594
+#: includes/admin.php:636
 msgid "Send a low stock notification when stock reaches this level. Leave blank to use the store default."
 msgstr ""
 
-#: includes/admin.php:624
+#: includes/admin.php:668
+msgid "Virtual bundle"
+msgstr ""
+
+#: includes/admin.php:669
+msgid "A digital or service bundle with nothing to ship. Skips shipping and delivery."
+msgstr ""
+
+#: includes/admin.php:676
 msgid "Bundle weight"
 msgstr ""
 
-#: includes/admin.php:625
+#: includes/admin.php:677
 msgid "Automatic: shipping weight is the sum of the weights of the products the customer picked. Manual: always use the weight entered above."
 msgstr ""
 
-#: includes/admin.php:628
+#: includes/admin.php:680
 msgid "Automatic: sum of chosen products"
 msgstr ""
 
-#: includes/admin.php:629
+#: includes/admin.php:681
 msgid "Manual: use the weight set above"
 msgstr ""
 
-#: includes/admin.php:877
+#: includes/admin.php:950
 msgid "Search for a product…"
 msgstr ""
 
-#: includes/admin.php:909
+#: includes/admin.php:982
 msgid "BundleBoss:"
 msgstr ""
 
-#: includes/admin.php:910
+#: includes/admin.php:983
 msgid "This bundle uses \"Fixed bundle price\" but the price is empty, so it would sell for nothing. Set a fixed price, or switch to \"Percentage discount\"."
 msgstr ""
 
-#: includes/admin.php:988
-#: includes/admin.php:1006
+#: includes/admin.php:1061
+#: includes/admin.php:1079
 msgid "Permission denied."
 msgstr ""
 
 #. translators: 1: quantity needed, 2: bundle name, 3: discount percentage
 #: includes/blocks.php:57
-#: includes/cart.php:553
+#: includes/cart.php:574
 #, php-format
 msgid "Add %1$d more %2$s to unlock %3$s%% off."
 msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
@@ -392,12 +437,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/blocks.php:65
-#: includes/cart.php:569
+#: includes/cart.php:590
 msgid "+ Add another like this"
 msgstr ""
 
 #: includes/blocks.php:66
-#: includes/cart.php:572
+#: includes/cart.php:593
 msgid "or configure a different one"
 msgstr ""
 
@@ -409,39 +454,39 @@ msgstr ""
 msgid "This bundle needs to be configured first. Please choose its contents on the product page."
 msgstr ""
 
-#: includes/cart.php:159
+#: includes/cart.php:180
 msgid "A product inside one of your bundles is no longer available. Please edit the bundle."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/cart.php:169
+#: includes/cart.php:190
 #, php-format
 msgid "\"%s\" (part of a bundle in your cart) is out of stock. Please edit the bundle."
 msgstr ""
 
 #. translators: 1: product name, 2: needed qty, 3: available qty
-#: includes/cart.php:183
+#: includes/cart.php:204
 #, php-format
 msgid "Not enough stock for \"%1$s\": your bundles need %2$d but only %3$d available. Please edit the bundle."
 msgstr ""
 
 #. translators: 1: unit price, 2: quantity
-#: includes/cart.php:234
-#: includes/cart.php:251
+#: includes/cart.php:255
+#: includes/cart.php:272
 #, php-format
 msgid "%1$s each × %2$d"
 msgstr ""
 
-#: includes/cart.php:287
+#: includes/cart.php:308
 msgid "Multi-bundle discount"
 msgstr ""
 
-#: includes/cart.php:298
+#: includes/cart.php:319
 #: includes/orders.php:102
 msgid "Bundle discount"
 msgstr ""
 
-#: includes/cart.php:355
+#: includes/cart.php:376
 msgid "Edit"
 msgstr ""
 
@@ -526,7 +571,7 @@ msgstr ""
 
 #: includes/frontend.php:13
 #: includes/product-type.php:8
-#: includes/product-type.php:215
+#: includes/product-type.php:220
 msgid "Bundle"
 msgstr ""
 
