@@ -35,10 +35,19 @@ function bundle_boss_render_items_panel() {
 	<div id="bundle_items_data" class="panel woocommerce_options_panel">
 		<div class="options_group">
 
+			<p class="description bundle-boss-items-intro">
+				<?php esc_html_e( 'Add products to this bundle. For variable products, customers configure each unit independently.', 'bundle-boss' ); ?>
+			</p>
+			<?php
+			// Tuck the display controls behind a fold so a simple bundle (just
+			// products and a discount) is not greeted by layout settings it does
+			// not need. A bundle that already changed one opens expanded, so an
+			// existing setting is never hidden when you come back to edit it.
+			$bb_show_display = ( 'list' !== $layout ) || ( 'stacked' !== $unit_layout ) || ( 'show' !== $main_image );
+			?>
+			<details class="bundle-boss-display-options"<?php echo $bb_show_display ? ' open' : ''; ?>>
+			<summary><?php esc_html_e( 'Display options', 'bundle-boss' ); ?></summary>
 			<div class="bundle-boss-panel-header">
-				<p class="description">
-					<?php esc_html_e( 'Add products to this bundle. For variable products, customers configure each unit independently.', 'bundle-boss' ); ?>
-				</p>
 				<span class="bundle-boss-layout-wrap">
 					<label for="_bundle_layout"><?php esc_html_e( 'Layout:', 'bundle-boss' ); ?></label>
 					<?php bundle_boss_help_tip( apply_filters( 'bundle_boss_layout_help', __( 'How the items are arranged on the product page. List stacks them top to bottom; Grid shows them as cards side by side.', 'bundle-boss' ) ) ); ?>
@@ -48,7 +57,7 @@ function bundle_boss_render_items_panel() {
 						<?php do_action( 'bundle_boss_layout_options', $layout ); ?>
 					</select>
 				</span>
-				<span class="bundle-boss-layout-wrap">
+				<span class="bundle-boss-layout-wrap bb-needs-variable">
 					<label for="_bundle_unit_layout"><?php esc_html_e( 'Multiple items:', 'bundle-boss' ); ?></label>
 					<?php bundle_boss_help_tip( __( 'How an item a customer can buy several of is arranged. This only changes variable products with a quantity range; simple products and single-item slots always look the same. Stacked gives each unit its own card, Compact cards tightens that up, and Table lists the units as rows.', 'bundle-boss' ) ); ?>
 					<select name="_bundle_unit_layout" id="_bundle_unit_layout">
@@ -83,6 +92,7 @@ function bundle_boss_render_items_panel() {
 					</select>
 				</span>
 			</div>
+			</details>
 
 			<div id="bundle-boss-items">
 				<?php foreach ( $bundle_items as $index => $item ) : ?>
@@ -142,50 +152,27 @@ function bundle_boss_render_item_row( $index, array $item = array() ) {
 			</select>
 		</span>
 
-		<span class="bundle-boss-qty-label">
-			<?php esc_html_e( 'Min:', 'bundle-boss' ); ?>
+		<span class="bb-row-qty">
+			<label for="bundle_items_<?php echo esc_attr( $index ); ?>_qty"><?php esc_html_e( 'Qty', 'bundle-boss' ); ?></label>
 			<input type="number"
+					id="bundle_items_<?php echo esc_attr( $index ); ?>_qty"
 					name="bundle_items[<?php echo esc_attr( $index ); ?>][min_quantity]"
 					class="bundle-boss-min-qty"
 					value="<?php echo esc_attr( $min_qty ); ?>"
 					min="1" step="1">
-			<?php esc_html_e( 'Max:', 'bundle-boss' ); ?>
+			<label><?php esc_html_e( 'Max', 'bundle-boss' ); ?></label>
 			<input type="number"
 					name="bundle_items[<?php echo esc_attr( $index ); ?>][max_quantity]"
 					class="bundle-boss-max-qty"
 					value="<?php echo esc_attr( $max_qty ?: '' ); ?>"
-					placeholder="∞"
+					placeholder="&#8734;"
 					min="0" step="1">
-			<?php bundle_boss_help_tip( __( 'How many of this product are in the bundle. Same number in both = always that many. Different numbers = the customer picks how many, e.g. Min 1, Max 3 means "choose 1 to 3". Leave Max empty for no limit.', 'bundle-boss' ) ); ?>
+			<?php bundle_boss_help_tip( __( 'How many of this item are in the bundle. The same Qty and Max is a fixed amount; a higher Max lets the customer choose how many. Leave Max blank for no limit.', 'bundle-boss' ) ); ?>
 		</span>
 
-		<label class="bundle-boss-optional-label">
-			<input type="checkbox"
-					name="bundle_items[<?php echo esc_attr( $index ); ?>][optional]"
-					value="1"
-					<?php checked( $optional ); ?>>
-			<?php esc_html_e( 'Optional', 'bundle-boss' ); ?>
-			<?php bundle_boss_help_tip( __( 'Tick this and customers get an on/off switch: they can buy the bundle without this item.', 'bundle-boss' ) ); ?>
-		</label>
-
-		<label class="bundle-boss-hideimg-label">
-			<input type="checkbox"
-					name="bundle_items[<?php echo esc_attr( $index ); ?>][slot_hide_image]"
-					value="1"
-					<?php checked( ! empty( $item['slot_hide_image'] ) ); ?>>
-			<?php esc_html_e( 'Hide image', 'bundle-boss' ); ?>
-			<?php bundle_boss_help_tip( __( "Hide this item's photo in the bundle, handy when the photo adds nothing or you want a tighter list.", 'bundle-boss' ) ); ?>
-		</label>
-
-		<span class="bundle-boss-display-label<?php echo $hide_options ? ' is-hidden' : ''; ?>">
-			<?php esc_html_e( 'Options:', 'bundle-boss' ); ?>
-			<?php bundle_boss_help_tip( __( 'How size/colour choices look on the product page. Pills are tappable buttons; Dropdown is a select list.', 'bundle-boss' ) ); ?>
-			<select name="bundle_items[<?php echo esc_attr( $index ); ?>][variation_display]"
-					class="bundle-boss-var-display">
-				<option value="pills" <?php selected( $var_display, 'pills' ); ?>><?php esc_html_e( 'Pills', 'bundle-boss' ); ?></option>
-				<option value="dropdown" <?php selected( $var_display, 'dropdown' ); ?>><?php esc_html_e( 'Dropdown', 'bundle-boss' ); ?></option>
-			</select>
-		</span>
+		<button type="button" class="bb-row-more" aria-expanded="false">
+			<?php esc_html_e( 'More options', 'bundle-boss' ); ?>
+		</button>
 
 		<button type="button" class="bb-row-trash bundle-boss-remove-item"
 				aria-label="<?php esc_attr_e( 'Remove product', 'bundle-boss' ); ?>"
@@ -193,22 +180,49 @@ function bundle_boss_render_item_row( $index, array $item = array() ) {
 			<span class="dashicons dashicons-trash" aria-hidden="true"></span>
 		</button>
 
-		<div class="bundle-boss-allowed-variations-wrap<?php echo $is_variable ? '' : ' is-empty'; ?>"
-			data-index="<?php echo esc_attr( $index ); ?>">
+		<div class="bb-row-extra" hidden>
+			<label class="bundle-boss-optional-label bb-extra-field">
+				<input type="checkbox"
+						name="bundle_items[<?php echo esc_attr( $index ); ?>][optional]"
+						value="1"
+						<?php checked( $optional ); ?>>
+				<?php esc_html_e( 'Optional (the customer can leave it out)', 'bundle-boss' ); ?>
+			</label>
+
+			<label class="bundle-boss-hideimg-label bb-extra-field">
+				<input type="checkbox"
+						name="bundle_items[<?php echo esc_attr( $index ); ?>][slot_hide_image]"
+						value="1"
+						<?php checked( ! empty( $item['slot_hide_image'] ) ); ?>>
+				<?php esc_html_e( "Hide this item's image", 'bundle-boss' ); ?>
+			</label>
+
+			<span class="bundle-boss-display-label bb-extra-field<?php echo $hide_options ? ' is-hidden' : ''; ?>">
+				<?php esc_html_e( 'Show the options as', 'bundle-boss' ); ?>
+				<select name="bundle_items[<?php echo esc_attr( $index ); ?>][variation_display]"
+						class="bundle-boss-var-display">
+					<option value="pills" <?php selected( $var_display, 'pills' ); ?>><?php esc_html_e( 'Buttons', 'bundle-boss' ); ?></option>
+					<option value="dropdown" <?php selected( $var_display, 'dropdown' ); ?>><?php esc_html_e( 'Dropdown', 'bundle-boss' ); ?></option>
+				</select>
+			</span>
+
+			<div class="bundle-boss-allowed-variations-wrap<?php echo $is_variable ? '' : ' is-empty'; ?>"
+				data-index="<?php echo esc_attr( $index ); ?>">
+				<?php
+				if ( $is_variable ) {
+					bundle_boss_render_allowed_variations( $index, $p, $allowed );
+				}
+				?>
+			</div>
+
 			<?php
-			if ( $is_variable ) {
-				bundle_boss_render_allowed_variations( $index, $p, $allowed );
-			}
+			/**
+			 * Append per-item fields (Builder: personalisation config). No-op with
+			 * no subscriber; the row renders unchanged without it.
+			 */
+			do_action( 'bundle_boss_after_item_row_fields', $index, $item );
 			?>
 		</div>
-
-		<?php
-		/**
-		 * Append per-item fields (Builder: personalisation config). No-op with
-		 * no subscriber; the row renders unchanged without it.
-		 */
-		do_action( 'bundle_boss_after_item_row_fields', $index, $item );
-		?>
 	</div>
 	<?php
 }
@@ -308,12 +322,12 @@ function bundle_boss_render_pricing_panel() {
 			woocommerce_wp_select(
 				array(
 					'id'          => '_bundle_pricing_mode',
-					'label'       => __( 'Pricing mode', 'bundle-boss' ),
-					'description' => __( 'Percentage discount: price is the sum of chosen items minus a discount. Fixed price: the bundle always costs the same, whatever the customer picks.', 'bundle-boss' ),
+					'label'       => __( 'How to price it', 'bundle-boss' ),
+					'description' => __( 'A discount off the chosen items added up, or one fixed price whatever the customer picks.', 'bundle-boss' ),
 					'desc_tip'    => true,
 					'options'     => array(
-						'discount' => __( 'Percentage discount', 'bundle-boss' ),
-						'fixed'    => __( 'Fixed bundle price', 'bundle-boss' ),
+						'discount' => __( 'A discount off the items', 'bundle-boss' ),
+						'fixed'    => __( 'One fixed price', 'bundle-boss' ),
 					),
 					'value'       => $pricing_mode,
 				)
@@ -321,8 +335,8 @@ function bundle_boss_render_pricing_panel() {
 			woocommerce_wp_text_input(
 				array(
 					'id'                => '_bundle_discount',
-					'label'             => __( 'Bundle Discount (%)', 'bundle-boss' ),
-					'description'       => __( 'Applied to the sum of all chosen prices. 0 = no discount.', 'bundle-boss' ),
+					'label'             => __( 'Bundle discount (%)', 'bundle-boss' ),
+					'description'       => __( 'The price is the chosen items added up, minus this. 0 means no discount.', 'bundle-boss' ),
 					'desc_tip'          => true,
 					'type'              => 'number',
 					'custom_attributes' => array(
@@ -353,11 +367,14 @@ function bundle_boss_render_pricing_panel() {
 			?>
 		</div>
 
+		<details class="bundle-boss-pricing-more"<?php echo apply_filters( 'bundle_boss_pricing_more_open', ! empty( $tiers ), $product ) ? ' open' : ''; ?>>
+		<summary><?php esc_html_e( 'More pricing options', 'bundle-boss' ); ?></summary>
+
 		<!-- Quantity discounts (tiers) -->
 		<div class="options_group">
 			<p class="form-field bundle-boss-tiers-heading">
-				<strong><?php esc_html_e( 'Quantity Discounts', 'bundle-boss' ); ?></strong>
-				<span class="description"><?php esc_html_e( 'Reward buying multiple bundles. In discount mode this replaces the base discount; in fixed-price mode it is applied to the fixed price.', 'bundle-boss' ); ?></span>
+				<strong><?php esc_html_e( 'Bulk discounts', 'bundle-boss' ); ?></strong>
+				<span class="description"><?php esc_html_e( 'Reward buying several bundles at once. Replaces the base discount in discount mode; applied to the fixed price otherwise.', 'bundle-boss' ); ?></span>
 			</p>
 			<div id="bundle-boss-tiers">
 				<?php foreach ( $tiers as $ti => $tier ) : ?>
@@ -385,6 +402,13 @@ function bundle_boss_render_pricing_panel() {
 				<button type="button" class="button" id="bundle-boss-add-tier"><?php esc_html_e( '+ Add Tier', 'bundle-boss' ); ?></button>
 			</p>
 		</div>
+
+		<?php
+		// Advanced pricing rules from modules (Builder: Buy X Get Y) render here,
+		// folded with the bulk tiers, so the default Pricing view stays simple.
+		do_action( 'bundle_boss_pricing_more_options', $product );
+		?>
+		</details>
 
 		<!-- Tax. Bundles hide WooCommerce's General tab, so status + class live
 		     here. The bundle line is taxed exactly like any product using these. -->
@@ -954,6 +978,7 @@ function bundle_boss_admin_enqueue( $hook ) {
 			'i18n'    => array(
 				'searchProduct' => __( 'Search for a product…', 'bundle-boss' ),
 				'all'           => __( 'all', 'bundle-boss' ),
+				'confirmRemove' => __( 'Remove this item from the bundle?', 'bundle-boss' ),
 			),
 		)
 	);

@@ -52,6 +52,17 @@ jQuery( function ( $ ) {
         initProductSearch( $( this ) );
     } );
 
+    // ── Variable-only controls ───────────────────────────────────────
+    // "Multiple items" (and the colour-tile picker) only do anything for a
+    // variable product bought in quantity. Keep them out of sight until the
+    // bundle actually has one, so a simple bundle is never asked about them.
+    function refreshVariableState() {
+        var hasVar = $container.find( '.bundle-boss-allowed-variations-wrap' )
+            .not( '.is-empty' ).length > 0;
+        $( '#bundle_items_data' ).toggleClass( 'bb-has-variable', hasVar );
+    }
+    refreshVariableState();
+
     // ── Sortable rows ────────────────────────────────────────────────
 
     if ( $container.length && typeof $.fn.sortable !== 'undefined' ) {
@@ -83,7 +94,32 @@ jQuery( function ( $ ) {
     // ── Remove row ───────────────────────────────────────────────────
 
     $container.on( 'click', '.bundle-boss-remove-item', function () {
-        $( this ).closest( '.bundle-boss-item-row' ).remove();
+        var $row = $( this ).closest( '.bundle-boss-item-row' );
+        // Confirm only when the row holds something worth losing (a chosen
+        // product, or a choice slot with products picked), so adding and
+        // clearing blank rows stays friction-free.
+        var hasContent = !! $row.find( '.bundle-boss-product-select' ).val()
+            || ( $row.find( '.bundle-boss-choice-products' ).val() || [] ).length > 0;
+        if ( hasContent && ! window.confirm(
+            ( bundleBossAdmin.i18n && bundleBossAdmin.i18n.confirmRemove ) ||
+            'Remove this item from the bundle?'
+        ) ) {
+            return;
+        }
+        $row.remove();
+        refreshVariableState();
+    } );
+
+    // ── Per-row "more options" fold ──────────────────────────────────
+    // The row shows product + Qty; everything else (max, optional, hide
+    // image, option style, restrict options, personalisation) lives behind
+    // this toggle, so a plain row stays a plain row.
+    $container.on( 'click', '.bb-row-more', function () {
+        var $extra = $( this ).closest( '.bundle-boss-item-row' ).find( '.bb-row-extra' );
+        var show   = $extra.prop( 'hidden' ); // hidden now → reveal it
+        $extra.prop( 'hidden', ! show );
+        $( this ).attr( 'aria-expanded', show ? 'true' : 'false' )
+                 .toggleClass( 'is-open', show );
     } );
 
     // ── Load allowed-options UI when product changes ─────────────────
@@ -98,6 +134,7 @@ jQuery( function ( $ ) {
         if ( ! productId ) {
             $wrap.html( '' ).addClass( 'is-empty' );
             $display.removeClass( 'is-hidden' );
+            refreshVariableState();
             return;
         }
 
@@ -113,6 +150,7 @@ jQuery( function ( $ ) {
                 // and the (irrelevant) pills/dropdown display picker.
                 $wrap.html( html ).toggleClass( 'is-empty', '' === html );
                 $display.toggleClass( 'is-hidden', '' === html );
+                refreshVariableState();
             }
         } );
     } );
@@ -208,7 +246,8 @@ jQuery( function ( $ ) {
         var $row    = $( this ).closest( '.bundle-boss-item-row' );
         var $maxQty = $row.find( '.bundle-boss-max-qty' );
         var minVal  = parseInt( $( this ).val(), 10 ) || 1;
-        if ( parseInt( $maxQty.val(), 10 ) < minVal ) {
+        // Keep Maximum at or above the quantity; a blank Maximum means no limit.
+        if ( '' !== $.trim( $maxQty.val() ) && parseInt( $maxQty.val(), 10 ) < minVal ) {
             $maxQty.val( minVal );
         }
         $maxQty.attr( 'min', minVal );

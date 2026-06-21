@@ -77,7 +77,10 @@ add_filter(
 add_filter(
 	'woocommerce_product_data_tabs',
 	function ( $tabs ) {
-		$hide_for_bundle = array( 'general', 'variations' );
+		// "Get more options" is WooCommerce's marketplace-suggestions tab: ads
+		// for other extensions (including competitors). Hide it on bundles only,
+		// leaving the store-wide setting untouched.
+		$hide_for_bundle = array( 'general', 'variations', 'marketplace-suggestions' );
 		foreach ( $hide_for_bundle as $tab ) {
 			if ( isset( $tabs[ $tab ] ) ) {
 				$tabs[ $tab ]['class'][] = 'hide_if_bundle';
@@ -87,14 +90,15 @@ add_filter(
 		// show_if_* classes only cover core types, so opt the tab in for bundles.
 		if ( isset( $tabs['inventory'] ) ) {
 			$tabs['inventory']['class'][] = 'show_if_bundle';
-				// Linked Products (upsells + cross-sells) — opt the tab in for bundles
-				// too; its grouped-products field stays hidden via show_if_grouped.
-				if ( isset( $tabs['linked_product'] ) ) {
-					$tabs['linked_product']['class'][] = 'show_if_bundle';
-				}
+				// Linked Products is intentionally NOT opted in for bundles: the tab has
+				// no show_if_* classes natively, so it already shows for every product
+				// type, bundles included. Adding show_if_bundle makes WooCommerce treat
+				// it as bundle-ONLY and hides it from simple/variable/grouped/external,
+				// which breaks grouped products whose children are managed in that tab.
 		}
 		return $tabs;
-	}
+	},
+	99 // run late, after WooCommerce has registered marketplace-suggestions
 );
 
 // Hook our template into WC's per-type add-to-cart action.

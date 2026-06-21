@@ -4,7 +4,7 @@ Tags: woocommerce, product bundles, composite products, bundle, kit builder
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.0
+Stable tag: 4.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,6 +165,15 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.5.1 =
+A thorough tidy-up of the bundle editor, so building a bundle is faster and clearer:
+* Each item is now just the product, a quantity range (Qty and Max), and a "More options" fold, so the advanced settings stay out of the way until you want them.
+* The Pricing tab leads with a single discount; bulk discounts and Buy X Get Y now sit folded together under "More pricing options" instead of scattered around.
+* Plainer, more consistent wording throughout (Qty, Max, Buttons), and the Display options are now a tidy, aligned list.
+* Removing an item asks you to confirm when it has products in it, so a stray click cannot lose your work.
+* Fewer, more relevant tabs in the bundle editor.
+* Fixed: the WooCommerce Linked Products tab (upsells, cross-sells, and grouped product children) shows on every product type again; a change in 4.4.13 had unintentionally restricted it to bundles.
 
 = 4.5.0 =
 The Builder's biggest update yet. All of the following are in Pro:

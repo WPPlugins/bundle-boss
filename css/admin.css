@@ -115,6 +115,133 @@
     display: none;
 }
 
+/* ── Slim item row: product + Qty, the rest behind a per-row fold ── */
+.bb-row-qty {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 13px;
+}
+.bb-row-qty label {
+    font-weight: 600;
+    color: #50575e;
+}
+.bb-row-qty input[type="number"] {
+    width: 56px;
+}
+.bb-row-more {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: #2271b1;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.bb-row-more:hover {
+    background: #f0f6ff;
+}
+.bb-row-more.is-open {
+    background: #e8f0fe;
+}
+/* caret, points down when closed and up when open */
+.bb-row-more::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -2px;
+    transition: transform 0.15s ease;
+}
+.bb-row-more.is-open::after {
+    transform: rotate(-135deg);
+}
+/* Set the bin apart from the controls (a gap + divider) and flag it red on
+   hover, so it is not mistaken for, or fat-fingered next to, "More options". */
+.bundle-boss-item-row .bb-row-trash {
+    flex-shrink: 0;
+    margin-left: 16px;
+    position: relative;
+}
+.bundle-boss-item-row .bb-row-trash::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 5px;
+    bottom: 5px;
+    width: 1px;
+    background: #dcdcde;
+}
+.bundle-boss-item-row .bb-row-trash:hover {
+    color: #d63638;
+}
+.bb-row-extra {
+    flex-basis: 100%;
+    margin: 8px 0 2px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+}
+.bb-row-extra[hidden] {
+    display: none;
+}
+.bb-extra-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+}
+.bb-row-extra .bundle-boss-allowed-variations-wrap {
+    flex-basis: 100%;
+    margin-top: 2px;
+}
+
+/* ── "More pricing options" fold on the Pricing tab ─────────────── */
+.bundle-boss-pricing-more {
+    border-top: 1px solid #f0f0f1;
+}
+.bundle-boss-pricing-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px;
+    font-weight: 600;
+    color: #2271b1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+}
+.bundle-boss-pricing-more > summary::-webkit-details-marker {
+    display: none;
+}
+.bundle-boss-pricing-more > summary::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+}
+.bundle-boss-pricing-more[open] > summary::before {
+    transform: rotate(45deg);
+}
+
 .bundle-boss-allowed-label {
     margin: 0 0 10px;
     font-size: 11px;
@@ -373,6 +500,65 @@
 .bundle-boss-layout-wrap .woocommerce-help-tip {
     float: none;
     margin: 0;
+}
+
+/* ── Display options, folded away on the simple path ─────────── */
+.bundle-boss-items-intro {
+    margin: 10px 12px 6px;
+    padding: 0;
+}
+.bundle-boss-display-options {
+    margin: 2px 12px 8px;
+}
+.bundle-boss-display-options > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    cursor: pointer;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2271b1;
+    user-select: none;
+}
+.bundle-boss-display-options > summary::-webkit-details-marker {
+    display: none;
+}
+.bundle-boss-display-options > summary::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+}
+.bundle-boss-display-options[open] > summary::before {
+    transform: rotate(45deg);
+}
+/* Display options: a tidy settings list, one control per row, labels in a
+   fixed column so every dropdown lines up at the same edge and width. */
+.bundle-boss-display-options .bundle-boss-panel-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px 2px 4px;
+}
+.bundle-boss-display-options .bundle-boss-layout-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+.bundle-boss-display-options .bundle-boss-layout-wrap label {
+    flex: 0 0 116px;
+    white-space: nowrap;
+}
+.bundle-boss-display-options .bundle-boss-layout-wrap select {
+    flex: 0 1 220px;
+    max-width: 220px;
 }
 
 /* ── Optional checkbox & display mode ────────────────────────── */
@@ -764,8 +950,8 @@
 }
 
 .bb-row-trash:hover {
-    background: #d63638;
-    color: #fff;
+    background: #fcebec;
+    color: #d63638;
 }
 
 .bb-row-trash:focus-visible {
