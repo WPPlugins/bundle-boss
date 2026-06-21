@@ -327,6 +327,14 @@ function bundle_boss_validate_selections( WC_Product $product, array $raw_select
 		$is_optional = ! empty( $item['optional'] );
 		$allowed     = $item['allowed_attributes'] ?? array();
 
+		// A module (the Pro rules engine) may hide a whole item based on another
+		// item's choice. A hidden item is skipped entirely — its selections are
+		// ignored and it never blocks the bundle, exactly like an excluded
+		// optional item. No-op in the free build (no subscriber).
+		if ( apply_filters( 'bundle_boss_skip_item', false, $item, $item_index, $raw_selections, $product ) ) {
+			continue;
+		}
+
 		// Check if this optional item was explicitly excluded by the customer.
 		// Must run before product resolution: an excluded choice slot has no
 		// chosen product and that's fine.
@@ -337,6 +345,31 @@ function bundle_boss_validate_selections( WC_Product $product, array $raw_select
 		}
 		if ( $is_optional && ! isset( $raw_selections[ $item_index ] ) ) {
 			continue; // optional, nothing submitted = excluded
+		}
+
+		// A module may FULLY own this item's validation when the item spans more
+		// than one product — the Builder's build-a-box / mix & match slot, where
+		// the customer picks several different pool products, each with a quantity,
+		// so there is no single resolved product to run the paths below. It returns
+		// validated quantity-bearing entries ({ product_id, variation_id, item_index,
+		// qty }), a WP_Error to reject, or null to fall through unchanged. No
+		// subscriber (the free build, or any ordinary item) returns null.
+		$owned = apply_filters(
+			'bundle_boss_validate_item_selection',
+			null,
+			$item,
+			$raw_selections[ $item_index ] ?? array(),
+			$item_index,
+			$edit_key
+		);
+		if ( is_wp_error( $owned ) ) {
+			return $owned;
+		}
+		if ( is_array( $owned ) ) {
+			foreach ( $owned as $owned_entry ) {
+				$validated[] = $owned_entry;
+			}
+			continue;
 		}
 
 		// Modules may resolve the item's product (Builder: the customer's

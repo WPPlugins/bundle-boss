@@ -95,11 +95,11 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 
 	public function get_bundle_layout(): string {
 		$layout = $this->get_meta( '_bundle_layout' );
-		return in_array( $layout, array( 'list', 'grid', 'stepper' ), true ) ? $layout : 'list';
+		return in_array( $layout, array( 'list', 'grid', 'stepper', 'configurator' ), true ) ? $layout : 'list';
 	}
 
 	public function set_bundle_layout( string $layout ): void {
-		$this->update_meta_data( '_bundle_layout', in_array( $layout, array( 'list', 'grid', 'stepper' ), true ) ? $layout : 'list' );
+		$this->update_meta_data( '_bundle_layout', in_array( $layout, array( 'list', 'grid', 'stepper', 'configurator' ), true ) ? $layout : 'list' );
 	}
 
 	// -----------------------------------------------------------------

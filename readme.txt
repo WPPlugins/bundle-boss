@@ -1,10 +1,10 @@
-=== BundleBoss ===
+=== BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce ===
 Contributors: bundleboss
 Tags: woocommerce, product bundles, composite products, bundle, kit builder
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.4.14
+Stable tag: 4.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ Shops run BundleBoss for discounted deal packs, configurable products, build-you
 
 = BundleBoss Pro =
 
-The Builder lives in [BundleBoss Pro](https://getbundleboss.com/pricing/). It turns a fixed bundle into a full configurator:
+[BundleBoss Pro](https://getbundleboss.com/pricing/) adds the full Builder, advanced layouts, and the selling tools to grow every order:
 
 * **Choice slots**: customers pick each component from pools you define (PC-builder style), with live pricing on every option
 * **Compatibility and quantity rules**: stop impossible combinations, enforced on the server, not just in the browser
@@ -52,8 +52,14 @@ The Builder lives in [BundleBoss Pro](https://getbundleboss.com/pricing/). It tu
 * **Deal badges**: products on sale and featured products surface in the chooser
 * **Step-by-step layout**: walk customers through one item at a time, with progress and free navigation
 * **Migrate from Composite Products**: one click converts existing composites to draft bundles
+* **Configurator layout**: a full-page, two-pane builder with a docked "Your build" summary and a price on every option, for big or many-part products like a gaming PC
+* **Build-a-box (mix and match)**: customers fill a box by choosing any number from a pool, with a target size, per-product limits, and a live count and total (any 6 chocolates, any 4 candles)
+* **Gift mode**: a recipient, a gift message, optional gift wrap with a fee, and a no-prices gift receipt, all carried through to the order
+* **Frequently bought together**: surface companion products with a combined price and a set discount, the add-the-whole-set upsell
+* **Buy X get Y**: buy-two-get-one-free style offers scoped to the bundle's own items (the cheapest goes free), shown clearly as was, pay, and you save
+* **Conditional items**: show or hide a bundle item based on what the customer has already chosen, enforced on the server (pick the tagged top and the matching-joggers slot appears)
 
-The free plugin is complete on its own; Pro adds the Builder described here. Everything in the Highlights list above stays free.
+The free plugin is complete on its own; Pro adds everything described here. Everything in the Highlights list above stays free.
 
 = Tell us what you need =
 
@@ -133,13 +139,16 @@ Yes. Bundle settings copy to translations, slot labels are translatable per lang
 
 == Screenshots ==
 
-1. The configurator: shoppers choose a colour and size for every unit, each variation with its own photo, with a live total and the saving shown as they build.
-2. Build-your-own bundles (Pro): customers choose each item from the pools you define, with deal badges and live pricing on every option.
-3. The cart lists every selection, and a progress nudge invites one more bundle to unlock the next discount tier.
-4. The step-by-step layout (Pro) walks customers through one item at a time with progress pills.
-5. Building a bundle in the admin: add products, set quantity ranges, restrict options and mark items optional.
-6. Choice slots in the admin (Pro): define each slot's pool, per-slot pricing and compatibility rules.
-7. Every order carries a pick list with component SKUs and quantities, ready for the warehouse.
+1. Per-unit configuration: a different size, colour or name set on every unit of a bundle item, all bought as one product with a live running total.
+2. Build-a-box (Pro): the customer fills a box by picking any number from a pool you define, with a target size and a live count and total.
+3. Size-run grid (Pro): order ten across colours and sizes in one matrix with colour swatches, instead of ten separate rows.
+4. Configurator layout (Pro): a full-page two-pane builder with a price on every option and a running "Your build" summary.
+5. Choice slots (Pro): the customer picks each item from the pools you define, ideal for team kit and made-to-order bundles.
+6. Conditional items (Pro): a bundle item appears only after the customer picks something that needs it, enforced on the server.
+7. Gift mode (Pro): a recipient, gift message, optional gift wrap and a no-prices gift receipt, all carried through to the order.
+8. Frequently bought together (Pro): an "add these together" block of companion products at a combined, discounted price.
+9. Buy X get Y (Pro): buy-two-get-one-free offers scoped to the bundle's items, the cheapest free, shown as was, pay and you save.
+10. Fulfilment-ready cart: the bundle is one line with its components broken out as a pick list for the warehouse.
 
 == Privacy ==
 
@@ -156,6 +165,18 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.5.0 =
+The Builder's biggest update yet. All of the following are in Pro:
+* New: Configurator layout, a full-page two-pane builder with a live "Your build" summary and a price on every option, for big or many-part products like a gaming PC.
+* New: Build-a-box (mix and match), customers fill a box by choosing any number from a pool, with a target size, per-product limits, and a live count and total.
+* New: Gift mode, a recipient, gift message, optional gift wrap with a fee, and a no-prices gift receipt, all carried through to the order.
+* New: Frequently bought together, surface companion products with a combined price and a set discount.
+* New: Buy X get Y, buy-two-get-one-free style offers scoped to the bundle's own items, shown clearly as was, pay, and you save.
+* New: Conditional items, show or hide a bundle item based on what the customer has already chosen, enforced on the server.
+
+= 4.4.15 =
+* Housekeeping: a clearer plugin name so the shops that need bundles, kits and composite products can actually find BundleBoss. No changes to how the plugin works.
 
 = 4.4.14 =
 * Fix: a bundle that sells several of one variation (a size run, for example) now adjusts that product's stock by the full quantity when an order is placed or cancelled, instead of by one. This keeps stock counts accurate and prevents overselling.

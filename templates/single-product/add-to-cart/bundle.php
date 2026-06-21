@@ -147,6 +147,12 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 	</div>
 	<?php endif; ?>
 
+	<?php
+	// Promo banner slot (Builder: the BOGO offer) — at the top, by the pricing
+	// pills, where the deal is actually seen before the customer configures.
+	do_action( 'bundle_boss_before_items', $product );
+	?>
+
 	<?php do_action( 'bundle_boss_before_bundle_items', $layout, $bundle_items ); ?>
 
 	<div class="bundle-items bundle-layout-<?php echo esc_attr( $layout ); ?>">
@@ -243,7 +249,13 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 
 			<div class="bb-card-body bundle-item-inner" id="bb-card-body-<?php echo esc_attr( $item_index ); ?>">
 
-				<?php $slot_hide_image = ! empty( $item['slot_hide_image'] ); // hide this item's image (any item type) ?>
+				<?php
+				// Hide this item's single image column when the merchant chose to
+				// (any item type), OR when it is a build-a-box slot — a box renders a
+				// grid of product cards that each carry their own image.
+				$s_is_box        = $is_choice && function_exists( 'bundle_boss_item_is_box' ) && bundle_boss_item_is_box( $item );
+				$slot_hide_image = ! empty( $item['slot_hide_image'] ) || $s_is_box;
+				?>
 				<?php if ( ! $slot_hide_image ) : ?>
 				<div class="bundle-item-image bb-product-image">
 					<?php
@@ -279,7 +291,15 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 							? wp_get_attachment_image_url( $chosen_product->get_image_id(), 'woocommerce_single' )
 							: '';
 						?>
-					<div class="bb-chooser" data-item-index="<?php echo esc_attr( $item_index ); ?>"
+					<?php
+						// A Pro module may render this choice slot's body in place of the
+						// pick-one chooser (build-a-box shows a pool of products with
+						// quantity steppers). Returns true when handled; a pick-one slot,
+						// or the free build, leaves the chooser below untouched.
+						$bb_slot_handled = (bool) apply_filters( 'bundle_boss_render_choice_slot_body', false, $item_index, $item );
+						if ( ! $bb_slot_handled ) :
+						?>
+						<div class="bb-chooser" data-item-index="<?php echo esc_attr( $item_index ); ?>"
 						<?php echo $hero_src ? 'data-hero-src="' . esc_url( $hero_src ) . '"' : ''; ?>>
 						<input type="hidden" class="bundle-choice-chosen-id"
 								value="<?php echo esc_attr( $chosen_product ? $chosen_product->get_id() : '' ); ?>">
@@ -323,6 +343,7 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 						?>
 						</div>
 					</div>
+					<?php endif; // bundle_boss_render_choice_slot_body ?>
 					<?php else : ?>
 						<?php bundle_boss_render_item_config( $item_index, $item_product, $item, $prefill[ $item_index ] ?? array(), $prefill_qtys[ $item_index ] ?? 0, $unit_layout ); ?>
 					<?php endif; ?>
@@ -340,16 +361,13 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 			<ul class="bb-recap-list"></ul>
 		</details>
 		<div class="bb-summary-totals">
-			<?php if ( $discount > 0 || ! empty( $tiers ) ) : ?>
+			<?php // Always present (hidden); any saving source — %-discount, tiers, or a Pro promo like BOGO — reveals "was X / you save Y". ?>
 			<div class="bundle-original-total" style="display:none;"></div>
-			<?php endif; ?>
 			<div class="bb-total-row">
 				<span class="bundle-total-label"><?php esc_html_e( 'Total', 'bundle-boss' ); ?></span>
 				<span class="bundle-total-amount"><?php echo wp_kses_post( wc_price( 'fixed' === $pricing_mode ? (float) $fixed_price : 0 ) ); ?></span>
 			</div>
-			<?php if ( $discount > 0 || ! empty( $tiers ) ) : ?>
 			<div class="bundle-savings" style="display:none;"></div>
-			<?php endif; ?>
 		</div>
 		<button type="submit" class="button alt bundle-add-to-cart" disabled>
 			<?php

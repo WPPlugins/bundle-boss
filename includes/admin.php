@@ -502,6 +502,11 @@ function bundle_boss_render_promotions_panel() {
 			</p>
 		</div>
 
+		<?php
+		// Modules render extra pricing sections here (Builder: BOGO / Buy X Get Y).
+		do_action( 'bundle_boss_after_pricing_panel', $product );
+		?>
+
 	</div>
 	<?php
 }

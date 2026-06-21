@@ -494,6 +494,25 @@ body.admin-bar .bb-card-header {
     margin: 0;
 }
 
+/* Blanket guard: every BundleBoss stepper ships its own +/- buttons, so the
+   browser's native number-input arrows must never appear alongside them, on
+   any layout (per-unit, build-a-box, quantity grid, configurator). */
+.bundle-boss-form input[type="number"]::-webkit-inner-spin-button,
+.bundle-boss-form input[type="number"]::-webkit-outer-spin-button,
+.bb-box input[type="number"]::-webkit-inner-spin-button,
+.bb-box input[type="number"]::-webkit-outer-spin-button,
+.bb-quantity-grid input[type="number"]::-webkit-inner-spin-button,
+.bb-quantity-grid input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.bundle-boss-form input[type="number"],
+.bb-box input[type="number"],
+.bb-quantity-grid input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
 /* ── "All the same" toggle row ───────────────────────────────── */
 
 .bb-same-all-row {
@@ -987,7 +1006,9 @@ body.admin-bar .bb-card-header {
 
 /* ── Variant Quantity Grid ─────────────────────────────── */
 
-.bb-quantity-grid { margin: 6px 0 2px; }
+/* padding-bottom clears the ~80px sticky summary bar, so an open colour's size
+   panel (and the bottom tile rows) sit above it instead of tucking behind. */
+.bb-quantity-grid { margin: 6px 0 2px; padding-bottom: 80px; }
 
 /* The grid replaces the per-unit stepper and the "all the same" toggle. */
 .bundle-item:has( .bb-quantity-grid ) .bb-qty-row,
@@ -2192,27 +2213,19 @@ body.admin-bar .bundle-item {
     background: #edfaef;
 }
 
-/* ── Choice slot before anything is chosen: a quiet invitation, not a
-      broken-image placeholder ─────────────────────────────────────── */
+/* ── Choice slot with no chosen product and no slot image: hide the preview
+      entirely. If there is no picture, show nothing rather than an empty "+"
+      tile, and let the chooser take the space. ────────────────────────── */
 .bb-product-image:has(.bb-thumb-empty) {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border: 2px dashed #d5d5dd;
-	border-radius: 10px;
-	min-height: 90px;
-	background: #fafafc;
+	display: none;
 }
-.bb-product-image:has(.bb-thumb-empty)::after {
-	content: "+";
-	font-size: 34px;
-	font-weight: 600;
-	color: #b9b9c6;
-	line-height: 1;
-}
-/* Must out-specify `.bb-product-image.bundle-item-image img { display: block }`
-   above, or the placeholder leaks instead of the dashed "+" tile. */
-.bb-product-image.bundle-item-image img.bb-thumb-empty { display: none; }
+/* The empty-state placeholder image must never render as a grey "no image"
+   box, in ANY layout. The Configurator restructures this thumbnail into its
+   own container, so the old `.bb-product-image.bundle-item-image` scoping let
+   the placeholder leak there. Target the image itself and force it down so it
+   is hidden whatever container it ends up in; the dashed "+" tile above still
+   shows because `:has(.bb-thumb-empty)` matches the (hidden) image in the DOM. */
+img.bb-thumb-empty { display: none !important; }
 
 /* ── Personalisation add-on fields ─────────────────────────────────── */
 .bb-personalise {
@@ -2361,3 +2374,15 @@ body.bb-hide-main-image div.product .entry-summary {
 	margin-left: 0 !important;
 }
 
+/* BOGO / Buy X Get Y offer pill (Pro) — at the top of the configurator, by the
+   pricing pills, so the deal is seen before the customer configures. */
+.bb-bogo-badge {
+	display: inline-block;
+	margin: 0 0 14px;
+	padding: 6px 15px;
+	border-radius: 999px;
+	background: var(--bb-success-bg, #e7f6ec);
+	color: var(--bb-success, #1a7f37);
+	font-size: 13.5px;
+	font-weight: 700;
+}

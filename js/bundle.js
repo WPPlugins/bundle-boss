@@ -502,11 +502,12 @@
     }
 
     function recalcTotal( form ) {
-        var total     = 0;
-        var extra     = 0;
-        var allDone   = true;
-        var discount  = parseFloat( form.dataset.discount ) || 0;
-        var recapRows = [];
+        var total        = 0;
+        var extra        = 0;
+        var extraSavings = 0; // the saving portion of bundle extras (e.g. BOGO), shown as "you save"
+        var allDone      = true;
+        var discount     = parseFloat( form.dataset.discount ) || 0;
+        var recapRows    = [];
 
         // Per-item price multiplier — choice slots may carry a slot discount.
         function itemFactor( itemEl ) {
@@ -515,11 +516,14 @@
             return pct > 0 ? 1 - pct / 100 : 1;
         }
 
-        // Choice slots: an included slot with no chosen product is incomplete.
+        // Pick-one choice slots: an included slot with no chosen product is
+        // incomplete. Only applies when the slot HAS a chooser (a hidden
+        // chosen-id): a build-a-box choice slot has no chosen-id and reports its
+        // own completeness through an item provider, so it's skipped here.
         form.querySelectorAll( '.bundle-item[data-choice="1"]' ).forEach( function ( itemEl ) {
             if ( itemEl.classList.contains( 'bundle-item-excluded' ) ) { return; }
             var chosen = itemEl.querySelector( '.bundle-choice-chosen-id' );
-            if ( ! chosen || ! chosen.value ) { allDone = false; }
+            if ( chosen && ! chosen.value ) { allDone = false; }
         } );
 
         // Variable items.
@@ -598,6 +602,24 @@
                 if ( r.done === false ) { allDone = false; }
                 if ( r.recap ) { r.recap.forEach( function ( row ) { recapRows.push( row ); } ); }
             } );
+        } );
+
+        // Bundle-level extras (Builder: BOGO saving, gift wrap fee). One pass per
+        // form, not per item — these ride the whole bundle, not a selection — so
+        // they're added once, after the per-item walk, and sit outside the bundle
+        // discount. A plain bundle has no provider, so extra stays 0; a negative
+        // fee (BOGO) reduces the total.
+        ( window.bundleBossBundleExtras || [] ).forEach( function ( fn ) {
+            var r = fn( form );
+            if ( ! r ) { return; }
+            var f = parseFloat( r.fee );
+            if ( ! isNaN( f ) && f ) {
+                extra += f;
+                if ( f < 0 ) { extraSavings += -f; } // a negative extra (BOGO) is a saving
+            }
+            if ( r.note ) {
+                recapRows.push( { isAddon: true, addon: { note: r.note, fee: f || 0 } } );
+            }
         } );
 
         renderRecap( form, recapRows );
@@ -696,26 +718,29 @@
             return;
         }
 
-        var displayedTotal = total + extra;
+        // Savings can come from the bundle %-discount and/or a bundle extra that
+        // is a saving (BOGO). Show "was X, save Y, pay Z" whenever either applies.
+        var discSavings    = discount > 0 ? total * ( discount / 100 ) : 0;
+        var displayedTotal = total - discSavings + extra;
+        var totalSavings   = discSavings + extraSavings;
+        totalEl.textContent = formatPrice( displayedTotal );
 
-        if ( discount > 0 ) {
-            var savings    = total * ( discount / 100 );
-            var discounted = total - savings;
-            displayedTotal      = discounted + extra;
-            totalEl.textContent = formatPrice( displayedTotal );
+        if ( totalSavings > 0 ) {
             if ( origEl ) {
-                // Strikethrough = full pre-discount price INCLUDING add-on fees,
-                // so "was X, save Y, pay Z" stays internally consistent (fees
-                // are not discounted, so they sit in both the was-price and Z).
-                origEl.textContent   = formatPrice( total + extra );
+                // Was-price = the total before any saving, but including add-on
+                // fees (fees are not discounted, so they sit in both was and pay).
+                origEl.textContent   = formatPrice( displayedTotal + totalSavings );
                 origEl.style.display = 'inline';
             }
             if ( savingsEl ) {
-                savingsEl.textContent  = cfg.i18n.youSave + ' ' + formatPrice( savings ) + ' (' + discount + '%)';
+                // Show the percentage only when the saving is purely the bundle
+                // discount (a BOGO saving is not a flat percentage of the total).
+                var saveLabel = cfg.i18n.youSave + ' ' + formatPrice( totalSavings );
+                if ( discount > 0 && extraSavings <= 0 ) { saveLabel += ' (' + discount + '%)'; }
+                savingsEl.textContent   = saveLabel;
                 savingsEl.style.display = 'inline';
             }
         } else {
-            totalEl.textContent = formatPrice( displayedTotal );
             if ( origEl )    { origEl.style.display    = 'none'; }
             if ( savingsEl ) { savingsEl.style.display = 'none'; }
         }
@@ -848,6 +873,14 @@
                 // Already included via input name attribute.
                 payload.append( spinner.name, spinner.value );
             }
+        } );
+
+        // Module-added cart fields (Builder: gift options). Any input marked
+        // data-bb-cart-field is posted by its name; unchecked boxes are skipped.
+        form.querySelectorAll( '[data-bb-cart-field]' ).forEach( function ( el ) {
+            if ( ! el.name ) { return; }
+            if ( ( el.type === 'checkbox' || el.type === 'radio' ) && ! el.checked ) { return; }
+            payload.append( el.name, el.value );
         } );
 
         fetch( cfg.ajaxUrl, {

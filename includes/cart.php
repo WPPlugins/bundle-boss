@@ -95,11 +95,16 @@ function bundle_boss_set_cart_item_price( $cart ) {
 			if ( $tier !== null && $tier > 0 ) {
 				$price = round( $price * ( 1 - $tier / 100 ), wc_get_price_decimals() );
 			}
-			$price = (float) apply_filters( 'bundle_boss_cart_item_price', $price, $item['bundle_boss']['selections'], $tier ?? 0.0 );
+			$price = (float) apply_filters( 'bundle_boss_cart_item_price', $price, $item['bundle_boss']['selections'], $tier ?? 0.0, $bundle );
 		} else {
 			$discount = $bundle ? $bundle->get_effective_discount( $cart_qty ) : (float) ( $item['bundle_boss']['discount'] ?? 0 );
 			$price    = bundle_boss_calc_selections_price( $item['bundle_boss']['selections'], $discount, $bundle );
 		}
+
+		// Bundle-level fee seam (Builder: gift wrap, etc.). No-op unless a module
+		// hooks it; passes the whole bundle_boss cart data so a module can read
+		// bundle-level options that don't live on the selections (a gift toggle).
+		$price = (float) apply_filters( 'bundle_boss_bundle_price', $price, $item['bundle_boss'], $bundle );
 
 		$item['data']->set_price( $price );
 
@@ -140,7 +145,7 @@ function bundle_boss_calc_selections_price( array $selections, float $discount, 
 		$total += $unit * max( 1, (int) ( $sel['qty'] ?? 1 ) );
 	}
 	$price = $discount > 0 ? round( $total * ( 1 - $discount / 100 ), wc_get_price_decimals() ) : $total;
-	return (float) apply_filters( 'bundle_boss_cart_item_price', $price, $selections, $discount );
+	return (float) apply_filters( 'bundle_boss_cart_item_price', $price, $selections, $discount, $bundle );
 }
 
 // -----------------------------------------------------------------

@@ -564,6 +564,32 @@
     letter-spacing: 0.05em;
 }
 
+/* Build-a-box: the Pick one / Build a box selector + box-only fields, shown
+   only when the slot is in box mode. */
+.bundle-boss-select-mode-wrap {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 2px;
+}
+
+.bundle-boss-select-mode {
+    height: 30px;
+}
+
+.bundle-boss-choice-row .bb-box-only {
+    display: none;
+}
+
+.bundle-boss-choice-row.bb-mode-box .bb-box-only {
+    display: inline-flex;
+}
+
+/* A box reads as a box: tint the accent green so it's distinct from pick-one. */
+.bundle-boss-choice-row.bb-mode-box {
+    box-shadow: inset 3px 0 0 #2f855a;
+}
+
 .bundle-boss-slot-label-wrap {
     flex: 1;
     min-width: 160px;

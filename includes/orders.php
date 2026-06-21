@@ -169,6 +169,13 @@ function bundle_boss_render_admin_pick_list( $item_id, $item, $product ) {
 		return;
 	}
 	$line_qty = max( 1, (int) $item->get_quantity() );
+
+	/**
+	 * Fulfilment note slot above the pick list. Pro gift mode renders a gift
+	 * callout here (recipient, message, wrap/receipt flags) so the warehouse note
+	 * sits with the items to pick. No-op in the free build (no subscriber).
+	 */
+	do_action( 'bundle_boss_before_pick_list', $item );
 	?>
 	<table class="bundle-boss-pick-list" cellspacing="0">
 		<thead>
