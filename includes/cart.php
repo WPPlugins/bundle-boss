@@ -152,8 +152,24 @@ function bundle_boss_calc_selections_price( array $selections, float $discount, 
 add_action( 'woocommerce_check_cart_items', 'bundle_boss_validate_cart_component_stock' );
 
 function bundle_boss_validate_cart_component_stock() {
+	foreach ( bundle_boss_cart_component_shortages() as $message ) {
+		wc_add_notice( $message, 'error' );
+	}
+}
+
+/**
+ * Component shortages across every bundle line in the cart, as ready-to-show
+ * messages. One source of truth so the classic cart's error notices and the
+ * block cart's on-page warning (surfaced via the Store API in blocks.php) can
+ * never drift apart — the block cart route runs no stock check of its own, so
+ * without this it would silently show an unfulfillable bundle until checkout.
+ *
+ * @return string[] Shortage messages; empty when every component can be met.
+ */
+function bundle_boss_cart_component_shortages(): array {
+	$messages = array();
 	if ( ! WC()->cart ) {
-		return;
+		return $messages;
 	}
 
 	// Aggregate demand per component across ALL bundle lines in the cart.
@@ -176,21 +192,15 @@ function bundle_boss_validate_cart_component_stock() {
 		$product = wc_get_product( $pid );
 
 		if ( ! $product || 'publish' !== get_post_status( $product->is_type( 'variation' ) ? $product->get_parent_id() : $pid ) ) {
-			wc_add_notice(
-				__( 'A product inside one of your bundles is no longer available. Please edit the bundle.', 'bundle-boss' ),
-				'error'
-			);
+			$messages[] = __( 'Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again.', 'bundle-boss' );
 			continue;
 		}
 
 		if ( ! $product->is_in_stock() ) {
-			wc_add_notice(
-				sprintf(
-				/* translators: %s: product name */
-					__( '"%s" (part of a bundle in your cart) is out of stock. Please edit the bundle.', 'bundle-boss' ),
-					$product->get_name()
-				),
-				'error'
+			$messages[] = sprintf(
+			/* translators: %s: product name */
+				__( 'Sorry, "%s" in your bundle is out of stock. Please edit your cart and try again.', 'bundle-boss' ),
+				$product->get_name()
 			);
 			continue;
 		}
@@ -198,19 +208,17 @@ function bundle_boss_validate_cart_component_stock() {
 		if ( $product->managing_stock() && ! $product->backorders_allowed() ) {
 			$stock = $product->get_stock_quantity();
 			if ( $stock !== null && (int) $stock < $qty ) {
-				wc_add_notice(
-					sprintf(
-					/* translators: 1: product name, 2: needed qty, 3: available qty */
-						__( 'Not enough stock for "%1$s": your bundles need %2$d but only %3$d available. Please edit the bundle.', 'bundle-boss' ),
-						$product->get_name(),
-						$qty,
-						max( 0, (int) $stock )
-					),
-					'error'
+				$messages[] = sprintf(
+				/* translators: 1: product name, 2: available quantity */
+					__( 'Sorry, we do not have enough "%1$s" in stock (%2$d available). Please reduce the quantity in your cart and try again.', 'bundle-boss' ),
+					$product->get_name(),
+					max( 0, (int) $stock )
 				);
 			}
 		}
 	}
+
+	return $messages;
 }
 
 // -----------------------------------------------------------------
@@ -363,7 +371,10 @@ function bundle_boss_cart_item_permalink( $permalink, $cart_item, $cart_item_key
 add_filter( 'woocommerce_cart_item_name', 'bundle_boss_cart_item_name', 10, 3 );
 
 function bundle_boss_cart_item_name( $name, $cart_item, $cart_item_key ) {
-	if ( empty( $cart_item['bundle_boss'] ) || ! is_cart() ) {
+	// Show the edit link wherever the cart item name renders (the cart page and
+	// the mini-cart), but never mid-checkout. The block cart links the item name
+	// itself to the same edit URL via woocommerce_cart_item_permalink.
+	if ( empty( $cart_item['bundle_boss'] ) || is_checkout() ) {
 		return $name;
 	}
 

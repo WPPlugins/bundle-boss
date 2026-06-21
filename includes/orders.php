@@ -260,12 +260,16 @@ function bundle_boss_adjust_component_stock( $order, string $operation ): void {
 		}
 		$line_qty = max( 1, (int) $item->get_quantity() );
 
-		// Aggregate: product/variation id => units needed.
+		// Aggregate: product/variation id => units needed. A grid selection
+		// carries its own quantity (one entry standing for N units), so the
+		// stock move must honour it — matching the cart's demand maths and the
+		// "× N" the customer was shown. Per-unit selections have no qty and
+		// count as a single unit each.
 		$needed = array();
 		foreach ( $selections as $sel ) {
 			$pid = ! empty( $sel['variation_id'] ) ? (int) $sel['variation_id'] : (int) ( $sel['product_id'] ?? 0 );
 			if ( $pid ) {
-				$needed[ $pid ] = ( $needed[ $pid ] ?? 0 ) + $line_qty;
+				$needed[ $pid ] = ( $needed[ $pid ] ?? 0 ) + $line_qty * max( 1, (int) ( $sel['qty'] ?? 1 ) );
 			}
 		}
 

@@ -66,13 +66,29 @@ function bundle_boss_store_api_cart_data(): array {
 			'configure_label' => __( 'or configure a different one', 'bundle-boss' ),
 		);
 	}
-	return array( 'upsells' => $upsells );
+	// Component-stock shortages: the block cart route runs no stock check on
+	// display, so without this a bundle whose components drained after add stays
+	// silent until checkout. js/blocks-cart.js renders these as a warning, to
+	// match the classic cart's woocommerce_check_cart_items notices.
+	$stock_warnings = function_exists( 'bundle_boss_cart_component_shortages' )
+		? bundle_boss_cart_component_shortages()
+		: array();
+
+	return array(
+		'upsells'        => $upsells,
+		'stock_warnings' => array_values( $stock_warnings ),
+	);
 }
 
 function bundle_boss_store_api_cart_schema(): array {
 	return array(
-		'upsells' => array(
+		'upsells'        => array(
 			'description' => __( 'Tier-discount upsell callouts for bundles in the cart.', 'bundle-boss' ),
+			'type'        => 'array',
+			'readonly'    => true,
+		),
+		'stock_warnings' => array(
+			'description' => __( 'Component-stock shortages for bundles in the cart.', 'bundle-boss' ),
 			'type'        => 'array',
 			'readonly'    => true,
 		),
@@ -120,6 +136,20 @@ function bundle_boss_blocks_cart_assets() {
 	wp_enqueue_style( 'bundle-boss-blocks-cart' );
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_tier_upsell_css() );
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_list_css() );
+	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_warning_css() );
+}
+
+/**
+ * The component-stock warning shown in the block cart's order-meta slot, styled
+ * as a clear (but not alarming) callout so a shopper notices a bundle has gone
+ * short before they reach checkout.
+ */
+function bundle_boss_block_cart_warning_css(): string {
+	return '
+	.bb-stock-warning{margin:12px 0;padding:10px 12px;border:1px solid #f0c36d;border-left-width:4px;border-radius:4px;background:#fdf6e7;color:#7a5b00;font-size:.9em;}
+	.bb-stock-warning-line{margin:0;}
+	.bb-stock-warning-line + .bb-stock-warning-line{margin-top:6px;}
+	';
 }
 
 /**

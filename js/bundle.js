@@ -952,6 +952,12 @@
                 var itemEl = e.target.closest( '.bundle-item' );
                 if ( itemEl ) {
                     itemEl.classList.toggle( 'bundle-item-excluded', ! e.target.checked );
+                    // Reflect the state in the label, so it never reads as
+                    // colour-only ("Included" in green vs "Add" in grey).
+                    var txt = itemEl.querySelector( '.bb-toggle-text' );
+                    if ( txt && txt.dataset.on ) {
+                        txt.textContent = e.target.checked ? txt.dataset.on : txt.dataset.off;
+                    }
                 }
                 recalcTotal( form );
                 return;

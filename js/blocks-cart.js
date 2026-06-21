@@ -82,24 +82,48 @@
         );
     }
 
-    function Upsells( props ) {
-        var data = props.extensions && props.extensions[ 'bundle-boss' ];
-        var upsells = ( data && data.upsells ) || [];
-        if ( ! upsells.length ) {
+    // One child component reads the Store API extension once and renders both
+    // the stock warnings and the upsell nudges. Stock warnings come first: a
+    // bundle the shopper can no longer buy in full matters more than a nudge to
+    // add more. The warning text mirrors the classic cart's notices, since both
+    // are built from bundle_boss_cart_component_shortages().
+    function CartMeta( props ) {
+        var data = ( props.extensions && props.extensions[ 'bundle-boss' ] ) || {};
+        var warnings = data.stock_warnings || [];
+        var upsells = data.upsells || [];
+        if ( ! warnings.length && ! upsells.length ) {
             return null;
         }
-        return el(
-            'div',
-            { className: 'bb-upsell-slot' },
-            upsells.map( function ( u, i ) {
-                return el( Callout, { upsell: u, key: i } );
-            } )
-        );
+
+        var children = [];
+        if ( warnings.length ) {
+            children.push(
+                el(
+                    'div',
+                    { className: 'bb-stock-warning', role: 'alert', key: 'warn' },
+                    warnings.map( function ( msg, i ) {
+                        return el( 'p', { className: 'bb-stock-warning-line', key: i }, msg );
+                    } )
+                )
+            );
+        }
+        if ( upsells.length ) {
+            children.push(
+                el(
+                    'div',
+                    { className: 'bb-upsell-slot', key: 'upsell' },
+                    upsells.map( function ( u, i ) {
+                        return el( Callout, { upsell: u, key: i } );
+                    } )
+                )
+            );
+        }
+        return el( wp.element.Fragment, null, children );
     }
 
     wp.plugins.registerPlugin( 'bundle-boss-tier-upsell', {
         render: function () {
-            return el( OrderMeta, null, el( Upsells ) );
+            return el( OrderMeta, null, el( CartMeta ) );
         },
         scope: 'woocommerce-checkout',
     } );

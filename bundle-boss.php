@@ -3,7 +3,7 @@
  * Plugin Name: BundleBoss
  * Plugin URI:  https://getbundleboss.com
  * Description: Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently.
- * Version:     4.4.13
+ * Version:     4.4.14
  * Author:      Stefanos Konstantinou
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -37,7 +37,7 @@ if ( defined( 'BUNDLE_BOSS_VERSION' ) ) {
 	return;
 }
 
-define( 'BUNDLE_BOSS_VERSION', '4.4.13' );
+define( 'BUNDLE_BOSS_VERSION', '4.4.14' );
 define( 'BUNDLE_BOSS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BUNDLE_BOSS_URL', plugin_dir_url( __FILE__ ) );
 define( 'BUNDLE_BOSS_FILE', __FILE__ );
@@ -105,6 +105,7 @@ function bundle_boss_init() {
 	require BUNDLE_BOSS_PATH . 'includes/downloads.php';
 	require BUNDLE_BOSS_PATH . 'includes/export.php';
 	require BUNDLE_BOSS_PATH . 'includes/tools-page.php';
+	require BUNDLE_BOSS_PATH . 'includes/review-prompt.php';
 
 	// The Builder module (choice slots) — Pro. The directory is absent
 	// in the free build (Freemius strips it); presence + plan are both

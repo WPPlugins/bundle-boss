@@ -1,18 +1,24 @@
 === BundleBoss ===
 Contributors: bundleboss
-Tags: woocommerce, product bundles, bundle, upsell
+Tags: woocommerce, product bundles, composite products, bundle, kit builder
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.4.13
+Stable tag: 4.4.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Flexible WooCommerce product bundles: you pick the products and rules, and customers personalise every unit and buy the bundle as a single item.
+Build any WooCommerce product bundle: from fixed deal packs to kits the customer configures item by item. You name it, BundleBoss builds it.
 
 == Description ==
 
-BundleBoss adds a **configurable bundle** product type to WooCommerce. Unlike classic bundle plugins where every slot is fixed, BundleBoss lets customers configure **each individual unit**. A "3 t-shirts" bundle can be three different sizes and colours, chosen in a guided, step-by-step configurator.
+BundleBoss adds one **configurable bundle** product type to WooCommerce that stretches from a simple fixed pack to a kit the customer configures item by item.
+
+Want a straightforward "buy these three together and save"? Set it up in a minute. Want customers to choose the size and colour of **every unit** and buy the lot as one cart line? That is the heart of BundleBoss, and it is where most bundle plugins stop short: they lock every slot, while BundleBoss is built around customer choice from the first click.
+
+**If you can describe the bundle, chances are you can build it here.** And when you find something it does not do yet, tell us. We are small, we ship often, and we build what shop owners actually ask for (see "Tell us what you need" below).
+
+Shops run BundleBoss for discounted deal packs, configurable products, build-your-own kits, team kit and workwear, and starter packs.
 
 = Highlights =
 
@@ -48,6 +54,10 @@ The Builder lives in [BundleBoss Pro](https://getbundleboss.com/pricing/). It tu
 * **Migrate from Composite Products**: one click converts existing composites to draft bundles
 
 The free plugin is complete on its own; Pro adds the Builder described here. Everything in the Highlights list above stays free.
+
+= Tell us what you need =
+
+BundleBoss is built and updated by the people who answer its support, and the roadmap is written by real shop owners. If you need a bundle it does not handle yet, or an option you wish existed, ask for it on the [support forum](https://wordpress.org/support/plugin/bundle-boss/). Every request gets read and answered, and "can it do X?" is exactly how new features get chosen. You name it, and there is a real chance we build it.
 
 = Requirements =
 
@@ -146,6 +156,12 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.4.14 =
+* Fix: a bundle that sells several of one variation (a size run, for example) now adjusts that product's stock by the full quantity when an order is placed or cancelled, instead of by one. This keeps stock counts accurate and prevents overselling.
+* New: if a product inside a bundle runs low after the bundle is in the cart, the shopper is told right on the cart, on both the classic and block carts, rather than only being stopped at checkout.
+* The optional item toggle now reads "Included" or "Add" to match its current state, instead of always showing the same word.
+* Fix: the "Edit" link for a bundle in the cart now appears in the mini-cart and block cart too, not just the main cart page.
 
 = 4.4.13 =
 * New: set a bundle's Tax status and Tax class, so a bundle can use a reduced or zero rate, or be tax exempt, just like any other product. Bundles still default to Taxable at the standard rate.

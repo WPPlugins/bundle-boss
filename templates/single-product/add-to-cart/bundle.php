@@ -231,7 +231,9 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 					<input type="checkbox" class="bundle-item-include-toggle" <?php checked( $is_included ); ?>
 							aria-label="<?php /* translators: %s: bundle item name */ echo esc_attr( sprintf( __( 'Include %s', 'bundle-boss' ), $display_name ) ); ?>">
 					<span class="bb-toggle-track"><span class="bb-toggle-thumb"></span></span>
-					<span class="bb-toggle-text"><?php esc_html_e( 'Optional', 'bundle-boss' ); ?></span>
+					<span class="bb-toggle-text"
+						data-on="<?php esc_attr_e( 'Included', 'bundle-boss' ); ?>"
+						data-off="<?php esc_attr_e( 'Add', 'bundle-boss' ); ?>"><?php echo $is_included ? esc_html__( 'Included', 'bundle-boss' ) : esc_html__( 'Add', 'bundle-boss' ); ?></span>
 				</label>
 				<?php endif; ?>
 				<span class="bb-card-chevron" aria-hidden="true"></span>
