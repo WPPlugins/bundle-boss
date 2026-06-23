@@ -96,6 +96,13 @@ function bundle_boss_set_cart_item_price( $cart ) {
 				$price = round( $price * ( 1 - $tier / 100 ), wc_get_price_decimals() );
 			}
 			$price = (float) apply_filters( 'bundle_boss_cart_item_price', $price, $item['bundle_boss']['selections'], $tier ?? 0.0, $bundle );
+		} elseif ( $bundle && $bundle->is_type( 'bundle' ) && 'amount' === $bundle->get_bundle_pricing_mode() ) {
+			// Amount pricing: the chosen items added up, minus a fixed currency
+			// amount, floored at zero. Tiers (which are %) don't apply here.
+			$sum    = bundle_boss_calc_selections_price( $item['bundle_boss']['selections'], 0.0, $bundle );
+			$amount = $bundle->get_bundle_discount_amount();
+			$price  = max( 0.0, round( $sum - $amount, wc_get_price_decimals() ) );
+			$price  = (float) apply_filters( 'bundle_boss_cart_item_price', $price, $item['bundle_boss']['selections'], 0.0, $bundle );
 		} else {
 			$discount = $bundle ? $bundle->get_effective_discount( $cart_qty ) : (float) ( $item['bundle_boss']['discount'] ?? 0 );
 			$price    = bundle_boss_calc_selections_price( $item['bundle_boss']['selections'], $discount, $bundle );
@@ -237,12 +244,34 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		return $data;
 	}
 
-	$discount = $cart_item['bundle_boss']['discount'] ?? 0;
-
+	// Group identical selections so five of the same tee read as "x 5" instead
+	// of five separate lines. Grid selections already carry their own qty;
+	// per-unit selections are qty 1 each, so identical ones combine here. Any
+	// selection that differs (a different variation or personalisation) keeps
+	// its own line.
+	$groups = array();
+	$order  = array();
 	foreach ( $cart_item['bundle_boss']['selections'] as $sel ) {
+		// Ignore qty and the per-unit position so identical units combine, but
+		// keep the variation and any personalisation so differing units stay
+		// separate (a tee with a printed name is not the same as a plain one).
+		$sig = $sel;
+		unset( $sig['qty'], $sig['unit_index'] );
+		$key = md5( (string) wp_json_encode( $sig ) );
+		if ( isset( $groups[ $key ] ) ) {
+			$groups[ $key ]['qty'] += max( 1, (int) ( $sel['qty'] ?? 1 ) );
+		} else {
+			$groups[ $key ] = array( 'sel' => $sel, 'qty' => max( 1, (int) ( $sel['qty'] ?? 1 ) ) );
+			$order[]        = $key;
+		}
+	}
+
+	$full_sum = 0.0; // the components at full price, for the saving line below
+	foreach ( $order as $bb_group_key ) {
+		$sel = $groups[ $bb_group_key ]['sel'];
 		// A grid selection carries a quantity (one line per chosen variation);
-		// per-unit selections have no qty and read as a single unit.
-		$qty = max( 1, (int) ( $sel['qty'] ?? 1 ) );
+		// per-unit selections combine into a count above.
+		$qty = max( 1, (int) $groups[ $bb_group_key ]['qty'] );
 
 		if ( ! empty( $sel['variation_id'] ) ) {
 			$var     = wc_get_product( $sel['variation_id'] );
@@ -258,9 +287,10 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 			}
 			// Show the chosen options and the unit price, so every component
 			// line carries a price (simple items below do the same).
-			$label = implode( ' / ', $attr_parts );
-			$price = wc_price( (float) $var->get_price() );
-			$value = $label ? $label . ' · ' . $price : $price;
+			$label     = implode( ' / ', $attr_parts );
+			$price     = wc_price( (float) $var->get_price() );
+			$full_sum += (float) $var->get_price() * $qty;
+			$value     = $label ? $label . ' · ' . $price : $price;
 			if ( $qty > 1 ) {
 				// Grid line: show "each × N" alongside the chosen options.
 				$value = ( $label ? $label . ' · ' : '' ) . sprintf(
@@ -277,8 +307,9 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		} elseif ( ! empty( $sel['product_id'] ) ) {
 			$product = wc_get_product( $sel['product_id'] );
 			if ( $product ) {
-				$price = wc_price( (float) $product->get_price() );
-				$value = $price;
+				$price     = wc_price( (float) $product->get_price() );
+				$full_sum += (float) $product->get_price() * $qty;
+				$value     = $price;
 				if ( $qty > 1 ) {
 					$value = sprintf(
 						/* translators: 1: unit price, 2: quantity */
@@ -299,39 +330,31 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		$data = apply_filters( 'bundle_boss_selection_cart_lines', $data, $sel, $cart_item );
 	}
 
-	// Show active discount — may differ from stored discount when tiers apply.
-	$bid         = (int) ( $cart_item['bundle_boss']['bundle_id'] ?? 0 );
-	$bundle      = $bid ? wc_get_product( $bid ) : null;
-	$cart_counts = array();
-	if ( WC()->cart ) {
-		foreach ( WC()->cart->get_cart() as $ci ) {
-			if ( ! empty( $ci['bundle_boss']['bundle_id'] ) ) {
-				$b                 = (int) $ci['bundle_boss']['bundle_id'];
-				$cart_counts[ $b ] = ( $cart_counts[ $b ] ?? 0 ) + max( 1, (int) ( $ci['quantity'] ?? 1 ) );
-			}
-		}
-	}
-	$cart_qty = $cart_counts[ $bid ] ?? 1;
-
-	if ( $bundle && $bundle->is_type( 'bundle' ) && 'fixed' === $bundle->get_bundle_pricing_mode() ) {
-		// Fixed mode: only a matching tier discount is worth showing.
-		$tier = $bundle->get_tier_discount( $cart_qty );
-		if ( $tier !== null && $tier > 0 ) {
+	// One clear saving line in money terms, whatever produced the discount: a
+	// percentage, a set amount, a fixed price, a build-a-box quantity break, a
+	// choice-slot discount or a multi-bundle tier. The components above show at
+	// full price, so (full price - the live line price) is the whole saving and
+	// makes the line total add up.
+	$line_price = ( isset( $cart_item['data'] ) && is_object( $cart_item['data'] ) )
+		? (float) $cart_item['data']->get_price()
+		: null;
+	if ( null !== $line_price ) {
+		// Keep bundle-level fees (e.g. a gift-wrap charge, the one hook on
+		// bundle_boss_bundle_price) out of the saving: a fee sits in the price,
+		// not the discount, exactly as the product page treats it. BOGO uses a
+		// different filter, so its saving stays inside the line price.
+		$bid    = (int) ( $cart_item['bundle_boss']['bundle_id'] ?? 0 );
+		$bundle = $bid ? wc_get_product( $bid ) : null;
+		$fee    = (float) apply_filters( 'bundle_boss_bundle_price', 0.0, $cart_item['bundle_boss'], $bundle );
+		$saving = round( $full_sum - ( $line_price - $fee ), wc_get_price_decimals() );
+		if ( $saving > 0 ) {
+			// "You save" to match the product page exactly, and a positive value
+			// like the component lines above (no stray minus sign).
 			$data[] = array(
-				'name'  => __( 'Multi-bundle discount', 'bundle-boss' ),
-				'value' => $tier . '%',
+				'name'  => __( 'You save', 'bundle-boss' ),
+				'value' => wp_strip_all_tags( wc_price( $saving ) ),
 			);
 		}
-		return $data;
-	}
-
-	$active_discount = $bundle ? $bundle->get_effective_discount( $cart_qty ) : $discount;
-
-	if ( $active_discount > 0 ) {
-		$data[] = array(
-			'name'  => __( 'Bundle discount', 'bundle-boss' ),
-			'value' => $active_discount . '%',
-		);
 	}
 
 	return $data;

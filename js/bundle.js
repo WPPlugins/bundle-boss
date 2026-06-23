@@ -471,7 +471,7 @@
                 version:     1,
                 bundleId:    parseInt( form.dataset.productId, 10 ),
                 complete:    complete,
-                pricingMode: form.dataset.pricingMode === 'fixed' ? 'fixed' : 'discount',
+                pricingMode: ( form.dataset.pricingMode === 'fixed' || form.dataset.pricingMode === 'amount' ) ? form.dataset.pricingMode : 'discount',
                 discountPct: parseFloat( form.dataset.discount ) || 0,
                 subtotal:    subtotal,
                 total:       total,
@@ -507,6 +507,7 @@
         var extraSavings = 0; // the saving portion of bundle extras (e.g. BOGO), shown as "you save"
         var allDone      = true;
         var discount     = parseFloat( form.dataset.discount ) || 0;
+        var amount       = parseFloat( form.dataset.discountAmount ) || 0;
         var recapRows    = [];
 
         // Per-item price multiplier — choice slots may carry a slot discount.
@@ -598,7 +599,15 @@
             ( window.bundleBossItemProviders || [] ).forEach( function ( fn ) {
                 var r = fn( providerItem );
                 if ( ! r ) { return; }
-                total += ( r.total || 0 ) * itemFactor( providerItem );
+                var pf = itemFactor( providerItem );
+                total += ( r.total || 0 ) * pf;
+                if ( r.saving ) {
+                    // A provider (the build-a-box quantity break) reports an
+                    // already-discounted total plus its saving. Surface the saving
+                    // in "you save" only — the total is already net, so a bundle
+                    // discount compounds on it correctly, matching the cart.
+                    extraSavings += r.saving * pf;
+                }
                 if ( r.done === false ) { allDone = false; }
                 if ( r.recap ) { r.recap.forEach( function ( row ) { recapRows.push( row ); } ); }
             } );
@@ -683,6 +692,8 @@
             var running = total;
             if ( form.dataset.pricingMode === 'fixed' ) {
                 running = parseFloat( form.dataset.fixedPrice ) || 0;
+            } else if ( form.dataset.pricingMode === 'amount' ) {
+                running = Math.max( 0, total - amount );
             } else if ( discount > 0 ) {
                 running = total - total * ( discount / 100 );
             }
@@ -720,7 +731,9 @@
 
         // Savings can come from the bundle %-discount and/or a bundle extra that
         // is a saving (BOGO). Show "was X, save Y, pay Z" whenever either applies.
-        var discSavings    = discount > 0 ? total * ( discount / 100 ) : 0;
+        var discSavings    = form.dataset.pricingMode === 'amount'
+            ? Math.min( amount, total )                       // a fixed amount off, capped so the total never goes negative
+            : ( discount > 0 ? total * ( discount / 100 ) : 0 );
         var displayedTotal = total - discSavings + extra;
         var totalSavings   = discSavings + extraSavings;
         totalEl.textContent = formatPrice( displayedTotal );

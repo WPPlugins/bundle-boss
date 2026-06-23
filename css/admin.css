@@ -763,8 +763,13 @@
     height: 30px;
 }
 
-.bundle-boss-choice-row .bb-box-only {
-    display: none;
+/* Box-only fields hide unless the slot is in build-a-box mode. The :not()
+   plus !important is deliberate: the generic ".bundle-boss-choice-extra label"
+   rule lower down forces inline-flex !important on every label, which would
+   otherwise keep "Max per product" and "Max different products" visible even
+   for a pick-one slot. */
+.bundle-boss-choice-row:not(.bb-mode-box) .bb-box-only {
+    display: none !important;
 }
 
 .bundle-boss-choice-row.bb-mode-box .bb-box-only {
@@ -774,6 +779,64 @@
 /* A box reads as a box: tint the accent green so it's distinct from pick-one. */
 .bundle-boss-choice-row.bb-mode-box {
     box-shadow: inset 3px 0 0 #2f855a;
+}
+
+/* Quantity-break tiers stack as a labelled list. Without this they inherit the
+   generic .bb-box-only inline-flex and run together on one line, which reads as
+   a repeated "items … or more … %" fragment for every product. */
+.bundle-boss-choice-row.bb-mode-box .bb-box-breaks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.bundle-boss-box-breaks-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #50575e;
+}
+
+.bb-box-break-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #50575e;
+}
+
+.bundle-boss-box-break-min,
+.bundle-boss-box-break-pct {
+    width: 64px !important;
+}
+
+.bundle-boss-box-break-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.bundle-boss-remove-box-break {
+    background: none;
+    border: 0;
+    color: #b32d2e;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 4px;
+    cursor: pointer;
+}
+
+.bundle-boss-remove-box-break:hover {
+    color: #d63638;
+}
+
+.bundle-boss-add-box-break {
+    align-self: flex-start;
+    margin-top: 2px;
 }
 
 .bundle-boss-slot-label-wrap {

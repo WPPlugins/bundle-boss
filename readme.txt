@@ -4,7 +4,7 @@ Tags: woocommerce, product bundles, composite products, bundle, kit builder
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.1
+Stable tag: 4.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,6 +165,16 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.5.2 =
+Clearer savings everywhere, plus more build-a-box control and a few fixes:
+* New: a third way to price a bundle, take a set amount off the items (for example 5 off), alongside percentage off and a fixed price.
+* The money a customer saves now shows the same way on the product page and in the cart, a "You save" line on every kind of discount, so the figures always add up.
+* Identical items in the cart now combine into one line with a count (for example "x 5") instead of repeating.
+* Fix: an out-of-stock optional item now drops out of the bundle on its own so the rest still sells, instead of blocking the whole bundle.
+* New (Pro): build-a-box quantity breaks, the more a customer adds to the box, the bigger the discount, with a live "add 1 more for 10% off" nudge.
+* New (Pro): a "max different products" limit for a box, for "pick any 6, up to 3 flavours" style boxes.
+* A build-a-box now reads "Choose 6" on the product page instead of "Choose 1 option", and the box-only settings hide when a slot is set to Pick one.
 
 = 4.5.1 =
 A thorough tidy-up of the bundle editor, so building a bundle is faster and clearer:

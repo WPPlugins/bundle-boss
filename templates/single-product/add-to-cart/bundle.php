@@ -105,8 +105,9 @@ if ( $sale_active ) :
 <?php endif; ?>
 
 <?php
-$pricing_mode = $product->get_bundle_pricing_mode();
-$fixed_price  = $product->get_bundle_fixed_price();
+$pricing_mode    = $product->get_bundle_pricing_mode();
+$fixed_price     = $product->get_bundle_fixed_price();
+$discount_amount = $product->get_bundle_discount_amount();
 
 // Compatibility rule edges (source → target) so the chooser only
 // refreshes slots actually affected by a change.
@@ -127,19 +128,25 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 		data-discount="<?php echo esc_attr( $discount ); ?>"
 		data-pricing-mode="<?php echo esc_attr( $pricing_mode ); ?>"
 		data-fixed-price="<?php echo esc_attr( $fixed_price ); ?>"
+			data-discount-amount="<?php echo esc_attr( $discount_amount ); ?>"
 		data-compat-edges="<?php echo esc_attr( wp_json_encode( $compat_edges ) ); ?>"
 		data-edit-key="<?php echo esc_attr( $edit_key ); ?>">
 
 	<?php wp_nonce_field( 'bundle_boss_add_to_cart', 'bundle_boss_nonce' ); ?>
 
-	<?php if ( ( 'discount' === $pricing_mode && $discount > 0 ) || ! empty( $tiers ) ) : ?>
+	<?php if ( ( 'discount' === $pricing_mode && $discount > 0 ) || ( 'amount' === $pricing_mode && $discount_amount > 0 ) || ! empty( $tiers ) ) : ?>
 	<div class="bb-tiers">
 		<?php if ( 'discount' === $pricing_mode && $discount > 0 ) : ?>
 		<span class="bb-tier-pill">
 			<?php /* translators: %s: discount percentage */ echo esc_html( sprintf( __( '1 bundle: %s%% off', 'bundle-boss' ), $discount ) ); ?>
 		</span>
 		<?php endif; ?>
-		<?php foreach ( $tiers as $tier ) : ?>
+		<?php if ( 'amount' === $pricing_mode && $discount_amount > 0 ) : ?>
+			<span class="bb-tier-pill">
+				<?php /* translators: %s: formatted discount amount */ echo esc_html( sprintf( __( '%s off', 'bundle-boss' ), wp_strip_all_tags( wc_price( $discount_amount ) ) ) ); ?>
+			</span>
+			<?php endif; ?>
+			<?php foreach ( $tiers as $tier ) : ?>
 		<span class="bb-tier-pill">
 			<?php /* translators: 1: bundle quantity, 2: discount percentage */ echo esc_html( sprintf( __( '%1$d+ bundles: %2$s%% off', 'bundle-boss' ), (int) $tier['min_qty'], (float) $tier['discount_pct'] ) ); ?>
 		</span>
@@ -160,6 +167,10 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 		foreach ( $bundle_items as $item_index => $item ) :
 			// Builder choice slots have no fixed product — the customer picks one.
 			$is_choice    = function_exists( 'bundle_boss_item_is_choice' ) && bundle_boss_item_is_choice( $item );
+			// A build-a-box slot is a choice slot in box mode: the customer picks
+			// several different products from the pool, not one. It needs its own
+			// "Choose 6" wording, not the pick-one "Choose 1 option" wording.
+			$is_box       = function_exists( 'bundle_boss_item_is_box' ) && bundle_boss_item_is_box( $item );
 			$item_product = $is_choice ? null : wc_get_product( bundle_boss_localize_product_id( (int) $item['product_id'] ) );
 			if ( ! $is_choice && ! $item_product ) {
 				continue;
@@ -183,12 +194,20 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 			$max_qty     = (int) ( $item['max_quantity'] ?? $item['quantity'] ?? 1 ); // 0 = no limit
 			$is_optional = ! empty( $item['optional'] );
 			$has_range   = 0 === $max_qty || $max_qty > $min_qty;
+			// A concrete (non-choice) item whose product is entirely out of stock.
+			// A variable product reports false here only when every variation is gone.
+			$item_oos    = ! $is_choice && $item_product && ! $item_product->is_in_stock();
 			// Optional items default to included; in edit mode the cart line decides.
 			$is_included = ! $is_optional
 				|| null === $edit_items
 				|| in_array( $item_index, $edit_items, true );
+			// An out-of-stock optional item defaults to EXCLUDED, so the rest of the
+			// bundle still sells instead of the whole thing being blocked.
+			if ( $is_optional && $item_oos ) {
+				$is_included = false;
+			}
 			?>
-		<div class="bundle-item <?php echo $is_optional ? 'bundle-item-optional' : ''; ?> <?php echo ! $is_included ? 'bundle-item-excluded' : ''; ?>"
+		<div class="bundle-item <?php echo $is_optional ? 'bundle-item-optional' : ''; ?> <?php echo ! $is_included ? 'bundle-item-excluded' : ''; ?> <?php echo $item_oos ? 'bundle-item-oos' : ''; ?>"
 			data-item-index="<?php echo esc_attr( $item_index ); ?>"
 			data-optional="<?php echo esc_attr( $is_optional ? '1' : '0' ); ?>"
 			data-choice="<?php echo $is_choice ? '1' : '0'; ?>"
@@ -214,7 +233,9 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 					<div>
 						<div class="bb-item-name" id="bb-item-name-<?php echo esc_attr( $item_index ); ?>"><?php echo esc_html( $display_name ); ?></div>
 						<div class="bb-item-meta">
-							<?php if ( $is_choice && 0 === $max_qty ) : ?>
+							<?php if ( $is_box ) : ?>
+									<?php echo esc_html( bundle_boss_box_size_label( $min_qty, $max_qty ) ); ?>
+								<?php elseif ( $is_choice && 0 === $max_qty ) : ?>
 								<?php /* translators: %d: minimum quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %d or more', 'bundle-boss' ), $min_qty ) ); ?>
 							<?php elseif ( $is_choice && $has_range ) : ?>
 								<?php /* translators: 1: min, 2: max quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %1$d to %2$d', 'bundle-boss' ), $min_qty, $max_qty ) ); ?>
@@ -232,7 +253,9 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 						</div>
 					</div>
 				</div>
-				<?php if ( $is_optional ) : ?>
+				<?php if ( $item_oos ) : ?>
+				<span class="bb-oos-badge"><?php esc_html_e( 'Out of stock', 'bundle-boss' ); ?></span>
+				<?php elseif ( $is_optional ) : ?>
 				<label class="bb-toggle">
 					<input type="checkbox" class="bundle-item-include-toggle" <?php checked( $is_included ); ?>
 							aria-label="<?php /* translators: %s: bundle item name */ echo esc_attr( sprintf( __( 'Include %s', 'bundle-boss' ), $display_name ) ); ?>">
@@ -253,8 +276,7 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 				// Hide this item's single image column when the merchant chose to
 				// (any item type), OR when it is a build-a-box slot — a box renders a
 				// grid of product cards that each carry their own image.
-				$s_is_box        = $is_choice && function_exists( 'bundle_boss_item_is_box' ) && bundle_boss_item_is_box( $item );
-				$slot_hide_image = ! empty( $item['slot_hide_image'] ) || $s_is_box;
+				$slot_hide_image = ! empty( $item['slot_hide_image'] ) || $is_box;
 				?>
 				<?php if ( ! $slot_hide_image ) : ?>
 				<div class="bundle-item-image bb-product-image">

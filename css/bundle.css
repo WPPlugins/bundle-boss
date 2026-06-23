@@ -1204,6 +1204,27 @@ body.admin-bar .bb-card-header {
     transition: opacity 0.2s;
 }
 
+/* ── Out-of-stock item ───────────────────────────────────────── */
+
+.bundle-item-oos .bb-card-body {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.bundle-item-oos .bb-item-name {
+    opacity: 0.6;
+}
+
+.bb-oos-badge {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--bb-danger, #b32d2e);
+    background: rgba(179, 45, 46, 0.08);
+    border-radius: 999px;
+    padding: 3px 11px;
+    white-space: nowrap;
+}
+
 /* ── Summary bar ─────────────────────────────────────────────── */
 
 .bundle-summary {

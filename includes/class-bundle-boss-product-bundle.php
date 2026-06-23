@@ -47,11 +47,11 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 
 	public function get_bundle_pricing_mode(): string {
 		$mode = $this->get_meta( '_bundle_pricing_mode' );
-		return 'fixed' === $mode ? 'fixed' : 'discount';
+		return in_array( $mode, array( 'fixed', 'amount' ), true ) ? $mode : 'discount';
 	}
 
 	public function set_bundle_pricing_mode( string $mode ): void {
-		$this->update_meta_data( '_bundle_pricing_mode', 'fixed' === $mode ? 'fixed' : 'discount' );
+		$this->update_meta_data( '_bundle_pricing_mode', in_array( $mode, array( 'fixed', 'amount' ), true ) ? $mode : 'discount' );
 	}
 
 	public function get_bundle_fixed_price(): float {
@@ -60,6 +60,18 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 
 	public function set_bundle_fixed_price( float $price ): void {
 		$this->update_meta_data( '_bundle_fixed_price', max( 0, $price ) );
+	}
+
+	// -----------------------------------------------------------------
+	// Discount amount (a fixed currency value off the sum, for 'amount' mode)
+	// -----------------------------------------------------------------
+
+	public function get_bundle_discount_amount(): float {
+		return (float) $this->get_meta( '_bundle_discount_amount' );
+	}
+
+	public function set_bundle_discount_amount( float $amount ): void {
+		$this->update_meta_data( '_bundle_discount_amount', max( 0, $amount ) );
 	}
 
 	// -----------------------------------------------------------------
@@ -254,9 +266,13 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 			}
 		}
 
-		$discount = $this->get_bundle_discount();
-		if ( $discount > 0 ) {
-			$total = $total * ( 1 - $discount / 100 );
+		if ( 'amount' === $this->get_bundle_pricing_mode() ) {
+			$total = max( 0.0, $total - $this->get_bundle_discount_amount() );
+		} else {
+			$discount = $this->get_bundle_discount();
+			if ( $discount > 0 ) {
+				$total = $total * ( 1 - $discount / 100 );
+			}
 		}
 
 		$total = (float) apply_filters( 'bundle_boss_from_price', round( $total, wc_get_price_decimals() ), $this );

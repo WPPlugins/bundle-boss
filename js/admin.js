@@ -258,6 +258,7 @@ jQuery( function ( $ ) {
     function applyPricingMode() {
         var mode = $( '#_bundle_pricing_mode' ).val() || 'discount';
         $( '.bb-show-if-mode-discount' ).toggle( mode === 'discount' );
+        $( '.bb-show-if-mode-amount' ).toggle( mode === 'amount' );
         $( '.bb-show-if-mode-fixed' ).toggle( mode === 'fixed' );
         // A fixed-price bundle must carry a price or it would sell for nothing,
         // so require the field while it is the active (visible) mode.

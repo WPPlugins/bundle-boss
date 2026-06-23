@@ -317,8 +317,9 @@ function bundle_boss_render_pricing_panel() {
 		<!-- Pricing mode + base discount / fixed price -->
 		<div class="options_group">
 			<?php
-			$pricing_mode = $is_bundle ? $product->get_bundle_pricing_mode() : 'discount';
-			$fixed_price  = $is_bundle ? $product->get_bundle_fixed_price() : 0;
+			$pricing_mode    = $is_bundle ? $product->get_bundle_pricing_mode() : 'discount';
+			$fixed_price     = $is_bundle ? $product->get_bundle_fixed_price() : 0;
+			$discount_amount = $is_bundle ? $product->get_bundle_discount_amount() : 0;
 			woocommerce_wp_select(
 				array(
 					'id'          => '_bundle_pricing_mode',
@@ -326,7 +327,8 @@ function bundle_boss_render_pricing_panel() {
 					'description' => __( 'A discount off the chosen items added up, or one fixed price whatever the customer picks.', 'bundle-boss' ),
 					'desc_tip'    => true,
 					'options'     => array(
-						'discount' => __( 'A discount off the items', 'bundle-boss' ),
+						'discount' => __( 'A percentage off the items', 'bundle-boss' ),
+						'amount'   => __( 'A set amount off the items', 'bundle-boss' ),
 						'fixed'    => __( 'One fixed price', 'bundle-boss' ),
 					),
 					'value'       => $pricing_mode,
@@ -362,6 +364,22 @@ function bundle_boss_render_pricing_panel() {
 					),
 					'value'             => $fixed_price ?: '',
 					'wrapper_class'     => 'bb-show-if-mode-fixed',
+				)
+			);
+			woocommerce_wp_text_input(
+				array(
+					'id'                => '_bundle_discount_amount',
+					/* translators: %s: currency symbol */
+					'label'             => sprintf( __( 'Amount off (%s)', 'bundle-boss' ), get_woocommerce_currency_symbol() ),
+					'description'       => __( 'The price is the chosen items added up, minus this fixed amount. 0 means no discount.', 'bundle-boss' ),
+					'desc_tip'          => true,
+					'type'              => 'number',
+					'custom_attributes' => array(
+						'min'  => 0,
+						'step' => 0.01,
+					),
+					'value'             => $discount_amount ?: '',
+					'wrapper_class'     => 'bb-show-if-mode-amount',
 				)
 			);
 			?>
@@ -786,10 +804,12 @@ function bundle_boss_save_product_meta( $post_id ) {
 	$product->set_bundle_weight_mode( 'manual' === sanitize_key( wp_unslash( $_POST['_bundle_weight_mode'] ?? '' ) ) ? 'manual' : 'auto' );
 
 	// Pricing mode + fixed price.
-	$pricing_mode = 'fixed' === sanitize_key( wp_unslash( $_POST['_bundle_pricing_mode'] ?? '' ) ) ? 'fixed' : 'discount';
-	$product->set_bundle_pricing_mode( $pricing_mode );
+	$pricing_mode = sanitize_key( wp_unslash( $_POST['_bundle_pricing_mode'] ?? '' ) );
+	$product->set_bundle_pricing_mode( $pricing_mode ); // setter coerces to discount | amount | fixed
 	$fixed_price = isset( $_POST['_bundle_fixed_price'] ) ? (float) $_POST['_bundle_fixed_price'] : 0;
 	$product->set_bundle_fixed_price( max( 0, $fixed_price ) );
+	$discount_amount = isset( $_POST['_bundle_discount_amount'] ) ? (float) $_POST['_bundle_discount_amount'] : 0;
+	$product->set_bundle_discount_amount( max( 0, $discount_amount ) );
 	// A fixed-price bundle with no price would sell for nothing. The field is
 	// required client-side; this flags the case server-side too (JS off / programmatic)
 	// so the merchant sees a warning after the save completes.
