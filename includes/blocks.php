@@ -74,9 +74,16 @@ function bundle_boss_store_api_cart_data(): array {
 		? bundle_boss_cart_component_shortages()
 		: array();
 
+	// Frequently-bought-together offers for the cart (Pro). Empty in the free
+	// build, where the function does not exist, so the block cart renders nothing.
+	$fbt_offers = function_exists( 'bundle_boss_cart_fbt_offers_api' )
+		? bundle_boss_cart_fbt_offers_api()
+		: array();
+
 	return array(
 		'upsells'        => $upsells,
 		'stock_warnings' => array_values( $stock_warnings ),
+		'fbt_offers'     => $fbt_offers,
 	);
 }
 
@@ -89,6 +96,11 @@ function bundle_boss_store_api_cart_schema(): array {
 		),
 		'stock_warnings' => array(
 			'description' => __( 'Component-stock shortages for bundles in the cart.', 'bundle-boss' ),
+			'type'        => 'array',
+			'readonly'    => true,
+		),
+		'fbt_offers'     => array(
+			'description' => __( 'Frequently-bought-together offers to show in the cart.', 'bundle-boss' ),
 			'type'        => 'array',
 			'readonly'    => true,
 		),
@@ -129,7 +141,11 @@ function bundle_boss_blocks_cart_assets() {
 	wp_localize_script(
 		'bundle-boss-blocks-cart',
 		'bundleBossBlockCart',
-		array( 'bundleKeys' => $bundle_keys )
+		array(
+			'bundleKeys'  => $bundle_keys,
+			'fbtTitle'    => __( 'Complete your order', 'bundle-boss' ),
+			'fbtAddLabel' => __( 'Add', 'bundle-boss' ),
+		)
 	);
 
 	wp_register_style( 'bundle-boss-blocks-cart', false, array(), BUNDLE_BOSS_VERSION );
@@ -137,6 +153,28 @@ function bundle_boss_blocks_cart_assets() {
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_tier_upsell_css() );
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_list_css() );
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_warning_css() );
+	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_upsell_css() );
+}
+
+/**
+ * The "Complete your order" upsell shown in the block cart's order-meta slot:
+ * a row of compact offer cards mirroring the classic cart surface. Harmless when
+ * there are no offers (the free build never sends any).
+ */
+function bundle_boss_block_cart_upsell_css(): string {
+	return '
+	.bb-cart-upsell{margin:14px 0;padding:14px 16px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;}
+	.bb-cart-upsell-title{margin:0 0 10px;font-size:15px;font-weight:700;}
+	.bb-cart-upsell-row{display:flex;flex-wrap:wrap;gap:10px;}
+	.bb-cart-upsell-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;width:140px;padding:10px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;}
+	.bb-cart-upsell-img{width:72px;height:72px;object-fit:cover;border-radius:8px;background:#f3f4f6;}
+	.bb-cart-upsell-name{font-size:12px;font-weight:600;line-height:1.3;}
+	.bb-cart-upsell-price{font-size:12.5px;}
+	.bb-cart-upsell-price del{color:#9ca3af;margin-right:4px;font-size:11.5px;}
+	.bb-cart-upsell-save{font-size:11px;font-weight:700;color:#1a7f37;}
+	.bb-cart-upsell-add{display:inline-block;margin-top:4px;padding:6px 14px;border-radius:6px;background:#2271b1;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;}
+	.bb-cart-upsell-add:hover{background:#185a8d;color:#fff;}
+	';
 }
 
 /**

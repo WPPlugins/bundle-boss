@@ -1,10 +1,10 @@
 === BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce ===
 Contributors: bundleboss
-Tags: woocommerce, product bundles, composite products, bundle, kit builder
+Tags: product bundles, composite products, mix and match, build your own, kit builder
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.3
+Stable tag: 4.5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Bundles, kits and build-your-own boxes, made simple. Set one up in minutes, with
 
 == Description ==
 
-BundleBoss is the bundle plugin that starts simple and grows with you. Group a few products into a "buy these together and save" pack in about a minute, or hand customers the controls: let them pick the size and colour of **every unit**, fill a box with any six items, or configure a multi-part product piece by piece, all bought as one cart line.
+BundleBoss is the bundle plugin that starts simple and grows with you. The free plugin groups products into a "buy these together and save" pack in about a minute, and lets customers pick the size and colour of **every unit** and buy the lot as one cart line. When you want more, **Pro** adds the guided builders: build-your-own boxes, a full-page configurator, and per-item personalisation with logo upload.
 
 Here is what sets it apart: most bundle plugins lock every slot. BundleBoss is built around customer choice from the first click, so **if you can describe the bundle, you can probably build it here.** That is why shops run it for deal packs, configurable products, build-your-own kits, gift sets, and team kit and workwear.
 
@@ -167,6 +167,10 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.5.4 =
+A new way to lift order value, right at the cart:
+* New (Pro): Frequently Bought Together offers now also appear in the cart, not just on the product page. A "Complete your order" strip shows the companion products with one-click add and the same discount, on both the classic cart and the WooCommerce Cart block.
 
 = 4.5.3 =
 Display fixes for themes that show products in a narrow column, including block themes:

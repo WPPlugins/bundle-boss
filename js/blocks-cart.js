@@ -82,16 +82,50 @@
         );
     }
 
-    // One child component reads the Store API extension once and renders both
-    // the stock warnings and the upsell nudges. Stock warnings come first: a
-    // bundle the shopper can no longer buy in full matters more than a nudge to
-    // add more. The warning text mirrors the classic cart's notices, since both
-    // are built from bundle_boss_cart_component_shortages().
+    // The "Complete your order" FBT offers (Pro): a row of compact cards, each
+    // a one-click "add and save" link to the same nonce'd server handler the
+    // classic cart uses. Build-free, like the rest of this file.
+    function FbtOffers( props ) {
+        var labels = window.bundleBossBlockCart || {};
+        return el(
+            'div',
+            { className: 'bb-cart-upsell' },
+            el( 'h3', { className: 'bb-cart-upsell-title' }, labels.fbtTitle || 'Complete your order' ),
+            el(
+                'div',
+                { className: 'bb-cart-upsell-row' },
+                props.offers.map( function ( o, i ) {
+                    return el(
+                        'div',
+                        { className: 'bb-cart-upsell-item', key: i },
+                        el( 'img', { className: 'bb-cart-upsell-img', src: o.img, alt: '', loading: 'lazy' } ),
+                        el( 'span', { className: 'bb-cart-upsell-name' }, o.name ),
+                        el(
+                            'span',
+                            { className: 'bb-cart-upsell-price' },
+                            o.was ? el( 'del', { key: 'was' }, o.was ) : null,
+                            o.was ? ' ' : null,
+                            o.price
+                        ),
+                        o.save ? el( 'span', { className: 'bb-cart-upsell-save', key: 'save' }, o.save ) : null,
+                        el( 'a', { className: 'bb-cart-upsell-add', href: o.add_url }, labels.fbtAddLabel || 'Add' )
+                    );
+                } )
+            )
+        );
+    }
+
+    // One child component reads the Store API extension once and renders the
+    // stock warnings, the tier-upsell nudges, and the FBT offers. Stock warnings
+    // come first: a bundle the shopper can no longer buy in full matters more
+    // than a nudge to add more. The warning text mirrors the classic cart's
+    // notices, since both are built from bundle_boss_cart_component_shortages().
     function CartMeta( props ) {
         var data = ( props.extensions && props.extensions[ 'bundle-boss' ] ) || {};
         var warnings = data.stock_warnings || [];
         var upsells = data.upsells || [];
-        if ( ! warnings.length && ! upsells.length ) {
+        var fbt = data.fbt_offers || [];
+        if ( ! warnings.length && ! upsells.length && ! fbt.length ) {
             return null;
         }
 
@@ -117,6 +151,9 @@
                     } )
                 )
             );
+        }
+        if ( fbt.length ) {
+            children.push( el( FbtOffers, { offers: fbt, key: 'fbt' } ) );
         }
         return el( wp.element.Fragment, null, children );
     }

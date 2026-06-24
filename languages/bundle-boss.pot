@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce 4.5.3\n"
+"Project-Id-Version: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce 4.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bundle-boss\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-24T10:03:52+00:00\n"
+"POT-Creation-Date: 2026-06-24T12:40:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bundle-boss\n"
@@ -461,12 +461,25 @@ msgstr ""
 msgid "or configure a different one"
 msgstr ""
 
-#: includes/blocks.php:86
+#: includes/blocks.php:93
 msgid "Tier-discount upsell callouts for bundles in the cart."
 msgstr ""
 
-#: includes/blocks.php:91
+#: includes/blocks.php:98
 msgid "Component-stock shortages for bundles in the cart."
+msgstr ""
+
+#: includes/blocks.php:103
+msgid "Frequently-bought-together offers to show in the cart."
+msgstr ""
+
+#: includes/blocks.php:146
+msgid "Complete your order"
+msgstr ""
+
+#: includes/blocks.php:147
+#: templates/single-product/add-to-cart/bundle.php:265
+msgid "Add"
 msgstr ""
 
 #: includes/cart.php:38
@@ -1064,10 +1077,6 @@ msgstr ""
 #: templates/single-product/add-to-cart/bundle.php:264
 #: templates/single-product/add-to-cart/bundle.php:265
 msgid "Included"
-msgstr ""
-
-#: templates/single-product/add-to-cart/bundle.php:265
-msgid "Add"
 msgstr ""
 
 #: templates/single-product/add-to-cart/bundle.php:331
