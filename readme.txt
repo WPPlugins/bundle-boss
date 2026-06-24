@@ -4,21 +4,23 @@ Tags: woocommerce, product bundles, composite products, bundle, kit builder
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.2
+Stable tag: 4.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build any WooCommerce product bundle: from fixed deal packs to kits the customer configures item by item. You name it, BundleBoss builds it.
+Bundles, kits and build-your-own boxes, made simple. Set one up in minutes, with the flexibility to build almost any bundle you can describe.
 
 == Description ==
 
-BundleBoss adds one **configurable bundle** product type to WooCommerce that stretches from a simple fixed pack to a kit the customer configures item by item.
+BundleBoss is the bundle plugin that starts simple and grows with you. Group a few products into a "buy these together and save" pack in about a minute, or hand customers the controls: let them pick the size and colour of **every unit**, fill a box with any six items, or configure a multi-part product piece by piece, all bought as one cart line.
 
-Want a straightforward "buy these three together and save"? Set it up in a minute. Want customers to choose the size and colour of **every unit** and buy the lot as one cart line? That is the heart of BundleBoss, and it is where most bundle plugins stop short: they lock every slot, while BundleBoss is built around customer choice from the first click.
+Here is what sets it apart: most bundle plugins lock every slot. BundleBoss is built around customer choice from the first click, so **if you can describe the bundle, you can probably build it here.** That is why shops run it for deal packs, configurable products, build-your-own kits, gift sets, and team kit and workwear.
 
-**If you can describe the bundle, chances are you can build it here.** And when you find something it does not do yet, tell us. We are small, we ship often, and we build what shop owners actually ask for (see "Tell us what you need" below).
+And it is one plugin instead of three: deal packs, build-your-own boxes, and configurable kits all live in BundleBoss, not in separate add-ons you stitch together.
 
-Shops run BundleBoss for discounted deal packs, configurable products, build-your-own kits, team kit and workwear, and starter packs.
+> **Ready to grow every order?** [BundleBoss Pro](https://getbundleboss.com/pricing/) unlocks the full Builder: a guided Configurator, build-your-own boxes, per-item personalisation with logo upload, frequently-bought-together and buy-X-get-Y offers, gift mode and more.
+
+When you find something BundleBoss does not do yet, tell us. We are small, we ship often, and we build what shop owners actually ask for (see "Tell us what you need" below).
 
 = Highlights =
 
@@ -165,6 +167,11 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.5.3 =
+Display fixes for themes that show products in a narrow column, including block themes:
+* The Configurator layout now collapses cleanly to a single column when the product area is narrow (such as block themes like Twenty Twenty-Four), instead of crowding the option tiles and pushing the "Your build" summary out of place.
+* The per-item options table now stacks into tidy labelled cards in a narrow column instead of running off the edge.
 
 = 4.5.2 =
 Clearer savings everywhere, plus more build-a-box control and a few fixes:

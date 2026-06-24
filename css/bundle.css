@@ -939,6 +939,57 @@ body.admin-bar .bb-card-header {
     .bb-units-table .bb-col-price { text-align: left; }
 }
 
+/* Same reflow, keyed to the CONTAINER width instead of the viewport. A narrow
+   theme product column on desktop (Storefront, ColorMag, boxed/block themes)
+   would otherwise overflow the per-unit table into a horizontal scroll and
+   clip the Size/Price columns. Below ~510px of form width, stack each unit
+   into a labelled card (same markup, same data-label ::before headers). The
+   form is the query container (container-type above); wide columns keep the
+   table. Breakpoint sits above the table's intrinsic min-width (~470px) and
+   below typical wide columns (measured: Storefront 416 / OceanWP 367 reflow;
+   Astra 552 / Kadence 595 keep the table). */
+@container (max-width: 510px) {
+    .bundle-item-units.bb-units-table,
+    .bb-units-table tbody,
+    .bb-units-table tr,
+    .bb-units-table td {
+        display: block;
+        width: auto;
+    }
+    .bb-units-table thead { display: none; }
+    .bb-units-table tbody tr.bundle-item-unit {
+        border: 1px solid var(--bb-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 12px;
+    }
+    .bb-units-table tbody tr.bundle-item-unit:first-child { margin-top: 0; }
+    .bb-units-table tbody td {
+        border-top: none;
+        padding: 6px 0;
+        text-align: left;
+    }
+    .bb-units-table td[data-label]:not([data-label=""])::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.7em;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--bb-muted);
+        margin-bottom: 4px;
+    }
+    .bb-units-table .bb-col-num {
+        text-align: left;
+        color: var(--bb-ink);
+        border-bottom: 1px solid var(--bb-surface-alt);
+        padding-bottom: 8px !important;
+    }
+    .bb-units-table .bb-col-num::before { content: "Item "; }
+    .bb-units-table .bb-col-thumb,
+    .bb-units-table .bb-col-price { text-align: left; }
+}
+
 /* ── Compact cards (per-unit) ─────────────────────────────────────
    One card per unit; the attributes and per-unit personalisation fields flow
    side by side and wrap to the next line, so there is never a horizontal
