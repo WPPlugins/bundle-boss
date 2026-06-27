@@ -247,15 +247,9 @@
     }
 
     function expandItem( itemEl ) {
-        var form = itemEl.closest( '#bundle-boss-form' );
-        if ( form ) {
-            form.querySelectorAll( '.bundle-item' ).forEach( function ( el ) {
-                if ( el !== itemEl ) {
-                    el.classList.add( 'bundle-item--collapsed' );
-                    setHeaderExpanded( el, false );
-                }
-            } );
-        }
+        // Independent toggle: opening one item no longer collapses the others,
+        // so it matches the all-open initial render (no surprise jump to
+        // one-at-a-time after the first click).
         itemEl.classList.remove( 'bundle-item--collapsed' );
         setHeaderExpanded( itemEl, true );
     }
@@ -1098,7 +1092,7 @@
             if ( sourceUnit ) { applyUnitToRest( sourceUnit ); }
         } );
 
-        // Accordion: click card header to expand/collapse.
+        // Click a card header to expand/collapse it (each toggles independently).
         form.addEventListener( 'click', function ( e ) {
             var header = e.target.closest( '.bb-card-header' );
             if ( ! header ) { return; }

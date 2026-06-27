@@ -100,6 +100,37 @@ function bundle_boss_handle_save_settings() {
 	exit;
 }
 
+add_action( 'admin_post_bundle_boss_save_appearance', 'bundle_boss_handle_save_appearance' );
+
+function bundle_boss_handle_save_appearance() {
+	if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'bundle-boss' ) );
+	}
+	check_admin_referer( 'bundle_boss_save_appearance' );
+
+	$colour = isset( $_POST['brand_colour'] ) ? sanitize_hex_color( wp_unslash( $_POST['brand_colour'] ) ) : '';
+	if ( $colour ) {
+		update_option( 'bundle_boss_brand_colour', $colour );
+	} else {
+		delete_option( 'bundle_boss_brand_colour' );
+	}
+
+	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools&saved=1' ) );
+	exit;
+}
+
+// The brand-colour field uses WordPress's own colour picker.
+add_action( 'admin_enqueue_scripts', 'bundle_boss_tools_assets' );
+
+function bundle_boss_tools_assets(): void {
+	if ( ! isset( $_GET['page'] ) || 'bundle-boss-tools' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
+	wp_enqueue_style( 'wp-color-picker' );
+	wp_enqueue_script( 'wp-color-picker' );
+	wp_add_inline_script( 'wp-color-picker', 'jQuery(function($){$(".bb-colour-field").wpColorPicker();});' );
+}
+
 // -----------------------------------------------------------------
 // Page
 // -----------------------------------------------------------------
@@ -187,6 +218,22 @@ function bundle_boss_render_tools_page() {
 		// Modules add their own tool sections (Builder: competitor migration).
 		do_action( 'bundle_boss_tools_sections' );
 		?>
+
+		<hr style="margin:24px 0;">
+
+		<h2><?php esc_html_e( 'Appearance', 'bundle-boss' ); ?></h2>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="bundle_boss_save_appearance">
+			<?php wp_nonce_field( 'bundle_boss_save_appearance' ); ?>
+			<p>
+				<label for="bb-brand-colour"><strong><?php esc_html_e( 'Brand colour', 'bundle-boss' ); ?></strong></label><br>
+				<input type="text" id="bb-brand-colour" class="bb-colour-field" name="brand_colour" value="<?php echo esc_attr( get_option( 'bundle_boss_brand_colour', '' ) ); ?>">
+			</p>
+			<p class="description">
+				<?php esc_html_e( 'The accent colour used across the bundle builder (buttons, highlights and links), so it matches your shop. Leave it empty for the default, which is built to sit cleanly on any theme. Use the Clear button to go back to it at any time.', 'bundle-boss' ); ?>
+			</p>
+			<?php submit_button( __( 'Save appearance', 'bundle-boss' ) ); ?>
+		</form>
 
 		<hr style="margin:24px 0;">
 

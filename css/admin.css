@@ -561,6 +561,14 @@
     max-width: 220px;
 }
 
+/* "Multiple items" and the Pro "Colour tiles" picker only do anything for a
+   variable product bought in quantity. js/admin.js toggles bb-has-variable on
+   the panel when one is present; keep these controls hidden otherwise, so a
+   simple bundle is never shown options that do nothing for it. */
+#bundle_items_data:not(.bb-has-variable) .bb-needs-variable {
+    display: none;
+}
+
 /* ── Optional checkbox & display mode ────────────────────────── */
 
 .bundle-boss-display-label {

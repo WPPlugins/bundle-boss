@@ -1192,7 +1192,7 @@ body.admin-bar .bb-card-header {
    option stays visible at any column width or count. Never scrolls sideways. */
 .bb-grid-cells {
     display: grid;
-    grid-template-columns: repeat( var( --bb-grid-cols, 4 ), minmax( 0, 1fr ) );
+    grid-template-columns: repeat( auto-fill, minmax( 100px, 1fr ) );
     gap: 8px;
 }
 
@@ -1233,6 +1233,54 @@ body.admin-bar .bb-card-header {
     outline: 2px solid var(--bb-accent);
     outline-offset: 0;
     border-color: var(--bb-accent);
+}
+
+/* Clickable − / + steppers on each grid cell (so it isn't type-only). */
+.bb-grid-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+}
+.bb-quantity-grid .bb-grid-step {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--bb-border, #e0e0e0);
+    border-radius: 7px;
+    background-color: #fff !important;
+    color: var(--bb-ink, #1d2025) !important;
+    font-size: 1.15em;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    box-shadow: none !important;
+}
+.bb-quantity-grid .bb-grid-step:hover {
+    border-color: var(--bb-accent) !important;
+    color: var(--bb-accent) !important;
+    background-color: #fff !important;
+}
+.bb-quantity-grid .bb-grid-step:active {
+    background-color: var(--bb-soft, #f3f4f6) !important;
+}
+.bb-grid-stepper .bb-grid-qty { width: 2em; max-width: 2em; flex: 0 1 auto; }
+
+/* Subtle cue when switching colours: the opened size panel fades up, and the
+   selected tile's border eases in. Kept gentle ("nothing too much"). */
+@keyframes bbGridFadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.bb-grid-panel.is-open { animation: bbGridFadeIn 0.22s ease both; }
+.bb-grid-tile { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+@media (prefers-reduced-motion: reduce) {
+    .bb-grid-panel.is-open { animation: none; }
 }
 
 .bb-grid-cell-oos { opacity: 0.55; justify-content: center; }

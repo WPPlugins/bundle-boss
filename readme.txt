@@ -4,7 +4,7 @@ Tags: product bundles, composite products, mix and match, build your own, kit bu
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.4
+Stable tag: 4.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,10 @@ Bundles, kits and build-your-own boxes, made simple. Set one up in minutes, with
 == Description ==
 
 BundleBoss is the bundle plugin that starts simple and grows with you. The free plugin groups products into a "buy these together and save" pack in about a minute, and lets customers pick the size and colour of **every unit** and buy the lot as one cart line. When you want more, **Pro** adds the guided builders: build-your-own boxes, a full-page configurator, and per-item personalisation with logo upload.
+
+See BundleBoss build a bundle in two minutes:
+
+https://www.youtube.com/watch?v=DuWtQvS689A
 
 Here is what sets it apart: most bundle plugins lock every slot. BundleBoss is built around customer choice from the first click, so **if you can describe the bundle, you can probably build it here.** That is why shops run it for deal packs, configurable products, build-your-own kits, gift sets, and team kit and workwear.
 
@@ -167,6 +171,13 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.5.5 =
+Match the builder to your brand, plus editor and display polish:
+* New: a Brand colour setting under Appearance on the BundleBoss tools page. Pick one colour and the builder's buttons, highlights and links match your shop, on the product page and in the cart. Leave it empty for the default theme-friendly look.
+* Improved (Pro): the quantity grid's size cells now have clickable plus and minus steppers, so a customer can adjust a size run by tapping, not only by typing.
+* Fix: bundle items now expand and collapse independently. Opening one no longer closes the others.
+* Fix: the "Multiple items" and "Colour tiles" display settings now stay hidden on simple bundles (where they do nothing) and appear only when a bundle has a variable product.
 
 = 4.5.4 =
 A new way to lift order value, right at the cart:

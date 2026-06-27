@@ -88,6 +88,11 @@ function bundle_boss_cart_styles() {
 		array(),
 		bundle_boss_asset_version( 'css/cart.css' )
 	);
+
+	$brand = bundle_boss_brand_colour_css();
+	if ( '' !== $brand ) {
+		wp_add_inline_style( 'bundle-boss-cart', $brand );
+	}
 	// The tier-upsell callout (rendered on woocommerce_before_cart) shares
 	// this stylesheet instead of printing an inline style block. It only
 	// renders on the cart, so only add its CSS there.
@@ -175,6 +180,68 @@ function bundle_boss_frontend_enqueue() {
 		array(),
 		bundle_boss_asset_version( 'css/bundle.css' )
 	);
+
+	// Apply the merchant's brand colour (Appearance setting) so the builder
+	// matches their shop. No-op when unset, leaving the theme-friendly default.
+	$brand = bundle_boss_brand_colour_css();
+	if ( '' !== $brand ) {
+		wp_add_inline_style( 'bundle-boss-frontend', $brand );
+	}
+}
+
+// -----------------------------------------------------------------
+// Brand colour: turn the saved accent into a :root override with
+// derived light/dark shades, so the whole builder matches the shop.
+// Empty option = no override = the default, theme-friendly palette.
+// -----------------------------------------------------------------
+
+function bundle_boss_brand_colour_css(): string {
+	$hex = sanitize_hex_color( (string) get_option( 'bundle_boss_brand_colour', '' ) );
+	if ( ! $hex ) {
+		return '';
+	}
+	$bg   = bundle_boss_mix_hex( $hex, '#ffffff', 0.90 );
+	$deep = bundle_boss_shade_hex( $hex, -0.28 );
+	return sprintf(
+		':root{--bb-accent:%1$s;--bb-accent-bg:%2$s;--bb-accent-deep:%3$s;--bb-link:%1$s;}',
+		$hex,
+		$bg,
+		$deep
+	);
+}
+
+/** Hex (#rgb or #rrggbb) to an [r, g, b] array. */
+function bundle_boss_hex_rgb( string $hex ): array {
+	$hex = ltrim( $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	return array(
+		hexdec( substr( $hex, 0, 2 ) ),
+		hexdec( substr( $hex, 2, 2 ) ),
+		hexdec( substr( $hex, 4, 2 ) ),
+	);
+}
+
+/** Mix two hex colours; $weight is how much of $b (0..1). */
+function bundle_boss_mix_hex( string $a, string $b, float $weight ): string {
+	$ca = bundle_boss_hex_rgb( $a );
+	$cb = bundle_boss_hex_rgb( $b );
+	return sprintf(
+		'#%02x%02x%02x',
+		(int) round( $ca[0] * ( 1 - $weight ) + $cb[0] * $weight ),
+		(int) round( $ca[1] * ( 1 - $weight ) + $cb[1] * $weight ),
+		(int) round( $ca[2] * ( 1 - $weight ) + $cb[2] * $weight )
+	);
+}
+
+/** Lighten (positive $amount) or darken (negative) a hex colour by a fraction. */
+function bundle_boss_shade_hex( string $hex, float $amount ): string {
+	$rgb = bundle_boss_hex_rgb( $hex );
+	foreach ( $rgb as $i => $c ) {
+		$rgb[ $i ] = (int) max( 0, min( 255, round( $amount >= 0 ? $c + ( 255 - $c ) * $amount : $c * ( 1 + $amount ) ) ) );
+	}
+	return sprintf( '#%02x%02x%02x', $rgb[0], $rgb[1], $rgb[2] );
 }
 
 // -----------------------------------------------------------------

@@ -3,7 +3,7 @@
  * Plugin Name: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce
  * Plugin URI:  https://getbundleboss.com
  * Description: Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently.
- * Version:     4.5.4
+ * Version:     4.5.5
  * Author:      Stefanos Konstantinou
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -37,7 +37,7 @@ if ( defined( 'BUNDLE_BOSS_VERSION' ) ) {
 	return;
 }
 
-define( 'BUNDLE_BOSS_VERSION', '4.5.4' );
+define( 'BUNDLE_BOSS_VERSION', '4.5.5' );
 define( 'BUNDLE_BOSS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BUNDLE_BOSS_URL', plugin_dir_url( __FILE__ ) );
 define( 'BUNDLE_BOSS_FILE', __FILE__ );
