@@ -71,11 +71,11 @@ function bundle_boss_fs() {
     if ( isset( $bundle_boss_fs ) ) {
         return $bundle_boss_fs;
     }
-    if ( !file_exists( BUNDLE_BOSS_PATH . 'freemius/start.php' ) ) {
+    if ( !file_exists( BUNDLE_BOSS_PATH . 'vendor/freemius/start.php' ) ) {
         $bundle_boss_fs = null;
         return null;
     }
-    require_once BUNDLE_BOSS_PATH . 'freemius/start.php';
+    require_once BUNDLE_BOSS_PATH . 'vendor/freemius/start.php';
     $bundle_boss_fs = fs_dynamic_init( array(
         'id'               => '31967',
         'slug'             => 'bundle-boss',

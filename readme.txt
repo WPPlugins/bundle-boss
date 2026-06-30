@@ -4,7 +4,7 @@ Tags: product bundles, composite products, mix and match, build your own, kit bu
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.5
+Stable tag: 4.5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,6 +171,10 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.5.6 =
+Smoother upgrade from free to Pro:
+* Upgrading to Pro now replaces the free version in place. Activating BundleBoss Pro automatically switches the free version off, so there is no longer a "two copies active" step to do by hand.
 
 = 4.5.5 =
 Match the builder to your brand, plus editor and display polish:
