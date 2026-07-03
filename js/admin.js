@@ -315,4 +315,13 @@ jQuery( function ( $ ) {
         } );
     }
 
+    // ── Truncated-POST guard ─────────────────────────────────────────
+    // Record how many item rows we submit, so the save can spot a POST that PHP
+    // truncated under a low max_input_vars (a very large bundle silently drops
+    // trailing fields). A mismatch warns the merchant instead of quietly
+    // overwriting the bundle with a partial set.
+    $( 'form#post' ).on( 'submit', function () {
+        $( '#bundle_items_count' ).val( $container.find( '.bundle-boss-item-row' ).length );
+    } );
+
 } );

@@ -21,6 +21,17 @@ if ( empty( $bundle_items ) ) {
 	return;
 }
 
+// A choice-slot / build-a-box bundle can only be configured by the Builder (Pro).
+// If the Builder is not active (e.g. Pro was deactivated on a store that had built
+// such bundles), we cannot render a working configurator, so show a clear message
+// rather than a broken, partial form that could sell an incomplete bundle.
+if ( ! function_exists( 'bundle_boss_item_is_choice' ) && bundle_boss_has_choice_items( $bundle_items ) ) {
+	// Customer-facing copy stays neutral (no brand name) so the shop doesn't
+	// surface our plugin to its shoppers; the seller is told separately, in wp-admin.
+	echo '<p class="bundle-boss-init-error">' . esc_html__( 'Sorry, this product is currently unavailable. Please contact the shop.', 'bundle-boss' ) . '</p>';
+	return;
+}
+
 $discount = $product->get_bundle_discount();
 $layout   = bundle_boss_effective_layout( $product ); // 'list'/'grid' in core; add-ons may register more (e.g. step-by-step)
 $unit_layout = $product->get_bundle_unit_layout();      // 'stacked' | 'table' (per-unit arrangement)
@@ -231,7 +242,23 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 				<div class="bb-card-header-left">
 					<span class="bb-step" aria-hidden="true"><?php echo esc_html( $item_index + 1 ); ?></span>
 					<div>
-						<div class="bb-item-name" id="bb-item-name-<?php echo esc_attr( $item_index ); ?>"><?php echo esc_html( $display_name ); ?></div>
+						<?php
+					// Opt-in: a small arrow after the name opens the item's
+					// own product page in a new tab. The name itself stays
+					// plain text, so nobody navigates away by accident and
+					// the half-built bundle survives.
+					$bb_link_item = $product && 'yes' === $product->get_meta( '_bundle_link_items' )
+						&& ( ( $item['source'] ?? '' ) !== 'choice' )
+						&& $item_product instanceof WC_Product && $item_product->is_visible();
+					?>
+					<div class="bb-item-name" id="bb-item-name-<?php echo esc_attr( $item_index ); ?>">
+						<?php echo esc_html( $display_name ); ?>
+						<?php if ( $bb_link_item ) : ?>
+							<a class="bb-view-link" href="<?php echo esc_url( get_permalink( $item_product->get_id() ) ); ?>"
+								target="_blank" rel="noopener"
+								aria-label="<?php /* translators: %s: product name */ echo esc_attr( sprintf( __( 'View %s in a new tab', 'bundle-boss' ), $display_name ) ); ?>" title="<?php /* translators: %s: product name */ echo esc_attr( sprintf( __( 'View %s in a new tab', 'bundle-boss' ), $display_name ) ); ?>"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M4 2h6v6M10 2 3.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+						<?php endif; ?>
+					</div>
 						<div class="bb-item-meta">
 							<?php if ( $is_box ) : ?>
 									<?php echo esc_html( bundle_boss_box_size_label( $min_qty, $max_qty ) ); ?>
@@ -298,8 +325,10 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 						?>
 					<img src="<?php echo esc_url( $slot_img ); ?>"
 						alt="" class="bb-choice-thumb-img<?php echo $slot_has_img ? '' : ' bb-thumb-empty'; ?>">
-					<?php else : ?>
+					<?php elseif ( $item_product->get_image_id() ) : ?>
 						<?php echo wp_kses_post( $item_product->get_image( 'woocommerce_thumbnail' ) ); ?>
+					<?php else : ?>
+						<span class="bb-noimg" aria-hidden="true"><?php echo esc_html( mb_substr( $item_product->get_name(), 0, 1 ) ); ?></span>
 					<?php endif; ?>
 				</div>
 				<?php endif; ?>
@@ -398,6 +427,21 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 				: esc_html__( 'Add Bundle to Cart', 'bundle-boss' );
 			?>
 		</button>
+
+		<?php
+		// The builder is JavaScript-driven and the button above is enabled by JS.
+		// If a script conflict stops the builder initialising, init-guard.js reveals
+		// this notice so the customer sees why, instead of a silently dead button.
+		// The <noscript> copy covers JavaScript being switched off entirely.
+		?>
+		<p class="bundle-boss-init-error" hidden role="alert">
+			<?php esc_html_e( 'The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help.', 'bundle-boss' ); ?>
+		</p>
+		<noscript>
+			<p class="bundle-boss-init-error">
+				<?php esc_html_e( 'This bundle builder needs JavaScript enabled to choose options and add it to your cart.', 'bundle-boss' ); ?>
+			</p>
+		</noscript>
 	</div>
 
 	<?php

@@ -130,6 +130,20 @@ function bundle_boss_main_image_body_class( $classes ) {
 	return $classes;
 }
 
+/**
+ * Whether any of a bundle's items is a choice slot (or build-a-box). Determined
+ * purely from the stored data (source = choice), so the free build can detect a
+ * Builder-only bundle even though the Builder's own helpers are not loaded.
+ */
+function bundle_boss_has_choice_items( array $items ): bool {
+	foreach ( $items as $it ) {
+		if ( is_array( $it ) && 'choice' === ( $it['source'] ?? '' ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 function bundle_boss_frontend_enqueue() {
 	if ( ! is_singular() ) {
 		return;
@@ -145,6 +159,17 @@ function bundle_boss_frontend_enqueue() {
 		BUNDLE_BOSS_URL . 'js/bundle.js',
 		array(),
 		bundle_boss_asset_version( 'js/bundle.js' ),
+		true
+	);
+
+	// Independent of bundle.js (no dependency on purpose), so if a script
+	// conflict stops the builder initialising, this still loads and reveals a
+	// clear message instead of leaving a silently disabled Add-to-cart button.
+	wp_enqueue_script(
+		'bundle-boss-init-guard',
+		BUNDLE_BOSS_URL . 'js/init-guard.js',
+		array(),
+		bundle_boss_asset_version( 'js/init-guard.js' ),
 		true
 	);
 

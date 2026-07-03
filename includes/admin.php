@@ -43,7 +43,8 @@ function bundle_boss_render_items_panel() {
 			// products and a discount) is not greeted by layout settings it does
 			// not need. A bundle that already changed one opens expanded, so an
 			// existing setting is never hidden when you come back to edit it.
-			$bb_show_display = ( 'list' !== $layout ) || ( 'stacked' !== $unit_layout ) || ( 'show' !== $main_image );
+			$bb_show_display = ( 'list' !== $layout ) || ( 'stacked' !== $unit_layout ) || ( 'show' !== $main_image )
+				|| ( $product && 'yes' === $product->get_meta( '_bundle_link_items' ) );
 			?>
 			<details class="bundle-boss-display-options"<?php echo $bb_show_display ? ' open' : ''; ?>>
 			<summary><?php esc_html_e( 'Display options', 'bundle-boss' ); ?></summary>
@@ -91,8 +92,25 @@ function bundle_boss_render_items_panel() {
 						<option value="hide" <?php selected( $main_image, 'hide' ); ?>><?php esc_html_e( 'Hide', 'bundle-boss' ); ?></option>
 					</select>
 				</span>
+				<span class="bundle-boss-layout-wrap">
+					<label for="_bundle_link_items">
+						<input type="checkbox" name="_bundle_link_items" id="_bundle_link_items" value="yes"
+							<?php checked( 'yes', $product ? $product->get_meta( '_bundle_link_items' ) : '' ); ?> />
+						<?php esc_html_e( 'Link items to their product pages', 'bundle-boss' ); ?>
+					</label>
+					<?php bundle_boss_help_tip( __( 'Item names become links that open the product\'s own page in a new tab, so customers can check details without losing the bundle they are building.', 'bundle-boss' ) ); ?>
+				</span>
 			</div>
 			</details>
+
+			<?php
+			// Count of the item rows being submitted, so the save can detect a POST
+			// that PHP truncated under a low max_input_vars (which silently drops
+			// trailing fields on a very large bundle). Rendered before the rows so it
+			// survives truncation; left empty and set by JS to the live count on
+			// submit, so it never false-positives when scripts are off.
+			?>
+			<input type="hidden" id="bundle_items_count" name="bundle_items_count" value="" />
 
 			<div id="bundle-boss-items">
 				<?php foreach ( $bundle_items as $index => $item ) : ?>
@@ -123,6 +141,27 @@ function bundle_boss_render_items_panel() {
 			<?php bundle_boss_render_item_row( '__INDEX__', array() ); ?>
 		</template>
 	</div>
+	<?php
+}
+
+// In-context upgrade callout in the bundle editor (free build only). One
+// tasteful informational note - NOT a locked control - shown after the items
+// panel, per wp.org guideline 11. Hidden once Pro is active.
+add_action( 'bundle_boss_after_items_panel', 'bundle_boss_render_editor_pro_promo' );
+
+function bundle_boss_render_editor_pro_promo( $bundle_items = array() ) {
+	if ( function_exists( 'bundle_boss_is_pro' ) && bundle_boss_is_pro() ) {
+		return; // Pro is active - nothing to upsell.
+	}
+	$url = apply_filters(
+		'bundle_boss_pricing_url',
+		'https://getbundleboss.com/pricing/?utm_source=plugin&utm_medium=bundle-editor&utm_campaign=upgrade'
+	);
+	?>
+	<p class="bundle-boss-pro-hint" style="margin:8px 0 0;padding:10px 12px;background:#f6f7f7;border-left:3px solid #2271b1;border-radius:3px;color:#50575e;font-size:13px;line-height:1.5;">
+		<?php esc_html_e( 'Pro adds choice slots, build-a-box, per-item personalisation, the step-by-step and full-page Configurator layouts, and frequently-bought-together / Buy X Get Y / gift offers.', 'bundle-boss' ); ?>
+		<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See BundleBoss Pro', 'bundle-boss' ); ?></a>
+	</p>
 	<?php
 }
 
@@ -800,6 +839,9 @@ function bundle_boss_save_product_meta( $post_id ) {
 	$main_image_mode = sanitize_key( wp_unslash( $_POST['_bundle_main_image_mode'] ?? 'show' ) );
 	$product->update_meta_data( '_bundle_main_image_mode', in_array( $main_image_mode, array( 'hero', 'hide' ), true ) ? $main_image_mode : 'show' );
 
+	// Item names linking to their own product pages (opt-in, off by default).
+	$product->update_meta_data( '_bundle_link_items', isset( $_POST['_bundle_link_items'] ) ? 'yes' : '' );
+
 	// Weight mode (WC core saves the weight/dimensions fields themselves).
 	$product->set_bundle_weight_mode( 'manual' === sanitize_key( wp_unslash( $_POST['_bundle_weight_mode'] ?? '' ) ) ? 'manual' : 'auto' );
 
@@ -869,6 +911,26 @@ function bundle_boss_save_product_meta( $post_id ) {
 	// Bundle items.
 	$raw_items = isset( $_POST['bundle_items'] ) && is_array( $_POST['bundle_items'] )
 		? map_deep( wp_unslash( $_POST['bundle_items'] ), 'sanitize_textarea_field' ) : array();
+
+	// Guard against a silently truncated POST. A very large bundle on a host with
+	// a low max_input_vars can have trailing item rows dropped by PHP at request
+	// parse time; persisting that would overwrite the saved bundle with a partial
+	// set. The editor records how many rows it submitted (bundle_items_count, set
+	// before the rows so it survives truncation); if fewer arrived, keep the saved
+	// items and warn the merchant rather than save the truncated set.
+	$expected_items = isset( $_POST['bundle_items_count'] ) ? (int) $_POST['bundle_items_count'] : 0;
+	if ( $expected_items > 0 && count( $raw_items ) < $expected_items ) {
+		set_transient(
+			'bundle_boss_items_truncated_' . get_current_user_id(),
+			array( count( $raw_items ), $expected_items ),
+			MINUTE_IN_SECONDS
+		);
+		// The other fields set above are few and survive; persist them, but do not
+		// overwrite the items with the partial set (leave the saved items intact).
+		$product->recalculate_from_price();
+		$product->save();
+		return;
+	}
 
 	$items = array();
 	foreach ( $raw_items as $item ) {
@@ -1031,6 +1093,33 @@ function bundle_boss_fixed_price_empty_notice() {
 		'<div class="notice notice-warning is-dismissible"><p><strong>%s</strong> %s</p></div>',
 		esc_html__( 'BundleBoss:', 'bundle-boss' ),
 		esc_html__( 'This bundle uses "Fixed bundle price" but the price is empty, so it would sell for nothing. Set a fixed price, or switch to "Percentage discount".', 'bundle-boss' )
+	);
+}
+
+// -----------------------------------------------------------------
+// Admin notice: the bundle POST was truncated (low max_input_vars)
+// -----------------------------------------------------------------
+
+add_action( 'admin_notices', 'bundle_boss_items_truncated_notice' );
+
+function bundle_boss_items_truncated_notice() {
+	$key  = 'bundle_boss_items_truncated_' . get_current_user_id();
+	$data = get_transient( $key );
+	if ( ! $data ) {
+		return;
+	}
+	delete_transient( $key );
+	$received = isset( $data[0] ) ? (int) $data[0] : 0;
+	$expected = isset( $data[1] ) ? (int) $data[1] : 0;
+	printf(
+		'<div class="notice notice-error is-dismissible"><p><strong>%s</strong> %s</p></div>',
+		esc_html__( 'BundleBoss:', 'bundle-boss' ),
+		sprintf(
+			/* translators: 1: number of items the server received, 2: number the editor sent */
+			esc_html__( 'This bundle is too large for your server to save in one request (it received %1$d of %2$d items), so your change was not saved and the existing items were kept. Ask your host to raise the PHP "max_input_vars" setting, or split the bundle into fewer items.', 'bundle-boss' ),
+			absint( $received ),
+			absint( $expected )
+		)
 	);
 }
 

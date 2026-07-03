@@ -98,6 +98,15 @@ function bundle_boss_onboarding_enqueue( $hook ) {
 	}
 
 	wp_enqueue_style( 'wp-pointer' );
+	// wp-pointer mis-computes the arrow's horizontal offset for the second and
+	// later left/right-edge pointers in a sequence: it lands mid-bubble, over
+	// the text, instead of on the edge pointing at the target. The vertical
+	// position is computed correctly, so pin only the horizontal edge.
+	wp_add_inline_style(
+		'wp-pointer',
+		'.bb-tour-pointer.wp-pointer-left .wp-pointer-arrow{left:0!important;right:auto!important;}' .
+		'.bb-tour-pointer.wp-pointer-right .wp-pointer-arrow{left:auto!important;right:0!important;}'
+	);
 	wp_enqueue_script(
 		'bundle-boss-onboarding',
 		BUNDLE_BOSS_URL . 'js/onboarding.js',
@@ -173,7 +182,7 @@ function bundle_boss_tour_editor_steps(): array {
 				'align' => 'middle',
 			),
 			'title'    => __( 'Decide the price', 'bundle-boss' ),
-			'content'  => __( 'Bundle Pricing offers two modes: the sum of the items (with an optional discount) or one fixed price for the whole bundle.', 'bundle-boss' ),
+			'content'  => __( 'Bundle Pricing sets the cost: a percentage off the items added up, a set amount off, or one fixed price for the whole bundle.', 'bundle-boss' ),
 		),
 		array(
 			'target'   => '#publish',

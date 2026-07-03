@@ -4,29 +4,56 @@ Tags: product bundles, composite products, mix and match, build your own, kit bu
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.6
+Stable tag: 4.5.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Bundles, kits and build-your-own boxes, made simple. Set one up in minutes, with the flexibility to build almost any bundle you can describe.
+One plugin for bundles, kits and build-your-own boxes. A first bundle takes about two minutes, then grows into almost anything you can describe.
 
 == Description ==
 
-BundleBoss is the bundle plugin that starts simple and grows with you. The free plugin groups products into a "buy these together and save" pack in about a minute, and lets customers pick the size and colour of **every unit** and buy the lot as one cart line. When you want more, **Pro** adds the guided builders: build-your-own boxes, a full-page configurator, and per-item personalisation with logo upload.
+BundleBoss is **one plugin instead of three**: deal packs, configurable kits and build-your-own boxes all live here, so you are not stitching separate bundle, mix-and-match and composite plugins together. And it starts simple: **a first bundle takes about two minutes**, timed from a fresh install to published on a stock store.
+
+Here is what sets it apart: most bundle plugins lock every slot. BundleBoss is built around customer choice from the first click. The free plugin groups products into a "buy these together and save" pack and lets customers pick the size and colour of **every unit**, buying the lot as one cart line. **If you can describe the bundle, you can probably build it here.** That is why shops run it for deal packs, configurable products, build-your-own kits, gift sets, and team kit and workwear.
+
+**Try it live:** [demo.getbundleboss.com](https://demo.getbundleboss.com) is a full demo store running Pro, with build-a-box discounts, a PC configurator and more. Click around and build things, nothing breaks, it resets nightly.
 
 See BundleBoss build a bundle in two minutes:
 
 https://www.youtube.com/watch?v=DuWtQvS689A
 
-Here is what sets it apart: most bundle plugins lock every slot. BundleBoss is built around customer choice from the first click, so **if you can describe the bundle, you can probably build it here.** That is why shops run it for deal packs, configurable products, build-your-own kits, gift sets, and team kit and workwear.
+Prefer reading? The step-by-step guides are at [getbundleboss.com/docs](https://getbundleboss.com/docs/).
 
-And it is one plugin instead of three: deal packs, build-your-own boxes, and configurable kits all live in BundleBoss, not in separate add-ons you stitch together.
+= What is free and what is Pro =
 
-> **Ready to grow every order?** [BundleBoss Pro](https://getbundleboss.com/pricing/) unlocks the full Builder: a guided Configurator, build-your-own boxes, per-item personalisation with logo upload, frequently-bought-together and buy-X-get-Y offers, gift mode and more.
+The free plugin is the complete fixed-bundle product, not a demo and not a trial. You choose what goes in the bundle; your customer configures every unit of it and buys the lot as one cart line.
+
+**Free includes:**
+
+* **Per-unit configuration**: the customer sets the size, colour and options of every unit, restricted to the variations you allow
+* **Three pricing modes** (percentage off, set amount off, fixed price), plus quantity tier discounts
+* **Bundle rules**: quantity ranges per item, optional items customers can skip
+* **A guided product page**: per-item cards, colour swatches, "All the same" and "Apply to the rest" shortcuts, three unit layouts
+* **Promotions**: sale countdown timer, related-bundles carousel, the progress-to-discount cart nudge
+* **Oversell-proof stock** and fulfilment-ready orders with a component pick list
+* **Store plumbing**: shipping weight modes, Cart and Checkout blocks, WPML and Polylang, JSON export and import
+* **Item links, if you want them**: an optional small arrow beside each item name opens the product's own page in a new tab, so customers can check details without losing their bundle
+
+**Pro adds the Builder and the selling tools:**
+
+* **Choice slots**: customers pick each component from pools you define, with compatibility and quantity rules and conditional items, all enforced on the server
+* **Two more layouts**: the full-page Configurator and a step-by-step walkthrough
+* **Build-a-box (mix and match)**: fill a box from a pool, with a target size and per-product limits
+* **Size-run quantity grid**: a colours-by-sizes matrix for bulk orders
+* **Per-item personalisation** with fees, plus logo and file upload with GDPR export and erase
+* **Order growers**: frequently bought together (on the page and in the cart), buy X get Y, gift mode
+* **Shareable build links** (any shop can open one; creating them is Pro), hero slots, deal badges, and the Composite Products importer
+
+> **Ready to grow every order?** [BundleBoss Pro](https://getbundleboss.com/pricing/) has a 14-day trial, no card needed. Upgrading keeps every bundle you built in the free plugin.
 
 When you find something BundleBoss does not do yet, tell us. We are small, we ship often, and we build what shop owners actually ask for (see "Tell us what you need" below).
 
-= Highlights =
+= The free plugin, in detail =
 
 * **Per-unit configuration**: every unit of a bundle item can be configured independently
 * **Guided configurator**: collapsible cards with sticky headers, one-line summaries and full keyboard support
@@ -35,18 +62,17 @@ When you find something BundleBoss does not do yet, tell us. We are small, we sh
 * **Three unit layouts**: arrange a multi-quantity item's units as stacked cards, compact cards, or a comparison table, chosen per bundle
 * **Progress-to-discount nudge**: the cart shows "Add 1 more to unlock 15% off" with a progress bar and a one-click button to add another identical bundle
 * **Colour swatches**: give attribute terms a colour and chips become swatch circles
-* **Two pricing modes**: percentage discount or fixed bundle price
+* **Three pricing modes**: a percentage discount, a set amount off, or one fixed bundle price
 * **Quantity tier discounts**: "buy 3+, save 20%"
 * **Sale countdown timer**: live countdown bar with start/end scheduling
 * **Related bundles carousel**: cross-sell between bundle pages
 * **Oversell-proof stock**: component stock validated while configuring, at add-to-cart and at checkout, reduced on sale and restored on refund
 * **Fulfilment-ready orders**: pick list with component SKUs and quantities on every order
 * **Shipping weight modes**: automatic (sum of chosen components) or manual
-* **Shareable build links**: customers copy a finished build to a link anyone can open and buy
 * **Export / import**: move every bundle between sites as one JSON file
 * **Multilingual**: WPML and Polylang supported out of the box
 
-= BundleBoss Pro =
+= BundleBoss Pro, in detail =
 
 [BundleBoss Pro](https://getbundleboss.com/pricing/) adds the full Builder, advanced layouts, and the selling tools to grow every order:
 
@@ -57,6 +83,7 @@ When you find something BundleBoss does not do yet, tell us. We are small, we sh
 * **Hero slots**: the customer's chosen product takes over the page's main product image
 * **Deal badges**: products on sale and featured products surface in the chooser
 * **Step-by-step layout**: walk customers through one item at a time, with progress and free navigation
+* **Shareable build links**: customers copy a finished build to a link anyone can open and buy (free shops can open a shared link; creating one is Pro)
 * **Migrate from Composite Products**: one click converts existing composites to draft bundles
 * **Configurator layout**: a full-page, two-pane builder with a docked "Your build" summary and a price on every option, for big or many-part products like a gaming PC
 * **Build-a-box (mix and match)**: customers fill a box by choosing any number from a pool, with a target size, per-product limits, and a live count and total (any 6 chocolates, any 4 candles)
@@ -65,7 +92,7 @@ When you find something BundleBoss does not do yet, tell us. We are small, we sh
 * **Buy X get Y**: buy-two-get-one-free style offers scoped to the bundle's own items (the cheapest goes free), shown clearly as was, pay, and you save
 * **Conditional items**: show or hide a bundle item based on what the customer has already chosen, enforced on the server (pick the tagged top and the matching-joggers slot appears)
 
-The free plugin is complete on its own; Pro adds everything described here. Everything in the Highlights list above stays free.
+The free plugin is complete on its own; Pro adds everything described here. Everything under "The free plugin, in detail" stays free.
 
 = Tell us what you need =
 
@@ -145,12 +172,12 @@ Yes. Bundle settings copy to translations, slot labels are translatable per lang
 
 == Screenshots ==
 
-1. Per-unit configuration: a different size, colour or name set on every unit of a bundle item, all bought as one product with a live running total.
-2. Build-a-box (Pro): the customer fills a box by picking any number from a pool you define, with a target size and a live count and total.
-3. Size-run grid (Pro): order ten across colours and sizes in one matrix with colour swatches, instead of ten separate rows.
-4. Configurator layout (Pro): a full-page two-pane builder with a price on every option and a running "Your build" summary.
-5. Choice slots (Pro): the customer picks each item from the pools you define, ideal for team kit and made-to-order bundles.
-6. Conditional items (Pro): a bundle item appears only after the customer picks something that needs it, enforced on the server.
+1. The everyday bundle: per-unit configuration with colour swatches, quantity ranges and a live total, bought as one product.
+2. Choice slots (Pro): the customer picks each item from pools you define, with photos and prices on every option.
+3. Build-a-box with quantity breaks (Pro): the tier ladder is advertised up front, the box nudges toward the next discount as it fills, and the saving shows live.
+4. Configurator layout (Pro): a full-page builder with a price delta on every option and a running "Your build" summary.
+5. Size-run quantity grid (Pro): order ten across colours in one matrix with swatch tiles, instead of ten separate rows.
+6. Step-by-step layout (Pro): one decision at a time with progress chips, the total always in view.
 7. Gift mode (Pro): a recipient, gift message, optional gift wrap and a no-prices gift receipt, all carried through to the order.
 8. Frequently bought together (Pro): an "add these together" block of companion products at a combined, discounted price.
 9. Buy X get Y (Pro): buy-two-get-one-free offers scoped to the bundle's items, the cheapest free, shown as was, pay and you save.
@@ -172,27 +199,37 @@ BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licen
 
 == Changelog ==
 
-= 4.5.6 =
+= 4.5.7 - 2026-07-03 =
+* New: optional "Link items to their product pages" per bundle. A small arrow beside each item name opens the product's own page in a new tab, so customers can check details without losing their bundle.
+* New: build-a-box quantity breaks now sell themselves. The full tier ladder shows above the box and the "add 3 more for 10% off" nudge appears from the very first pick, then tracks the next tier as the box fills.
+* Improved: option cards, box cards and grid cards line up. Long product names clamp neatly to two lines, photos share one panel size, prices sit on one baseline, and grid rows stretch to equal height.
+* Improved: a product without a photo now shows a clean initial tile instead of a broken placeholder frame, everywhere an item can appear.
+* Improved: the Configurator's "items in your build" counter counts what the customer has actually chosen.
+* Improved: table layout shows a quiet pending mark in price cells that are waiting on a choice, gift options render as a proper section, and "Apply to the rest" looks like the button it is.
+* Hardened: very large bundles now save safely at PHP input limits, with a clear admin notice if a request was truncated; the builder guards against double initialisation; upload folders are locked down further.
+* Pro groundwork: bundles quietly record anonymous sales rows (which bundle, what was picked, totals; never any personal or personalisation data) so the upcoming analytics screen has history from day one.
+
+= 4.5.6 - 2026-06-30 =
 Smoother upgrade from free to Pro:
 * Upgrading to Pro now replaces the free version in place. Activating BundleBoss Pro automatically switches the free version off, so there is no longer a "two copies active" step to do by hand.
 
-= 4.5.5 =
+= 4.5.5 - 2026-06-27 =
 Match the builder to your brand, plus editor and display polish:
 * New: a Brand colour setting under Appearance on the BundleBoss tools page. Pick one colour and the builder's buttons, highlights and links match your shop, on the product page and in the cart. Leave it empty for the default theme-friendly look.
 * Improved (Pro): the quantity grid's size cells now have clickable plus and minus steppers, so a customer can adjust a size run by tapping, not only by typing.
 * Fix: bundle items now expand and collapse independently. Opening one no longer closes the others.
 * Fix: the "Multiple items" and "Colour tiles" display settings now stay hidden on simple bundles (where they do nothing) and appear only when a bundle has a variable product.
 
-= 4.5.4 =
+= 4.5.4 - 2026-06-24 =
 A new way to lift order value, right at the cart:
 * New (Pro): Frequently Bought Together offers now also appear in the cart, not just on the product page. A "Complete your order" strip shows the companion products with one-click add and the same discount, on both the classic cart and the WooCommerce Cart block.
 
-= 4.5.3 =
+= 4.5.3 - 2026-06-24 =
 Display fixes for themes that show products in a narrow column, including block themes:
 * The Configurator layout now collapses cleanly to a single column when the product area is narrow (such as block themes like Twenty Twenty-Four), instead of crowding the option tiles and pushing the "Your build" summary out of place.
 * The per-item options table now stacks into tidy labelled cards in a narrow column instead of running off the edge.
 
-= 4.5.2 =
+= 4.5.2 - 2026-06-24 =
 Clearer savings everywhere, plus more build-a-box control and a few fixes:
 * New: a third way to price a bundle, take a set amount off the items (for example 5 off), alongside percentage off and a fixed price.
 * The money a customer saves now shows the same way on the product page and in the cart, a "You save" line on every kind of discount, so the figures always add up.
@@ -202,7 +239,7 @@ Clearer savings everywhere, plus more build-a-box control and a few fixes:
 * New (Pro): a "max different products" limit for a box, for "pick any 6, up to 3 flavours" style boxes.
 * A build-a-box now reads "Choose 6" on the product page instead of "Choose 1 option", and the box-only settings hide when a slot is set to Pick one.
 
-= 4.5.1 =
+= 4.5.1 - 2026-06-21 =
 A thorough tidy-up of the bundle editor, so building a bundle is faster and clearer:
 * Each item is now just the product, a quantity range (Qty and Max), and a "More options" fold, so the advanced settings stay out of the way until you want them.
 * The Pricing tab leads with a single discount; bulk discounts and Buy X Get Y now sit folded together under "More pricing options" instead of scattered around.
@@ -211,7 +248,7 @@ A thorough tidy-up of the bundle editor, so building a bundle is faster and clea
 * Fewer, more relevant tabs in the bundle editor.
 * Fixed: the WooCommerce Linked Products tab (upsells, cross-sells, and grouped product children) shows on every product type again; a change in 4.4.13 had unintentionally restricted it to bundles.
 
-= 4.5.0 =
+= 4.5.0 - 2026-06-21 =
 The Builder's biggest update yet. All of the following are in Pro:
 * New: Configurator layout, a full-page two-pane builder with a live "Your build" summary and a price on every option, for big or many-part products like a gaming PC.
 * New: Build-a-box (mix and match), customers fill a box by choosing any number from a pool, with a target size, per-product limits, and a live count and total.
@@ -220,23 +257,23 @@ The Builder's biggest update yet. All of the following are in Pro:
 * New: Buy X get Y, buy-two-get-one-free style offers scoped to the bundle's own items, shown clearly as was, pay, and you save.
 * New: Conditional items, show or hide a bundle item based on what the customer has already chosen, enforced on the server.
 
-= 4.4.15 =
+= 4.4.15 - 2026-06-21 =
 * Housekeeping: a clearer plugin name so the shops that need bundles, kits and composite products can actually find BundleBoss. No changes to how the plugin works.
 
-= 4.4.14 =
+= 4.4.14 - 2026-06-21 =
 * Fix: a bundle that sells several of one variation (a size run, for example) now adjusts that product's stock by the full quantity when an order is placed or cancelled, instead of by one. This keeps stock counts accurate and prevents overselling.
 * New: if a product inside a bundle runs low after the bundle is in the cart, the shopper is told right on the cart, on both the classic and block carts, rather than only being stopped at checkout.
 * The optional item toggle now reads "Included" or "Add" to match its current state, instead of always showing the same word.
 * Fix: the "Edit" link for a bundle in the cart now appears in the mini-cart and block cart too, not just the main cart page.
 
-= 4.4.13 =
+= 4.4.13 - 2026-06-20 =
 * New: set a bundle's Tax status and Tax class, so a bundle can use a reduced or zero rate, or be tax exempt, just like any other product. Bundles still default to Taxable at the standard rate.
 * New: mark a bundle as Virtual when it ships nothing (digital or service bundles), which removes it from shipping.
 * New: a "Sold individually" option to limit a bundle to one per order.
 * New: Upsells and cross-sells for bundles, on the Linked Products tab.
 * Fix: "Order again" now rebuilds a bundle's saved configuration instead of asking the customer to set it up from scratch.
 
-= 4.4.12 =
+= 4.4.12 - 2026-06-20 =
 * New: a per-bundle Main image setting (Show, Hide, or update it from the customer's chosen colour).
 * New: hide the image on any individual bundle item.
 * The cart lists a bundle's contents as a clean, readable list on the classic cart, the mini-cart and the block cart.
@@ -245,7 +282,7 @@ The Builder's biggest update yet. All of the following are in Pro:
 * Clearer choice-slot labels, plus display fixes for the grid layout, empty choice slots and per-item personalisation.
 * Reliability: a guard against two active copies of the plugin, and a more dependable first-bundle tour.
 
-= 4.4.11 =
+= 4.4.11 - 2026-06-19 =
 * The free version is now fully self-contained: it bundles no third-party SDK and connects to no external service.
 * Added clear links to BundleBoss Pro from the Tools page and the bundle editor.
 

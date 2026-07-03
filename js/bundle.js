@@ -1143,6 +1143,11 @@
 
         form.addEventListener( 'submit', handleSubmit );
 
+        // Signal a successful init so init-guard.js knows the builder is live.
+        // If this flag is absent, a script conflict stopped us initialising and
+        // the guard reveals a message rather than leaving a dead Add-to-cart button.
+        form.dataset.bbReady = '1';
+
         // Init qty spinners for range variable items.
         // In edit mode, count how many units are fully pre-selected and keep them visible.
         form.querySelectorAll( '.bundle-item-units' ).forEach( function ( container ) {
