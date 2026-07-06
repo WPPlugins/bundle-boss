@@ -64,10 +64,14 @@ function bundle_boss_handle_import() {
 			'message' => __( 'No file uploaded.', 'bundle-boss' ),
 		);
 	} else {
-		// Read the verified upload. WP_Filesystem targets known WP paths, not
-		// PHP's transient upload temp file, so file_get_contents is correct
-		// here; the bytes are validated as JSON on the next line.
-		$raw    = file_get_contents( $tmp_name ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading a verified ( is_uploaded_file ) upload temp file.
+		// Read the verified upload through WP_Filesystem; the bytes are
+		// validated as JSON on the next line.
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		global $wp_filesystem;
+		WP_Filesystem();
+		$raw    = $wp_filesystem ? $wp_filesystem->get_contents( $tmp_name ) : false;
 		$doc    = json_decode( (string) $raw, true );
 		$result = is_array( $doc )
 			? bundle_boss_import( $doc )
@@ -78,7 +82,7 @@ function bundle_boss_handle_import() {
 	}
 
 	set_transient( 'bundle_boss_import_result_' . get_current_user_id(), $result, 5 * MINUTE_IN_SECONDS );
-	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools&imported=1' ) );
+	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools' ) );
 	exit;
 }
 
@@ -96,7 +100,8 @@ function bundle_boss_handle_save_settings() {
 
 	update_option( BUNDLE_BOSS_UNINSTALL_OPTION, empty( $_POST['delete_on_uninstall'] ) ? 'no' : 'yes' );
 
-	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools&saved=1' ) );
+	set_transient( 'bundle_boss_settings_saved_' . get_current_user_id(), 1, MINUTE_IN_SECONDS );
+	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools' ) );
 	exit;
 }
 
@@ -115,7 +120,8 @@ function bundle_boss_handle_save_appearance() {
 		delete_option( 'bundle_boss_brand_colour' );
 	}
 
-	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools&saved=1' ) );
+	set_transient( 'bundle_boss_settings_saved_' . get_current_user_id(), 1, MINUTE_IN_SECONDS );
+	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools' ) );
 	exit;
 }
 
@@ -123,7 +129,8 @@ function bundle_boss_handle_save_appearance() {
 add_action( 'admin_enqueue_scripts', 'bundle_boss_tools_assets' );
 
 function bundle_boss_tools_assets(): void {
-	if ( ! isset( $_GET['page'] ) || 'bundle-boss-tools' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || false === strpos( (string) $screen->id, 'bundle-boss-tools' ) ) {
 		return;
 	}
 	wp_enqueue_style( 'wp-color-picker' );
@@ -136,10 +143,17 @@ function bundle_boss_tools_assets(): void {
 // -----------------------------------------------------------------
 
 function bundle_boss_render_tools_page() {
-	$import_result = null;
-	if ( isset( $_GET['imported'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$import_result = get_transient( 'bundle_boss_import_result_' . get_current_user_id() );
+	// One-shot notices ride user-scoped transients set by the nonce-verified
+	// handlers above, so this page reads no request parameters at all.
+	$import_result = get_transient( 'bundle_boss_import_result_' . get_current_user_id() );
+	if ( false !== $import_result ) {
 		delete_transient( 'bundle_boss_import_result_' . get_current_user_id() );
+	} else {
+		$import_result = null;
+	}
+	$settings_saved = (bool) get_transient( 'bundle_boss_settings_saved_' . get_current_user_id() );
+	if ( $settings_saved ) {
+		delete_transient( 'bundle_boss_settings_saved_' . get_current_user_id() );
 	}
 	$delete_on_uninstall = 'yes' === get_option( BUNDLE_BOSS_UNINSTALL_OPTION, 'no' );
 	$bundle_count        = count(
@@ -156,7 +170,7 @@ function bundle_boss_render_tools_page() {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'BundleBoss', 'bundle-boss' ); ?></h1>
 
-		<?php if ( isset( $_GET['saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+		<?php if ( $settings_saved ) : ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'bundle-boss' ); ?></p></div>
 		<?php endif; ?>
 

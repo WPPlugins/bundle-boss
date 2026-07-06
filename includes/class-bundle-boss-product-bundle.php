@@ -102,16 +102,19 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 	}
 
 	// -----------------------------------------------------------------
-	// Layout: 'list' | 'grid'
+	// Layout. Validated against the ONE schema whitelist
+	// (bundle_boss_known_layouts) shared with the importer, so a layout added
+	// there is accepted everywhere at once — and a Pro layout stored on a free
+	// build is preserved, not rewritten (rendering falls back separately).
 	// -----------------------------------------------------------------
 
 	public function get_bundle_layout(): string {
 		$layout = $this->get_meta( '_bundle_layout' );
-		return in_array( $layout, array( 'list', 'grid', 'stepper', 'configurator' ), true ) ? $layout : 'list';
+		return in_array( $layout, bundle_boss_known_layouts(), true ) ? $layout : 'list';
 	}
 
 	public function set_bundle_layout( string $layout ): void {
-		$this->update_meta_data( '_bundle_layout', in_array( $layout, array( 'list', 'grid', 'stepper', 'configurator' ), true ) ? $layout : 'list' );
+		$this->update_meta_data( '_bundle_layout', in_array( $layout, bundle_boss_known_layouts(), true ) ? $layout : 'list' );
 	}
 
 	// -----------------------------------------------------------------

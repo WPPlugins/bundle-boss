@@ -144,7 +144,8 @@ function bundle_boss_swatch_admin_assets( $hook ) {
 	if ( ! in_array( $hook, array( 'edit-tags.php', 'term.php' ), true ) ) {
 		return;
 	}
-	$taxonomy = isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- enqueue-screen detection only.
+	$screen   = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	$taxonomy = $screen ? (string) $screen->taxonomy : '';
 	if ( strpos( $taxonomy, 'pa_' ) !== 0 ) {
 		return;
 	}

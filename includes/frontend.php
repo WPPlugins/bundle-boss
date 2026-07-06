@@ -969,7 +969,8 @@ function bundle_boss_render_item_config( $item_index, WC_Product $item_product, 
 
 		<?php if ( $max_qty > 1 ) : ?>
 	<div class="bb-same-all-row">
-		<label class="bb-toggle bb-same-all-toggle">
+		<label class="bb-toggle bb-same-all-toggle"
+			title="<?php esc_attr_e( 'Configure once and every unit follows. Switch off afterwards to adjust single units.', 'bundle-boss' ); ?>">
 			<input type="checkbox" class="bb-same-all-check">
 			<span class="bb-toggle-track"><span class="bb-toggle-thumb"></span></span>
 			<span class="bb-same-all-text"><?php esc_html_e( 'All the same', 'bundle-boss' ); ?></span>
@@ -1222,12 +1223,6 @@ function bundle_boss_render_item_config( $item_index, WC_Product $item_product, 
 				<div class="bundle-item-price bb-unit-price"></div>
 				<div class="bundle-unit-stock bb-stock-badge" style="display:none;"></div>
 			</div>
-
-			<?php if ( $max_qty > 1 ) : ?>
-			<div class="bb-unit-actions">
-				<button type="button" class="bb-apply-rest"><?php esc_html_e( 'Apply to the rest', 'bundle-boss' ); ?></button>
-			</div>
-			<?php endif; ?>
 
 			<input type="hidden"
 					class="bundle-variation-id"

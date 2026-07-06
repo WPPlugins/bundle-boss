@@ -110,11 +110,12 @@ function bundle_boss_export_bundle( Bundle_Boss_Product_Bundle $bundle ): array 
 		'description'       => $bundle->get_description(),
 		'short_description' => $bundle->get_short_description(),
 		'settings'          => array(
-			'layout'       => $bundle->get_bundle_layout(),
-			'unit_layout'  => $bundle->get_bundle_unit_layout(),
-			'pricing_mode' => $bundle->get_bundle_pricing_mode(),
-			'discount'     => $bundle->get_bundle_discount(),
-			'fixed_price'  => $bundle->get_bundle_fixed_price(),
+			'layout'          => $bundle->get_bundle_layout(),
+			'unit_layout'     => $bundle->get_bundle_unit_layout(),
+			'pricing_mode'    => $bundle->get_bundle_pricing_mode(),
+			'discount'        => $bundle->get_bundle_discount(),
+			'discount_amount' => $bundle->get_bundle_discount_amount(),
+			'fixed_price'     => $bundle->get_bundle_fixed_price(),
 			'price_tiers'  => $bundle->get_bundle_price_tiers(),
 			'weight_mode'  => $bundle->get_bundle_weight_mode(),
 			'sale_start'   => (string) $bundle->get_meta( '_bundle_sale_start' ),
@@ -407,10 +408,16 @@ function bundle_boss_import_bundle( array $data ): array {
 
 	// ---- Settings ------------------------------------------------
 	$s = (array) ( $data['settings'] ?? array() );
-	$bundle->set_bundle_layout( in_array( ( $s['layout'] ?? '' ), array( 'list', 'grid', 'stepper' ), true ) ? $s['layout'] : 'list' );
+	// Validation lives in the setters (one whitelist each: the class coerces the
+	// layout against bundle_boss_known_layouts and the mode against its own
+	// list), so a layout or mode added there is importable with no change here.
+	// This replaces two local whitelists that had already gone stale: one was
+	// missing 'configurator', the other 'amount'.
+	$bundle->set_bundle_layout( (string) ( $s['layout'] ?? 'list' ) );
 	$bundle->set_bundle_unit_layout( (string) ( $s['unit_layout'] ?? 'stacked' ) );
-	$bundle->set_bundle_pricing_mode( ( ( $s['pricing_mode'] ?? '' ) === 'fixed' ) ? 'fixed' : 'discount' );
+	$bundle->set_bundle_pricing_mode( (string) ( $s['pricing_mode'] ?? 'discount' ) );
 	$bundle->set_bundle_discount( max( 0, min( 100, (float) ( $s['discount'] ?? 0 ) ) ) );
+	$bundle->set_bundle_discount_amount( max( 0, (float) ( $s['discount_amount'] ?? 0 ) ) );
 	$bundle->set_bundle_fixed_price( max( 0, (float) ( $s['fixed_price'] ?? 0 ) ) );
 
 	$tiers = array();

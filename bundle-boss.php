@@ -3,7 +3,7 @@
  * Plugin Name: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce
  * Plugin URI:  https://getbundleboss.com
  * Description: Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently.
- * Version:     4.5.7
+ * Version:     4.6.0
  * Author:      Stefanos Konstantinou
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -49,7 +49,7 @@ if ( function_exists( 'bundle_boss_fs' ) ) {
 	}
 } else {
 
-	define( 'BUNDLE_BOSS_VERSION', '4.5.7' );
+	define( 'BUNDLE_BOSS_VERSION', '4.6.0' );
 	define( 'BUNDLE_BOSS_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'BUNDLE_BOSS_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BUNDLE_BOSS_FILE', __FILE__ );
@@ -61,7 +61,8 @@ if ( function_exists( 'bundle_boss_fs' ) ) {
 	 */
 	function bundle_boss_asset_version( string $relative_path ): string {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			$mtime = @filemtime( BUNDLE_BOSS_PATH . $relative_path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- mtime probe on an optional asset; failure falls back to the plugin version.
+			$file  = BUNDLE_BOSS_PATH . $relative_path;
+			$mtime = file_exists( $file ) ? filemtime( $file ) : 0;
 			if ( $mtime ) {
 				return BUNDLE_BOSS_VERSION . '.' . $mtime;
 			}
@@ -107,6 +108,10 @@ if ( function_exists( 'bundle_boss_fs' ) ) {
 		require BUNDLE_BOSS_PATH . 'includes/product-type.php';
 		require BUNDLE_BOSS_PATH . 'includes/multilingual.php';
 		require BUNDLE_BOSS_PATH . 'includes/admin.php';
+		require BUNDLE_BOSS_PATH . 'includes/bundle-wizard.php';
+// Editor live-preview panel: built and verified, PARKED pending design thought
+// (Stefanos, 2026-07-06). Re-enable by requiring includes/editor-preview.php.
+// The apply/save split it introduced stays in use regardless.
 		require BUNDLE_BOSS_PATH . 'includes/onboarding.php';
 		require BUNDLE_BOSS_PATH . 'includes/swatches.php';
 		require BUNDLE_BOSS_PATH . 'includes/frontend.php';

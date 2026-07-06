@@ -776,27 +776,9 @@ body.admin-bar .bb-card-header {
     min-height: 20px;
 }
 
-/* "Apply to the rest" per-unit shortcut (copies this unit onto the others). */
 .bb-unit-actions { margin-top: 10px; }
 
-.bb-apply-rest,
-.bb-apply-rest:hover,
-.bb-apply-rest:focus,
-.bb-apply-rest:active {
-    background: none !important; /* themes fill button backgrounds; keep it a link */
-    border: none;
-    box-shadow: none;
-    padding: 2px 0;
-    color: var(--bb-accent);
-    font-size: 0.82em;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
 
-.bb-apply-rest:hover,
-.bb-apply-rest:focus { color: var(--bb-accent-deep); }
 
 /* In the cards layout the actions row spans the card width. */
 .bb-units-cards .bb-unit-actions { flex: 0 0 100%; margin-top: 6px; }
@@ -2632,19 +2614,6 @@ body.bb-hide-main-image div.product .entry-summary {
     background: var(--bb-surface);
 }
 
-/* "Apply to the rest" acts like the small button it is. */
-.bb-apply-rest,
-.bb-apply-rest:hover,
-.bb-apply-rest:focus,
-.bb-apply-rest:active {
-    display: inline-block;
-    padding: 5px 14px;
-    border: 1px solid var(--bb-border);
-    border-radius: 999px;
-    background: var(--bb-surface);
-    text-decoration: none;
-    font-size: 0.85em;
-}
 
 /* A units-table price cell waiting on a choice shows a quiet pending
    mark instead of sitting empty under its header. */

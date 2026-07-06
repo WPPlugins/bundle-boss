@@ -4,7 +4,7 @@ Tags: product bundles, composite products, mix and match, build your own, kit bu
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.5.7
+Stable tag: 4.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,11 +16,11 @@ BundleBoss is **one plugin instead of three**: deal packs, configurable kits and
 
 Here is what sets it apart: most bundle plugins lock every slot. BundleBoss is built around customer choice from the first click. The free plugin groups products into a "buy these together and save" pack and lets customers pick the size and colour of **every unit**, buying the lot as one cart line. **If you can describe the bundle, you can probably build it here.** That is why shops run it for deal packs, configurable products, build-your-own kits, gift sets, and team kit and workwear.
 
-**Try it live:** [demo.getbundleboss.com](https://demo.getbundleboss.com) is a full demo store running Pro, with build-a-box discounts, a PC configurator and more. Click around and build things, nothing breaks, it resets nightly.
-
 See BundleBoss build a bundle in two minutes:
 
 https://www.youtube.com/watch?v=DuWtQvS689A
+
+**Try it live:** [demo.getbundleboss.com](https://demo.getbundleboss.com) is a full demo store running Pro, with build-a-box discounts, a PC configurator and more. Click around and build things, nothing breaks, it resets nightly.
 
 Prefer reading? The step-by-step guides are at [getbundleboss.com/docs](https://getbundleboss.com/docs/).
 
@@ -33,7 +33,8 @@ The free plugin is the complete fixed-bundle product, not a demo and not a trial
 * **Per-unit configuration**: the customer sets the size, colour and options of every unit, restricted to the variations you allow
 * **Three pricing modes** (percentage off, set amount off, fixed price), plus quantity tier discounts
 * **Bundle rules**: quantity ranges per item, optional items customers can skip
-* **A guided product page**: per-item cards, colour swatches, "All the same" and "Apply to the rest" shortcuts, three unit layouts
+* **A guided creation wizard**: pick what you are making, add products, preview, and create, no manual field wrangling
+* **A guided product page**: per-item cards, colour swatches, the "All the same" shortcut, three unit layouts
 * **Promotions**: sale countdown timer, related-bundles carousel, the progress-to-discount cart nudge
 * **Oversell-proof stock** and fulfilment-ready orders with a component pick list
 * **Store plumbing**: shipping weight modes, Cart and Checkout blocks, WPML and Polylang, JSON export and import
@@ -44,6 +45,7 @@ The free plugin is the complete fixed-bundle product, not a demo and not a trial
 * **Choice slots**: customers pick each component from pools you define, with compatibility and quantity rules and conditional items, all enforced on the server
 * **Two more layouts**: the full-page Configurator and a step-by-step walkthrough
 * **Build-a-box (mix and match)**: fill a box from a pool, with a target size and per-product limits
+* **Self-updating category pools**: point a choice slot or box at a product category instead of a fixed list, and it stays current, a product added to that category later shows up in the slot automatically
 * **Size-run quantity grid**: a colours-by-sizes matrix for bulk orders
 * **Per-item personalisation** with fees, plus logo and file upload with GDPR export and erase
 * **Order growers**: frequently bought together (on the page and in the cart), buy X get Y, gift mode
@@ -57,8 +59,7 @@ When you find something BundleBoss does not do yet, tell us. We are small, we sh
 
 * **Per-unit configuration**: every unit of a bundle item can be configured independently
 * **Guided configurator**: collapsible cards with sticky headers, one-line summaries and full keyboard support
-* **"All the same" toggle**: large quantities configured in one tap
-* **"Apply to the rest"**: configure one unit, then copy its picks to the others in a tap, each unit still editable
+* **"All the same" toggle**: configure once and every unit follows; switch it off afterwards and the picks stay, ready for individual tweaks
 * **Three unit layouts**: arrange a multi-quantity item's units as stacked cards, compact cards, or a comparison table, chosen per bundle
 * **Progress-to-discount nudge**: the cart shows "Add 1 more to unlock 15% off" with a progress bar and a one-click button to add another identical bundle
 * **Colour swatches**: give attribute terms a colour and chips become swatch circles
@@ -87,6 +88,7 @@ When you find something BundleBoss does not do yet, tell us. We are small, we sh
 * **Migrate from Composite Products**: one click converts existing composites to draft bundles
 * **Configurator layout**: a full-page, two-pane builder with a docked "Your build" summary and a price on every option, for big or many-part products like a gaming PC
 * **Build-a-box (mix and match)**: customers fill a box by choosing any number from a pool, with a target size, per-product limits, and a live count and total (any 6 chocolates, any 4 candles)
+* **Self-updating category pools**: build a choice slot or box pool from a product category, by hand, or both. A category pool maintains itself, add a product to the category and it appears in the slot with no edit to the bundle, ideal for a rotating range or a large catalogue
 * **Gift mode**: a recipient, a gift message, optional gift wrap with a fee, and a no-prices gift receipt, all carried through to the order
 * **Frequently bought together**: surface companion products with a combined price and a set discount, the add-the-whole-set upsell
 * **Buy X get Y**: buy-two-get-one-free style offers scoped to the bundle's own items (the cheapest goes free), shown clearly as was, pay, and you save
@@ -198,6 +200,12 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.6.0 - 2026-07-06 =
+* New: Create a bundle with a guided wizard. Pick what you are making (a discounted set or a fixed-price kit), add your products, and see a live preview before you create it, with a name suggested for you and optional short description and images. Find it under Products, or when you choose the Bundle product type.
+* New: the wizard offers Save as draft or Publish, and a Finish in the editor link to switch to the full editor at any point, keeping what you have built.
+* Improved: bundle images are constrained in previews, so an oversized item photo no longer stretches its card.
+* Fix: a gallery of images set while creating a product is no longer cleared on the first save.
 
 = 4.5.7 - 2026-07-03 =
 * New: optional "Link items to their product pages" per bundle. A small arrow beside each item name opens the product's own page in a new tab, so customers can check details without losing their bundle.

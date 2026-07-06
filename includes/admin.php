@@ -8,7 +8,17 @@ defined( 'ABSPATH' ) || exit;
  * @param string $text Plain-text tip content.
  */
 function bundle_boss_help_tip( string $text ): void {
-	echo wc_help_tip( $text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_help_tip() returns escaped HTML.
+	echo wp_kses(
+		wc_help_tip( $text ),
+		array(
+			'span' => array(
+				'class'      => array(),
+				'data-tip'   => array(),
+				'tabindex'   => array(),
+				'aria-label' => array(),
+			),
+		)
+	);
 }
 
 // -----------------------------------------------------------------
@@ -37,6 +47,9 @@ function bundle_boss_render_items_panel() {
 
 			<p class="description bundle-boss-items-intro">
 				<?php esc_html_e( 'Add products to this bundle. For variable products, customers configure each unit independently.', 'bundle-boss' ); ?>
+				<?php if ( 'auto-draft' === get_post_status( $post ) ) : // a permanent, quiet door to the wizard while CREATING (it builds a new bundle, so it is hidden when editing an existing one) ?>
+					<a class="bundle-boss-wizard-link" href="<?php echo esc_url( admin_url( 'edit.php?post_type=product&page=bundle-boss-wizard' ) ); ?>"><?php esc_html_e( 'Prefer a guided setup? Use the bundle wizard.', 'bundle-boss' ); ?></a>
+				<?php endif; ?>
 			</p>
 			<?php
 			// Tuck the display controls behind a fold so a simple bundle (just
@@ -53,9 +66,10 @@ function bundle_boss_render_items_panel() {
 					<label for="_bundle_layout"><?php esc_html_e( 'Layout:', 'bundle-boss' ); ?></label>
 					<?php bundle_boss_help_tip( apply_filters( 'bundle_boss_layout_help', __( 'How the items are arranged on the product page. List stacks them top to bottom; Grid shows them as cards side by side.', 'bundle-boss' ) ) ); ?>
 					<select name="_bundle_layout" id="_bundle_layout">
-						<option value="list" <?php selected( $layout, 'list' ); ?>><?php esc_html_e( 'List', 'bundle-boss' ); ?></option>
-						<option value="grid" <?php selected( $layout, 'grid' ); ?>><?php esc_html_e( 'Grid', 'bundle-boss' ); ?></option>
-						<?php do_action( 'bundle_boss_layout_options', $layout ); ?>
+						<?php foreach ( bundle_boss_layout_choices() as $bb_layout_value => $bb_layout_choice ) : ?>
+							<option value="<?php echo esc_attr( $bb_layout_value ); ?>" <?php selected( $layout, $bb_layout_value ); ?>><?php echo esc_html( $bb_layout_choice['label'] ?? $bb_layout_value ); ?></option>
+						<?php endforeach; ?>
+						<?php do_action( 'bundle_boss_layout_options', $layout ); // back-compat: add-ons that inject raw options ?>
 					</select>
 				</span>
 				<span class="bundle-boss-layout-wrap bb-needs-variable">
@@ -823,6 +837,19 @@ function bundle_boss_save_product_meta( $post_id ) {
 		return;
 	}
 
+	bundle_boss_apply_posted_product_meta( $product );
+	$product->recalculate_from_price();
+	$product->save();
+}
+
+/**
+ * Apply the posted bundle fields to a product object WITHOUT saving: the ONE
+ * field mapping, shared by the real save above and the editor's live preview
+ * (which applies the current form state to an UNSAVED product and renders
+ * it). The caller decides persistence — and whether the object even has an id.
+ */
+function bundle_boss_apply_posted_product_meta( Bundle_Boss_Product_Bundle $product ): void {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- callers verify context (WooCommerce's product-save nonce, or the preview endpoint's own nonce).
 	// Layout.
 	$layout = isset( $_POST['_bundle_layout'] ) ? sanitize_text_field( wp_unslash( $_POST['_bundle_layout'] ) ) : 'list';
 	$product->set_bundle_layout( $layout );
@@ -925,10 +952,9 @@ function bundle_boss_save_product_meta( $post_id ) {
 			array( count( $raw_items ), $expected_items ),
 			MINUTE_IN_SECONDS
 		);
-		// The other fields set above are few and survive; persist them, but do not
-		// overwrite the items with the partial set (leave the saved items intact).
-		$product->recalculate_from_price();
-		$product->save();
+		// The other fields set above are few and survive; the caller persists
+		// them. The items must not be overwritten with the partial set (an
+		// existing product keeps its saved items).
 		return;
 	}
 
@@ -977,8 +1003,7 @@ function bundle_boss_save_product_meta( $post_id ) {
 	}
 
 	$product->set_bundle_items( $items );
-	$product->recalculate_from_price();
-	$product->save();
+	// phpcs:enable
 }
 
 // -----------------------------------------------------------------

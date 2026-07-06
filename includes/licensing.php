@@ -117,13 +117,53 @@ function bundle_boss_premium_code_present() : bool {
 // Plan-aware helpers used by core
 // -----------------------------------------------------------------
 /**
- * The layout a bundle should actually render with. Core ships 'list' and
- * 'grid'; add-ons register further layouts (such as step-by-step) through
- * the bundle_boss_renderable_layouts filter. A stored layout the current
- * build cannot render falls back to 'list'; the stored value is untouched.
+ * Every layout the DATA MODEL accepts, whatever the build: the schema
+ * whitelist. The product class and the importer both validate against this
+ * ONE list, so a stored Pro layout survives a free build untouched (rendering
+ * falls back separately, below, without rewriting the stored value).
+ */
+function bundle_boss_known_layouts() : array {
+    return (array) apply_filters( 'bundle_boss_known_layouts', array(
+        'list',
+        'grid',
+        'stepper',
+        'configurator'
+    ) );
+}
+
+/**
+ * The layouts THIS build offers, as value => [ label, static_preview ]. The
+ * single registration point: the editor's layout select, the bundle wizard and
+ * the renderable set all derive from it, so a new layout registered here (one
+ * filter, in the layout's own file) appears everywhere at once.
+ *
+ * static_preview: whether the layout renders truthfully as plain HTML + CSS
+ * without its JavaScript. The wizard's static preview only offers layouts
+ * that do — a layout that forgets the flag is simply not offered there, which
+ * is the safe default, and everything else still works.
+ */
+function bundle_boss_layout_choices() : array {
+    return (array) apply_filters( 'bundle_boss_layout_choices', array(
+        'list' => array(
+            'label'          => __( 'List', 'bundle-boss' ),
+            'static_preview' => true,
+        ),
+        'grid' => array(
+            'label'          => __( 'Grid', 'bundle-boss' ),
+            'static_preview' => true,
+        ),
+    ) );
+}
+
+/**
+ * The layout a bundle should actually render with. The renderable set derives
+ * from the offered layouts (bundle_boss_layout_choices), still independently
+ * filterable through bundle_boss_renderable_layouts. A stored layout the
+ * current build cannot render falls back to 'list'; the stored value is
+ * untouched, so it comes back when the license does.
  */
 function bundle_boss_effective_layout(  Bundle_Boss_Product_Bundle $bundle  ) : string {
     $layout = $bundle->get_bundle_layout();
-    $renderable = (array) apply_filters( 'bundle_boss_renderable_layouts', array('list', 'grid') );
+    $renderable = (array) apply_filters( 'bundle_boss_renderable_layouts', array_keys( bundle_boss_layout_choices() ) );
     return ( in_array( $layout, $renderable, true ) ? $layout : 'list' );
 }

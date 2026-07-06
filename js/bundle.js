@@ -161,6 +161,11 @@
                     tgtChip.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
                 } );
             } );
+            // Menu and tick-box personalisation follows the first unit too
+            // (the copier seam; unique fields like names stay untouched).
+            ( window.bundleBossUnitCopiers || [] ).forEach( function ( copier ) {
+                try { copier( first, unit ); } catch ( err ) {}
+            } );
         } );
     }
 
@@ -176,40 +181,6 @@
             }
         } );
         if ( isOn ) { syncUnitsFromFirst( unitsContainer ); }
-    }
-
-    // "Apply to the rest": copy a unit's attribute picks (and, via the Builder's
-    // copier seam, its menu/tick-box personalisation) onto the other visible
-    // units. Unique fields (names, messages, uploads) are left untouched. Unlike
-    // "All the same" this is a one-time copy; the other units stay editable.
-    function applyUnitToRest( sourceUnit ) {
-        var container = sourceUnit.closest( '.bundle-item-units' );
-        if ( ! container ) { return; }
-        var srcSelects = sourceUnit.querySelectorAll( '.bundle-attr-select' );
-        container.querySelectorAll( '.bundle-item-unit' ).forEach( function ( unit ) {
-            if ( unit === sourceUnit || unit.style.display === 'none' || unit.classList.contains( 'bb-unit-synced' ) ) {
-                return;
-            }
-            srcSelects.forEach( function ( src ) {
-                var tgt = unit.querySelector( '.bundle-attr-select[data-attribute="' + src.dataset.attribute + '"]' );
-                if ( ! tgt ) { return; }
-                tgt.value = src.value;
-                var wrap = unit.querySelector( '.bb-chips[data-for-select="' + src.dataset.attribute + '"]' );
-                if ( wrap ) {
-                    wrap.querySelectorAll( '.bb-chip' ).forEach( function ( chip ) {
-                        var on = src.value !== '' && chip.dataset.value === src.value;
-                        chip.classList.toggle( 'is-selected', on );
-                        chip.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
-                    } );
-                }
-                tgt.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-            } );
-            ( window.bundleBossUnitCopiers || [] ).forEach( function ( copier ) {
-                try { copier( sourceUnit, unit ); } catch ( err ) {}
-            } );
-        } );
-        var form = sourceUnit.closest( '#bundle-boss-form' );
-        if ( form ) { recalcTotal( form ); }
     }
 
     // ------------------------------------------------------------------
@@ -1082,14 +1053,6 @@
             }
 
             select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-        } );
-
-        // "Apply to the rest" button: copy this unit onto the other units.
-        form.addEventListener( 'click', function ( e ) {
-            var applyBtn = e.target.closest( '.bb-apply-rest' );
-            if ( ! applyBtn ) { return; }
-            var sourceUnit = applyBtn.closest( '.bundle-item-unit' );
-            if ( sourceUnit ) { applyUnitToRest( sourceUnit ); }
         } );
 
         // Click a card header to expand/collapse it (each toggles independently).

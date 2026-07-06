@@ -72,13 +72,13 @@ function bundle_boss_site_has_bundle(): bool {
 add_action( 'admin_enqueue_scripts', 'bundle_boss_onboarding_enqueue' );
 
 function bundle_boss_onboarding_enqueue( $hook ) {
-	// The tour only lives on the products list and the product editor.
-	$on_list   = 'edit.php' === $hook && 'product' === sanitize_key( wp_unslash( $_GET['post_type'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen detection only.
-	// Detect the product editor via the screen, not the global $post: on
-	// post-new.php the global isn't reliably populated at enqueue time (more so
-	// with WooCommerce's product-block-editor feature active), which silently
-	// dropped the tour. get_current_screen() is set by admin_enqueue_scripts.
+	// The tour only lives on the products list and the product editor. Both
+	// are detected via the screen, which is set by the time
+	// admin_enqueue_scripts fires: the global $post is not reliable on
+	// post-new.php at enqueue time, and the screen also spares reading any
+	// request parameters here.
 	$screen    = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	$on_list   = 'edit.php' === $hook && $screen && 'edit-product' === $screen->id;
 	$on_editor = $screen && 'post' === $screen->base && 'product' === (string) $screen->post_type;
 	if ( ! $on_list && ! $on_editor ) {
 		return;
