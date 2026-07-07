@@ -565,8 +565,24 @@
    variable product bought in quantity. js/admin.js toggles bb-has-variable on
    the panel when one is present; keep these controls hidden otherwise, so a
    simple bundle is never shown options that do nothing for it. */
-#bundle_items_data:not(.bb-has-variable) .bb-needs-variable {
+/* No variable product in the bundle: show the "variable only" controls dimmed
+   and inert with a reason, rather than hidden, so they stay discoverable. */
+#bundle_items_data:not(.bb-has-variable) .bb-needs-variable select,
+#bundle_items_data:not(.bb-has-variable) .bb-needs-variable > label {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(0.35);
+}
+.bb-needs-variable-note {
     display: none;
+    margin-left: 6px;
+    font-size: 12px;
+    font-style: italic;
+    color: #8c8f94;
+    white-space: nowrap;
+}
+#bundle_items_data:not(.bb-has-variable) .bb-needs-variable-note {
+    display: inline;
 }
 
 /* ── Optional checkbox & display mode ────────────────────────── */
@@ -847,6 +863,67 @@
     margin-top: 2px;
 }
 
+/* Size / pack options repeater (build-a-box): a label + flat price + item
+   count per row. Mirrors the quantity-break rows. */
+.bundle-boss-choice-row.bb-mode-box .bb-box-sizes-admin {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.bundle-boss-box-sizes-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #50575e;
+}
+
+.bundle-boss-box-size-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.bb-box-size-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #50575e;
+}
+
+.bundle-boss-box-size-label {
+    width: 150px !important;
+}
+
+.bundle-boss-box-size-price,
+.bundle-boss-box-size-count {
+    width: 72px !important;
+}
+
+.bundle-boss-remove-box-size {
+    background: none;
+    border: 0;
+    color: #b32d2e;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 4px;
+    cursor: pointer;
+}
+
+.bundle-boss-remove-box-size:hover {
+    color: #d63638;
+}
+
+.bundle-boss-add-box-size {
+    align-self: flex-start;
+    margin-top: 2px;
+}
+
 .bundle-boss-slot-label-wrap {
     flex: 1;
     min-width: 160px;
@@ -872,12 +949,107 @@
 }
 
 .bundle-boss-choice-extra {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 28px;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
     font-size: 12px;
     color: #50575e;
+}
+
+/* Declutter the choice-slot config: Categories (products) spans the row up
+   top; the wide pricing blocks (Sizes, Quantity breaks) span the row BELOW the
+   paired compact fields (Slot discount, Max per product, Max different, Show
+   options as). `order` reorders visually without moving the markup, so the
+   repeaters and box-only show/hide stay intact. */
+.bundle-boss-choice-extra > .bb-choice-full {
+    grid-column: 1 / -1;
+    order: -1;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+.bundle-boss-choice-extra > .bb-choice-full .select2-container {
+    flex: 1;
+    min-width: 0;
+}
+.bundle-boss-choice-extra > .bb-box-sizes-admin {
+    grid-column: 1 / -1;
+    order: 10;
+}
+.bundle-boss-choice-extra > .bb-box-breaks {
+    grid-column: 1 / -1;
+    order: 11;
+}
+
+/* Constrain the compact number inputs so paired cells line up. */
+.bundle-boss-box-product-max,
+.bundle-boss-box-variety-max {
+    width: 80px !important;
+}
+
+@media (max-width: 782px) {
+    .bundle-boss-choice-extra {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Advanced fold: the rarely-touched knobs (per-item limits, option display)
+   tucked behind a caret so the default view is just Products + Pricing. */
+.bundle-boss-choice-extra > .bb-choice-advanced {
+    grid-column: 1 / -1;
+    order: 20;
+    margin-top: 2px;
+}
+.bb-choice-advanced > summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2271b1;
+    padding: 4px 8px 4px 6px;
+    border-radius: 4px;
+    transition: background 0.12s ease;
+}
+.bb-choice-advanced > summary:hover {
+    background: #f0f6ff;
+}
+.bb-choice-advanced > summary::-webkit-details-marker {
+    display: none;
+}
+.bb-choice-advanced > summary::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+}
+.bb-choice-advanced[open] > summary::before {
+    transform: rotate(45deg);
+}
+.bb-choice-advanced-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 40px;
+    margin: 12px 0 0;
+    padding-left: 2px;
+}
+/* Each field hugs its content so the control sits right beside its label
+   (proximity). The two limit fields share a row; anything else takes its own. */
+.bb-choice-advanced-grid > label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+.bb-choice-advanced-grid > label:not(.bb-box-only) {
+    flex-basis: 100%;
 }
 
 .bundle-boss-choice-discount {
@@ -1111,6 +1283,30 @@
 	align-items: center;
 	gap: 5px;
 	list-style: none;
+	padding: 6px 12px 6px 8px;
+	border: 1px solid #dcd3f7;
+	border-radius: 5px;
+	background: #faf7ff;
+	width: fit-content;
+	transition: background 0.12s ease, border-color 0.12s ease;
+}
+.bb-personalisation-summary:hover {
+	background: #f1eaff;
+	border-color: #c4b3f0;
+}
+/* Disclosure caret so it reads as an expandable control, not a heading. */
+.bb-personalisation-summary::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-right: 2px solid #7c3aed;
+	border-bottom: 2px solid #7c3aed;
+	transform: rotate(-45deg);
+	margin-right: 2px;
+	transition: transform 0.15s ease;
+}
+.bb-personalisation-admin[open] .bb-personalisation-summary::before {
+	transform: rotate(45deg);
 }
 .bb-personalisation-summary::-webkit-details-marker { display: none; }
 .bb-personalisation-summary .dashicons { color: #7c3aed; font-size: 17px; width: 17px; height: 17px; }
@@ -1179,3 +1375,73 @@
 }
 .bundle-boss-help-links li { margin: 6px 0; }
 .bundle-boss-help-cta { padding: 6px 12px 12px; margin: 0; }
+
+/* Sizes and quantity breaks are mutually exclusive ways to price a box. Once
+   the slot uses sizes (JS toggles .bb-hide-breaks), keep the "Quantity breaks"
+   label but swap its controls for a short note — so it reads as "not
+   applicable" instead of a mysteriously missing button. */
+.bundle-boss-box-breaks-na {
+    display: none;
+    font-size: 12px;
+    font-style: italic;
+    color: #787c82;
+}
+/* ...and dim the controls (visible but not interactive) rather than hiding
+   them, so the merchant still discovers that quantity breaks exist. */
+.bundle-boss-choice-row.bb-hide-breaks .bundle-boss-box-break-rows,
+.bundle-boss-choice-row.bb-hide-breaks .bundle-boss-add-box-break {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(0.35);
+}
+.bundle-boss-choice-row.bb-hide-breaks .bundle-boss-box-breaks-label {
+    color: #8c8f94;
+}
+.bundle-boss-choice-row.bb-hide-breaks .bundle-boss-box-breaks-na {
+    display: inline;
+}
+
+/* Slot discount is a real lever for pick-one slots and plain boxes, but sizes
+   set one flat price — so when sizes are active, dim it (visible, not gone) and
+   swap in a short note, the same treatment as quantity breaks above. */
+.bb-choice-discount-na {
+    display: none;
+    font-size: 11px;
+    font-style: italic;
+    color: #787c82;
+}
+/* Slot discount now stands alone up top (its 2-up partner moved to Advanced) —
+   span the row like Categories so the label + inert note never crowd. */
+.bundle-boss-choice-extra > .bb-choice-discount-field {
+    grid-column: 1 / -1;
+}
+.bundle-boss-choice-row.bb-hide-breaks .bb-choice-discount-field {
+    color: #8c8f94;
+}
+.bundle-boss-choice-row.bb-hide-breaks .bb-choice-discount-field .bundle-boss-choice-discount {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(0.35);
+}
+.bundle-boss-choice-row.bb-hide-breaks .bb-choice-discount-na {
+    display: inline;
+}
+/* Slot image, folded into Advanced: span the row and lay the label + button +
+   its two checkboxes out in an even, wrapping row — no far-right float, and a
+   subtle full-width rule (not the old dashed sub-divider) to set it apart. */
+.bb-choice-advanced-grid > .bundle-boss-slot-image {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f0f2;
+}
+.bb-choice-advanced-grid > .bundle-boss-slot-image .bundle-boss-slot-hero {
+    margin-left: 0;
+}
+
+.bb-box-size-currency {
+    font-size: 12px;
+    color: #50575e;
+}

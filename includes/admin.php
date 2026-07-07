@@ -95,6 +95,7 @@ function bundle_boss_render_items_panel() {
 						}
 						?>
 					</select>
+					<span class="bb-needs-variable-note"><?php esc_html_e( 'For variable products only.', 'bundle-boss' ); ?></span>
 				</span>
 				<?php do_action( 'bundle_boss_layout_settings', $grid_tile ); ?>
 				<span class="bundle-boss-layout-wrap">

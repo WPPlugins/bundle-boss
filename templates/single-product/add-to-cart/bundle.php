@@ -260,7 +260,19 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 						<?php endif; ?>
 					</div>
 						<div class="bb-item-meta">
-							<?php if ( $is_box ) : ?>
+							<?php if ( $is_box && function_exists( 'bundle_boss_box_has_sizes' ) && bundle_boss_box_has_sizes( $item ) ) : ?>
+								<?php
+								$bb_prices = array_map( static fn( $s ) => (float) $s['price'], bundle_boss_box_sizes( $item ) );
+								echo esc_html(
+									sprintf(
+										/* translators: 1: lowest size price, 2: highest size price */
+										__( 'Choose a size · %1$s to %2$s', 'bundle-boss' ),
+										wp_strip_all_tags( wc_price( min( $bb_prices ) ) ),
+										wp_strip_all_tags( wc_price( max( $bb_prices ) ) )
+									)
+								);
+								?>
+							<?php elseif ( $is_box ) : ?>
 									<?php echo esc_html( bundle_boss_box_size_label( $min_qty, $max_qty ) ); ?>
 								<?php elseif ( $is_choice && 0 === $max_qty ) : ?>
 								<?php /* translators: %d: minimum quantity of the chosen product */ echo esc_html( sprintf( __( 'Choose 1 option · quantity %d or more', 'bundle-boss' ), $min_qty ) ); ?>
