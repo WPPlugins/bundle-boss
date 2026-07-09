@@ -4,7 +4,7 @@ Tags: product bundles, composite products, mix and match, build your own, kit bu
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.7.0
+Stable tag: 4.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -200,6 +200,14 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.8.0 - 2026-07-09 =
+* New: edit a bundle in the wizard, not only create one. Open a bundle in the guided wizard, change its products, layout, pricing, name and description, then save. Anything the wizard does not show is kept exactly as it was.
+* New: the wizard now handles the everyday essentials without opening the full editor, including a full description, product categories, per-item quantity, and quantity breaks (bigger order, bigger saving).
+* New (Pro): a customer choice can let shoppers pick several, not only one, for example "pick any 3 of these". The plain pick-one choice still works as before.
+* New (Pro): Gift options and Buy X, get Y are set up right in the wizard, with a live preview as you change them.
+* Improved: when you edit a bundle, the preview shows the whole product page with your unsaved changes, so you see exactly what the customer gets.
+* Improved: clearer, plainer wording on the Products step, and the wizard now shows what you are building as you move through it.
 
 = 4.7.0 - 2026-07-07 =
 * New (Pro): size options for build-a-box. Offer set sizes or packs, each one flat price for an exact number of items, for example a 1.7kg bucket that holds 10, a 3kg bucket that holds 20, a 4kg bucket that holds 30. The customer picks a size, then fills it. Made for pick and mix buckets, hampers, coffee bags and chocolate boxes.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce 4.7.0\n"
+"Project-Id-Version: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce 4.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/.bbpot-stage\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-07T14:45:34+00:00\n"
+"POT-Creation-Date: 2026-07-08T21:58:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bundle-boss\n"
@@ -67,14 +67,17 @@ msgid "How an item a customer can buy several of is arranged. This only changes 
 msgstr ""
 
 #: includes/admin.php:83
+#: includes/bundle-wizard.php:305
 msgid "Stacked"
 msgstr ""
 
 #: includes/admin.php:84
+#: includes/bundle-wizard.php:306
 msgid "Compact cards"
 msgstr ""
 
 #: includes/admin.php:85
+#: includes/bundle-wizard.php:307
 msgid "Table"
 msgstr ""
 
@@ -91,10 +94,12 @@ msgid "The big product photo at the top of the page. Show keeps it. Hide removes
 msgstr ""
 
 #: includes/admin.php:105
+#: includes/bundle-wizard.php:329
 msgid "Show"
 msgstr ""
 
 #: includes/admin.php:107
+#: includes/bundle-wizard.php:331
 msgid "Hide"
 msgstr ""
 
@@ -123,6 +128,7 @@ msgid "See BundleBoss Pro"
 msgstr ""
 
 #: includes/admin.php:210
+#: includes/bundle-wizard.php:543
 #: includes/orders.php:189
 msgid "Qty"
 msgstr ""
@@ -181,7 +187,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin.php:305
-#: includes/admin.php:1088
+#: includes/admin.php:1230
 msgid "all"
 msgstr ""
 
@@ -207,7 +213,7 @@ msgstr ""
 
 #. translators: %s: currency symbol
 #: includes/admin.php:386
-#: includes/bundle-wizard.php:243
+#: includes/bundle-wizard.php:284
 msgid "One fixed price"
 msgstr ""
 
@@ -252,6 +258,8 @@ msgid "Reward buying several bundles at once. Replaces the base discount in disc
 msgstr ""
 
 #: includes/admin.php:454
+#: includes/bundle-wizard.php:355
+#: includes/bundle-wizard.php:826
 msgid "Buy"
 msgstr ""
 
@@ -439,32 +447,32 @@ msgstr ""
 msgid "Manual: use the weight set above"
 msgstr ""
 
-#: includes/admin.php:1087
-#: includes/bundle-wizard.php:485
+#: includes/admin.php:1229
+#: includes/bundle-wizard.php:739
 msgid "Search for a product…"
 msgstr ""
 
-#: includes/admin.php:1089
+#: includes/admin.php:1231
 msgid "Remove this item from the bundle?"
 msgstr ""
 
-#: includes/admin.php:1120
-#: includes/admin.php:1142
+#: includes/admin.php:1262
+#: includes/admin.php:1284
 msgid "BundleBoss:"
 msgstr ""
 
-#: includes/admin.php:1121
+#: includes/admin.php:1263
 msgid "This bundle uses \"Fixed bundle price\" but the price is empty, so it would sell for nothing. Set a fixed price, or switch to \"Percentage discount\"."
 msgstr ""
 
 #. translators: 1: number of items the server received, 2: number the editor sent
-#: includes/admin.php:1145
+#: includes/admin.php:1287
 #, php-format
 msgid "This bundle is too large for your server to save in one request (it received %1$d of %2$d items), so your change was not saved and the existing items were kept. Ask your host to raise the PHP \"max_input_vars\" setting, or split the bundle into fewer items."
 msgstr ""
 
-#: includes/admin.php:1226
-#: includes/admin.php:1244
+#: includes/admin.php:1368
+#: includes/admin.php:1386
 msgid "Permission denied."
 msgstr ""
 
@@ -538,7 +546,7 @@ msgid "I'll set it up myself"
 msgstr ""
 
 #: includes/bundle-wizard.php:144
-#: includes/bundle-wizard.php:959
+#: includes/bundle-wizard.php:1882
 #: includes/editor-preview.php:116
 #: includes/tools-page.php:33
 #: includes/tools-page.php:55
@@ -547,253 +555,461 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/bundle-wizard.php:151
+#: includes/bundle-wizard.php:168
 msgid "Start"
 msgstr ""
 
-#: includes/bundle-wizard.php:152
+#: includes/bundle-wizard.php:169
 msgid "Products"
 msgstr ""
 
-#: includes/bundle-wizard.php:153
+#: includes/bundle-wizard.php:170
 msgid "Review"
 msgstr ""
 
-#: includes/bundle-wizard.php:159
+#: includes/bundle-wizard.php:176
 msgid "Steps"
 msgstr ""
 
-#: includes/bundle-wizard.php:172
+#: includes/bundle-wizard.php:189
 msgid "What are you creating?"
 msgstr ""
 
-#: includes/bundle-wizard.php:173
+#: includes/bundle-wizard.php:190
 msgid "Pick a starting point. We set it up for you, so you just add your products."
 msgstr ""
 
-#: includes/bundle-wizard.php:189
+#: includes/bundle-wizard.php:206
 msgid "The wizard is new. Found something confusing or missing?"
 msgstr ""
 
-#: includes/bundle-wizard.php:189
+#: includes/bundle-wizard.php:206
 msgid "Tell us in the support forum."
 msgstr ""
 
-#: includes/bundle-wizard.php:192
+#: includes/bundle-wizard.php:210
+msgid "This bundle's products"
+msgstr ""
+
+#: includes/bundle-wizard.php:210
 msgid "Add your products"
 msgstr ""
 
-#: includes/bundle-wizard.php:196
-#: includes/bundle-wizard.php:471
-msgid "Always included"
+#: includes/bundle-wizard.php:212
+msgid "Add products with the search, remove with the cross. A customer choice keeps its whole setup, and everything you do not touch is kept exactly as it is."
 msgstr ""
 
-#: includes/bundle-wizard.php:197
-msgid "Products every customer gets."
+#: includes/bundle-wizard.php:218
+msgid "Always in the bundle"
 msgstr ""
 
-#: includes/bundle-wizard.php:207
+#: includes/bundle-wizard.php:219
+msgid "Everyone gets these."
+msgstr ""
+
+#: includes/bundle-wizard.php:230
+msgid "Review and save"
+msgstr ""
+
+#: includes/bundle-wizard.php:230
 msgid "Review and create"
 msgstr ""
 
-#: includes/bundle-wizard.php:208
+#: includes/bundle-wizard.php:232
+msgid "Change what you need and save. Anything the wizard does not show is kept exactly as it is."
+msgstr ""
+
+#: includes/bundle-wizard.php:234
 msgid "Check the details, add any finishing touches, and create it. You can fine-tune everything in the editor afterwards."
 msgstr ""
 
-#: includes/bundle-wizard.php:211
+#: includes/bundle-wizard.php:238
 msgid "Bundle name"
 msgstr ""
 
-#: includes/bundle-wizard.php:215
+#: includes/bundle-wizard.php:242
 msgid "Short description"
 msgstr ""
 
-#: includes/bundle-wizard.php:215
-#: includes/bundle-wizard.php:219
+#: includes/bundle-wizard.php:242
+#: includes/bundle-wizard.php:246
+#: includes/bundle-wizard.php:250
+#: includes/bundle-wizard.php:260
+#: includes/bundle-wizard.php:292
 msgid "optional"
 msgstr ""
 
-#: includes/bundle-wizard.php:216
+#: includes/bundle-wizard.php:243
 msgid "Shown next to the price on the product page."
 msgstr ""
 
-#: includes/bundle-wizard.php:219
+#: includes/bundle-wizard.php:246
+msgid "Full description"
+msgstr ""
+
+#: includes/bundle-wizard.php:247
+msgid "The main description lower down the product page."
+msgstr ""
+
+#: includes/bundle-wizard.php:250
+msgid "Categories"
+msgstr ""
+
+#: includes/bundle-wizard.php:260
 msgid "Images"
 msgstr ""
 
-#: includes/bundle-wizard.php:221
+#: includes/bundle-wizard.php:262
 msgid "Set main image"
 msgstr ""
 
-#: includes/bundle-wizard.php:222
+#: includes/bundle-wizard.php:263
 msgid "Add gallery images"
 msgstr ""
 
-#: includes/bundle-wizard.php:223
+#: includes/bundle-wizard.php:264
 msgid "Click an image to remove it"
 msgstr ""
 
-#: includes/bundle-wizard.php:228
+#: includes/bundle-wizard.php:269
 msgid "Layout"
 msgstr ""
 
-#: includes/bundle-wizard.php:238
+#: includes/bundle-wizard.php:279
 #: includes/frontend.php:1045
 #: includes/frontend.php:1089
 msgid "Price"
 msgstr ""
 
-#: includes/bundle-wizard.php:241
+#: includes/bundle-wizard.php:282
 msgid "A percentage off"
 msgstr ""
 
 #. translators: %s: currency symbol
-#: includes/bundle-wizard.php:242
+#: includes/bundle-wizard.php:283
 #, php-format
 msgid "A set %s amount off"
 msgstr ""
 
-#: includes/bundle-wizard.php:252
-#: includes/bundle-wizard.php:362
+#: includes/bundle-wizard.php:292
+msgid "Quantity breaks"
+msgstr ""
+
+#: includes/bundle-wizard.php:295
+msgid "Add a break"
+msgstr ""
+
+#: includes/bundle-wizard.php:299
+msgid "Multiple items"
+msgstr ""
+
+#: includes/bundle-wizard.php:315
+msgid "only changes items a customer can buy several of"
+msgstr ""
+
+#: includes/bundle-wizard.php:318
+msgid "Colour tiles"
+msgstr ""
+
+#: includes/bundle-wizard.php:320
+msgid "Swatches"
+msgstr ""
+
+#: includes/bundle-wizard.php:321
+msgid "Swatches + names"
+msgstr ""
+
+#: includes/bundle-wizard.php:322
+msgid "Names"
+msgstr ""
+
+#: includes/bundle-wizard.php:323
+msgid "Photos"
+msgstr ""
+
+#: includes/bundle-wizard.php:327
+msgid "Main image"
+msgstr ""
+
+#: includes/bundle-wizard.php:337
+msgid "Gift options"
+msgstr ""
+
+#: includes/bundle-wizard.php:339
+msgid "Off"
+msgstr ""
+
+#: includes/bundle-wizard.php:340
+msgid "On"
+msgstr ""
+
+#: includes/bundle-wizard.php:343
+msgid "Wrap fee"
+msgstr ""
+
+#: includes/bundle-wizard.php:349
+msgid "Offer"
+msgstr ""
+
+#: includes/bundle-wizard.php:351
+msgid "None"
+msgstr ""
+
+#: includes/bundle-wizard.php:352
+msgid "Buy X, get Y"
+msgstr ""
+
+#: includes/bundle-wizard.php:356
+msgid "get"
+msgstr ""
+
+#: includes/bundle-wizard.php:357
+msgid "at"
+msgstr ""
+
+#: includes/bundle-wizard.php:357
+msgid "% off"
+msgstr ""
+
+#: includes/bundle-wizard.php:363
+#: includes/bundle-wizard.php:522
 #: includes/editor-preview.php:52
 msgid "Building your preview…"
 msgstr ""
 
-#: includes/bundle-wizard.php:253
+#: includes/bundle-wizard.php:364
 #: includes/editor-preview.php:53
 msgid "Bundle preview"
 msgstr ""
 
-#: includes/bundle-wizard.php:259
+#: includes/bundle-wizard.php:370
 msgid "Back"
 msgstr ""
 
-#: includes/bundle-wizard.php:260
+#: includes/bundle-wizard.php:371
 msgid "Finish in the editor instead"
 msgstr ""
 
-#: includes/bundle-wizard.php:262
+#: includes/bundle-wizard.php:373
 msgid "Save as draft"
 msgstr ""
 
-#: includes/bundle-wizard.php:263
-#: includes/bundle-wizard.php:357
+#: includes/bundle-wizard.php:374
+#: includes/bundle-wizard.php:517
 msgid "Continue"
 msgstr ""
 
-#: includes/bundle-wizard.php:358
+#: includes/bundle-wizard.php:518
 msgid "Publish bundle"
 msgstr ""
 
-#: includes/bundle-wizard.php:359
+#: includes/bundle-wizard.php:519
 msgid "Saving…"
 msgstr ""
 
-#: includes/bundle-wizard.php:360
+#: includes/bundle-wizard.php:520
 msgid "Add at least one product to continue."
 msgstr ""
 
-#: includes/bundle-wizard.php:361
+#: includes/bundle-wizard.php:521
 msgid "Creating…"
 msgstr ""
 
-#: includes/bundle-wizard.php:363
+#: includes/bundle-wizard.php:523
 #: includes/editor-preview.php:85
 #: includes/editor-preview.php:88
 msgid "Could not build the preview."
 msgstr ""
 
-#: includes/bundle-wizard.php:364
+#: includes/bundle-wizard.php:524
 msgid "Could not create the bundle."
 msgstr ""
 
-#: includes/bundle-wizard.php:365
-msgid "These will be sold together at a discount. Add the products that go in it."
+#: includes/bundle-wizard.php:525
+msgid "These are sold together at a discount. Add the products that go in it."
 msgstr ""
 
-#: includes/bundle-wizard.php:366
-msgid "These will be sold together for one price. Add the products that go in it."
+#: includes/bundle-wizard.php:526
+msgid "These are sold together for one price. Add the products that go in it."
 msgstr ""
 
-#: includes/bundle-wizard.php:367
+#: includes/bundle-wizard.php:527
+msgid "Add the product your offer runs on. You set \"buy how many, get how many\" next."
+msgstr ""
+
+#: includes/bundle-wizard.php:528
+msgid "Add the products customers choose from to build their kit."
+msgstr ""
+
+#: includes/bundle-wizard.php:529
+msgid "Add the products that go in the gift set."
+msgstr ""
+
+#: includes/bundle-wizard.php:530
+msgid "Add the products customers can pick from to fill their box."
+msgstr ""
+
+#: includes/bundle-wizard.php:531
 msgid "or one fixed price"
 msgstr ""
 
-#: includes/bundle-wizard.php:368
+#: includes/bundle-wizard.php:532
 msgid "or a percentage off"
 msgstr ""
 
-#: includes/bundle-wizard.php:369
+#: includes/bundle-wizard.php:533
 #: includes/frontend.php:13
 #: includes/product-type.php:8
 #: includes/product-type.php:224
 msgid "Bundle"
 msgstr ""
 
-#: includes/bundle-wizard.php:370
+#: includes/bundle-wizard.php:534
 msgid "Choose images"
 msgstr ""
 
-#: includes/bundle-wizard.php:471
+#: includes/bundle-wizard.php:535
+msgid "Save changes"
+msgstr ""
+
+#: includes/bundle-wizard.php:536
+#: includes/bundle-wizard.php:699
+#: templates/single-product/add-to-cart/bundle.php:303
+#: templates/single-product/add-to-cart/bundle.php:304
+msgid "Included"
+msgstr ""
+
+#: includes/bundle-wizard.php:537
+#: includes/bundle-wizard.php:699
 msgid "Optional"
 msgstr ""
 
-#: includes/bundle-wizard.php:605
+#: includes/bundle-wizard.php:538
+#: includes/bundle-wizard.php:1708
+msgid "Customers choose one"
+msgstr ""
+
+#. translators: %d: how many products the customer picks
+#: includes/bundle-wizard.php:540
+#, php-format
+msgid "Customers choose %d"
+msgstr ""
+
+#: includes/bundle-wizard.php:541
+msgid "This choice can only be edited in the full editor."
+msgstr ""
+
+#: includes/bundle-wizard.php:542
+msgid "Open the editor"
+msgstr ""
+
+#: includes/bundle-wizard.php:694
+msgid "This item has a quantity range, set in the editor."
+msgstr ""
+
+#: includes/bundle-wizard.php:758
+msgid "Choose one or more…"
+msgstr ""
+
+#: includes/bundle-wizard.php:826
+msgid "save"
+msgstr ""
+
+#: includes/bundle-wizard.php:826
+msgid "Remove"
+msgstr ""
+
+#: includes/bundle-wizard.php:905
+msgid "Open in the full editor"
+msgstr ""
+
+#: includes/bundle-wizard.php:936
 msgid "Discounted set"
 msgstr ""
 
-#: includes/bundle-wizard.php:606
+#: includes/bundle-wizard.php:937
 msgid "A few products sold together for a percentage off."
 msgstr ""
 
-#: includes/bundle-wizard.php:608
+#: includes/bundle-wizard.php:939
 msgid "Set"
 msgstr ""
 
-#: includes/bundle-wizard.php:612
+#: includes/bundle-wizard.php:943
 msgid "Fixed-price kit"
 msgstr ""
 
-#: includes/bundle-wizard.php:613
+#: includes/bundle-wizard.php:944
 msgid "A set of products for one simple price."
 msgstr ""
 
-#: includes/bundle-wizard.php:615
+#: includes/bundle-wizard.php:946
 msgid "Kit"
 msgstr ""
 
-#: includes/bundle-wizard.php:695
+#: includes/bundle-wizard.php:1029
 msgid "Your bundle"
 msgstr ""
 
-#: includes/bundle-wizard.php:752
-#: includes/bundle-wizard.php:826
+#: includes/bundle-wizard.php:1219
+#: includes/bundle-wizard.php:1393
+msgid "That bundle could not be previewed."
+msgstr ""
+
+#: includes/bundle-wizard.php:1224
+#: includes/bundle-wizard.php:1497
 msgid "Add a product first."
 msgstr ""
 
-#: includes/bundle-wizard.php:816
+#: includes/bundle-wizard.php:1348
 msgid "This is a preview of how the bundle looks. Prices, options and Add to cart work on the live product."
 msgstr ""
 
-#: includes/bundle-wizard.php:833
+#: includes/bundle-wizard.php:1359
+msgid "Swaps to match the chosen colour"
+msgstr ""
+
+#: includes/bundle-wizard.php:1461
+msgid "Preview of your unsaved changes. Nothing here is live yet."
+msgstr ""
+
+#: includes/bundle-wizard.php:1482
+msgid "That bundle could not be edited."
+msgstr ""
+
+#: includes/bundle-wizard.php:1489
+msgid "A bundle needs at least one product."
+msgstr ""
+
+#: includes/bundle-wizard.php:1504
 msgid "New bundle"
 msgstr ""
 
-#: includes/bundle-wizard.php:844
+#: includes/bundle-wizard.php:1516
 msgid "Could not create the product."
 msgstr ""
 
+#. translators: %s: bundle name
+#: includes/bundle-wizard.php:1793
+#, php-format
+msgid "\"%s\" was updated."
+msgstr ""
+
+#: includes/bundle-wizard.php:1815
+msgid "Edit in wizard"
+msgstr ""
+
 #. translators: %s: product label from the WooCommerce search
-#: includes/bundle-wizard.php:912
+#: includes/bundle-wizard.php:1835
 #, php-format
 msgid "%s · has options (size, colour…)"
 msgstr ""
 
-#: includes/bundle-wizard.php:949
+#: includes/bundle-wizard.php:1872
 msgid "You just made your first bundle with the new wizard. If anything felt confusing or missing, we would honestly like to hear it."
 msgstr ""
 
-#: includes/bundle-wizard.php:950
+#: includes/bundle-wizard.php:1873
 msgid "Share feedback in the support forum"
 msgstr ""
 
@@ -1272,7 +1488,7 @@ msgid "Upgrade to BundleBoss Pro"
 msgstr ""
 
 #: includes/tools-page.php:217
-msgid "You are on the free version. Pro unlocks the power features:"
+msgid "You are on the free version. Pro adds the power features:"
 msgstr ""
 
 #: includes/tools-page.php:219
@@ -1468,11 +1684,6 @@ msgstr ""
 #: templates/single-product/add-to-cart/bundle.php:300
 #, php-format
 msgid "Include %s"
-msgstr ""
-
-#: templates/single-product/add-to-cart/bundle.php:303
-#: templates/single-product/add-to-cart/bundle.php:304
-msgid "Included"
 msgstr ""
 
 #: templates/single-product/add-to-cart/bundle.php:372

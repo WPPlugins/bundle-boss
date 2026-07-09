@@ -812,6 +812,23 @@ function bundle_boss_save_commerce_props( $product ) {
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
 }
 
+// Hydrate: the mirror of the commerce save above, so wizard edit keeps a bundle's
+// tax status/class, virtual flag and sold-individually setting instead of
+// resetting them to defaults.
+add_filter( 'bundle_boss_hydrate_post', 'bundle_boss_commerce_hydrate_post', 10, 2 );
+
+function bundle_boss_commerce_hydrate_post( array $post, $product ): array {
+	$post['_tax_status'] = $product->get_tax_status();
+	$post['_tax_class']  = $product->get_tax_class();
+	if ( $product->is_virtual() ) {
+		$post['_bundle_virtual'] = '1'; // checkbox: emit only when on
+	}
+	if ( $product->get_sold_individually() ) {
+		$post['_bundle_sold_individually'] = '1';
+	}
+	return $post;
+}
+
 add_action( 'woocommerce_process_product_meta', 'bundle_boss_save_product_meta' );
 
 function bundle_boss_save_product_meta( $post_id ) {
@@ -1007,6 +1024,116 @@ function bundle_boss_apply_posted_product_meta( Bundle_Boss_Product_Bundle $prod
 	// phpcs:enable
 }
 
+/**
+ * Rebuild the COMPLETE editor $_POST from a saved bundle — the exact inverse of
+ * bundle_boss_apply_posted_product_meta() above. The wizard's edit mode submits
+ * this full form and overlays only the fields it changed, so re-saving an
+ * existing bundle can never reset the settings the wizard doesn't expose
+ * (tiers, weight mode, sale window, and — via the filter below — gift, BOGO,
+ * FBT, conditional rules, choice slots). Every key apply_posted() reads, this
+ * emits. RULE: any feature that adds a save field MUST add its hydrate key here
+ * (its own file, via the filter), or wizard-edit will silently drop it.
+ *
+ * @return array<string,mixed> A $_POST-shaped array.
+ */
+function bundle_boss_hydrate_post_from_bundle( Bundle_Boss_Product_Bundle $product ): array {
+	$post = array(
+		'product-type'            => 'bundle',
+		'_bundle_layout'          => $product->get_bundle_layout(),
+		'_bundle_unit_layout'     => $product->get_bundle_unit_layout(),
+		'_bundle_grid_tile_style' => $product->get_bundle_grid_tile_style(),
+		'_bundle_main_image_mode' => (string) ( $product->get_meta( '_bundle_main_image_mode' ) ?: 'show' ),
+		'_bundle_weight_mode'     => 'manual' === $product->get_bundle_weight_mode() ? 'manual' : 'auto',
+		'_bundle_pricing_mode'    => $product->get_bundle_pricing_mode(),
+		'_bundle_fixed_price'     => $product->get_bundle_fixed_price(),
+		'_bundle_discount_amount' => $product->get_bundle_discount_amount(),
+		'_bundle_discount'        => $product->get_bundle_discount(),
+		'_bundle_sale_start'      => (string) $product->get_meta( '_bundle_sale_start' ),
+		'_bundle_sale_end'        => (string) $product->get_meta( '_bundle_sale_end' ),
+	);
+
+	// link_items is an isset() checkbox on save: emit the key only when on.
+	if ( 'yes' === (string) $product->get_meta( '_bundle_link_items' ) ) {
+		$post['_bundle_link_items'] = 'yes';
+	}
+
+	// Tiers: mirror the row shape apply_posted() expects; omit when none.
+	$tiers = array();
+	foreach ( (array) $product->get_bundle_price_tiers() as $t ) {
+		$tiers[] = array(
+			'min_qty'      => (int) ( $t['min_qty'] ?? 2 ),
+			'discount_pct' => (float) ( $t['discount_pct'] ?? 0 ),
+		);
+	}
+	if ( $tiers ) {
+		$post['_bundle_price_tiers'] = $tiers;
+	}
+
+	$related = array_values( array_filter( array_map( 'absint', (array) $product->get_meta( '_bundle_related_ids' ) ) ) );
+	if ( $related ) {
+		$post['_bundle_related_ids'] = $related;
+	}
+
+	// Items: reverse each saved item into a bundle_items row. A module that
+	// claimed a row on save (e.g. a choice slot) re-emits it via the filter.
+	$rows                       = bundle_boss_hydrate_item_rows( $product );
+	$post['bundle_items']       = $rows;
+	$post['bundle_items_count'] = count( $rows );
+
+	/**
+	 * Premium features contribute their own posted keys here, each reading its
+	 * saved meta — the mirror of its woocommerce_process_product_meta save, so
+	 * wizard edit never drops a feature the core doesn't know about.
+	 *
+	 * @param array<string,mixed>          $post    The hydrated $_POST so far.
+	 * @param Bundle_Boss_Product_Bundle   $product The saved bundle.
+	 */
+	return apply_filters( 'bundle_boss_hydrate_post', $post, $product );
+}
+
+/**
+ * A saved bundle's items as the raw bundle_items rows the editor would post —
+ * one COMPLETE, opaque row per item (choice slots via bundle_boss_hydrate_item_row,
+ * personalisation via bundle_boss_hydrate_item_addons). Wizard edit carries these
+ * rows through untouched, which is what makes item add/remove safe: an existing
+ * item's slot config and add-ons ride inside its own row.
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function bundle_boss_hydrate_item_rows( Bundle_Boss_Product_Bundle $product ): array {
+	$rows = array();
+	foreach ( (array) $product->get_bundle_items() as $item ) {
+		$row = apply_filters( 'bundle_boss_hydrate_item_row', null, $item, $product );
+		if ( ! is_array( $row ) ) {
+			$pid = (int) ( $item['product_id'] ?? 0 );
+			if ( ! $pid ) {
+				continue;
+			}
+			$max = (int) ( $item['max_quantity'] ?? 0 );
+			$row = array(
+				'product_id'        => $pid,
+				'min_quantity'      => (int) ( $item['min_quantity'] ?? 1 ),
+				'max_quantity'      => $max > 0 ? $max : '', // blank means no limit
+				'variation_display' => ( ( $item['variation_display'] ?? '' ) === 'dropdown' ) ? 'dropdown' : 'pills',
+			);
+			if ( ! empty( $item['optional'] ) ) {
+				$row['optional'] = 'yes';
+			}
+			if ( ! empty( $item['slot_hide_image'] ) ) {
+				$row['slot_hide_image'] = 'yes';
+			}
+			if ( ! empty( $item['allowed_attributes'] ) && is_array( $item['allowed_attributes'] ) ) {
+				$row['allowed_attributes'] = $item['allowed_attributes'];
+			}
+		}
+		// Enrichers (e.g. personalisation add-ons) add their own raw fields onto
+		// the row, mirroring the bundle_boss_save_item pass that enriched it on save.
+		$row    = apply_filters( 'bundle_boss_hydrate_item_addons', $row, $item, $product );
+		$rows[] = $row;
+	}
+	return $rows;
+}
+
 // -----------------------------------------------------------------
 // Stock cap: set props on WC's product object just before WC saves it.
 // This hook fires inside WC_Meta_Box_Product_Data::save() after WC has
@@ -1038,6 +1165,21 @@ function bundle_boss_process_stock_props( $product ) {
 	}
 }
 // phpcs:enable WordPress.Security.NonceVerification.Missing
+
+// Hydrate: the mirror of the stock save above, so wizard edit keeps a bundle's
+// stock management, quantity and low-stock threshold instead of clearing them.
+add_filter( 'bundle_boss_hydrate_post', 'bundle_boss_stock_hydrate_post', 10, 2 );
+
+function bundle_boss_stock_hydrate_post( array $post, $product ): array {
+	if ( $product->get_manage_stock() ) {
+		$post['_bundle_manage_stock'] = '1';
+		$post['_bundle_stock']        = max( 0, (int) $product->get_stock_quantity() );
+		$low                          = $product->get_low_stock_amount();
+		$post['_bundle_low_stock']    = ( '' === $low || null === $low ) ? '' : (string) (int) $low;
+	}
+	// Unmanaged: omit the key so the save's else-branch leaves it unmanaged.
+	return $post;
+}
 
 // -----------------------------------------------------------------
 // Admin scripts + styles

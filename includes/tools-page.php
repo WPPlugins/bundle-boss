@@ -214,7 +214,7 @@ function bundle_boss_render_tools_page() {
 			?>
 			<div class="bundle-boss-pro-cta" style="border:1px solid #c3c4c7;border-left:4px solid #2271b1;border-radius:4px;background:#fff;padding:16px 20px;margin:16px 0 24px;max-width:760px;">
 				<h2 style="margin-top:0;"><?php esc_html_e( 'Upgrade to BundleBoss Pro', 'bundle-boss' ); ?></h2>
-				<p style="margin:0 0 8px;"><?php esc_html_e( 'You are on the free version. Pro unlocks the power features:', 'bundle-boss' ); ?></p>
+				<p style="margin:0 0 8px;"><?php esc_html_e( 'You are on the free version. Pro adds the power features:', 'bundle-boss' ); ?></p>
 				<ul style="margin:0 0 14px;padding-left:18px;list-style:disc;color:#3c434a;">
 					<li><?php esc_html_e( 'Step-by-step Configurator and build-a-box (mix & match)', 'bundle-boss' ); ?></li>
 					<li><?php esc_html_e( 'Choice slots with compatibility rules', 'bundle-boss' ); ?></li>
