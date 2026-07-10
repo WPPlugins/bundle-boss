@@ -355,6 +355,112 @@ body.admin-bar .bb-card-header {
     border-radius: 0;
 }
 
+/* A chosen design that carries a full-size image invites a click to enlarge
+   (the thumbnail is small / cropped). A quiet magnifier badge signposts it. */
+.bb-choice-thumb-img[data-full] {
+    cursor: zoom-in;
+}
+/* The magnifier badge is pinned to the image's TOP-right — the image is
+   top-aligned in its container, which can stretch far taller than the image
+   on a tall item, so a bottom-anchored badge would float off in the gap. It
+   is revealed on hover / focus (so it isn't ever-present on every thumbnail),
+   and stays visible on touch where there is no hover to reveal it. */
+.bb-product-image:has( .bb-choice-thumb-img[data-full] ) {
+    position: relative;
+}
+.bb-product-image:has( .bb-choice-thumb-img[data-full] )::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba( 17, 24, 39, 0.7 ) center / 11px 11px no-repeat
+        url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E" );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+.bb-product-image:has( .bb-choice-thumb-img[data-full] ):hover::after,
+.bb-product-image:has( .bb-choice-thumb-img[data-full]:focus-visible )::after {
+    opacity: 0.92;
+}
+@media ( hover: none ) {
+    .bb-product-image:has( .bb-choice-thumb-img[data-full] )::after {
+        opacity: 0.92;
+    }
+}
+.bb-choice-thumb-img[data-full]:hover {
+    filter: brightness( 0.94 );
+}
+.bb-choice-thumb-img[data-full]:focus-visible {
+    outline: 2px solid var(--bb-accent);
+    outline-offset: 2px;
+}
+
+/* Design lightbox: a dismissable, focus-trapped overlay for the full image. */
+.bb-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba( 17, 24, 39, 0.82 );
+}
+.bb-lightbox[hidden] {
+    display: none;
+}
+.bb-lightbox-inner {
+    position: relative;
+    max-width: min( 92vw, 900px );
+    max-height: 90vh;
+}
+.bb-lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 48px rgba( 0, 0, 0, 0.5 );
+}
+.bb-lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #111827;
+    font-size: 22px;
+    line-height: 36px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba( 0, 0, 0, 0.3 );
+}
+.bb-lightbox-close:hover {
+    background: #f3f4f6;
+}
+body.bb-lightbox-open {
+    overflow: hidden;
+}
+@media ( prefers-reduced-motion: no-preference ) {
+    .bb-lightbox-img {
+        animation: bb-lightbox-in 0.15s ease;
+    }
+    @keyframes bb-lightbox-in {
+        from { transform: scale( 0.96 ); opacity: 0; }
+        to   { transform: scale( 1 ); opacity: 1; }
+    }
+}
+
 .bundle-layout-grid .bb-product-image.bundle-item-image {
     width: 100%;
     border-right: none;
@@ -1997,9 +2103,19 @@ body.admin-bar .bundle-item {
 .bb-chooser-pager button {
     border: 1px solid var(--bb-border);
     background: var(--bb-surface);
+    /* Explicit text colour: themes that paint button text white (Kadence et al.)
+       left the arrows white-on-white, invisible until hover repainted them. */
+    color: var(--bb-text);
     border-radius: 6px;
     padding: 3px 10px;
+    font-size: 1.05em;
+    line-height: 1;
     cursor: pointer;
+}
+
+.bb-chooser-pager button:hover:not(:disabled) {
+    color: var(--bb-ink);
+    border-color: var(--bb-muted);
 }
 
 .bb-chooser-pager button:disabled {
@@ -2351,9 +2467,13 @@ img.bb-thumb-empty { display: none !important; }
 
 /* ── Personalisation add-on fields ─────────────────────────────────── */
 .bb-personalise {
-	margin: 10px 0 2px;
+	/* A small left indent + accent left edge so the panel reads as nested under
+	   the item it personalises (the same language the cart line uses), not as a
+	   separate thing. Units-cards resets the indent below (flex-basis 100%). */
+	margin: 10px 0 2px 14px;
 	background: var(--bb-surface-faint);
 	border: 1px solid var(--bb-border);
+	border-left: 3px solid var(--bb-accent);
 	border-radius: 10px;
 	overflow: hidden;
 }
@@ -2595,14 +2715,6 @@ body.bb-hide-main-image div.product .entry-summary {
     font-weight: 700;
     font-size: 1.3em;
     border-radius: 10px;
-}
-
-/* The box's quantity-break ladder, advertised before the first pick. */
-.bb-box-tiers {
-    font-size: 0.85em;
-    font-weight: 600;
-    color: var(--bb-success, #1a7f37);
-    margin: 8px 0 2px;
 }
 
 /* Gift options read as a section, not a stray checkbox. */

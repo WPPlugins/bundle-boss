@@ -273,6 +273,11 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		// per-unit selections combine into a count above.
 		$qty = max( 1, (int) $groups[ $bb_group_key ]['qty'] );
 
+		// Index of the component line this selection adds (-1 if none), so the
+		// personalisation filter can fold its lines into that component rather
+		// than append them as separate-looking cart rows.
+		$bb_comp_idx = -1;
+
 		if ( ! empty( $sel['variation_id'] ) ) {
 			$var     = wc_get_product( $sel['variation_id'] );
 			$product = wc_get_product( $sel['product_id'] );
@@ -304,6 +309,7 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 				'name'  => $product->get_name(),
 				'value' => $value,
 			);
+			$bb_comp_idx = count( $data ) - 1;
 		} elseif ( ! empty( $sel['product_id'] ) ) {
 			$product = wc_get_product( $sel['product_id'] );
 			if ( $product ) {
@@ -322,12 +328,13 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 					'name'  => $product->get_name(),
 					'value' => $value,
 				);
+				$bb_comp_idx = count( $data ) - 1;
 			}
 		}
 
 		// Modules may append per-selection lines (Builder: personalisation
 		// add-ons). Pass-through when nothing is hooked.
-		$data = apply_filters( 'bundle_boss_selection_cart_lines', $data, $sel, $cart_item );
+		$data = apply_filters( 'bundle_boss_selection_cart_lines', $data, $sel, $cart_item, $bb_comp_idx );
 	}
 
 	// One clear saving line in money terms, whatever produced the discount: a

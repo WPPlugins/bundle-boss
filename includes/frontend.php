@@ -195,6 +195,8 @@ function bundle_boss_frontend_enqueue() {
 				'viewCart'      => __( 'View cart', 'bundle-boss' ),
 				'shareCopied'   => __( 'Link copied ✓', 'bundle-boss' ),
 				'shareManual'   => __( 'Copy this link:', 'bundle-boss' ),
+				'close'         => __( 'Close', 'bundle-boss' ),
+				'viewLarger'    => __( 'View the design larger', 'bundle-boss' ),
 			),
 		)
 	);

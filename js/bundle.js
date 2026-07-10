@@ -396,6 +396,22 @@
                 return;
             }
 
+            // A build-a-box slot: no single chosen product — the picks live in
+            // the box's own quantity inputs. Count them here so outcome widgets
+            // (the configurator's "N items in your build", spec panels) see the
+            // fill instead of a permanent zero.
+            var boxEl = itemEl.querySelector( '.bb-box' );
+            if ( boxEl ) {
+                entry.box = true;
+                var picked = 0;
+                boxEl.querySelectorAll( '.bb-box-qty' ).forEach( function ( q ) {
+                    picked += parseInt( q.value, 10 ) || 0;
+                } );
+                entry.qty = picked;
+                items.push( entry );
+                return;
+            }
+
             var unitsWrap = itemEl.querySelector( '.bundle-item-units' );
             if ( unitsWrap ) {
                 unitsWrap.querySelectorAll( '.bundle-item-unit' ).forEach( function ( unit ) {

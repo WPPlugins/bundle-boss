@@ -4,7 +4,7 @@ Tags: product bundles, composite products, mix and match, build your own, kit bu
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.8.0
+Stable tag: 4.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -200,6 +200,15 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.8.1 - 2026-07-10 =
+* Improved (Pro): build-a-box quantity discounts now show as a progress bar with a clear "you unlocked X% off, add N more for Y%" nudge, so shoppers can see how close the next saving is.
+* Improved (Pro): in the cart, a configured item's options and personalisation now sit grouped under the item they belong to, instead of reading as separate lines.
+* Improved (Pro): on the product page the personalisation panel is indented under its item, so it clearly belongs to it.
+* New (Pro): click the chosen design image in a choice bundle to view it larger.
+* Improved (Pro): on phones the configurator's running-total bar is now compact, so it no longer covers the options while you choose.
+* Fixed (Pro): a build-a-box quantity can no longer be typed above the box's limit; it now caps at the space left, matching the plus and minus buttons.
+* Fixed (Pro): conditional items no longer leave a gap in the numbered steps, and choice options no longer briefly show "Loading" when they open.
 
 = 4.8.0 - 2026-07-09 =
 * New: edit a bundle in the wizard, not only create one. Open a bundle in the guided wizard, change its products, layout, pricing, name and description, then save. Anything the wizard does not show is kept exactly as it was.

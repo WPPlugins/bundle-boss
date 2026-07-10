@@ -324,11 +324,16 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 						// Three states: chosen product's photo, the
 						// merchant's slot image, or the quiet dashed tile.
 						$slot_image_id = absint( $item['slot_image_id'] ?? 0 );
+						$slot_full = '';
+						$slot_alt  = '';
 						if ( $chosen_product && $chosen_product->get_image_id() ) {
 							$slot_img     = wp_get_attachment_image_url( $chosen_product->get_image_id(), 'woocommerce_thumbnail' );
+							$slot_full    = wp_get_attachment_image_url( $chosen_product->get_image_id(), 'large' );
+							$slot_alt     = $chosen_product->get_name();
 							$slot_has_img = true;
 						} elseif ( $slot_image_id ) {
 							$slot_img     = wp_get_attachment_image_url( $slot_image_id, 'woocommerce_thumbnail' );
+							$slot_full    = wp_get_attachment_image_url( $slot_image_id, 'large' );
 							$slot_has_img = (bool) $slot_img;
 						} else {
 							$slot_img     = wc_placeholder_img_src( 'woocommerce_thumbnail' );
@@ -336,7 +341,13 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 						}
 						?>
 					<img src="<?php echo esc_url( $slot_img ); ?>"
-						alt="" class="bb-choice-thumb-img<?php echo $slot_has_img ? '' : ' bb-thumb-empty'; ?>">
+						alt="" class="bb-choice-thumb-img<?php echo $slot_has_img ? '' : ' bb-thumb-empty'; ?>"
+						<?php if ( $slot_has_img && $slot_full ) : ?>
+						data-full="<?php echo esc_url( $slot_full ); ?>"
+						data-alt="<?php echo esc_attr( $slot_alt ); ?>"
+						role="button" tabindex="0"
+						aria-label="<?php esc_attr_e( 'View the design larger', 'bundle-boss' ); ?>"
+						<?php endif; ?>>
 					<?php elseif ( $item_product->get_image_id() ) : ?>
 						<?php echo wp_kses_post( $item_product->get_image( 'woocommerce_thumbnail' ) ); ?>
 					<?php else : ?>
@@ -376,6 +387,21 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 						<div class="bb-chooser-grid" aria-live="polite" <?php echo $chosen_product ? 'hidden' : ''; ?>>
 							<span class="bb-chooser-loading"><?php esc_html_e( 'Loading options…', 'bundle-boss' ); ?></span>
 						</div>
+						<?php
+						// First paint: emit the initial option cards inline so the chooser fills
+						// instantly, with no "Loading options…" round-trip. The JS uses this on load
+						// and still fetches for search, paging and cross-slot compatibility. Builder-
+						// only (the payload builder is Pro); a large pool still inlines only page one.
+						// Skipped when a choice is already restored (edit / share render server-side).
+						if ( ! $chosen_product && function_exists( 'bundle_boss_choice_candidates_payload' ) ) {
+							$bb_inline = bundle_boss_choice_candidates_payload( $product, $item_index, $item );
+							if ( ! empty( $bb_inline['candidates'] ) ) {
+								echo '<script type="application/json" class="bb-chooser-data">'
+									. wp_json_encode( $bb_inline, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT )
+									. '</script>';
+							}
+						}
+						?>
 
 						<div class="bb-chooser-pager" hidden>
 							<button type="button" class="bb-chooser-prev" aria-label="<?php esc_attr_e( 'Previous page', 'bundle-boss' ); ?>">&larr;</button>
