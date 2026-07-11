@@ -1330,7 +1330,7 @@ function bundle_boss_wizard_preview_document( string $component, string $layout 
 	$doc .= '<style>' . bundle_boss_wizard_preview_css() . '</style>';
 	// Static preview: hide the interactive total + add-to-cart bar (it is
 	// JS-driven and would read a misleading zero), and mute any live controls.
-	$doc .= '<style>img{max-width:100%;height:auto;} body{margin:0;padding:22px;background:#fff;color:#1d2327;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;} .bundle-summary{display:none!important;} a,button,input,select{pointer-events:none;} .bb-stepper-nav .bb-step-pill,.bb-stepper-controls button{pointer-events:auto;} .bb-wiz-note{margin-top:18px;padding:10px 14px;border-radius:8px;background:#f0f6fc;color:#3c5a78;font-size:13px;text-align:center;}</style>';
+	$doc .= '<style>img{max-width:100%;height:auto;} body{margin:0;padding:22px;background:#fff;color:#1d2327;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;} .bundle-summary,.bb-order-tray{display:none!important;} a,button,input,select{pointer-events:none;} .bb-stepper-nav .bb-step-pill,.bb-stepper-controls button{pointer-events:auto;} .bb-wiz-note{margin-top:18px;padding:10px 14px;border-radius:8px;background:#f0f6fc;color:#3c5a78;font-size:13px;text-align:center;}</style>';
 	if ( '' !== $brand ) {
 		$doc .= '<style>' . wp_strip_all_tags( $brand ) . '</style>';
 	}

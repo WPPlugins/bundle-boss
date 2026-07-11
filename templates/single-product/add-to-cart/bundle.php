@@ -132,24 +132,56 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 		bundle_boss_builder_get_rules( $product )
 	)
 	: array();
+
+// Boxes of this bundle already in the basket. Seeds the tray's tier projection
+// AND (when non-zero) the initial "Your boxes" list, so a page load — fresh,
+// edit mode, or after "Build a new box" — shows the running order immediately.
+$bb_cart_count = bundle_boss_bundle_cart_count( $product->get_id() );
+
+// Fixed vs configurable decides the tray's shape: a fixed bundle's boxes are
+// identical, so its list is one quantity-bearing row (no edit, no build-a-new)
+// and the building-state readback is skipped (the item cards ARE the contents).
+$bb_is_configurable = bundle_boss_bundle_is_configurable( $product );
+
+// The shopper-facing noun (box/bundle/kit…), singular + plural — used by the
+// pricing pills, the tray copy and the buttons so the page speaks one language.
+$bb_noun        = bundle_boss_bundle_noun( $product );
+$bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 ?>
 <form class="bundle-boss-form"
 		id="bundle-boss-form"
 		data-product-id="<?php echo esc_attr( $product->get_id() ); ?>"
+		data-permalink="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>"
+		data-noun-one="<?php echo esc_attr( bundle_boss_bundle_noun( $product, false ) ); ?>"
+		data-noun-many="<?php echo esc_attr( bundle_boss_bundle_noun( $product, true ) ); ?>"
+		data-cart-count="<?php echo esc_attr( $bb_cart_count ); ?>"
+		data-configurable="<?php echo $bb_is_configurable ? '1' : '0'; ?>"
+		data-bundle-name="<?php echo esc_attr( $product->get_name() ); ?>"
+		data-layout="<?php echo esc_attr( $layout ); ?>"
 		data-discount="<?php echo esc_attr( $discount ); ?>"
 		data-pricing-mode="<?php echo esc_attr( $pricing_mode ); ?>"
 		data-fixed-price="<?php echo esc_attr( $fixed_price ); ?>"
 			data-discount-amount="<?php echo esc_attr( $discount_amount ); ?>"
+		data-tiers="<?php echo esc_attr( wp_json_encode( array_values( $tiers ) ) ); ?>"
 		data-compat-edges="<?php echo esc_attr( wp_json_encode( $compat_edges ) ); ?>"
 		data-edit-key="<?php echo esc_attr( $edit_key ); ?>">
 
 	<?php wp_nonce_field( 'bundle_boss_add_to_cart', 'bundle_boss_nonce' ); ?>
 
+	<?php
+	// Two-column shell: builder on the left, order tray on the right. On list/grid
+	// layouts at desktop width the tray becomes a sticky rail (see CSS); on narrow
+	// screens and on Pro layouts (configurator etc.) these wrappers collapse to
+	// display:contents, leaving the original single-column flow untouched.
+	?>
+	<div class="bb-form-cols">
+	<div class="bb-build-col">
+
 	<?php if ( ( 'discount' === $pricing_mode && $discount > 0 ) || ( 'amount' === $pricing_mode && $discount_amount > 0 ) || ! empty( $tiers ) ) : ?>
 	<div class="bb-tiers">
 		<?php if ( 'discount' === $pricing_mode && $discount > 0 ) : ?>
 		<span class="bb-tier-pill">
-			<?php /* translators: %s: discount percentage */ echo esc_html( sprintf( __( '1 bundle: %s%% off', 'bundle-boss' ), $discount ) ); ?>
+			<?php /* translators: 1: the bundle noun (box, bundle…), 2: discount percentage */ echo esc_html( sprintf( __( '1 %1$s: %2$s%% off', 'bundle-boss' ), $bb_noun, $discount ) ); ?>
 		</span>
 		<?php endif; ?>
 		<?php if ( 'amount' === $pricing_mode && $discount_amount > 0 ) : ?>
@@ -159,7 +191,7 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 			<?php endif; ?>
 			<?php foreach ( $tiers as $tier ) : ?>
 		<span class="bb-tier-pill">
-			<?php /* translators: 1: bundle quantity, 2: discount percentage */ echo esc_html( sprintf( __( '%1$d+ bundles: %2$s%% off', 'bundle-boss' ), (int) $tier['min_qty'], (float) $tier['discount_pct'] ) ); ?>
+			<?php /* translators: 1: bundle quantity, 2: the plural noun (boxes, bundles…), 3: discount percentage */ echo esc_html( sprintf( __( '%1$d+ %2$s: %3$s%% off', 'bundle-boss' ), (int) $tier['min_qty'], $bb_noun_plural, (float) $tier['discount_pct'] ) ); ?>
 		</span>
 		<?php endforeach; ?>
 	</div>
@@ -444,11 +476,45 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 
 	<?php do_action( 'bundle_boss_after_bundle_items', $layout, $bundle_items ); ?>
 
-	<div class="bundle-summary">
-		<details class="bb-build-recap" hidden>
-			<summary><?php esc_html_e( "What's in this bundle", 'bundle-boss' ); ?></summary>
-			<ul class="bb-recap-list"></ul>
-		</details>
+	</div><!-- .bb-build-col -->
+	<div class="bb-tray-col">
+
+	<div class="bb-order-tray" data-state="building">
+
+		<?php // Confirmation strip — shown only once a box has been added (the "added" state). ?>
+		<div class="bb-tray-confirm" hidden aria-live="polite">
+			<span class="bb-tray-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" focusable="false"><path d="M2.5 8.5l3.2 3.4L13.5 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+			<span class="bb-tray-confirm-text"></span>
+		</div>
+
+		<?php // Tier progress — a SINGLE instance shared by both states. Starts hidden; JS reveals it once there's something in the basket (building) or after an add. ?>
+		<div class="bb-tray-tier" hidden>
+			<div class="bb-tier-bar"><i class="bb-tier-bar-fill"></i></div>
+			<p class="bb-tier-line"></p>
+			<p class="bb-tier-sub" hidden></p>
+		</div>
+
+		<?php // "In your box" — the live readback of what you're picking (count, thumbnails, grouped list). Configurable builds only; a fixed bundle's contents are the item cards above. ?>
+		<?php if ( $bb_is_configurable ) : ?>
+		<div class="bb-tray-box">
+			<div class="bb-box-head">
+				<span class="bb-box-lbl"><?php /* translators: %s: the bundle noun (box, bundle, kit…). */ echo esc_html( sprintf( __( 'In your %s', 'bundle-boss' ), $bb_noun ) ); ?></span>
+				<span class="bb-box-count"></span>
+			</div>
+			<div class="bb-box-thumbs" aria-hidden="true"></div>
+			<details class="bb-build-recap" hidden>
+				<summary><?php esc_html_e( "What's inside", 'bundle-boss' ); ?></summary>
+				<ul class="bb-recap-list"></ul>
+			</details>
+		</div>
+		<?php endif; ?>
+
+		<?php // "Your boxes": the running, editable list of boxes in the basket. Rows are rendered by JS from the cart state (initial state below when the basket already holds some), each with edit / quantity / remove. ?>
+		<div class="bb-your-boxes" hidden></div>
+		<?php if ( $bb_cart_count > 0 ) : ?>
+		<script type="application/json" class="bb-cart-state"><?php echo wp_json_encode( bundle_boss_bundle_cart_state( $product->get_id() ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
+		<?php endif; ?>
+
 		<div class="bb-summary-totals">
 			<?php // Always present (hidden); any saving source — %-discount, tiers, or a Pro promo like BOGO — reveals "was X / you save Y". ?>
 			<div class="bundle-original-total" style="display:none;"></div>
@@ -458,16 +524,47 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 			</div>
 			<div class="bundle-savings" style="display:none;"></div>
 		</div>
-		<button type="submit" class="button alt bundle-add-to-cart" disabled>
-			<?php
-			echo $is_edit
-				? esc_html__( 'Update Bundle', 'bundle-boss' )
-				: esc_html__( 'Add Bundle to Cart', 'bundle-boss' );
-			?>
-		</button>
+
+		<?php // Added-state total, a RESTATEMENT of the same figure (not a second live total): "Basket · N boxes · £X". Shown only once added; the building total above is hidden then, so only one total is ever visible. ?>
+		<p class="bb-tray-basket" hidden></p>
+		<?php // The saving on those boxes vs full component price — same figure the building state shows, restated. ?>
+		<p class="bb-tray-saving" hidden></p>
+
+		<?php // Buy-more quantity (tiered bundles only): "N identical" boxes in one add. ?>
+		<?php if ( ! empty( $tiers ) ) : ?>
+		<div class="bb-bundle-qty" data-min="1">
+			<span class="bb-qty-label"><?php esc_html_e( 'How many?', 'bundle-boss' ); ?></span>
+			<div class="bb-qty-stepper">
+				<button type="button" class="bb-qty-btn bb-qty-dec" aria-label="<?php esc_attr_e( 'Decrease quantity', 'bundle-boss' ); ?>">&minus;</button>
+				<input type="number" class="bb-qty-input" name="bundle_quantity" value="1" min="1" step="1" inputmode="numeric" aria-label="<?php esc_attr_e( 'Bundle quantity', 'bundle-boss' ); ?>">
+				<button type="button" class="bb-qty-btn bb-qty-inc" aria-label="<?php esc_attr_e( 'Increase quantity', 'bundle-boss' ); ?>">+</button>
+			</div>
+		</div>
+		<?php endif; ?>
 
 		<?php
-		// The builder is JavaScript-driven and the button above is enabled by JS.
+		// Action row. Building: just the Add button. Added (swapped in by JS): the
+		// primary becomes "Add another <noun>" (the goal-gradient driver, never
+		// disabled), then "Build a new <noun>" to reset, then quiet basket/checkout
+		// links. Server-rendered with the noun so labels are correct without JS.
+		?>
+		<div class="bb-tray-cta">
+			<button type="submit" class="button alt bundle-add-to-cart" disabled>
+				<?php echo $is_edit ? esc_html__( 'Update Bundle', 'bundle-boss' ) : esc_html__( 'Add Bundle to Cart', 'bundle-boss' ); ?>
+			</button>
+			<?php if ( $bb_is_configurable ) : // A fixed bundle has nothing different to build - quantity on its row covers "more". ?>
+			<button type="button" class="button bb-build-new" hidden>
+				<?php /* translators: %s: the bundle noun (box, bundle, kit…). */ echo esc_html( sprintf( __( 'Build a new %s', 'bundle-boss' ), $bb_noun ) ); ?>
+			</button>
+			<?php endif; ?>
+			<span class="bb-tray-links" hidden>
+				<a class="bb-tray-viewbasket" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'View basket', 'bundle-boss' ); ?></a>
+				<a class="bb-tray-checkout" href="<?php echo esc_url( wc_get_checkout_url() ); ?>"><?php esc_html_e( 'Checkout', 'bundle-boss' ); ?></a>
+			</span>
+		</div>
+
+		<?php
+		// The builder is JavaScript-driven and the Add button is enabled by JS.
 		// If a script conflict stops the builder initialising, init-guard.js reveals
 		// this notice so the customer sees why, instead of a silently dead button.
 		// The <noscript> copy covers JavaScript being switched off entirely.
@@ -480,7 +577,7 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 				<?php esc_html_e( 'This bundle builder needs JavaScript enabled to choose options and add it to your cart.', 'bundle-boss' ); ?>
 			</p>
 		</noscript>
-	</div>
+	</div><!-- .bb-order-tray -->
 
 	<?php
 	// Modules may add post-summary UI (Builder: the share-build button).
@@ -490,6 +587,22 @@ $compat_edges = function_exists( 'bundle_boss_builder_get_rules' )
 	<div class="bundle-stock-notice" style="display:none;"></div>
 	<div class="bundle-boss-success-notice" style="display:none;"></div>
 	<div class="bundle-boss-notices" style="display:none;"></div>
+
+	<?php
+	// Sticky peek bar: shown fixed at the viewport bottom only while the full tray
+	// is scrolled out of view (JS + IntersectionObserver), so the running total
+	// and next action are always to hand on a long build without covering it.
+	?>
+	<div class="bb-tray-peek" hidden>
+		<div class="bb-peek-tier"<?php echo empty( $tiers ) ? ' hidden' : ''; ?>><i></i></div>
+		<div class="bb-peek-row">
+			<span class="bb-peek-info"></span>
+			<button type="button" class="button alt bb-peek-cta"></button>
+		</div>
+	</div>
+
+	</div><!-- .bb-tray-col -->
+	</div><!-- .bb-form-cols -->
 
 </form>
 

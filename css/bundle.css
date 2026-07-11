@@ -1420,24 +1420,291 @@ body.bb-lightbox-open {
 
 /* ── Summary bar ─────────────────────────────────────────────── */
 
-.bundle-summary {
+/* ── Order tray: ONE card, two states (building → added). The tier bar,
+      total and CTA are single instances that re-render, so nothing can render
+      twice. Vertical card in M1; M2 makes it a sticky right-rail on desktop
+      and a fixed bottom bar on mobile. ────────────────────────────────────── */
+.bb-order-tray {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 16px;
-    flex-wrap: wrap;
-    padding: 13px 22px;
-    background: var(--bb-summary-bg);
+    flex-direction: column;
+    gap: 13px;
+    padding: 16px 18px;
+    background: var(--bb-surface, #fff);
     border: 1px solid var(--bb-border);
     border-radius: 14px;
-    position: sticky;
+    margin-top: 10px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+.bb-order-tray .bb-total-row { justify-content: space-between; width: 100%; }
+
+/* Confirmation strip (added state). */
+.bb-tray-confirm {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 1.02em;
+    color: var(--bb-ink);
+}
+.bb-tray-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bb-success, #166534);
+    color: #fff;
+}
+
+/* Tier bar — a single instance shared by both states. */
+.bb-tray-tier { display: flex; flex-direction: column; gap: 6px; }
+.bb-tier-bar {
+    height: 8px;
+    border-radius: 5px;
+    background: var(--bb-summary-bg, #f3f4f6);
+    overflow: hidden;
+}
+.bb-tier-bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 5px;
+    background: var(--bb-accent, #7c3aed);
+    transition: width 0.4s ease;
+}
+.bb-tray-tier.is-unlocked .bb-tier-bar-fill { background: var(--bb-success, #166534); }
+.bb-tier-line {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.9em;
+    color: var(--bb-accent-deep, #4c1d95);
+}
+.bb-tray-tier.is-unlocked .bb-tier-line { color: var(--bb-success, #166534); }
+.bb-tier-sub { margin: 0; font-size: 0.82em; font-weight: 600; color: var(--bb-muted); }
+
+/* In your box — count, thumbnails, and the adaptive grouped readback. */
+.bb-tray-box { display: flex; flex-direction: column; gap: 8px; }
+.bb-box-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+.bb-box-lbl { font-weight: 600; color: var(--bb-ink); }
+.bb-box-count { font-size: 0.9em; color: var(--bb-muted); font-weight: 600; }
+.bb-box-thumbs { display: flex; flex-wrap: wrap; gap: 5px; }
+.bb-box-thumbs:empty { display: none; }
+.bb-box-thumbs img {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    border: 1px solid var(--bb-border);
+    object-fit: cover;
+    background: var(--bb-summary-bg);
+}
+
+/* Added-state basket restatement + its saving pill. */
+.bb-tray-basket { margin: 0; font-weight: 700; color: var(--bb-ink); font-size: 1.05em; }
+.bb-tray-saving {
+    margin: -6px 0 0;
+    align-self: flex-start;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--bb-success);
+    background: var(--bb-success-bg, #ecfdf3);
+    border: 1px solid var(--bb-success-border, #bbe5c8);
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+.bb-tray-saving[hidden] { display: none; }
+/* Content-owned visibility, state-scoped display: only meaningful once added. */
+.bb-order-tray[data-state="building"] .bb-tray-saving { display: none; }
+
+/* "+N" overflow chip at the end of the thumbnail strip. */
+.bb-box-thumbs .bb-box-thumb-more {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    border: 1px solid var(--bb-border);
+    background: var(--bb-summary-bg, #f3f4f6);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bb-muted);
+}
+
+/* Action row. */
+.bb-tray-cta { display: flex; flex-direction: column; gap: 9px; }
+.bb-tray-cta > .button { width: 100%; text-align: center; }
+.bb-build-new {
+    background: transparent !important;
+    color: var(--bb-ink) !important;
+    border: 1px solid var(--bb-border) !important;
+    box-shadow: none !important;
+}
+.bb-build-new:hover { background: var(--bb-summary-bg, #f3f4f6) !important; }
+.bb-tray-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 2px;
+}
+.bb-tray-links a {
+    font-weight: 600;
+    font-size: 0.86em;
+    color: var(--bb-link, #2271b1);
+    text-decoration: none;
+}
+.bb-tray-links a:hover { text-decoration: underline; }
+
+/* ── "Your boxes" — the editable running order (added state). Each box is a
+      row you can edit, re-quantify or remove; add and remove are symmetric. ── */
+.bb-your-boxes { display: flex; flex-direction: column; gap: 11px; }
+.bb-yb-head {
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--bb-muted);
+}
+.bb-yb-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 11px;
+    align-items: start;
+    transition: opacity 0.15s;
+}
+.bb-yb-row.bb-yb-busy { opacity: 0.45; pointer-events: none; }
+.bb-yb-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    border: 1px solid var(--bb-border);
+    background-size: cover;
+    background-position: center;
+    background-color: var(--bb-summary-bg);
+}
+.bb-yb-main { min-width: 0; }
+.bb-yb-name {
+    font-weight: 700;
+    font-size: 0.94em;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.bb-yb-meta { font-size: 0.8em; color: var(--bb-muted); margin-top: 1px; }
+.bb-yb-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.bb-yb-edit { font-size: 0.82em; font-weight: 600; color: var(--bb-accent-deep, #4c1d95); text-decoration: none; }
+.bb-yb-edit:hover { text-decoration: underline; }
+.bb-yb-stepper { display: inline-flex; border: 1px solid var(--bb-border); border-radius: 8px; overflow: hidden; }
+.bb-yb-stepper button,
+.bb-yb-qty {
+    width: 28px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bb-surface);
+    border: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bb-ink);
+}
+.bb-yb-stepper button { cursor: pointer; padding: 0; }
+.bb-yb-stepper button:disabled { color: var(--bb-border-strong, #cbd0d6); cursor: default; }
+.bb-yb-qty { border-left: 1px solid var(--bb-border); border-right: 1px solid var(--bb-border); font-size: 13px; }
+.bb-yb-remove {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--bb-border);
+    border-radius: 8px;
+    background: var(--bb-surface);
+    color: var(--bb-muted);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.bb-yb-remove:hover { color: var(--bb-accent-deep, #d4381f); border-color: currentColor; }
+/* The box currently open in the builder (edit mode). */
+.bb-yb-badge {
+    font-size: 0.68em;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 12px;
+    background: var(--bb-accent-bg, var(--bb-summary-bg, #f3f4f6));
+    color: var(--bb-accent-deep, #4c1d95);
+}
+.bb-yb-price { margin-left: auto; font-weight: 800; font-size: 0.96em; color: var(--bb-ink); }
+
+/* The two-column shell stays transparent (display:contents) — BundleBoss's
+   builder lives inside WooCommerce's ~50% summary column, so a right-rail would
+   crush the item cards. Discoverability is handled by the sticky peek bar below
+   instead. The wrappers are kept (harmless) so a future full-width-builder mode
+   could switch this to a real grid. */
+.bb-form-cols,
+.bb-build-col,
+.bb-tray-col { display: contents; }
+
+/* ── Sticky peek bar (M2). A slim bar that appears fixed at the bottom of the
+      viewport ONLY while the full tray is scrolled out of view, so the shopper
+      always has the running total + action to hand without the tray covering
+      the builder. Hidden whenever the real tray is on screen. ──────────────── */
+.bb-tray-peek {
+    position: fixed;
+    left: 0;
+    right: 0;
     bottom: 0;
-    z-index: 10;
-    margin-top: 8px;
-    /* Pinned to the viewport bottom on tall configurators, so the elevation
-       has to cast UPWARD onto the content it floats over. A downward shadow
-       here read as a stray card dropped into the middle of the item list. */
-    box-shadow: 0 -6px 20px rgba(15,23,42,0.14);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    background: var(--bb-surface, #fff);
+    border-top: 1px solid var(--bb-border);
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.14);
+    transform: translateY(100%);
+    transition: transform 0.22s ease;
+}
+.bb-tray-peek.is-shown { transform: none; }
+@media (prefers-reduced-motion: reduce) { .bb-tray-peek { transition: none; } }
+.bb-peek-tier { height: 4px; background: var(--bb-summary-bg, #f3f4f6); }
+.bb-peek-tier > i { display: block; height: 100%; width: 0; background: var(--bb-accent, #7c3aed); transition: width 0.4s ease; }
+.bb-tray-peek.is-unlocked .bb-peek-tier > i { background: var(--bb-success, #166534); }
+.bb-peek-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 10px 16px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.bb-peek-info { flex: 1; min-width: 0; font-weight: 700; color: var(--bb-ink); font-size: 0.98em; }
+.bb-peek-info .bb-peek-sub { display: block; font-weight: 600; font-size: 0.78em; color: var(--bb-accent-deep, #4c1d95); }
+.bb-tray-peek.is-unlocked .bb-peek-info .bb-peek-sub { color: var(--bb-success, #166534); }
+.bb-peek-cta { flex: 0 0 auto; white-space: nowrap; }
+
+/* When docked inside the Configurator's side panel, the tray drops its own card
+   chrome so it blends into the panel instead of reading as a card-in-a-card. */
+.bb-config-tray {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
+    margin-top: 12px;
+    max-height: none;
+    overflow: visible;
 }
 
 .bb-summary-totals {
@@ -1532,7 +1799,8 @@ body.bb-lightbox-open {
     border-radius: 100px;
 }
 
-.bundle-add-to-cart {
+.bundle-add-to-cart,
+.bb-add-another {
     flex-shrink: 0;
     padding: 13px 32px !important;
     font-size: 0.97em !important;
@@ -1548,7 +1816,8 @@ body.bb-lightbox-open {
     box-shadow: none !important;
 }
 
-.bundle-add-to-cart:not(:disabled):hover {
+.bundle-add-to-cart:not(:disabled):hover,
+.bb-add-another:hover {
     background: var(--bb-accent-deep) !important;
     border-color: var(--bb-accent-deep) !important;
     transform: translateY(-1px);
@@ -2671,6 +2940,13 @@ body.bb-hide-main-image div.product .entry-summary {
     align-items: stretch;
 }
 
+/* A collapsed card folds to its own header height instead of stretching to
+   its row-mate (which left an empty white panel until the neighbour was
+   collapsed too). */
+.bundle-items.bundle-layout-grid .bundle-item.bundle-item--collapsed {
+    align-self: start;
+}
+
 .bundle-layout-grid .bundle-item {
     display: flex;
     flex-direction: column;
@@ -2760,3 +3036,46 @@ body.bb-hide-main-image div.product .entry-summary {
     border-color: currentColor;
     text-decoration: none;
 }
+
+/* ── Buy-more-bundles quantity (Phase 1) ──────────────────────── */
+.bb-bundle-qty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+}
+.bb-qty-label { font-weight: 600; color: var(--bb-ink); }
+.bb-qty-stepper {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--bb-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bb-surface);
+}
+.bb-qty-btn {
+    border: 0;
+    background: var(--bb-summary-bg, #f1f2f5);
+    color: var(--bb-ink);
+    width: 38px;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+.bb-qty-btn:hover { background: var(--bb-border); }
+.bb-qty-input {
+    width: 3.2em;
+    text-align: center;
+    border: 0;
+    border-left: 1px solid var(--bb-border);
+    border-right: 1px solid var(--bb-border);
+    font-weight: 600;
+    -moz-appearance: textfield;
+    padding: 8px 4px;
+    background: var(--bb-surface);
+    color: var(--bb-ink);
+}
+.bb-qty-input::-webkit-outer-spin-button,
+.bb-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

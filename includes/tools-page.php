@@ -120,6 +120,18 @@ function bundle_boss_handle_save_appearance() {
 		delete_option( 'bundle_boss_brand_colour' );
 	}
 
+	// The shopper-facing bundle word ("box", "kit", "hamper"…), singular and
+	// plural. Empty = automatic (box for build-a-box bundles, bundle otherwise).
+	foreach ( array( 'bb_noun_singular' => 'bundle_boss_noun_singular', 'bb_noun_plural' => 'bundle_boss_noun_plural' ) as $bb_field => $bb_option ) {
+		$bb_word = isset( $_POST[ $bb_field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $bb_field ] ) ) : '';
+		$bb_word = mb_substr( trim( $bb_word ), 0, 30 );
+		if ( '' !== $bb_word ) {
+			update_option( $bb_option, $bb_word );
+		} else {
+			delete_option( $bb_option );
+		}
+	}
+
 	set_transient( 'bundle_boss_settings_saved_' . get_current_user_id(), 1, MINUTE_IN_SECONDS );
 	wp_safe_redirect( admin_url( 'admin.php?page=bundle-boss-tools' ) );
 	exit;
@@ -272,6 +284,14 @@ function bundle_boss_render_tools_page() {
 			</p>
 			<p class="description">
 				<?php esc_html_e( 'The accent colour used across the bundle builder (buttons, highlights and links), so it matches your shop. Leave it empty for the default, which is built to sit cleanly on any theme. Use the Clear button to go back to it at any time.', 'bundle-boss' ); ?>
+			</p>
+			<p>
+				<label for="bb-noun-singular"><strong><?php esc_html_e( 'Bundle word', 'bundle-boss' ); ?></strong></label><br>
+				<input type="text" id="bb-noun-singular" name="bb_noun_singular" maxlength="30" placeholder="<?php esc_attr_e( 'box', 'bundle-boss' ); ?>" value="<?php echo esc_attr( get_option( 'bundle_boss_noun_singular', '' ) ); ?>">
+				<input type="text" id="bb-noun-plural" name="bb_noun_plural" maxlength="30" placeholder="<?php esc_attr_e( 'boxes', 'bundle-boss' ); ?>" value="<?php echo esc_attr( get_option( 'bundle_boss_noun_plural', '' ) ); ?>" aria-label="<?php esc_attr_e( 'Bundle word, plural', 'bundle-boss' ); ?>">
+			</p>
+			<p class="description">
+				<?php esc_html_e( 'What your shoppers call one of these, singular then plural: "box", "kit", "hamper", "case". It shapes the storefront wording: "Add another box", "2+ boxes: 10% off", "3 boxes in your basket". Leave empty for automatic: "box" for build-a-box bundles, "bundle" for everything else.', 'bundle-boss' ); ?>
 			</p>
 			<?php submit_button( __( 'Save appearance', 'bundle-boss' ) ); ?>
 		</form>

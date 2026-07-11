@@ -2,18 +2,84 @@
 defined( 'ABSPATH' ) || exit;
 
 // -----------------------------------------------------------------
-// Prevent WC from merging identical bundle cart items.
+// Cart-line identity. CONFIGURABLE bundles get a per-add uuid so every
+// configured box is its own independently-editable line (two boxes can
+// differ by choices/personalisation even when they hash the same today).
+// FIXED bundles are identical every time, so the uuid is stripped and
+// WooCommerce's native merging sums them into one line with a quantity —
+// the shopper sees "Tier Test Box ×3", not three copies of the same row.
 // -----------------------------------------------------------------
 
 add_filter(
 	'woocommerce_add_cart_item_data',
 	function ( $data ) {
 		if ( ! empty( $data['bundle_boss'] ) ) {
-			$data['bundle_boss']['unique'] = wp_generate_uuid4();
+			$bundle = wc_get_product( (int) ( $data['bundle_boss']['bundle_id'] ?? 0 ) );
+			if ( ! $bundle || bundle_boss_bundle_is_configurable( $bundle ) ) {
+				$data['bundle_boss']['unique'] = wp_generate_uuid4();
+			} else {
+				unset( $data['bundle_boss']['unique'] ); // authoritative: callers may have set one
+			}
 		}
 		return $data;
 	}
 );
+
+// -----------------------------------------------------------------
+// Heal duplicate fixed-bundle lines. Lines added before fixed bundles
+// merged (each carrying its own legacy 'unique' id), or after a
+// merchant simplifies a configurable bundle to fixed, stay separate
+// forever because their cart keys were hashed from that id. On every
+// cart load (and after each tray add) the lines of a non-configurable
+// bundle are folded into one, so the basket and the order tray always
+// show a single quantity-bearing row.
+// -----------------------------------------------------------------
+
+function bundle_boss_consolidate_fixed_lines( $cart = null ): void {
+	$cart = $cart instanceof WC_Cart ? $cart : ( WC()->cart ?? null );
+	if ( ! $cart ) {
+		return;
+	}
+
+	// Group by the line's ACTUAL payload (bundle id + selections + any module
+	// data), not by bundle id alone — lines are only ever merged when they are
+	// byte-identical boxes. A misclassified bundle (e.g. personalisation that a
+	// context didn't load) can therefore never have differing configurations
+	// collapsed into one; the classifier below only decides WHETHER fixed-style
+	// merging applies at all, never WHAT counts as identical.
+	$groups = array();
+	foreach ( $cart->get_cart_contents() as $key => $item ) {
+		$bid = (int) ( $item['bundle_boss']['bundle_id'] ?? 0 );
+		if ( ! $bid ) {
+			continue;
+		}
+		$sig = (array) $item['bundle_boss'];
+		unset( $sig['unique'] );
+		$groups[ $bid . ':' . md5( (string) wp_json_encode( $sig ) ) ][] = $key;
+	}
+
+	foreach ( $groups as $group_key => $keys ) {
+		if ( count( $keys ) < 2 ) {
+			continue;
+		}
+		$bid    = (int) strtok( $group_key, ':' );
+		$bundle = wc_get_product( $bid );
+		if ( ! $bundle || ! $bundle->is_type( 'bundle' ) || bundle_boss_bundle_is_configurable( $bundle ) ) {
+			continue;
+		}
+		// Identical boxes of a fixed bundle: keep the first, absorb the rest
+		// into its quantity.
+		$keep = array_shift( $keys );
+		$qty  = (int) ( $cart->get_cart_item( $keep )['quantity'] ?? 1 );
+		foreach ( $keys as $k ) {
+			$qty += (int) ( $cart->get_cart_item( $k )['quantity'] ?? 1 );
+			$cart->remove_cart_item( $k );
+		}
+		$cart->set_quantity( $keep, min( 999, $qty ), false );
+	}
+}
+
+add_action( 'woocommerce_cart_loaded_from_session', 'bundle_boss_consolidate_fixed_lines', 20 );
 
 // -----------------------------------------------------------------
 // Dynamically set bundle price before totals are calculated.
@@ -392,6 +458,11 @@ function bundle_boss_cart_item_permalink( $permalink, $cart_item, $cart_item_key
 	if ( empty( $permalink ) || empty( $cart_item['bundle_boss']['bundle_id'] ) ) {
 		return $permalink;
 	}
+	// A fixed bundle has nothing to reconfigure — plain product link, no edit.
+	$bundle = wc_get_product( (int) $cart_item['bundle_boss']['bundle_id'] );
+	if ( ! $bundle || ! bundle_boss_bundle_is_configurable( $bundle ) ) {
+		return $permalink;
+	}
 	return add_query_arg(
 		'bb_edit_key',
 		$cart_item_key,
@@ -410,6 +481,12 @@ function bundle_boss_cart_item_name( $name, $cart_item, $cart_item_key ) {
 	// the mini-cart), but never mid-checkout. The block cart links the item name
 	// itself to the same edit URL via woocommerce_cart_item_permalink.
 	if ( empty( $cart_item['bundle_boss'] ) || is_checkout() ) {
+		return $name;
+	}
+
+	// A fixed bundle has nothing to reconfigure — no edit link anywhere.
+	$bb_edit_bundle = wc_get_product( (int) $cart_item['bundle_boss']['bundle_id'] );
+	if ( ! $bb_edit_bundle || ! bundle_boss_bundle_is_configurable( $bb_edit_bundle ) ) {
 		return $name;
 	}
 

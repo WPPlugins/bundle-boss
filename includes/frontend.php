@@ -191,8 +191,41 @@ function bundle_boss_frontend_enqueue() {
 				'stockOne'      => __( 'Only 1 left', 'bundle-boss' ),
 				'stockLow'      => __( 'Only {n} left', 'bundle-boss' ),
 				'stockConflict' => __( 'Not enough stock for one or more of your selections.', 'bundle-boss' ),
+				// Edit-mode / no-tray fallback notice.
 				'addedToCart'   => __( 'Bundle added to your cart.', 'bundle-boss' ),
 				'viewCart'      => __( 'View cart', 'bundle-boss' ),
+				// Order tray. The %N$s tokens are filled by JS string-replace (not
+				// sprintf), so any percent signs are literal. Nouns (box/bundle…)
+				// are injected by JS from the product's setting, hence the %s.
+				/* translators: %s: the top discount now unlocked. */
+				'tierUnlocked'  => __( '%s% off unlocked', 'bundle-boss' ),
+				/* translators: 1: extra boxes needed, 2: the noun (box/bundle…), 3: discount. Single-quoted so %N$s tokens survive PHP parsing. */
+				'tierToUnlock'  => __( 'Add %1$s more %2$s to unlock %3$s% off', 'bundle-boss' ),
+				/* translators: 1: extra boxes needed, 2: the noun (box/bundle…), 3: the next discount. */
+				'tierReach'     => __( 'Add %1$s more %2$s to reach %3$s% off', 'bundle-boss' ),
+				/* translators: %s: the noun, capitalised (Box/Bundle…). */
+				'trayAdded'     => __( '%s added to your basket', 'bundle-boss' ),
+				/* translators: %s: the noun, capitalised (Box/Bundle…). Shown after editing a box already in the basket. */
+				'trayUpdated'   => __( '%s updated in your basket', 'bundle-boss' ),
+				'editing'       => __( 'Editing', 'bundle-boss' ),
+				'peekUpdate'    => __( 'Update', 'bundle-boss' ),
+				/* translators: 1: count in basket, 2: the noun (boxes/bundles…), 3: running subtotal. */
+				'trayBasket'    => __( 'Basket · %1$s %2$s · %3$s', 'bundle-boss' ),
+				/* translators: %s: the running subtotal. */
+				'trayCheckout'  => __( 'Checkout · %s', 'bundle-boss' ),
+				'peekAdd'       => __( 'Add', 'bundle-boss' ),
+				'checkout'      => __( 'Checkout', 'bundle-boss' ),
+				/* translators: %s: number of items in the box. */
+				'itemOne'       => __( '%s item', 'bundle-boss' ),
+				/* translators: %s: number of items in the box. */
+				'itemMany'      => __( '%s items', 'bundle-boss' ),
+				/* translators: %s: the plural noun (boxes/bundles…). Heading of the added-box list. */
+				'yourBoxes'     => __( 'Your %s', 'bundle-boss' ),
+				'edit'          => __( 'Edit', 'bundle-boss' ),
+				'decrease'      => __( 'Decrease quantity', 'bundle-boss' ),
+				'increase'      => __( 'Increase quantity', 'bundle-boss' ),
+				/* translators: %s: the singular noun (box/bundle…). */
+				'removeBox'     => __( 'Remove %s', 'bundle-boss' ),
 				'shareCopied'   => __( 'Link copied ✓', 'bundle-boss' ),
 				'shareManual'   => __( 'Copy this link:', 'bundle-boss' ),
 				'close'         => __( 'Close', 'bundle-boss' ),
@@ -384,6 +417,9 @@ function bundle_boss_variation_label( WC_Product_Variation $variation ): string 
 
 add_action( 'wp_ajax_bundle_boss_add_to_cart', 'bundle_boss_ajax_add_to_cart' );
 add_action( 'wp_ajax_nopriv_bundle_boss_add_to_cart', 'bundle_boss_ajax_add_to_cart' );
+
+add_action( 'wp_ajax_bundle_boss_update_line', 'bundle_boss_ajax_update_line' );
+add_action( 'wp_ajax_nopriv_bundle_boss_update_line', 'bundle_boss_ajax_update_line' );
 
 /**
  * Validate raw bundle selections against the stored bundle configuration
@@ -1282,6 +1318,232 @@ function bundle_boss_render_item_config( $item_index, WC_Product $item_product, 
 	}
 }
 
+/**
+ * Cheap per-bundle cart count (no totals recalc): how many of this bundle are
+ * in the cart, summing line quantities. Used at render time to seed the tray's
+ * building-state tier projection without the cost of calculate_totals().
+ */
+function bundle_boss_bundle_cart_count( int $bundle_id ): int {
+	$count = 0;
+	if ( WC()->cart ) {
+		foreach ( WC()->cart->get_cart() as $item ) {
+			if ( (int) ( $item['bundle_boss']['bundle_id'] ?? 0 ) === $bundle_id ) {
+				$count += max( 1, (int) ( $item['quantity'] ?? 1 ) );
+			}
+		}
+	}
+	return $count;
+}
+
+/**
+ * Post-add "order so far" state for one bundle: how many of it are now in the
+ * cart, the running subtotal for those lines, and the tier progress (the
+ * discount currently unlocked + the next tier within reach). Powers the
+ * product-page order tray, reusing the same per-bundle counting and tier
+ * methods the cart pricing uses so the numbers always agree.
+ */
+/**
+ * A short "what's inside" summary of a bundle line's selections: the total unit
+ * count and the distinct product names, for the order-tray box rows. Defensive
+ * about the varied selection shapes (simple units, choice slots, grid quantities).
+ *
+ * @return array{count:int,names:string[]}
+ */
+function bundle_boss_summarise_selections( array $selections ): array {
+	$count = 0;
+	$names = array();
+
+	foreach ( $selections as $sel ) {
+		if ( ! is_array( $sel ) ) {
+			continue;
+		}
+		$pid = (int) ( $sel['variation_id'] ?? 0 );
+		if ( ! $pid ) {
+			$pid = (int) ( $sel['product_id'] ?? $sel['chosen_product_id'] ?? 0 );
+		}
+		if ( ! $pid ) {
+			continue;
+		}
+		$count += max( 1, (int) ( $sel['qty'] ?? $sel['quantity'] ?? 1 ) );
+
+		$product = wc_get_product( $pid );
+		if ( $product ) {
+			$name           = $product->is_type( 'variation' ) ? wp_strip_all_tags( $product->get_title() ) : $product->get_name();
+			$names[ $name ] = true;
+		}
+	}
+
+	return array(
+		'count' => $count,
+		'names' => array_keys( $names ),
+	);
+}
+
+function bundle_boss_bundle_cart_state( int $bundle_id ): array {
+	$count    = 0;
+	$subtotal = 0.0;
+	$full     = 0.0; // the same boxes at full component price — powers "You save"
+	$lines    = array();
+
+	$bundle = wc_get_product( $bundle_id );
+	$thumb  = ( $bundle && $bundle->get_image_id() )
+		? (string) wp_get_attachment_image_url( $bundle->get_image_id(), 'woocommerce_thumbnail' )
+		: '';
+
+	if ( WC()->cart ) {
+		// line_subtotal is only populated once totals are calculated, and
+		// add_to_cart() doesn't do that itself — so recalc first (this also
+		// runs our tier price filter, so the subtotal reflects the tier).
+		WC()->cart->calculate_totals();
+		foreach ( WC()->cart->get_cart() as $ckey => $item ) {
+			if ( (int) ( $item['bundle_boss']['bundle_id'] ?? 0 ) !== $bundle_id ) {
+				continue;
+			}
+			$line_qty  = max( 1, (int) ( $item['quantity'] ?? 1 ) );
+			$line_sub  = (float) ( $item['line_subtotal'] ?? 0 );
+			$count    += $line_qty;
+			$subtotal += $line_sub;
+
+			// Full price = the components at 0% discount, matching what the
+			// building state shows as "was" — so the saving reads the same
+			// before and after adding.
+			if ( function_exists( 'bundle_boss_calc_selections_price' ) ) {
+				$full += bundle_boss_calc_selections_price( (array) ( $item['bundle_boss']['selections'] ?? array() ), 0.0, $bundle ) * $line_qty;
+			}
+
+			$summary = bundle_boss_summarise_selections( (array) ( $item['bundle_boss']['selections'] ?? array() ) );
+			$lines[] = array(
+				'key'        => (string) $ckey,
+				'qty'        => $line_qty,
+				'count'      => $summary['count'],
+				'names'      => array_slice( $summary['names'], 0, 3 ),
+				'price_html' => html_entity_decode( wp_strip_all_tags( wc_price( $line_sub ) ), ENT_QUOTES, 'UTF-8' ),
+				'thumb'      => $thumb,
+				'edit_url'   => add_query_arg( array( 'bb_edit_key' => $ckey ), get_permalink( $bundle_id ) ),
+			);
+		}
+	}
+
+	$tier = array(
+		'current_pct' => 0.0,
+		'next'        => null,
+		'percent'     => 0,
+	);
+	if ( $bundle && $bundle->is_type( 'bundle' ) ) {
+		$current             = $bundle->get_tier_discount( $count );
+		$tier['current_pct'] = ( null !== $current ) ? (float) $current : 0.0;
+
+		$next = $bundle->get_next_tier( $count );
+		if ( $next ) {
+			$min_qty         = (int) $next['min_qty'];
+			$tier['next']    = array(
+				'needed' => max( 0, $min_qty - $count ),
+				'pct'    => (float) $next['discount_pct'],
+			);
+			$tier['percent'] = $min_qty > 0 ? min( 100, (int) round( $count / $min_qty * 100 ) ) : 0;
+		} elseif ( $tier['current_pct'] > 0 ) {
+			$tier['percent'] = 100; // Top tier reached — bar full.
+		}
+	}
+
+	return array(
+		'count'         => $count,
+		'subtotal'      => $subtotal,
+		'full'          => $full,
+		// Decode entities (wc_price yields "&pound;3.75") so the tray can set it
+		// as plain textContent and still render the real symbol.
+		'subtotal_html' => html_entity_decode( wp_strip_all_tags( wc_price( $subtotal ) ), ENT_QUOTES, 'UTF-8' ),
+		'tier'          => $tier,
+		'lines'         => $lines,
+	);
+}
+
+/**
+ * Whether a bundle gives the shopper any choice to make — choice/box slots,
+ * optional items, quantity ranges, variable products, personalisation fields
+ * or gift options. A NON-configurable ("fixed") bundle produces an identical
+ * box every time, so identical adds merge into one basket line and the order
+ * tray offers a quantity on that line rather than edit / build-a-new (there
+ * is nothing to edit and nothing different to build).
+ */
+function bundle_boss_bundle_is_configurable( $product ): bool {
+	if ( ! $product instanceof WC_Product || ! $product->is_type( 'bundle' ) ) {
+		return false;
+	}
+
+	$configurable = false;
+	$items        = (array) $product->get_bundle_items();
+
+	if ( function_exists( 'bundle_boss_has_choice_items' ) && bundle_boss_has_choice_items( $items ) ) {
+		$configurable = true;
+	}
+
+	if ( ! $configurable ) {
+		foreach ( $items as $item ) {
+			$min = (int) ( $item['min_quantity'] ?? $item['quantity'] ?? 1 );
+			$max = (int) ( $item['max_quantity'] ?? $item['quantity'] ?? 1 );
+			if ( ! empty( $item['optional'] ) || 0 === $max || $max > $min ) {
+				$configurable = true;
+				break;
+			}
+			// Personalisation: boxes differ by what's typed. Read the addons
+			// straight off the stored item so the answer is IDENTICAL in every
+			// context (storefront, AJAX, CLI, cron) — routing this through the
+			// Pro helper made the verdict depend on which files were loaded,
+			// and a context that misread "configurable" as "fixed" suppressed
+			// edit links and invited fixed-style merging.
+			if ( ! empty( $item['addons'] ) && is_array( $item['addons'] ) ) {
+				$configurable = true;
+				break;
+			}
+			$item_product = wc_get_product( bundle_boss_localize_product_id( (int) ( $item['product_id'] ?? 0 ) ) );
+			if ( $item_product && $item_product->is_type( 'variable' ) ) {
+				$configurable = true;
+				break;
+			}
+		}
+	}
+
+	// Gift options are per-box choices too (message, wrap).
+	if ( ! $configurable && 'yes' === $product->get_meta( '_bundle_gift_enabled' ) ) {
+		$configurable = true;
+	}
+
+	return (bool) apply_filters( 'bundle_boss_bundle_is_configurable', $configurable, $product );
+}
+
+/**
+ * The shopper-facing noun for a bundle ("box", "bundle", "kit", "hamper"…),
+ * so the order tray copy fits the shop. Merchant setting first (singular +
+ * plural); otherwise auto: "box" for build-a-box/box-mode bundles, "bundle"
+ * for everything else. Filterable via 'bundle_boss_noun'.
+ *
+ * @param WC_Product|null $product The bundle, for the auto default.
+ * @param bool            $plural  Return the plural form.
+ */
+function bundle_boss_bundle_noun( $product = null, bool $plural = false ): string {
+	$sing = trim( (string) get_option( 'bundle_boss_noun_singular', '' ) );
+	$plur = trim( (string) get_option( 'bundle_boss_noun_plural', '' ) );
+
+	if ( '' === $sing ) {
+		$is_box = false;
+		if ( $product instanceof WC_Product && $product->is_type( 'bundle' ) && function_exists( 'bundle_boss_item_is_box' ) ) {
+			foreach ( (array) $product->get_bundle_items() as $it ) {
+				if ( bundle_boss_item_is_box( $it ) ) {
+					$is_box = true;
+					break;
+				}
+			}
+		}
+		$sing = $is_box ? _x( 'box', 'bundle noun, singular', 'bundle-boss' ) : _x( 'bundle', 'bundle noun, singular', 'bundle-boss' );
+		$plur = $is_box ? _x( 'boxes', 'bundle noun, plural', 'bundle-boss' ) : _x( 'bundles', 'bundle noun, plural', 'bundle-boss' );
+	} elseif ( '' === $plur ) {
+		$plur = $sing . 's';
+	}
+
+	return (string) apply_filters( 'bundle_boss_noun', $plural ? $plur : $sing, $plural, $product );
+}
+
 function bundle_boss_ajax_add_to_cart() {
 	check_ajax_referer( 'bundle_boss_add_to_cart', 'nonce' );
 
@@ -1317,13 +1579,16 @@ function bundle_boss_ajax_add_to_cart() {
 		WC()->cart->remove_cart_item( $edit_key );
 	}
 
-	// ---- Add ONE cart item for the whole bundle ----
+	// ---- Add the bundle (quantity: buy-more-bundles tier support) ----
+	// Only meaningful on tiered bundles (the product page shows the stepper
+	// there); clamped so a hand-crafted POST can't add an absurd quantity.
 	$bundle_name = $product->get_name();
 	$discount    = $product->get_bundle_discount();
+	$qty         = max( 1, min( 999, absint( wp_unslash( $_POST['bundle_quantity'] ?? 1 ) ) ) );
 
 	$added = WC()->cart->add_to_cart(
 		$bundle_id,
-		1,
+		$qty,
 		0,
 		array(),
 		array(
@@ -1346,6 +1611,21 @@ function bundle_boss_ajax_add_to_cart() {
 	// ---- Developer hook: fires after successful cart add ----
 	do_action( 'bundle_boss_after_add_to_cart', $added, $bundle_id, $validated );
 
+	// Fixed bundles: sweep any legacy duplicate lines (pre-merge carts have
+	// per-line 'unique' ids whose old keys dodge WooCommerce's native merge),
+	// so the tray state below never shows two identical rows. May absorb the
+	// just-added line into an older one — cart_item_key is only consumed by
+	// edit flows, which fixed bundles never enter.
+	bundle_boss_consolidate_fixed_lines();
+
+	// Line-level sanity cap: merging sums quantities, which can push a line
+	// past the per-request clamp — cap it like every other quantity input.
+	foreach ( WC()->cart->get_cart() as $bb_line_key => $bb_line ) {
+		if ( (int) ( $bb_line['bundle_boss']['bundle_id'] ?? 0 ) === $bundle_id && (int) ( $bb_line['quantity'] ?? 0 ) > 999 ) {
+			WC()->cart->set_quantity( $bb_line_key, 999, true );
+		}
+	}
+
 	wp_send_json_success(
 		array(
 			'cart_url'      => wc_get_cart_url(),
@@ -1353,8 +1633,65 @@ function bundle_boss_ajax_add_to_cart() {
 			// The new line's key — edit mode swaps its stale key for this one
 			// so a repeated Update replaces again instead of adding.
 			'cart_item_key' => $added,
+			'added_qty'     => $qty,
+			// "Order so far" state for the product-page panel: running count,
+			// subtotal and tier progress for this bundle.
+			'bundle'        => bundle_boss_bundle_cart_state( $bundle_id ),
 			/* translators: %s: bundle name */
 			'message'       => sprintf( __( '"%s" has been added to your cart.', 'bundle-boss' ), $bundle_name ),
 		)
 	);
+}
+
+/**
+ * Remove a box, or change its quantity, from the product-page order tray, then
+ * return the refreshed cart state so the tray re-renders. Only ever touches a
+ * bundle_boss line of the given bundle, verified by cart key.
+ */
+function bundle_boss_ajax_update_line() {
+	check_ajax_referer( 'bundle_boss_add_to_cart', 'nonce' );
+
+	$bundle_id = absint( wp_unslash( $_POST['bundle_id'] ?? 0 ) );
+	$key       = sanitize_text_field( wp_unslash( $_POST['cart_key'] ?? '' ) );
+	$op        = sanitize_key( wp_unslash( $_POST['op'] ?? '' ) );
+	$qty       = max( 0, min( 999, absint( wp_unslash( $_POST['qty'] ?? 0 ) ) ) );
+
+	if ( ! WC()->cart || '' === $key ) {
+		wp_send_json_error( array( 'message' => __( 'Could not update your basket.', 'bundle-boss' ) ) );
+	}
+
+	$item = WC()->cart->get_cart_item( $key );
+	// Guard: only ever act on a bundle_boss line of THIS bundle. If the line is
+	// already gone (removed in another tab), just re-sync instead of erroring.
+	if ( ! $item || (int) ( $item['bundle_boss']['bundle_id'] ?? 0 ) !== $bundle_id ) {
+		wp_send_json_success( array( 'bundle' => bundle_boss_bundle_cart_state( $bundle_id ) ) );
+	}
+
+	if ( 'remove' === $op || 0 === $qty ) {
+		WC()->cart->remove_cart_item( $key );
+	} else {
+		$old_qty = max( 1, (int) ( $item['quantity'] ?? 1 ) );
+
+		// Raising the quantity must respect component stock, exactly like
+		// adding does. Apply, re-check the shared shortage source of truth,
+		// and roll back with the message rather than letting the tray promise
+		// boxes the components cannot fill (cart/checkout revalidation would
+		// catch it later, but by then the tray has lied to the shopper).
+		$before = ( $qty > $old_qty ) ? bundle_boss_cart_component_shortages() : array();
+		WC()->cart->set_quantity( $key, $qty, true );
+		if ( $qty > $old_qty ) {
+			$new_shortages = array_diff( bundle_boss_cart_component_shortages(), $before );
+			if ( $new_shortages ) {
+				WC()->cart->set_quantity( $key, $old_qty, true );
+				wp_send_json_error(
+					array(
+						'message' => reset( $new_shortages ),
+						'bundle'  => bundle_boss_bundle_cart_state( $bundle_id ),
+					)
+				);
+			}
+		}
+	}
+
+	wp_send_json_success( array( 'bundle' => bundle_boss_bundle_cart_state( $bundle_id ) ) );
 }

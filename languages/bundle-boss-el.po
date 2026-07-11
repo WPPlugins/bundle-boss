@@ -1,0 +1,497 @@
+# Greek translation for BundleBoss — STOREFRONT DRAFT.
+# Machine-drafted 2026-07-10 for the Kentorama demo; every string needs a
+# native review by Stefanos before this ships anywhere public or goes to
+# translate.wordpress.org. Admin strings are deliberately untranslated for
+# now (they fall back to English); this file covers what a CUSTOMER sees.
+msgid ""
+msgstr ""
+"Project-Id-Version: BundleBoss 4.8.0\n"
+"Report-Msgid-Bugs-To: support@getbundleboss.com\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: draft\n"
+
+# ── Product page template ─────────────────────────────────────────
+
+msgid "This bundle has no products configured yet."
+msgstr "Αυτό το σετ δεν έχει ακόμη προϊόντα."
+
+msgid "Sorry, this product is currently unavailable. Please contact the shop."
+msgstr "Λυπούμαστε, το προϊόν δεν είναι διαθέσιμο αυτή τη στιγμή. Παρακαλούμε επικοινωνήστε με το κατάστημα."
+
+msgid "Sale Ending in"
+msgstr "Η προσφορά λήγει σε"
+
+msgid "Days"
+msgstr "Ημέρες"
+
+msgid "Hrs"
+msgstr "Ώρες"
+
+msgid "Min"
+msgstr "Λεπ."
+
+msgid "Sec"
+msgstr "Δευτ."
+
+#, php-format
+msgid "1 bundle: %s%% off"
+msgstr "1 σετ: έκπτωση %s%%"
+
+#, php-format
+msgid "%s off"
+msgstr "έκπτωση %s"
+
+#, php-format
+msgid "%1$d+ bundles: %2$s%% off"
+msgstr "%1$d+ σετ: έκπτωση %2$s%%"
+
+msgid "Your choice"
+msgstr "Η επιλογή σας"
+
+#, php-format
+msgid "View %s in a new tab"
+msgstr "Προβολή του %s σε νέα καρτέλα"
+
+#, php-format
+msgid "Choose a size · %1$s to %2$s"
+msgstr "Επιλέξτε μέγεθος · %1$s έως %2$s"
+
+#, php-format
+msgid "Choose 1 option · quantity %d or more"
+msgstr "Επιλέξτε 1 · ποσότητα %d ή περισσότερα"
+
+#, php-format
+msgid "Choose 1 option · quantity %1$d to %2$d"
+msgstr "Επιλέξτε 1 · ποσότητα %1$d έως %2$d"
+
+#, php-format
+msgid "Choose 1 option · quantity %d"
+msgstr "Επιλέξτε 1 · ποσότητα %d"
+
+msgid "Choose 1 option"
+msgstr "Επιλέξτε 1"
+
+#, php-format
+msgid "Choose %d or more"
+msgstr "Επιλέξτε %d ή περισσότερα"
+
+#, php-format
+msgid "Choose %1$d to %2$d"
+msgstr "Επιλέξτε %1$d έως %2$d"
+
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d τεμάχιο"
+msgstr[1] "%d τεμάχια"
+
+msgid "Out of stock"
+msgstr "Εξαντλημένο"
+
+#, php-format
+msgid "Include %s"
+msgstr "Προσθήκη %s"
+
+msgid "Included"
+msgstr "Περιλαμβάνεται"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Search options…"
+msgstr "Αναζήτηση επιλογών…"
+
+msgid "Search options"
+msgstr "Αναζήτηση επιλογών"
+
+msgid "Loading options…"
+msgstr "Φόρτωση επιλογών…"
+
+msgid "Previous page"
+msgstr "Προηγούμενη σελίδα"
+
+msgid "Next page"
+msgstr "Επόμενη σελίδα"
+
+msgid "Change"
+msgstr "Αλλαγή"
+
+msgid "What's in this bundle"
+msgstr "Τι περιλαμβάνει το σετ"
+
+msgid "Total"
+msgstr "Σύνολο"
+
+msgid "Update Bundle"
+msgstr "Ενημέρωση σετ"
+
+msgid "Add Bundle to Cart"
+msgstr "Προσθήκη στο καλάθι"
+
+msgid "The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help."
+msgstr "Ο διαμορφωτής του σετ δεν φόρτωσε. Ανανεώστε τη σελίδα και αν συνεχιστεί, επικοινωνήστε μαζί μας για να βοηθήσουμε."
+
+msgid "This bundle builder needs JavaScript enabled to choose options and add it to your cart."
+msgstr "Ο διαμορφωτής χρειάζεται ενεργοποιημένη JavaScript για να επιλέξετε προϊόντα και να προσθέσετε το σετ στο καλάθι."
+
+msgid "You Might Also Like"
+msgstr "Μπορεί επίσης να σας αρέσει"
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "Configure →"
+msgstr "Διαμόρφωση →"
+
+# ── Price display (product class) ─────────────────────────────────
+
+msgid "Configure to see price"
+msgstr "Διαμορφώστε για να δείτε την τιμή"
+
+msgid "From"
+msgstr "Από"
+
+# ── Frontend (product page engine) ────────────────────────────────
+
+msgid "This combination is currently unavailable"
+msgstr "Αυτός ο συνδυασμός δεν είναι διαθέσιμος αυτή τη στιγμή"
+
+msgid "You save"
+msgstr "Κερδίζετε"
+
+msgid "Only 1 left"
+msgstr "Μόνο 1 διαθέσιμο"
+
+msgid "Only {n} left"
+msgstr "Μόνο {n} διαθέσιμα"
+
+msgid "Not enough stock for one or more of your selections."
+msgstr "Ανεπαρκές απόθεμα για μία ή περισσότερες από τις επιλογές σας."
+
+msgid "Bundle added to your cart."
+msgstr "Το σετ προστέθηκε στο καλάθι σας."
+
+msgid "View cart"
+msgstr "Προβολή καλαθιού"
+
+msgid "Link copied ✓"
+msgstr "Ο σύνδεσμος αντιγράφηκε ✓"
+
+msgid "Copy this link:"
+msgstr "Αντιγράψτε τον σύνδεσμο:"
+
+msgid "A bundle product could not be found."
+msgstr "Ένα προϊόν του σετ δεν βρέθηκε."
+
+#, php-format
+msgid "Please select at least %1$d item for %2$s."
+msgid_plural "Please select at least %1$d items for %2$s."
+msgstr[0] "Επιλέξτε τουλάχιστον %1$d τεμάχιο για %2$s."
+msgstr[1] "Επιλέξτε τουλάχιστον %1$d τεμάχια για %2$s."
+
+#, php-format
+msgid "Please complete all selections for %s."
+msgstr "Ολοκληρώστε όλες τις επιλογές για %s."
+
+msgid "Invalid variation selected."
+msgstr "Επιλέχθηκε μη έγκυρη παραλλαγή."
+
+#, php-format
+msgid "Sorry, \"%1$s (%2$s)\" is out of stock."
+msgstr "Λυπούμαστε, το \"%1$s (%2$s)\" είναι εξαντλημένο."
+
+msgid "An invalid option was selected."
+msgstr "Επιλέχθηκε μη έγκυρη επιλογή."
+
+#, php-format
+msgid "Sorry, only %1$d of \"%2$s (%3$s)\" still available."
+msgstr "Λυπούμαστε, μόνο %1$d από το \"%2$s (%3$s)\" είναι ακόμη διαθέσιμα."
+
+#, php-format
+msgid "Please choose at least %1$d item for %2$s."
+msgid_plural "Please choose at least %1$d items for %2$s."
+msgstr[0] "Επιλέξτε τουλάχιστον %1$d τεμάχιο για %2$s."
+msgstr[1] "Επιλέξτε τουλάχιστον %1$d τεμάχια για %2$s."
+
+#, php-format
+msgid "Please choose at most %1$d item for %2$s."
+msgid_plural "Please choose at most %1$d items for %2$s."
+msgstr[0] "Επιλέξτε έως %1$d τεμάχιο για %2$s."
+msgstr[1] "Επιλέξτε έως %1$d τεμάχια για %2$s."
+
+msgid "Quantity"
+msgstr "Ποσότητα"
+
+msgid "Decrease quantity"
+msgstr "Μείωση ποσότητας"
+
+msgid "Increase quantity"
+msgstr "Αύξηση ποσότητας"
+
+msgid "Configure once and every unit follows. Switch off afterwards to adjust single units."
+msgstr "Διαμορφώστε μία φορά και όλα τα τεμάχια ακολουθούν. Απενεργοποιήστε το μετά για να ρυθμίσετε μεμονωμένα τεμάχια."
+
+msgid "All the same"
+msgstr "Όλα ίδια"
+
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
+msgid "Price"
+msgstr "Τιμή"
+
+msgid "No selections received."
+msgstr "Δεν ελήφθησαν επιλογές."
+
+msgid "Could not add bundle to cart."
+msgstr "Δεν ήταν δυνατή η προσθήκη του σετ στο καλάθι."
+
+#, php-format
+msgid "\"%s\" has been added to your cart."
+msgstr "Το \"%s\" προστέθηκε στο καλάθι σας."
+
+#, php-format
+msgid "Sorry, \"%s\" is out of stock."
+msgstr "Λυπούμαστε, το \"%s\" είναι εξαντλημένο."
+
+#, php-format
+msgid "Sorry, only %1$d of \"%2$s\" still available."
+msgstr "Λυπούμαστε, μόνο %1$d από το \"%2$s\" είναι ακόμη διαθέσιμα."
+
+msgid "Bundle"
+msgstr "Σετ"
+
+msgid "Choose…"
+msgstr "Επιλέξτε…"
+
+#, php-format
+msgid "Item %d"
+msgstr "Τεμάχιο %d"
+
+msgid "Invalid bundle."
+msgstr "Μη έγκυρο σετ."
+
+# ── Cart ──────────────────────────────────────────────────────────
+
+#, php-format
+msgid "Add %1$d more %2$s to unlock %3$s%% off."
+msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
+msgstr[0] "Προσθέστε άλλο %1$d %2$s για έκπτωση %3$s%%."
+msgstr[1] "Προσθέστε άλλα %1$d %2$s για έκπτωση %3$s%%."
+
+msgid "+ Add another like this"
+msgstr "+ Προσθέστε άλλο ένα ίδιο"
+
+msgid "or configure a different one"
+msgstr "ή διαμορφώστε ένα διαφορετικό"
+
+msgid "This bundle needs to be configured first. Please choose its contents on the product page."
+msgstr "Αυτό το σετ χρειάζεται πρώτα διαμόρφωση. Επιλέξτε το περιεχόμενό του στη σελίδα του προϊόντος."
+
+msgid "Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again."
+msgstr "Λυπούμαστε, ένα προϊόν σε κάποιο από τα σετ σας δεν είναι πλέον διαθέσιμο. Επεξεργαστείτε το καλάθι σας και δοκιμάστε ξανά."
+
+#, php-format
+msgid "Sorry, \"%s\" in your bundle is out of stock. Please edit your cart and try again."
+msgstr "Λυπούμαστε, το \"%s\" του σετ σας είναι εξαντλημένο. Επεξεργαστείτε το καλάθι σας και δοκιμάστε ξανά."
+
+#, php-format
+msgid "Sorry, we do not have enough \"%1$s\" in stock (%2$d available). Please reduce the quantity in your cart and try again."
+msgstr "Λυπούμαστε, δεν υπάρχει αρκετό απόθεμα για το \"%1$s\" (%2$d διαθέσιμα). Μειώστε την ποσότητα στο καλάθι σας και δοκιμάστε ξανά."
+
+#, php-format
+msgid "%1$s each × %2$d"
+msgstr "%1$s το τεμάχιο × %2$d"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Complete your order"
+msgstr "Ολοκληρώστε την παραγγελία σας"
+
+# ── Orders (customer-visible rows) ────────────────────────────────
+
+msgid "Bundle discount"
+msgstr "Έκπτωση σετ"
+
+# ── Build-a-box (the pack builder) ────────────────────────────────
+
+msgid "your box"
+msgstr "το πακέτο σας"
+
+#, php-format
+msgid "Please choose a size for \"%s\"."
+msgstr "Επιλέξτε μέγεθος για \"%s\"."
+
+#, php-format
+msgid "Please add items to \"%s\"."
+msgstr "Προσθέστε προϊόντα στο \"%s\"."
+
+#, php-format
+msgid "Please add at least %1$d item to \"%2$s\"."
+msgid_plural "Please add at least %1$d items to \"%2$s\"."
+msgstr[0] "Προσθέστε τουλάχιστον %1$d τεμάχιο στο \"%2$s\"."
+msgstr[1] "Προσθέστε τουλάχιστον %1$d τεμάχια στο \"%2$s\"."
+
+#, php-format
+msgid "You can add at most %1$d to \"%2$s\"."
+msgstr "Μπορείτε να προσθέσετε έως %1$d στο \"%2$s\"."
+
+#, php-format
+msgid "Please choose at most %1$d different item for \"%2$s\"."
+msgid_plural "Please choose at most %1$d different items for \"%2$s\"."
+msgstr[0] "Επιλέξτε έως %1$d διαφορετικό είδος για \"%2$s\"."
+msgstr[1] "Επιλέξτε έως %1$d διαφορετικά είδη για \"%2$s\"."
+
+#, php-format
+msgid "An item chosen for \"%s\" is not available."
+msgstr "Ένα είδος που επιλέχθηκε για \"%s\" δεν είναι διαθέσιμο."
+
+#, php-format
+msgid "You can add at most %1$d of each item to \"%2$s\"."
+msgstr "Μπορείτε να προσθέσετε έως %1$d από κάθε είδος στο \"%2$s\"."
+
+msgid "A product inside the box could not be found."
+msgstr "Ένα προϊόν του πακέτου δεν βρέθηκε."
+
+#, php-format
+msgid "Please choose options for \"%s\"."
+msgstr "Ορίστε επιλογές για \"%s\"."
+
+#, php-format
+msgid "An invalid option was selected for \"%s\"."
+msgstr "Επιλέχθηκε μη έγκυρη επιλογή για \"%s\"."
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Choose a size to start"
+msgstr "Επιλέξτε μέγεθος για να ξεκινήσετε"
+
+#, php-format
+msgid "%s% off"
+msgstr "έκπτωση %s%"
+
+#, php-format
+msgid "add %1$s more for %2$s% off"
+msgstr "προσθέστε άλλα %1$s για έκπτωση %2$s%"
+
+#, php-format
+msgid "%1$s of %2$s kinds"
+msgstr "%1$s από %2$s είδη"
+
+msgid "Choose a size"
+msgstr "Επιλέξτε μέγεθος"
+
+msgid "best value"
+msgstr "πιο συμφέρον"
+
+msgid "Now fill it"
+msgstr "Τώρα γεμίστε το"
+
+#, php-format
+msgid "%1$d+ items: %2$s%% off"
+msgstr "%1$d+ τεμάχια: έκπτωση %2$s%%"
+
+msgid "Search items…"
+msgstr "Αναζήτηση ειδών…"
+
+msgid "Search items"
+msgstr "Αναζήτηση ειδών"
+
+msgid "Filter by category"
+msgstr "Φίλτρο κατηγορίας"
+
+msgid "All"
+msgstr "Όλα"
+
+#, php-format
+msgid "Choose options for %s"
+msgstr "Ορίστε επιλογές για %s"
+
+msgid "Choose an option"
+msgstr "Κάντε μία επιλογή"
+
+#, php-format
+msgid "Remove one %s"
+msgstr "Αφαίρεση ενός %s"
+
+#, php-format
+msgid "Quantity of %s"
+msgstr "Ποσότητα του %s"
+
+#, php-format
+msgid "Add one %s"
+msgstr "Προσθήκη ενός %s"
+
+msgid "Sold out"
+msgstr "Εξαντλήθηκε"
+
+msgid "No items match your search."
+msgstr "Κανένα είδος δεν ταιριάζει με την αναζήτησή σας."
+
+#, php-format
+msgid "Choose %d"
+msgstr "Επιλέξτε %d"
+
+#, php-format
+msgid "Choose up to %d"
+msgstr "Επιλέξτε έως %d"
+
+#, php-format
+msgid "Choose at least %d"
+msgstr "Επιλέξτε τουλάχιστον %d"
+
+msgid "Fill your box"
+msgstr "Γεμίστε το πακέτο σας"
+
+# ── Personalisation (customer side) ───────────────────────────────
+
+#, php-format
+msgid "Please complete \"%s\"."
+msgstr "Συμπληρώστε το \"%s\"."
+
+msgid "Personalise this item"
+msgstr "Προσωποποιήστε αυτό το είδος"
+
+msgid "Personalise all"
+msgstr "Προσωποποίηση όλων"
+
+msgid "Choose file"
+msgstr "Επιλογή αρχείου"
+
+msgid "Remove file"
+msgstr "Αφαίρεση αρχείου"
+
+msgid "per character"
+msgstr "ανά χαρακτήρα"
+
+msgid "Personalisation"
+msgstr "Προσωποποίηση"
+
+msgid "Gift message"
+msgstr "Μήνυμα δώρου"
+
+msgid "Yes"
+msgstr "Ναι"
+
+# ── Compatibility rules (customer-facing warnings) ────────────────
+
+#, php-format
+msgid "May not be compatible with your %s choice"
+msgstr "Ίσως δεν είναι συμβατό με την επιλογή σας στο %s"
+
+#, php-format
+msgid "%1$s: maximum %2$d with your %3$s choice."
+msgstr "%1$s: έως %2$d με την επιλογή σας στο %3$s."
+
+#, php-format
+msgid "Slot %d"
+msgstr "Θέση %d"

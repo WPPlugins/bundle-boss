@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce 4.8.1\n"
+"Project-Id-Version: BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce 4.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/.bbpot-stage\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-10T21:02:32+00:00\n"
+"POT-Creation-Date: 2026-07-11T17:32:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bundle-boss\n"
@@ -335,7 +335,7 @@ msgid "Countdown runs to this moment."
 msgstr ""
 
 #: includes/admin.php:573
-#: templates/single-product/add-to-cart/bundle.php:503
+#: templates/single-product/add-to-cart/bundle.php:616
 msgid "You Might Also Like"
 msgstr ""
 
@@ -478,7 +478,7 @@ msgstr ""
 
 #. translators: 1: quantity needed, 2: bundle name, 3: discount percentage
 #: includes/blocks.php:57
-#: includes/cart.php:620
+#: includes/cart.php:697
 #, php-format
 msgid "Add %1$d more %2$s to unlock %3$s%% off."
 msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
@@ -486,12 +486,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/blocks.php:65
-#: includes/cart.php:636
+#: includes/cart.php:713
 msgid "+ Add another like this"
 msgstr ""
 
 #: includes/blocks.php:66
-#: includes/cart.php:639
+#: includes/cart.php:716
 msgid "or configure a different one"
 msgstr ""
 
@@ -512,7 +512,8 @@ msgid "Complete your order"
 msgstr ""
 
 #: includes/blocks.php:147
-#: templates/single-product/add-to-cart/bundle.php:304
+#: includes/frontend.php:216
+#: templates/single-product/add-to-cart/bundle.php:336
 msgid "Add"
 msgstr ""
 
@@ -526,7 +527,7 @@ msgid "New"
 msgstr ""
 
 #: includes/bundle-wizard.php:82
-#: includes/frontend.php:198
+#: includes/frontend.php:231
 msgid "Close"
 msgstr ""
 
@@ -677,8 +678,8 @@ msgid "Layout"
 msgstr ""
 
 #: includes/bundle-wizard.php:279
-#: includes/frontend.php:1047
-#: includes/frontend.php:1091
+#: includes/frontend.php:1083
+#: includes/frontend.php:1127
 msgid "Price"
 msgstr ""
 
@@ -875,8 +876,8 @@ msgstr ""
 
 #: includes/bundle-wizard.php:536
 #: includes/bundle-wizard.php:699
-#: templates/single-product/add-to-cart/bundle.php:303
-#: templates/single-product/add-to-cart/bundle.php:304
+#: templates/single-product/add-to-cart/bundle.php:335
+#: templates/single-product/add-to-cart/bundle.php:336
 msgid "Included"
 msgstr ""
 
@@ -1014,39 +1015,40 @@ msgstr ""
 msgid "Share feedback in the support forum"
 msgstr ""
 
-#: includes/cart.php:38
+#: includes/cart.php:104
 msgid "This bundle needs to be configured first. Please choose its contents on the product page."
 msgstr ""
 
-#: includes/cart.php:207
+#: includes/cart.php:273
 msgid "Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/cart.php:214
+#: includes/cart.php:280
 #, php-format
 msgid "Sorry, \"%s\" in your bundle is out of stock. Please edit your cart and try again."
 msgstr ""
 
 #. translators: 1: product name, 2: available quantity
-#: includes/cart.php:225
+#: includes/cart.php:291
 #, php-format
 msgid "Sorry, we do not have enough \"%1$s\" in stock (%2$d available). Please reduce the quantity in your cart and try again."
 msgstr ""
 
 #. translators: 1: unit price, 2: quantity
-#: includes/cart.php:303
-#: includes/cart.php:322
+#: includes/cart.php:369
+#: includes/cart.php:388
 #, php-format
 msgid "%1$s each × %2$d"
 msgstr ""
 
-#: includes/cart.php:361
+#: includes/cart.php:427
 #: includes/frontend.php:190
 msgid "You save"
 msgstr ""
 
-#: includes/cart.php:422
+#: includes/cart.php:499
+#: includes/frontend.php:224
 msgid "Edit"
 msgstr ""
 
@@ -1171,33 +1173,126 @@ msgstr ""
 msgid "Not enough stock for one or more of your selections."
 msgstr ""
 
-#: includes/frontend.php:194
+#: includes/frontend.php:195
 msgid "Bundle added to your cart."
 msgstr ""
 
-#: includes/frontend.php:195
+#: includes/frontend.php:196
 msgid "View cart"
 msgstr ""
 
-#: includes/frontend.php:196
+#. translators: %s: the top discount now unlocked.
+#: includes/frontend.php:201
+#, php-format
+msgid "%s% off unlocked"
+msgstr ""
+
+#. translators: 1: extra boxes needed, 2: the noun (box/bundle…), 3: discount. Single-quoted so %N$s tokens survive PHP parsing.
+#: includes/frontend.php:203
+#, php-format
+msgid "Add %1$s more %2$s to unlock %3$s% off"
+msgstr ""
+
+#. translators: 1: extra boxes needed, 2: the noun (box/bundle…), 3: the next discount.
+#: includes/frontend.php:205
+#, php-format
+msgid "Add %1$s more %2$s to reach %3$s% off"
+msgstr ""
+
+#. translators: %s: the noun, capitalised (Box/Bundle…).
+#: includes/frontend.php:207
+#, php-format
+msgid "%s added to your basket"
+msgstr ""
+
+#. translators: %s: the noun, capitalised (Box/Bundle…). Shown after editing a box already in the basket.
+#: includes/frontend.php:209
+#, php-format
+msgid "%s updated in your basket"
+msgstr ""
+
+#: includes/frontend.php:210
+msgid "Editing"
+msgstr ""
+
+#: includes/frontend.php:211
+msgid "Update"
+msgstr ""
+
+#. translators: 1: count in basket, 2: the noun (boxes/bundles…), 3: running subtotal.
+#: includes/frontend.php:213
+#, php-format
+msgid "Basket · %1$s %2$s · %3$s"
+msgstr ""
+
+#. translators: %s: the running subtotal.
+#: includes/frontend.php:215
+#, php-format
+msgid "Checkout · %s"
+msgstr ""
+
+#: includes/frontend.php:217
+#: templates/single-product/add-to-cart/bundle.php:562
+msgid "Checkout"
+msgstr ""
+
+#. translators: %s: number of items in the box.
+#: includes/frontend.php:219
+#, php-format
+msgid "%s item"
+msgstr ""
+
+#. translators: %s: number of items in the box.
+#: includes/frontend.php:221
+#, php-format
+msgid "%s items"
+msgstr ""
+
+#. translators: %s: the plural noun (boxes/bundles…). Heading of the added-box list.
+#: includes/frontend.php:223
+#, php-format
+msgid "Your %s"
+msgstr ""
+
+#: includes/frontend.php:225
+#: includes/frontend.php:996
+#: includes/frontend.php:1286
+#: templates/single-product/add-to-cart/bundle.php:538
+msgid "Decrease quantity"
+msgstr ""
+
+#: includes/frontend.php:226
+#: includes/frontend.php:1003
+#: includes/frontend.php:1294
+#: templates/single-product/add-to-cart/bundle.php:540
+msgid "Increase quantity"
+msgstr ""
+
+#. translators: %s: the singular noun (box/bundle…).
+#: includes/frontend.php:228
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: includes/frontend.php:229
 msgid "Link copied ✓"
 msgstr ""
 
-#: includes/frontend.php:197
+#: includes/frontend.php:230
 msgid "Copy this link:"
 msgstr ""
 
-#: includes/frontend.php:199
-#: templates/single-product/add-to-cart/bundle.php:349
+#: includes/frontend.php:232
+#: templates/single-product/add-to-cart/bundle.php:381
 msgid "View the design larger"
 msgstr ""
 
-#: includes/frontend.php:482
+#: includes/frontend.php:518
 msgid "A bundle product could not be found."
 msgstr ""
 
 #. translators: 1: min qty, 2: product name
-#: includes/frontend.php:554
+#: includes/frontend.php:590
 #, php-format
 msgid "Please select at least %1$d item for %2$s."
 msgid_plural "Please select at least %1$d items for %2$s."
@@ -1205,52 +1300,52 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: product name
-#: includes/frontend.php:576
+#: includes/frontend.php:612
 #, php-format
 msgid "Please complete all selections for %s."
 msgstr ""
 
-#: includes/frontend.php:584
-#: includes/frontend.php:734
+#: includes/frontend.php:620
+#: includes/frontend.php:770
 msgid "Invalid variation selected."
 msgstr ""
 
 #. translators: 1: product name, 2: variation label
-#: includes/frontend.php:592
-#: includes/frontend.php:621
-#: includes/frontend.php:750
-#: includes/frontend.php:771
+#: includes/frontend.php:628
+#: includes/frontend.php:657
+#: includes/frontend.php:786
+#: includes/frontend.php:807
 #, php-format
 msgid "Sorry, \"%1$s (%2$s)\" is out of stock."
 msgstr ""
 
-#: includes/frontend.php:603
-#: includes/frontend.php:741
+#: includes/frontend.php:639
+#: includes/frontend.php:777
 msgid "An invalid option was selected."
 msgstr ""
 
 #. translators: 1: available units, 2: product name, 3: variation label
-#: includes/frontend.php:623
-#: includes/frontend.php:773
+#: includes/frontend.php:659
+#: includes/frontend.php:809
 #, php-format
 msgid "Sorry, only %1$d of \"%2$s (%3$s)\" still available."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/frontend.php:644
-#: includes/frontend.php:673
+#: includes/frontend.php:680
+#: includes/frontend.php:709
 #, php-format
 msgid "Sorry, \"%s\" is out of stock."
 msgstr ""
 
 #. translators: 1: available units, 2: product name
-#: includes/frontend.php:675
+#: includes/frontend.php:711
 #, php-format
 msgid "Sorry, only %1$d of \"%2$s\" still available."
 msgstr ""
 
 #. translators: 1: minimum qty, 2: product name
-#: includes/frontend.php:793
+#: includes/frontend.php:829
 #, php-format
 msgid "Please choose at least %1$d item for %2$s."
 msgid_plural "Please choose at least %1$d items for %2$s."
@@ -1258,69 +1353,83 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: maximum qty, 2: product name
-#: includes/frontend.php:804
+#: includes/frontend.php:840
 #, php-format
 msgid "Please choose at most %1$d item for %2$s."
 msgid_plural "Please choose at most %1$d items for %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/frontend.php:958
-#: includes/frontend.php:962
-#: includes/frontend.php:1248
-#: includes/frontend.php:1252
+#: includes/frontend.php:994
+#: includes/frontend.php:998
+#: includes/frontend.php:1284
+#: includes/frontend.php:1288
 msgid "Quantity"
 msgstr ""
 
-#: includes/frontend.php:960
-#: includes/frontend.php:1250
-msgid "Decrease quantity"
-msgstr ""
-
-#: includes/frontend.php:967
-#: includes/frontend.php:1258
-msgid "Increase quantity"
-msgstr ""
-
-#: includes/frontend.php:975
+#: includes/frontend.php:1011
 msgid "Configure once and every unit follows. Switch off afterwards to adjust single units."
 msgstr ""
 
-#: includes/frontend.php:978
+#: includes/frontend.php:1014
 msgid "All the same"
 msgstr ""
 
-#: includes/frontend.php:1046
+#: includes/frontend.php:1082
 msgid "Preview"
 msgstr ""
 
-#: includes/frontend.php:1073
-#: includes/frontend.php:1200
+#: includes/frontend.php:1109
+#: includes/frontend.php:1236
 msgid "Choose…"
 msgstr ""
 
 #. translators: %d: unit number
-#: includes/frontend.php:1122
+#: includes/frontend.php:1158
 #, php-format
 msgid "Item %d"
 msgstr ""
 
-#: includes/frontend.php:1292
+#: includes/frontend.php:1538
+msgctxt "bundle noun, singular"
+msgid "box"
+msgstr ""
+
+#: includes/frontend.php:1538
+msgctxt "bundle noun, singular"
+msgid "bundle"
+msgstr ""
+
+#: includes/frontend.php:1539
+msgctxt "bundle noun, plural"
+msgid "boxes"
+msgstr ""
+
+#: includes/frontend.php:1539
+msgctxt "bundle noun, plural"
+msgid "bundles"
+msgstr ""
+
+#: includes/frontend.php:1554
 msgid "Invalid bundle."
 msgstr ""
 
-#: includes/frontend.php:1300
+#: includes/frontend.php:1562
 msgid "No selections received."
 msgstr ""
 
-#: includes/frontend.php:1341
+#: includes/frontend.php:1606
 msgid "Could not add bundle to cart."
 msgstr ""
 
 #. translators: %s: bundle name
-#: includes/frontend.php:1357
+#: includes/frontend.php:1641
 #, php-format
 msgid "\"%s\" has been added to your cart."
+msgstr ""
+
+#: includes/frontend.php:1660
+msgid "Could not update your basket."
 msgstr ""
 
 #: includes/licensing.php:156
@@ -1332,7 +1441,7 @@ msgid "Grid"
 msgstr ""
 
 #: includes/onboarding.php:126
-#: templates/single-product/add-to-cart/bundle.php:506
+#: templates/single-product/add-to-cart/bundle.php:619
 msgid "Next"
 msgstr ""
 
@@ -1463,7 +1572,7 @@ msgstr ""
 
 #: includes/tools-page.php:17
 #: includes/tools-page.php:18
-#: includes/tools-page.php:171
+#: includes/tools-page.php:183
 msgid "BundleBoss"
 msgstr ""
 
@@ -1475,106 +1584,126 @@ msgstr ""
 msgid "The file is not valid JSON."
 msgstr ""
 
-#: includes/tools-page.php:174
+#: includes/tools-page.php:186
 msgid "Settings saved."
 msgstr ""
 
-#: includes/tools-page.php:179
+#: includes/tools-page.php:191
 msgid "Import failed."
 msgstr ""
 
 #. translators: 1: created count, 2: updated count
-#: includes/tools-page.php:187
+#: includes/tools-page.php:199
 #, php-format
 msgid "Import finished: %1$d bundle(s) created, %2$d updated."
 msgstr ""
 
-#: includes/tools-page.php:216
+#: includes/tools-page.php:228
 msgid "Upgrade to BundleBoss Pro"
 msgstr ""
 
-#: includes/tools-page.php:217
+#: includes/tools-page.php:229
 msgid "You are on the free version. Pro adds the power features:"
 msgstr ""
 
-#: includes/tools-page.php:219
+#: includes/tools-page.php:231
 msgid "Step-by-step Configurator and build-a-box (mix & match)"
 msgstr ""
 
-#: includes/tools-page.php:220
+#: includes/tools-page.php:232
 msgid "Choice slots with compatibility rules"
 msgstr ""
 
-#: includes/tools-page.php:221
+#: includes/tools-page.php:233
 msgid "Per-item personalisation and file uploads"
 msgstr ""
 
-#: includes/tools-page.php:222
+#: includes/tools-page.php:234
 msgid "The variation quantity grid (size runs)"
 msgstr ""
 
-#: includes/tools-page.php:223
+#: includes/tools-page.php:235
 msgid "Frequently bought together, Buy X Get Y, and gift mode"
 msgstr ""
 
-#: includes/tools-page.php:226
+#: includes/tools-page.php:238
 msgid "See Pro plans"
 msgstr ""
 
-#: includes/tools-page.php:231
+#: includes/tools-page.php:243
 msgid "Export"
 msgstr ""
 
 #. translators: %d: bundle count
-#: includes/tools-page.php:236
+#: includes/tools-page.php:248
 #, php-format
 msgid "Download all %d bundle as a portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site."
 msgid_plural "Download all %d bundles as a portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/tools-page.php:244
+#: includes/tools-page.php:256
 msgid "Download export"
 msgstr ""
 
-#: includes/tools-page.php:249
-#: includes/tools-page.php:255
+#: includes/tools-page.php:261
+#: includes/tools-page.php:267
 msgid "Import"
 msgstr ""
 
-#: includes/tools-page.php:250
+#: includes/tools-page.php:262
 msgid "Upload a BundleBoss export. Bundles are matched by slug: existing ones are updated, new ones are created as drafts of their exported status. Products are matched by SKU, then slug. Anything that cannot be found on this site is reported below, never guessed. Product images are not part of exports."
 msgstr ""
 
-#: includes/tools-page.php:265
+#: includes/tools-page.php:277
 msgid "Appearance"
 msgstr ""
 
-#: includes/tools-page.php:270
+#: includes/tools-page.php:282
 msgid "Brand colour"
 msgstr ""
 
-#: includes/tools-page.php:274
+#: includes/tools-page.php:286
 msgid "The accent colour used across the bundle builder (buttons, highlights and links), so it matches your shop. Leave it empty for the default, which is built to sit cleanly on any theme. Use the Clear button to go back to it at any time."
 msgstr ""
 
-#: includes/tools-page.php:276
-msgid "Save appearance"
-msgstr ""
-
-#: includes/tools-page.php:281
-msgid "Data"
-msgstr ""
-
-#: includes/tools-page.php:287
-msgid "Delete all BundleBoss data when the plugin is uninstalled"
+#: includes/tools-page.php:289
+msgid "Bundle word"
 msgstr ""
 
 #: includes/tools-page.php:290
+msgid "box"
+msgstr ""
+
+#: includes/tools-page.php:291
+msgid "boxes"
+msgstr ""
+
+#: includes/tools-page.php:291
+msgid "Bundle word, plural"
+msgstr ""
+
+#: includes/tools-page.php:294
+msgid "What your shoppers call one of these, singular then plural: \"box\", \"kit\", \"hamper\", \"case\". It shapes the storefront wording: \"Add another box\", \"2+ boxes: 10% off\", \"3 boxes in your basket\". Leave empty for automatic: \"box\" for build-a-box bundles, \"bundle\" for everything else."
+msgstr ""
+
+#: includes/tools-page.php:296
+msgid "Save appearance"
+msgstr ""
+
+#: includes/tools-page.php:301
+msgid "Data"
+msgstr ""
+
+#: includes/tools-page.php:307
+msgid "Delete all BundleBoss data when the plugin is uninstalled"
+msgstr ""
+
+#: includes/tools-page.php:310
 msgid "Off by default. Deactivating or uninstalling normally keeps every bundle safe. Turn this on only if you want uninstalling to permanently remove all bundle products, their configuration and plugin settings. Download an export first."
 msgstr ""
 
-#: includes/tools-page.php:292
+#: includes/tools-page.php:312
 msgid "Save settings"
 msgstr ""
 
@@ -1606,144 +1735,168 @@ msgstr ""
 msgid "Sec"
 msgstr ""
 
-#. translators: %s: discount percentage
-#: templates/single-product/add-to-cart/bundle.php:152
+#. translators: 1: the bundle noun (box, bundle…), 2: discount percentage
+#: templates/single-product/add-to-cart/bundle.php:184
 #, php-format
-msgid "1 bundle: %s%% off"
+msgid "1 %1$s: %2$s%% off"
 msgstr ""
 
 #. translators: %s: formatted discount amount
-#: templates/single-product/add-to-cart/bundle.php:157
+#: templates/single-product/add-to-cart/bundle.php:189
 #, php-format
 msgid "%s off"
 msgstr ""
 
-#. translators: 1: bundle quantity, 2: discount percentage
-#: templates/single-product/add-to-cart/bundle.php:162
+#. translators: 1: bundle quantity, 2: the plural noun (boxes, bundles…), 3: discount percentage
+#: templates/single-product/add-to-cart/bundle.php:194
 #, php-format
-msgid "%1$d+ bundles: %2$s%% off"
+msgid "%1$d+ %2$s: %3$s%% off"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:191
+#: templates/single-product/add-to-cart/bundle.php:223
 msgid "Your choice"
 msgstr ""
 
 #. translators: %s: product name
-#: templates/single-product/add-to-cart/bundle.php:259
+#: templates/single-product/add-to-cart/bundle.php:291
 #, php-format
 msgid "View %s in a new tab"
 msgstr ""
 
 #. translators: 1: lowest size price, 2: highest size price
-#: templates/single-product/add-to-cart/bundle.php:269
+#: templates/single-product/add-to-cart/bundle.php:301
 #, php-format
 msgid "Choose a size · %1$s to %2$s"
 msgstr ""
 
 #. translators: %d: minimum quantity of the chosen product
-#: templates/single-product/add-to-cart/bundle.php:278
+#: templates/single-product/add-to-cart/bundle.php:310
 #, php-format
 msgid "Choose 1 option · quantity %d or more"
 msgstr ""
 
 #. translators: 1: min, 2: max quantity of the chosen product
-#: templates/single-product/add-to-cart/bundle.php:280
+#: templates/single-product/add-to-cart/bundle.php:312
 #, php-format
 msgid "Choose 1 option · quantity %1$d to %2$d"
 msgstr ""
 
 #. translators: %d: fixed quantity of the chosen product
-#: templates/single-product/add-to-cart/bundle.php:282
+#: templates/single-product/add-to-cart/bundle.php:314
 #, php-format
 msgid "Choose 1 option · quantity %d"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:284
+#: templates/single-product/add-to-cart/bundle.php:316
 msgid "Choose 1 option"
 msgstr ""
 
 #. translators: %d: minimum quantity
-#: templates/single-product/add-to-cart/bundle.php:286
+#: templates/single-product/add-to-cart/bundle.php:318
 #, php-format
 msgid "Choose %d or more"
 msgstr ""
 
 #. translators: 1: minimum quantity, 2: maximum quantity
-#: templates/single-product/add-to-cart/bundle.php:288
+#: templates/single-product/add-to-cart/bundle.php:320
 #, php-format
 msgid "Choose %1$d to %2$d"
 msgstr ""
 
 #. translators: %d: item quantity
-#: templates/single-product/add-to-cart/bundle.php:290
+#: templates/single-product/add-to-cart/bundle.php:322
 #, php-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/single-product/add-to-cart/bundle.php:296
+#: templates/single-product/add-to-cart/bundle.php:328
 msgid "Out of stock"
 msgstr ""
 
 #. translators: %s: bundle item name
-#: templates/single-product/add-to-cart/bundle.php:300
+#: templates/single-product/add-to-cart/bundle.php:332
 #, php-format
 msgid "Include %s"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:383
+#: templates/single-product/add-to-cart/bundle.php:415
 msgid "Search options…"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:384
+#: templates/single-product/add-to-cart/bundle.php:416
 msgid "Search options"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:388
+#: templates/single-product/add-to-cart/bundle.php:420
 msgid "Loading options…"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:407
+#: templates/single-product/add-to-cart/bundle.php:439
 msgid "Previous page"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:409
+#: templates/single-product/add-to-cart/bundle.php:441
 msgid "Next page"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:422
+#: templates/single-product/add-to-cart/bundle.php:454
 msgid "Change"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:449
-msgid "What's in this bundle"
+#. translators: %s: the bundle noun (box, bundle, kit…).
+#: templates/single-product/add-to-cart/bundle.php:501
+#, php-format
+msgid "In your %s"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:456
+#: templates/single-product/add-to-cart/bundle.php:506
+msgid "What's inside"
+msgstr ""
+
+#: templates/single-product/add-to-cart/bundle.php:522
 msgid "Total"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:464
+#: templates/single-product/add-to-cart/bundle.php:536
+msgid "How many?"
+msgstr ""
+
+#: templates/single-product/add-to-cart/bundle.php:539
+msgid "Bundle quantity"
+msgstr ""
+
+#: templates/single-product/add-to-cart/bundle.php:553
 msgid "Update Bundle"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:465
+#: templates/single-product/add-to-cart/bundle.php:553
 msgid "Add Bundle to Cart"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:476
+#. translators: %s: the bundle noun (box, bundle, kit…).
+#: templates/single-product/add-to-cart/bundle.php:557
+#, php-format
+msgid "Build a new %s"
+msgstr ""
+
+#: templates/single-product/add-to-cart/bundle.php:561
+msgid "View basket"
+msgstr ""
+
+#: templates/single-product/add-to-cart/bundle.php:573
 msgid "The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help."
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:480
+#: templates/single-product/add-to-cart/bundle.php:577
 msgid "This bundle builder needs JavaScript enabled to choose options and add it to your cart."
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:505
+#: templates/single-product/add-to-cart/bundle.php:618
 msgid "Previous"
 msgstr ""
 
-#: templates/single-product/add-to-cart/bundle.php:520
+#: templates/single-product/add-to-cart/bundle.php:633
 msgid "Configure →"
 msgstr ""

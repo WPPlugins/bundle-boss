@@ -1,10 +1,10 @@
 === BundleBoss - Product Bundles, Composite Products & Kit Builder for WooCommerce ===
 Contributors: bundleboss
-Tags: product bundles, composite products, mix and match, build your own, kit builder
+Tags: product bundles, mix and match, build a box, frequently bought together, product configurator
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.8.1
+Stable tag: 4.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -200,6 +200,15 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.9.0 - 2026-07-11 =
+* New: the order panel. After adding, the bundle page shows the bundles in your basket as a running order: edit, change quantity or remove each one right there, with live quantity-tier progress and the saving restated. Editing from the cart uses the same panel, with the bundle being edited clearly badged.
+* New: fixed bundles (no options) merge repeat purchases into one tidy line with a quantity, instead of stacking duplicate lines; carts from older versions tidy themselves on their next load.
+* New: a slim bar keeps the running total and next action pinned to the bottom of the screen while the panel is out of view, on phones and desktop alike.
+* New: pick the word your shop uses, "box", "kit", "hamper", under WooCommerce, BundleBoss, Appearance, and the storefront wording follows it everywhere.
+* Fixed (Pro): personalisation on a single-unit item with sizes could be lost between the product page and the cart; typed values now always reach the cart, the order and the pick list.
+* Fixed: raising a quantity from the order panel now respects component stock instead of overselling until checkout.
+* Fixed: the grid layout no longer leaves a collapsed tile full-height, and fixed-price bundles no longer print £0.00 component prices.
 
 = 4.8.1 - 2026-07-10 =
 * Improved (Pro): build-a-box quantity discounts now show as a progress bar with a clear "you unlocked X% off, add N more for Y%" nudge, so shoppers can see how close the next saving is.

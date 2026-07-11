@@ -80,7 +80,11 @@
         }
 
         var price = parseFloat( match.display_price );
-        priceEl.textContent = formatPrice( price );
+        // Fixed-price bundles often carry £0 components (the pack price IS the
+        // price) — a per-unit "£0.00" is noise there, so print nothing.
+        var bbFixedForm = priceEl.closest( 'form' );
+        var bbFixedZero = bbFixedForm && bbFixedForm.dataset.pricingMode === 'fixed' && ! ( price > 0 );
+        priceEl.textContent = bbFixedZero ? '' : formatPrice( price );
         hiddenId.value      = match.variation_id;
 
         // Low-stock badge — show when qty is known and ≤ 5.
@@ -359,6 +363,59 @@
         } );
 
         recap.hidden = ! rows.length;
+
+        // Feed the tray's "In your box" head: total item count, and open the
+        // readback by default for high-variety builds (many distinct lines, e.g.
+        // a pick-and-mix) where the cards can't be eyeballed — but stay collapsed
+        // for simple bundles where the cards already tell the story. Once the
+        // shopper toggles it themselves, we stop auto-managing it.
+        var itemCount = 0, groups = 0;
+        rows.forEach( function ( row ) { if ( ! row.isAddon ) { itemCount += ( row._count || 1 ); groups++; } } );
+
+        // Thumbnail strip: the first few picked products' photos (+N overflow),
+        // so "In your box" reads at a glance without opening the list.
+        var thumbsWrap = form.querySelector( '.bb-box-thumbs' );
+        if ( thumbsWrap ) {
+            thumbsWrap.textContent = '';
+            var srcs = [];
+            form.querySelectorAll( '.bundle-item:not(.bundle-item-excluded)' ).forEach( function ( itemEl ) {
+                if ( srcs.length >= 5 ) { return; }
+                // Real product photos only: skip the dashed empty tile and the
+                // grey WooCommerce placeholder (a photo-less chosen product must
+                // not put an "empty picture" in the strip).
+                var img = itemEl.querySelector( '.bb-chosen-bar:not([hidden]) .bb-chosen-thumb, .bundle-item-image img:not(.bb-thumb-empty)' );
+                var src = img && img.getAttribute( 'src' );
+                if ( src && src.indexOf( 'woocommerce-placeholder' ) === -1 && srcs.indexOf( src ) === -1 ) { srcs.push( src ); }
+            } );
+            // The strip summarises VARIETY — a single thumbnail would just
+            // repeat the image sitting beside it (e.g. a one-item personalised
+            // bundle), so it only renders once there are two distinct photos.
+            if ( srcs.length >= 2 ) {
+                srcs.forEach( function ( src ) {
+                    var im = document.createElement( 'img' );
+                    im.src = src;
+                    im.alt = '';
+                    im.loading = 'lazy';
+                    thumbsWrap.appendChild( im );
+                } );
+                if ( itemCount > srcs.length ) {
+                    var more = document.createElement( 'span' );
+                    more.className = 'bb-box-thumb-more';
+                    more.textContent = '+' + ( itemCount - srcs.length );
+                    thumbsWrap.appendChild( more );
+                }
+            }
+        }
+
+        var countEl = form.querySelector( '.bb-box-count' );
+        if ( countEl ) {
+            var ctpl = itemCount === 1 ? ( cfg.i18n.itemOne || '%s item' ) : ( cfg.i18n.itemMany || '%s items' );
+            countEl.textContent = itemCount ? bbFmt( ctpl, [ itemCount ] ) : '';
+        }
+        if ( ! recap.dataset.userToggled ) {
+            var want = groups > 3;
+            if ( recap.open !== want ) { recap._prog = true; recap.open = want; recap._prog = false; }
+        }
     }
 
     // ------------------------------------------------------------------
@@ -482,7 +539,7 @@
         return { fee: fee, note: notes.join( ' · ' ) };
     }
 
-    function recalcTotal( form ) {
+    function recalcTotalBase( form ) {
         var total        = 0;
         var extra        = 0;
         var extraSavings = 0; // the saving portion of bundle extras (e.g. BOGO), shown as "you save"
@@ -683,6 +740,7 @@
             submitBtn.disabled  = true;
             if ( origEl )    { origEl.style.display    = 'none'; }
             if ( savingsEl ) { savingsEl.style.display = 'none'; }
+            form.bbTotalRaw = total; form.bbExtra = extra; form.bbPay = runningTotal; form.bbComplete = false;
             emitBuildChanged( form, false, runningTotal, total );
             return;
         }
@@ -706,6 +764,7 @@
                 if ( savingsEl ) { savingsEl.style.display = 'none'; }
             }
             submitBtn.disabled = false;
+            form.bbTotalRaw = total; form.bbExtra = extra; form.bbPay = fixedPrice + extra; form.bbComplete = true;
             emitBuildChanged( form, true, fixedPrice + extra, total );
             return;
         }
@@ -740,29 +799,262 @@
         }
 
         submitBtn.disabled = false;
+        form.bbTotalRaw = total; form.bbExtra = extra; form.bbPay = displayedTotal; form.bbComplete = true;
         emitBuildChanged( form, true, displayedTotal, total );
+    }
+
+    // ── Buy-more-bundles quantity + tier (Phase 1) ──────────────────────
+    // recalcTotalBase computes the per-bundle figure; this wrapper multiplies
+    // by the chosen quantity and applies the multi-bundle tier (which REPLACES
+    // the base discount at a reached tier — matching the cart's
+    // get_effective_discount), then writes the line total, saving and the
+    // "add N more for X% off" nudge. Runs only when the bundle has tiers.
+    function bbTiers( form ) {
+        try { var t = JSON.parse( form.dataset.tiers || '[]' ); return Array.isArray( t ) ? t : []; }
+        catch ( e ) { return []; }
+    }
+    function bbTierFor( tiers, qty ) {
+        var pct = null, best = -1;
+        tiers.forEach( function ( t ) {
+            var m = parseInt( t.min_qty, 10 ), p = parseFloat( t.discount_pct );
+            if ( qty >= m && m > best ) { best = m; pct = p; }
+        } );
+        return pct; // null when no tier reached
+    }
+    function bbNextTier( tiers, qty, currentPct ) {
+        var next = null;
+        tiers.forEach( function ( t ) {
+            var m = parseInt( t.min_qty, 10 ), p = parseFloat( t.discount_pct );
+            if ( m > qty && p > currentPct && ( ! next || m < next.min_qty ) ) { next = { min_qty: m, pct: p }; }
+        } );
+        return next;
+    }
+    // The shopper-facing noun ("box"/"boxes", "bundle"/"bundles"…), set on the
+    // form by the template so the tray copy fits the shop.
+    function bbNoun( form, plural ) {
+        var one  = form.dataset.nounOne  || 'bundle';
+        var many = form.dataset.nounMany || ( one + 's' );
+        return plural ? many : one;
+    }
+    function bbCap( s ) { s = String( s || '' ); return s.charAt( 0 ).toUpperCase() + s.slice( 1 ); }
+    function bbTrayState( form ) {
+        var tray = form.querySelector( '.bb-order-tray' );
+        return tray ? ( tray.dataset.state || 'building' ) : 'building';
+    }
+
+    // Drive the SINGLE tier bar (.bb-tray-tier) from the tier table + a count.
+    // Both states call this — building with (cart so far + how-many), added with
+    // the real cart count — so the bar and its line exist once and only re-render.
+    function renderTierBar( form, count ) {
+        var tier = form.querySelector( '.bb-tray-tier' );
+        if ( ! tier ) { return; }
+        var tiers = bbTiers( form );
+        if ( ! tiers.length ) { tier.hidden = true; return; }
+
+        var fill = tier.querySelector( '.bb-tier-bar-fill' );
+        var line = tier.querySelector( '.bb-tier-line' );
+        var sub  = tier.querySelector( '.bb-tier-sub' );
+
+        var curPct  = bbTierFor( tiers, count );
+        var reached = curPct !== null && curPct > 0;
+        var next    = bbNextTier( tiers, count, reached ? curPct : 0 );
+        var need    = next ? Math.max( 0, next.min_qty - count ) : 0;
+        var noun    = bbNoun( form, need !== 1 );
+
+        if ( fill ) { fill.style.width = ( next ? Math.min( 100, Math.round( count / next.min_qty * 100 ) ) : 100 ) + '%'; }
+        tier.classList.toggle( 'is-unlocked', reached );
+
+        if ( line ) {
+            if ( reached ) {
+                line.textContent = bbFmt( cfg.i18n.tierUnlocked || '%s% off unlocked', [ bbPct( curPct ) ] );
+            } else if ( next ) {
+                line.textContent = bbFmt( cfg.i18n.tierToUnlock || 'Add %1$s more %2$s to unlock %3$s% off', [ need, noun, bbPct( next.pct ) ] );
+            } else {
+                line.textContent = '';
+            }
+        }
+        if ( sub ) {
+            if ( reached && next ) {
+                sub.textContent = bbFmt( cfg.i18n.tierReach || 'Add %1$s more %2$s to reach %3$s% off', [ need, noun, bbPct( next.pct ) ] );
+                sub.hidden = false;
+            } else {
+                sub.hidden = true;
+            }
+        }
+        tier.hidden = false;
+    }
+
+    // Flip the tray between "building" and "added" by toggling which children
+    // show. One tray, two states — the tier bar / total / CTA never duplicate.
+    function setTrayState( form, state ) {
+        var tray = form.querySelector( '.bb-order-tray' );
+        if ( ! tray ) { return; }
+        tray.dataset.state = state;
+        var added  = ( state === 'added' );
+        var toggle = function ( sel, show ) { var el = tray.querySelector( sel ); if ( el ) { el.hidden = ! show; } };
+        // NOTE: .bb-your-boxes is NOT toggled by state — the list owns its own
+        // visibility (shown whenever this bundle has boxes in the basket), so
+        // the running order stays in view while building a new box too.
+        toggle( '.bb-tray-confirm',   added );
+        toggle( '.bb-tray-basket',    added );
+        toggle( '.bb-build-new',      added );
+        toggle( '.bb-tray-links',     added );
+        toggle( '.bb-tray-box',       ! added ); // "In your box" readback → building only
+        toggle( '.bb-summary-totals', ! added );
+        toggle( '.bb-bundle-qty',     ! added );
+        var addBtn = form.querySelector( '.bundle-add-to-cart' );
+        if ( addBtn ) { addBtn.hidden = added; }
+    }
+
+    function applyQtyTier( form ) {
+        var wrap  = form.querySelector( '.bb-bundle-qty' );
+        var tiers = bbTiers( form );
+        if ( form.bbPay === undefined ) { return; }
+
+        var input = wrap ? wrap.querySelector( '.bb-qty-input' ) : null;
+        var qty   = Math.max( 1, parseInt( input && input.value, 10 ) || 1 );
+        if ( input && String( qty ) !== input.value ) { input.value = qty; }
+
+        var totalEl   = form.querySelector( '.bundle-total-amount' );
+        var origEl    = form.querySelector( '.bundle-original-total' );
+        var savingsEl = form.querySelector( '.bundle-savings' );
+
+        var mode   = form.dataset.pricingMode;
+        var fixed  = parseFloat( form.dataset.fixedPrice ) || 0;
+        var raw    = form.bbTotalRaw || 0;   // pre-discount selections sum
+        var extra  = form.bbExtra || 0;      // add-on fees (never discounted)
+        var perOne = form.bbPay || 0;        // per-bundle "pay" at the base rate
+
+        var tierPct = tiers.length ? bbTierFor( tiers, qty ) : null;
+        var perBundle;
+        if ( tierPct === null ) {
+            perBundle = perOne;              // no tier reached: base per-bundle, unchanged
+        } else if ( 'fixed' === mode ) {
+            perBundle = fixed * ( 1 - tierPct / 100 ) + extra; // tier on top of the fixed price
+        } else {
+            perBundle = raw * ( 1 - tierPct / 100 ) + extra;   // tier REPLACES the base % (default mode)
+        }
+
+        perBundle = Math.round( perBundle * 100 ) / 100; // round per bundle first, like the cart, so the page total matches to the penny
+        var lineTotal = perBundle * qty;
+        var was  = ( raw + extra ) * qty;    // full pre-discount line
+        var save = was - lineTotal;
+
+        if ( totalEl ) { totalEl.textContent = formatPrice( lineTotal ); }
+        if ( save > 0.005 ) {
+            if ( origEl )    { origEl.textContent = formatPrice( was ); origEl.style.display = 'inline'; }
+            if ( savingsEl ) {
+                var label = ( cfg.i18n.youSave || 'You save' ) + ' ' + formatPrice( save );
+                if ( tierPct !== null ) { label += ' (' + tierPct + '%)'; }
+                savingsEl.textContent = label; savingsEl.style.display = 'inline';
+            }
+        } else {
+            if ( origEl )    { origEl.style.display    = 'none'; }
+            if ( savingsEl ) { savingsEl.style.display = 'none'; }
+        }
+
+        // Building-state tier bar reflects what's ACTUALLY in the basket — the
+        // box being configured is NOT counted until it's added, so the nudge
+        // advances honestly on each add instead of reading the same before and
+        // after. Hidden while the basket is empty (the pricing pills advertise
+        // the offer); the added state owns the bar once we're there.
+        if ( tiers.length && bbTrayState( form ) !== 'added' ) {
+            var base   = form.bbCartCount || 0;
+            var tierEl = form.querySelector( '.bb-tray-tier' );
+            if ( base >= 1 ) {
+                renderTierBar( form, base );
+            } else if ( tierEl ) {
+                tierEl.hidden = true;
+            }
+        }
+    }
+
+    // Fill the sticky peek bar from what the tray has already computed (DRY):
+    // building → "N items · £total" + the tier line, CTA mirrors the Add button;
+    // added → the basket line + tier, CTA = Checkout.
+    function updatePeek( form ) {
+        var peek = form.bbPeekEl;
+        if ( ! peek ) { return; }
+        var info = peek.querySelector( '.bb-peek-info' );
+        var cta  = peek.querySelector( '.bb-peek-cta' );
+        var pfill = peek.querySelector( '.bb-peek-tier > i' );
+
+        var trayTier = form.querySelector( '.bb-tray-tier' );
+        var trayFill = form.querySelector( '.bb-tier-bar-fill' );
+        if ( pfill && trayFill ) { pfill.style.width = trayFill.style.width || '0%'; }
+        peek.classList.toggle( 'is-unlocked', !! ( trayTier && trayTier.classList.contains( 'is-unlocked' ) ) );
+
+        var added   = bbTrayState( form ) === 'added';
+        var tierEl  = form.querySelector( '.bb-tier-line' );
+        var subText = ( trayTier && ! trayTier.hidden && tierEl ) ? tierEl.textContent : '';
+        var mainText;
+
+        if ( added ) {
+            var basket = form.querySelector( '.bb-tray-basket' );
+            mainText = basket ? basket.textContent : '';
+            cta.textContent = cfg.i18n.checkout || 'Checkout';
+            cta.disabled = false;
+            cta.dataset.peekAction = 'checkout';
+        } else {
+            var countEl = form.querySelector( '.bb-box-count' );
+            var totalEl = form.querySelector( '.bundle-total-amount' );
+            var cnt = countEl ? countEl.textContent.trim() : '';
+            var tot = totalEl ? totalEl.textContent.trim() : '';
+            mainText = cnt ? ( cnt + ' · ' + tot ) : tot;
+            var addBtn = form.querySelector( '.bundle-add-to-cart' );
+            cta.textContent = form.dataset.editKey
+                ? ( cfg.i18n.peekUpdate || 'Update' )
+                : ( cfg.i18n.peekAdd || 'Add' );
+            cta.disabled = !! ( addBtn && addBtn.disabled );
+            cta.dataset.peekAction = 'add';
+        }
+
+        info.textContent = mainText;
+        if ( subText ) {
+            var s = document.createElement( 'span' );
+            s.className = 'bb-peek-sub';
+            s.textContent = subText;
+            info.appendChild( s );
+        }
+    }
+
+    // Show the peek bar only while the real tray is off-screen AND there's
+    // something worth acting on (a complete build, or the added state).
+    function updatePeekVisibility( form ) {
+        var peek = form.bbPeekEl;
+        if ( ! peek ) { return; }
+        var added = bbTrayState( form ) === 'added';
+        var show  = !! form.bbPeekOff && ( form.bbComplete || added );
+        peek.classList.toggle( 'is-shown', show );
+        if ( show ) { updatePeek( form ); }
+    }
+
+    function recalcTotal( form ) {
+        recalcTotalBase( form );
+        applyQtyTier( form );
+        updatePeekVisibility( form );
     }
 
     // ------------------------------------------------------------------
     // AJAX submit — sends selections, shows inline notice on success
     // ------------------------------------------------------------------
 
-    function handleSubmit( e ) {
-        e.preventDefault();
+    // Format helpers for the order panel. bbFmt fills %1$s / %s tokens by string
+    // replace (not sprintf), so any literal percent signs in the template stay
+    // put. bbPct tidies a percentage, dropping trailing zeros (10.0 → "10").
+    function bbFmt( tpl, args ) {
+        return String( tpl ).replace( /%(?:(\d+)\$)?s/g, function ( m, n ) {
+            return args[ n ? n - 1 : 0 ];
+        } );
+    }
+    function bbPct( v ) {
+        return String( Math.round( ( parseFloat( v ) || 0 ) * 100 ) / 100 );
+    }
 
-        var form          = e.currentTarget;
-        var noticesEl     = form.querySelector( '.bundle-boss-notices' );
-        var successNotice = form.querySelector( '.bundle-boss-success-notice' );
-        var submitBtn     = form.querySelector( '.bundle-add-to-cart' );
-
-        // Hide previous notices.
-        noticesEl.style.display     = 'none';
-        noticesEl.textContent       = '';
-        if ( successNotice ) {
-            successNotice.style.display = 'none';
-            successNotice.innerHTML     = '';
-        }
-
+    // Gather the current build into an add-to-cart payload. qtyOverride forces a
+    // specific bundle quantity ("Same again" adds exactly one); otherwise the
+    // buy-more stepper value (Phase 1) is used.
+    function collectAddPayload( form, qtyOverride ) {
         // Collect variable-item selections, skipping excluded optional items
         // and hidden (qty-spinner-controlled) units.
         var selections = {};
@@ -820,17 +1112,17 @@
             } );
         } );
 
-        if ( ! submitBtn.dataset.label ) {
-            submitBtn.dataset.label = submitBtn.textContent.trim();
-        }
-        submitBtn.disabled    = true;
-        submitBtn.textContent = submitBtn.dataset.label + '…';
+        var bbQtyInput = form.querySelector( '.bb-qty-input' );
+        var qty = ( typeof qtyOverride === 'number' && qtyOverride > 0 )
+            ? qtyOverride
+            : ( bbQtyInput ? Math.max( 1, parseInt( bbQtyInput.value, 10 ) || 1 ) : 1 );
 
         var payload = new URLSearchParams();
         payload.append( 'action',    'bundle_boss_add_to_cart' );
         payload.append( 'nonce',     cfg.nonce );
         payload.append( 'bundle_id', form.dataset.productId );
         payload.append( 'edit_key',  form.dataset.editKey || '' );
+        payload.append( 'bundle_quantity', qty );
 
         // Serialise the (possibly nested) selection tree. Recursing lets
         // modules attach deeper structures (e.g. per-unit addons) without the
@@ -851,10 +1143,9 @@
 
         // Also submit simple-item chosen quantities (range spinners).
         form.querySelectorAll( '.bundle-item' ).forEach( function ( itemEl ) {
-            var toggle     = itemEl.querySelector( '.bundle-item-include-toggle' );
+            var toggle = itemEl.querySelector( '.bundle-item-include-toggle' );
             if ( toggle && ! toggle.checked ) { return; }
 
-            var itemIdx  = itemEl.dataset.itemIndex;
             var simpleEl = itemEl.querySelector( '.bundle-simple-item' );
             if ( ! simpleEl ) { return; }
 
@@ -877,11 +1168,269 @@
             payload.append( el.name, el.value );
         } );
 
-        fetch( cfg.ajaxUrl, {
+        return { payload: payload, qty: qty };
+    }
+
+    // Edit mode (and the no-panel fallback): the old one-line "added, view cart".
+    function showSimpleNotice( form, data ) {
+        var successNotice = form.querySelector( '.bundle-boss-success-notice' );
+        if ( ! successNotice ) { return; }
+        successNotice.innerHTML = ( cfg.i18n.addedToCart || 'Bundle added to cart.' )
+            + ' <a href="' + data.cart_url + '">'
+            + ( cfg.i18n.viewCart || 'View cart' ) + ' &rarr;</a>';
+        successNotice.style.display = 'block';
+        successNotice.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
+    }
+
+    // Refresh the added-state tray from a fresh cart state: the basket line, the
+    // single tier bar, the checkout link, and the editable "your boxes" list.
+    // Shared by the initial add and by row edits (remove / quantity), so the
+    // whole tray always reflects the cart.
+    function applyTrayState( form, bundle ) {
+        var tray = form.querySelector( '.bb-order-tray' );
+        if ( ! tray ) { return; }
+        bundle = bundle || {};
+        var count = bundle.count || 0;
+        form.bbCartCount = count;
+
+        var basket = tray.querySelector( '.bb-tray-basket' );
+        if ( basket ) {
+            basket.textContent = bbFmt( cfg.i18n.trayBasket || 'Basket · %1$s %2$s · %3$s',
+                [ count, bbNoun( form, count !== 1 ), bundle.subtotal_html || '' ] );
+        }
+
+        // The saving vs full component price — the building state's "You save"
+        // restated for the basket, so the win stays visible after adding.
+        var saving = tray.querySelector( '.bb-tray-saving' );
+        if ( saving ) {
+            var full = parseFloat( bundle.full ) || 0;
+            var sub  = parseFloat( bundle.subtotal ) || 0;
+            var save = full - sub;
+            if ( save > 0.005 ) {
+                var label = ( cfg.i18n.youSave || 'You save' ) + ' ' + formatPrice( save );
+                var curTier = bundle.tier && parseFloat( bundle.tier.current_pct );
+                if ( curTier > 0 ) { label += ' (' + bbPct( curTier ) + '%)'; }
+                saving.textContent = label;
+                saving.hidden = false;
+            } else {
+                saving.hidden = true;
+            }
+        }
+
+        renderTierBar( form, count );
+
+        var co = tray.querySelector( '.bb-tray-checkout' );
+        if ( co && bundle.subtotal_html ) {
+            co.textContent = bbFmt( cfg.i18n.trayCheckout || 'Checkout · %s', [ bundle.subtotal_html ] );
+        }
+
+        renderBoxes( form, bundle.lines || [] );
+    }
+
+    // Render the "your boxes" list: one row per cart line of this bundle, each
+    // with an Edit link, a quantity stepper and a remove control.
+    function renderBoxes( form, lines ) {
+        var wrap = form.querySelector( '.bb-your-boxes' );
+        if ( ! wrap ) { return; }
+        wrap.textContent = '';
+        // The list owns its visibility: shown whenever this bundle has boxes in
+        // the basket — in BOTH tray states and from first paint (page load, edit
+        // mode, after "Build a new box") — so the running order is never hidden.
+        wrap.hidden = ! lines.length;
+        if ( ! lines.length ) { return; }
+
+        var head = document.createElement( 'div' );
+        head.className = 'bb-yb-head';
+        head.textContent = bbFmt( cfg.i18n.yourBoxes || 'Your %s', [ bbNoun( form, true ) ] );
+        wrap.appendChild( head );
+
+        var itemLabel = function ( n ) { return bbFmt( ( n === 1 ? cfg.i18n.itemOne : cfg.i18n.itemMany ) || '%s items', [ n ] ); };
+
+        lines.forEach( function ( line ) {
+            var row = document.createElement( 'div' );
+            row.className = 'bb-yb-row';
+            row.dataset.key = line.key;
+
+            var thumb = document.createElement( 'span' );
+            thumb.className = 'bb-yb-thumb' + ( line.thumb ? '' : ' bb-yb-thumb-empty' );
+            if ( line.thumb ) { thumb.style.backgroundImage = 'url("' + line.thumb + '")'; }
+            row.appendChild( thumb );
+
+            var main = document.createElement( 'div' );
+            main.className = 'bb-yb-main';
+
+            // A configurable bundle's rows differ by their contents, so the
+            // contents are the title. A fixed bundle's boxes are identical —
+            // the bundle's own name says it all (the cards above list contents).
+            var configurable = form.dataset.configurable !== '0';
+            var name = document.createElement( 'div' );
+            name.className = 'bb-yb-name';
+            name.textContent = configurable
+                ? ( ( line.names && line.names.length ) ? line.names.join( ', ' ) : itemLabel( line.count || 0 ) )
+                : ( form.dataset.bundleName || bbCap( bbNoun( form, false ) ) );
+            main.appendChild( name );
+
+            var meta = document.createElement( 'div' );
+            meta.className = 'bb-yb-meta';
+            meta.textContent = itemLabel( line.count || 0 );
+            main.appendChild( meta );
+
+            var actions = document.createElement( 'div' );
+            actions.className = 'bb-yb-actions';
+
+            // The box currently open in the builder (edit mode) is marked, not
+            // controllable from the list — the builder above IS its controls.
+            var isEditing = !! ( line.key && form.dataset.editKey === line.key );
+            if ( isEditing ) {
+                row.classList.add( 'bb-yb-editing' );
+                var badge = document.createElement( 'span' );
+                badge.className = 'bb-yb-badge';
+                badge.textContent = cfg.i18n.editing || 'Editing';
+                actions.appendChild( badge );
+            } else {
+                // Edit only where there's something to edit (configurable builds).
+                if ( configurable ) {
+                    var edit = document.createElement( 'a' );
+                    edit.className = 'bb-yb-edit';
+                    edit.href = line.edit_url || '#';
+                    edit.textContent = cfg.i18n.edit || 'Edit';
+                    actions.appendChild( edit );
+                }
+
+                var step = document.createElement( 'span' );
+                step.className = 'bb-yb-stepper';
+                var dec = document.createElement( 'button' );
+                dec.type = 'button'; dec.className = 'bb-yb-dec'; dec.textContent = '−';
+                dec.setAttribute( 'aria-label', cfg.i18n.decrease || 'Decrease quantity' );
+                if ( ( line.qty || 1 ) <= 1 ) { dec.disabled = true; }
+                var q = document.createElement( 'span' );
+                q.className = 'bb-yb-qty'; q.textContent = String( line.qty || 1 );
+                var inc = document.createElement( 'button' );
+                inc.type = 'button'; inc.className = 'bb-yb-inc'; inc.textContent = '+';
+                inc.setAttribute( 'aria-label', cfg.i18n.increase || 'Increase quantity' );
+                step.appendChild( dec ); step.appendChild( q ); step.appendChild( inc );
+                actions.appendChild( step );
+
+                var rm = document.createElement( 'button' );
+                rm.type = 'button'; rm.className = 'bb-yb-remove'; rm.textContent = '×';
+                rm.setAttribute( 'aria-label', bbFmt( cfg.i18n.removeBox || 'Remove %s', [ bbNoun( form, false ) ] ) );
+                actions.appendChild( rm );
+            }
+
+            var price = document.createElement( 'span' );
+            price.className = 'bb-yb-price';
+            price.textContent = line.price_html || '';
+            actions.appendChild( price );
+
+            main.appendChild( actions );
+            row.appendChild( main );
+            wrap.appendChild( row );
+        } );
+    }
+
+    // Remove a box or change its quantity, then re-render the tray from the
+    // fresh cart state the server returns. Removing the last box drops back to
+    // the building state so the shopper can build again.
+    function updateLine( form, key, op, qty, row ) {
+        if ( row ) { row.classList.add( 'bb-yb-busy' ); }
+        var noticesEl = form.querySelector( '.bundle-boss-notices' );
+        if ( noticesEl ) { noticesEl.style.display = 'none'; noticesEl.textContent = ''; }
+
+        var payload = new URLSearchParams();
+        payload.append( 'action',    'bundle_boss_update_line' );
+        payload.append( 'nonce',     cfg.nonce );
+        payload.append( 'bundle_id', form.dataset.productId );
+        payload.append( 'cart_key',  key );
+        payload.append( 'op',        op );
+        payload.append( 'qty',       qty );
+
+        return fetch( cfg.ajaxUrl, {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: payload.toString(),
+        } )
+        .then( function ( r ) { return r.json(); } )
+        .then( function ( data ) {
+            var bundle = ( data.data && data.data.bundle ) || null;
+            if ( ! data.success ) {
+                // Rejected (component stock): tell the shopper why and re-sync
+                // the rows to the rolled-back state the server returned.
+                if ( noticesEl && data.data && data.data.message ) {
+                    noticesEl.textContent   = data.data.message;
+                    noticesEl.style.display = 'block';
+                }
+                if ( bundle ) { applyTrayState( form, bundle ); }
+                return;
+            }
+            bundle = bundle || {};
+            // Always sync the tray (count, subtotal, tier, and clear/redraw the
+            // box list — empty lines wipes the rows).
+            applyTrayState( form, bundle );
+            if ( ! ( bundle.lines && bundle.lines.length ) ) {
+                // Removed the last box — back to building so they can build again;
+                // recalcTotal reprojects the building-state tier from count 0.
+                setTrayState( form, 'building' );
+                recalcTotal( form );
+            }
+            if ( window.jQuery ) { jQuery( document.body ).trigger( 'wc_fragment_refresh' ); }
+        } )
+        .catch( function () {} )
+        .finally( function () { if ( row ) { row.classList.remove( 'bb-yb-busy' ); } } );
+    }
+
+    // After a successful add, morph the SAME tray to its "added" state — never a
+    // second block, never a redirect (NNG/Baymard: confirm in place, keep the
+    // shopper building). Confirmation, the editable "your boxes" list, the basket
+    // restatement, the single tier bar, and the build-another action.
+    function renderTrayAdded( form, data, opts, updated ) {
+        var tray = form.querySelector( '.bb-order-tray' );
+        if ( ! tray ) { showSimpleNotice( form, data ); return; }
+
+        var ct  = tray.querySelector( '.bb-tray-confirm-text' );
+        var tpl = updated
+            ? ( cfg.i18n.trayUpdated || '%s updated in your basket' )
+            : ( cfg.i18n.trayAdded || '%s added to your basket' );
+        if ( ct ) { ct.textContent = bbFmt( tpl, [ bbCap( bbNoun( form, false ) ) ] ); }
+
+        applyTrayState( form, data.bundle || {} );
+
+        var wasBuilding = bbTrayState( form ) !== 'added';
+        setTrayState( form, 'added' );
+        if ( wasBuilding && ( ! opts || opts.scroll !== false ) ) {
+            tray.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // AJAX add — shared by the submit event and the panel's "Same again".
+    // Renders the in-place order panel on success; never redirects to the
+    // cart (NNG/Baymard: confirm in place, keep the shopper building).
+    // ------------------------------------------------------------------
+
+    function submitAdd( form, opts ) {
+        opts = opts || {};
+        var noticesEl = form.querySelector( '.bundle-boss-notices' );
+        var submitBtn = form.querySelector( '.bundle-add-to-cart' );
+        var btn       = opts.button || submitBtn;
+        var wasEdit   = !! form.dataset.editKey;
+
+        // Hide previous notices.
+        noticesEl.style.display = 'none';
+        noticesEl.textContent   = '';
+
+        // Busy state on whichever button was pressed; its resting label is
+        // remembered so it (and the "Add another" relabel) survive the request.
+        if ( ! btn.dataset.rest ) { btn.dataset.rest = btn.textContent.trim(); }
+        btn.disabled    = true;
+        btn.textContent = btn.dataset.rest + '…';
+
+        var built = collectAddPayload( form, opts.qty );
+
+        return fetch( cfg.ajaxUrl, {
             method:      'POST',
             credentials: 'same-origin',
             headers:     { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body:        payload.toString(),
+            body:        built.payload.toString(),
         } )
         .then( function ( r ) { return r.json(); } )
         .then( function ( data ) {
@@ -891,31 +1440,37 @@
                 if ( form.dataset.editKey ) {
                     form.dataset.editKey = data.data.cart_item_key || '';
                 }
-                // Inline success notice.
-                if ( successNotice ) {
-                    successNotice.innerHTML = ( cfg.i18n.addedToCart || 'Bundle added to cart.' )
-                        + ' <a href="' + data.data.cart_url + '">'
-                        + ( cfg.i18n.viewCart || 'View cart' ) + ' &rarr;</a>';
-                    successNotice.style.display = 'block';
-                    successNotice.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
-                }
+                // Add and edit share the SAME tray morph — one consistent
+                // experience; only the confirmation wording differs. The buy-more
+                // stepper resets so "Build a new box" starts from one.
+                renderTrayAdded( form, data.data, opts, wasEdit );
+                var qtyInput = form.querySelector( '.bb-qty-input' );
+                if ( qtyInput ) { qtyInput.value = 1; }
                 // Refresh WC mini-cart fragments.
                 if ( window.jQuery ) {
                     jQuery( document.body ).trigger( 'wc_fragment_refresh' );
                 }
             } else {
-                noticesEl.textContent   = data.data.message || 'An error occurred.';
+                noticesEl.textContent   = ( data.data && data.data.message ) || 'An error occurred.';
                 noticesEl.style.display = 'block';
             }
+            return data;
         } )
         .catch( function () {
             noticesEl.textContent   = 'A network error occurred. Please try again.';
             noticesEl.style.display = 'block';
         } )
         .finally( function () {
-            submitBtn.textContent = submitBtn.dataset.label;
+            btn.disabled    = false;
+            btn.textContent = btn.dataset.rest;
             recalcTotal( form );
         } );
+    }
+
+    function handleSubmit( e ) {
+        e.preventDefault();
+        var form = e.currentTarget;
+        submitAdd( form, { button: form.querySelector( '.bundle-add-to-cart' ) } );
     }
 
     // ------------------------------------------------------------------
@@ -969,9 +1524,88 @@
         var form = document.getElementById( 'bundle-boss-form' );
         if ( ! form ) { return; }
 
+        // How many of this bundle are already in the cart — seeds the building-
+        // state tier projection so the bar reads correctly after a page reload
+        // (e.g. after "Build a new box"). Refreshed from the server on each add.
+        form.bbCartCount = parseInt( form.dataset.cartCount, 10 ) || 0;
+
+        // Boxes already in the basket (fresh load, edit mode, "Build a new box"):
+        // render the "Your boxes" list from the server state so the tray matches
+        // the basket from first paint — the same view as after an add.
+        var bbStateEl = form.querySelector( '.bb-cart-state' );
+        if ( bbStateEl ) {
+            try {
+                var bbInitState = JSON.parse( bbStateEl.textContent );
+                form.bbCartCount = bbInitState.count || 0;
+                if ( form.dataset.configurable === '0' && form.bbCartCount > 0 ) {
+                    // A fixed bundle already in the basket loads straight into
+                    // the order state: the row's quantity IS its control, so
+                    // re-showing the Add button would just flip-flop with the
+                    // post-add view. (No confirmation strip — nothing was just
+                    // added.) Configurable bundles load building instead: a
+                    // fresh builder for a different box, list alongside.
+                    applyTrayState( form, bbInitState );
+                    setTrayState( form, 'added' );
+                    var bbConfirm = form.querySelector( '.bb-tray-confirm' );
+                    if ( bbConfirm ) { bbConfirm.hidden = true; }
+                } else {
+                    renderBoxes( form, bbInitState.lines || [] );
+                }
+            } catch ( bbErr ) { /* malformed state: the list just starts empty */ }
+        }
+
+        // Touching the builder after an add/update resumes building: the tray
+        // returns to its building state (live total + the Add/Update button) so
+        // the change is actionable, instead of a confirmation with no button.
+        var bbResume = function ( e ) {
+            if ( bbTrayState( form ) !== 'added' ) { return; }
+            if ( ! e.target || ! e.target.closest || ! e.target.closest( '.bundle-items' ) ) { return; }
+            setTrayState( form, 'building' );
+            recalcTotal( form );
+        };
+        form.addEventListener( 'change', bbResume );
+        form.addEventListener( 'input',  bbResume );
+        form.addEventListener( 'click', function ( e ) {
+            if ( ! e.target || ! e.target.closest ) { return; }
+            if ( e.target.closest( '.bb-candidate, .bb-chip, .bb-chooser-change, .bb-stepper button, .bb-toggle' ) ) {
+                bbResume( e );
+            }
+        } );
+
         // Module API (used by the Builder's chooser after injecting DOM).
         form.bundleBossRecalc   = function () { recalcTotal( form ); };
         form.bundleBossItemDone = updateItemDoneState;
+
+        // Once the shopper opens/closes the "what's inside" readback themselves,
+        // stop auto-managing its open state (see renderRecap). Programmatic
+        // changes set _prog so they don't count as a manual toggle.
+        var bbRecap = form.querySelector( '.bb-build-recap' );
+        if ( bbRecap ) {
+            bbRecap.addEventListener( 'toggle', function () {
+                if ( ! bbRecap._prog ) { bbRecap.dataset.userToggled = '1'; }
+            } );
+        }
+
+        // Bundle-level quantity (buy-more-bundles tier): typed value.
+        form.addEventListener( 'input', function ( e ) {
+            if ( ! e.target.classList.contains( 'bb-qty-input' ) ) { return; }
+            var q = Math.max( 1, Math.min( 999, parseInt( e.target.value, 10 ) || 1 ) );
+            if ( e.target.value !== '' ) { e.target.value = q; }
+            recalcTotal( form );
+        } );
+
+        // Bundle-level quantity: the − / + steppers.
+        form.addEventListener( 'click', function ( e ) {
+            var btn = e.target.closest ? e.target.closest( '.bb-qty-btn' ) : null;
+            if ( ! btn ) { return; }
+            var wrap  = btn.closest( '.bb-bundle-qty' );
+            var input = wrap && wrap.querySelector( '.bb-qty-input' );
+            if ( ! input ) { return; }
+            var q = Math.max( 1, parseInt( input.value, 10 ) || 1 );
+            q = btn.classList.contains( 'bb-qty-inc' ) ? Math.min( 999, q + 1 ) : Math.max( 1, q - 1 );
+            input.value = q;
+            recalcTotal( form );
+        } );
 
         form.addEventListener( 'change', function ( e ) {
             // Optional item toggle.
@@ -1121,6 +1755,74 @@
         } );
 
         form.addEventListener( 'submit', handleSubmit );
+
+        // Post-add "order so far" panel actions.
+        form.addEventListener( 'click', function ( e ) {
+            if ( ! e.target.closest ) { return; }
+            // "Build a new box": reload the clean product page so the builder
+            // (and its Pro modules) re-initialise to a guaranteed-fresh slate.
+            // The cart keeps the added boxes, so the fresh page's tier bar picks
+            // up from the right count (data-cart-count).
+            var build = e.target.closest( '.bb-build-new' );
+            if ( build ) {
+                e.preventDefault();
+                window.location.assign( form.dataset.permalink || window.location.pathname );
+                return;
+            }
+
+            // "Your boxes" row controls: quantity − / + and remove. The Edit link
+            // is a plain <a>, so it navigates on its own.
+            var row = e.target.closest( '.bb-yb-row' );
+            if ( ! row ) { return; }
+            var dec = e.target.closest( '.bb-yb-dec' );
+            var inc = e.target.closest( '.bb-yb-inc' );
+            var rm  = e.target.closest( '.bb-yb-remove' );
+            if ( ! dec && ! inc && ! rm ) { return; }
+            e.preventDefault();
+            if ( rm ) {
+                updateLine( form, row.dataset.key, 'remove', 0, row );
+                return;
+            }
+            var qEl  = row.querySelector( '.bb-yb-qty' );
+            var cur  = Math.max( 1, parseInt( qEl && qEl.textContent, 10 ) || 1 );
+            var next = inc ? Math.min( 999, cur + 1 ) : Math.max( 1, cur - 1 );
+            if ( next !== cur ) { updateLine( form, row.dataset.key, 'qty', next, row ); }
+        } );
+
+        // Sticky peek bar. Move it to <body> so its position:fixed is relative to
+        // the viewport — a transformed ancestor in the theme (very common on
+        // product pages) would otherwise trap it inside the form. It reveals only
+        // while the full tray is scrolled off, so a long build always has the
+        // running total + next action to hand without covering the builder.
+        var bbPeek = form.querySelector( '.bb-tray-peek' );
+        var bbTray = form.querySelector( '.bb-order-tray' );
+        if ( bbPeek && bbTray ) {
+            form.bbPeekEl = bbPeek;
+            bbPeek.hidden = false; // kept in DOM; CSS transform hides it off-screen
+            document.body.appendChild( bbPeek );
+            bbPeek.addEventListener( 'click', function ( e ) {
+                var peekCta = e.target.closest ? e.target.closest( '.bb-peek-cta' ) : null;
+                if ( ! peekCta ) {
+                    // Tapping the bar itself jumps to the full tray (the
+                    // mobile "view your box" affordance).
+                    bbTray.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+                    return;
+                }
+                e.preventDefault();
+                if ( peekCta.dataset.peekAction === 'checkout' ) {
+                    var co = form.querySelector( '.bb-tray-checkout' );
+                    if ( co && co.href ) { window.location.assign( co.href ); }
+                } else if ( ! peekCta.disabled ) {
+                    submitAdd( form, { button: peekCta } );
+                }
+            } );
+            if ( 'IntersectionObserver' in window ) {
+                new IntersectionObserver( function ( entries ) {
+                    form.bbPeekOff = ! entries[ 0 ].isIntersecting;
+                    updatePeekVisibility( form );
+                }, { rootMargin: '0px 0px -40px 0px' } ).observe( bbTray );
+            }
+        }
 
         // Signal a successful init so init-guard.js knows the builder is live.
         // If this flag is absent, a script conflict stopped us initialising and
