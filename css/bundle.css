@@ -3079,3 +3079,18 @@ body.bb-hide-main-image div.product .entry-summary {
 }
 .bb-qty-input::-webkit-outer-spin-button,
 .bb-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* The tray's state machine flips elements with the HTML hidden attribute.
+   Theme or "custom CSS" rules that set display on .button with !important
+   (".woocommerce button.button { display: inline-flex !important }" is
+   everywhere in the wild) override the attribute's display:none and paint
+   "hidden" buttons anyway — the two-buttons-at-once bug. The repeated
+   [hidden] lifts this to (0,4,0) so it also beats compound selectors like
+   ".woocommerce div.product form.cart .button". This guards the first paint
+   and anything not JS-managed; elements bbSetHidden() manages additionally
+   carry an inline display:none !important, which nothing can override. */
+.bb-order-tray [hidden][hidden][hidden],
+.bb-tray-peek[hidden][hidden][hidden],
+.bundle-boss-form [hidden][hidden][hidden] {
+    display: none !important;
+}

@@ -22,6 +22,26 @@
     }
 
     // ------------------------------------------------------------------
+    // Hide/show so no site CSS can repaint a hidden control. The [hidden]
+    // attribute alone loses to any theme/custom rule that sets display with
+    // more specificity — ".woocommerce button.button { display: inline-flex
+    // !important }" is everywhere in the wild and painted the Add and
+    // Build-new buttons together. An inline display:none !important is the
+    // one author declaration no stylesheet can override, so pair them; the
+    // attribute stays authoritative for anyone reading state.
+    // ------------------------------------------------------------------
+
+    function bbSetHidden( el, hide ) {
+        if ( ! el ) { return; }
+        el.hidden = !! hide;
+        if ( hide ) {
+            el.style.setProperty( 'display', 'none', 'important' );
+        } else {
+            el.style.removeProperty( 'display' );
+        }
+    }
+
+    // ------------------------------------------------------------------
     // Find matching variation from the variations JSON array
     // ------------------------------------------------------------------
 
@@ -362,7 +382,7 @@
             }
         } );
 
-        recap.hidden = ! rows.length;
+        bbSetHidden( recap, ! rows.length );
 
         // Feed the tray's "In your box" head: total item count, and open the
         // readback by default for high-variety builds (many distinct lines, e.g.
@@ -849,7 +869,7 @@
         var tier = form.querySelector( '.bb-tray-tier' );
         if ( ! tier ) { return; }
         var tiers = bbTiers( form );
-        if ( ! tiers.length ) { tier.hidden = true; return; }
+        if ( ! tiers.length ) { bbSetHidden( tier, true ); return; }
 
         var fill = tier.querySelector( '.bb-tier-bar-fill' );
         var line = tier.querySelector( '.bb-tier-line' );
@@ -876,12 +896,12 @@
         if ( sub ) {
             if ( reached && next ) {
                 sub.textContent = bbFmt( cfg.i18n.tierReach || 'Add %1$s more %2$s to reach %3$s% off', [ need, noun, bbPct( next.pct ) ] );
-                sub.hidden = false;
+                bbSetHidden( sub, false );
             } else {
-                sub.hidden = true;
+                bbSetHidden( sub, true );
             }
         }
-        tier.hidden = false;
+        bbSetHidden( tier, false );
     }
 
     // Flip the tray between "building" and "added" by toggling which children
@@ -891,7 +911,7 @@
         if ( ! tray ) { return; }
         tray.dataset.state = state;
         var added  = ( state === 'added' );
-        var toggle = function ( sel, show ) { var el = tray.querySelector( sel ); if ( el ) { el.hidden = ! show; } };
+        var toggle = function ( sel, show ) { bbSetHidden( tray.querySelector( sel ), ! show ); };
         // NOTE: .bb-your-boxes is NOT toggled by state — the list owns its own
         // visibility (shown whenever this bundle has boxes in the basket), so
         // the running order stays in view while building a new box too.
@@ -902,8 +922,7 @@
         toggle( '.bb-tray-box',       ! added ); // "In your box" readback → building only
         toggle( '.bb-summary-totals', ! added );
         toggle( '.bb-bundle-qty',     ! added );
-        var addBtn = form.querySelector( '.bundle-add-to-cart' );
-        if ( addBtn ) { addBtn.hidden = added; }
+        bbSetHidden( form.querySelector( '.bundle-add-to-cart' ), added );
     }
 
     function applyQtyTier( form ) {
@@ -964,7 +983,7 @@
             if ( base >= 1 ) {
                 renderTierBar( form, base );
             } else if ( tierEl ) {
-                tierEl.hidden = true;
+                bbSetHidden( tierEl, true );
             }
         }
     }
@@ -1211,9 +1230,9 @@
                 var curTier = bundle.tier && parseFloat( bundle.tier.current_pct );
                 if ( curTier > 0 ) { label += ' (' + bbPct( curTier ) + '%)'; }
                 saving.textContent = label;
-                saving.hidden = false;
+                bbSetHidden( saving, false );
             } else {
-                saving.hidden = true;
+                bbSetHidden( saving, true );
             }
         }
 
@@ -1236,7 +1255,7 @@
         // The list owns its visibility: shown whenever this bundle has boxes in
         // the basket — in BOTH tray states and from first paint (page load, edit
         // mode, after "Build a new box") — so the running order is never hidden.
-        wrap.hidden = ! lines.length;
+        bbSetHidden( wrap, ! lines.length );
         if ( ! lines.length ) { return; }
 
         var head = document.createElement( 'div' );
@@ -1546,8 +1565,7 @@
                     // fresh builder for a different box, list alongside.
                     applyTrayState( form, bbInitState );
                     setTrayState( form, 'added' );
-                    var bbConfirm = form.querySelector( '.bb-tray-confirm' );
-                    if ( bbConfirm ) { bbConfirm.hidden = true; }
+                    bbSetHidden( form.querySelector( '.bb-tray-confirm' ), true );
                 } else {
                     renderBoxes( form, bbInitState.lines || [] );
                 }
@@ -1798,7 +1816,7 @@
         var bbTray = form.querySelector( '.bb-order-tray' );
         if ( bbPeek && bbTray ) {
             form.bbPeekEl = bbPeek;
-            bbPeek.hidden = false; // kept in DOM; CSS transform hides it off-screen
+            bbSetHidden( bbPeek, false ); // kept in DOM; CSS transform hides it off-screen
             document.body.appendChild( bbPeek );
             bbPeek.addEventListener( 'click', function ( e ) {
                 var peekCta = e.target.closest ? e.target.closest( '.bb-peek-cta' ) : null;

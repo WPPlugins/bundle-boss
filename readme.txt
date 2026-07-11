@@ -4,7 +4,7 @@ Tags: product bundles, mix and match, build a box, frequently bought together, p
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.9.0
+Stable tag: 4.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -200,6 +200,9 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.9.1 - 2026-07-11 =
+* Fixed: on themes or sites with custom CSS that forces button styling, the order panel could show two action buttons at once (Add to cart alongside Build a new one). Hidden panel controls can no longer be repainted by site styles, whatever the theme does.
 
 = 4.9.0 - 2026-07-11 =
 * New: the order panel. After adding, the bundle page shows the bundles in your basket as a running order: edit, change quantity or remove each one right there, with live quantity-tier progress and the saving restated. Editing from the cart uses the same panel, with the bundle being edited clearly badged.

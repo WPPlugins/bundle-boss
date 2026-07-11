@@ -479,19 +479,26 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 	</div><!-- .bb-build-col -->
 	<div class="bb-tray-col">
 
+	<?php
+	// Every hidden element below pairs the attribute with an inline
+	// display:none !important. Site CSS routinely sets display on buttons
+	// with !important and out-specifies any stylesheet rule of ours, which
+	// painted "hidden" controls; only an inline important is uncontestable.
+	// bbSetHidden() in bundle.js manages attribute + inline style together.
+	?>
 	<div class="bb-order-tray" data-state="building">
 
 		<?php // Confirmation strip — shown only once a box has been added (the "added" state). ?>
-		<div class="bb-tray-confirm" hidden aria-live="polite">
+		<div class="bb-tray-confirm" hidden style="display: none !important;" aria-live="polite">
 			<span class="bb-tray-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" focusable="false"><path d="M2.5 8.5l3.2 3.4L13.5 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 			<span class="bb-tray-confirm-text"></span>
 		</div>
 
 		<?php // Tier progress — a SINGLE instance shared by both states. Starts hidden; JS reveals it once there's something in the basket (building) or after an add. ?>
-		<div class="bb-tray-tier" hidden>
+		<div class="bb-tray-tier" hidden style="display: none !important;">
 			<div class="bb-tier-bar"><i class="bb-tier-bar-fill"></i></div>
 			<p class="bb-tier-line"></p>
-			<p class="bb-tier-sub" hidden></p>
+			<p class="bb-tier-sub" hidden style="display: none !important;"></p>
 		</div>
 
 		<?php // "In your box" — the live readback of what you're picking (count, thumbnails, grouped list). Configurable builds only; a fixed bundle's contents are the item cards above. ?>
@@ -502,7 +509,7 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 				<span class="bb-box-count"></span>
 			</div>
 			<div class="bb-box-thumbs" aria-hidden="true"></div>
-			<details class="bb-build-recap" hidden>
+			<details class="bb-build-recap" hidden style="display: none !important;">
 				<summary><?php esc_html_e( "What's inside", 'bundle-boss' ); ?></summary>
 				<ul class="bb-recap-list"></ul>
 			</details>
@@ -510,7 +517,7 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		<?php endif; ?>
 
 		<?php // "Your boxes": the running, editable list of boxes in the basket. Rows are rendered by JS from the cart state (initial state below when the basket already holds some), each with edit / quantity / remove. ?>
-		<div class="bb-your-boxes" hidden></div>
+		<div class="bb-your-boxes" hidden style="display: none !important;"></div>
 		<?php if ( $bb_cart_count > 0 ) : ?>
 		<script type="application/json" class="bb-cart-state"><?php echo wp_json_encode( bundle_boss_bundle_cart_state( $product->get_id() ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
 		<?php endif; ?>
@@ -526,9 +533,9 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		</div>
 
 		<?php // Added-state total, a RESTATEMENT of the same figure (not a second live total): "Basket · N boxes · £X". Shown only once added; the building total above is hidden then, so only one total is ever visible. ?>
-		<p class="bb-tray-basket" hidden></p>
+		<p class="bb-tray-basket" hidden style="display: none !important;"></p>
 		<?php // The saving on those boxes vs full component price — same figure the building state shows, restated. ?>
-		<p class="bb-tray-saving" hidden></p>
+		<p class="bb-tray-saving" hidden style="display: none !important;"></p>
 
 		<?php // Buy-more quantity (tiered bundles only): "N identical" boxes in one add. ?>
 		<?php if ( ! empty( $tiers ) ) : ?>
@@ -553,11 +560,11 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 				<?php echo $is_edit ? esc_html__( 'Update Bundle', 'bundle-boss' ) : esc_html__( 'Add Bundle to Cart', 'bundle-boss' ); ?>
 			</button>
 			<?php if ( $bb_is_configurable ) : // A fixed bundle has nothing different to build - quantity on its row covers "more". ?>
-			<button type="button" class="button bb-build-new" hidden>
+			<button type="button" class="button bb-build-new" hidden style="display: none !important;">
 				<?php /* translators: %s: the bundle noun (box, bundle, kit…). */ echo esc_html( sprintf( __( 'Build a new %s', 'bundle-boss' ), $bb_noun ) ); ?>
 			</button>
 			<?php endif; ?>
-			<span class="bb-tray-links" hidden>
+			<span class="bb-tray-links" hidden style="display: none !important;">
 				<a class="bb-tray-viewbasket" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'View basket', 'bundle-boss' ); ?></a>
 				<a class="bb-tray-checkout" href="<?php echo esc_url( wc_get_checkout_url() ); ?>"><?php esc_html_e( 'Checkout', 'bundle-boss' ); ?></a>
 			</span>
@@ -569,7 +576,7 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		// this notice so the customer sees why, instead of a silently dead button.
 		// The <noscript> copy covers JavaScript being switched off entirely.
 		?>
-		<p class="bundle-boss-init-error" hidden role="alert">
+		<p class="bundle-boss-init-error" hidden style="display: none !important;" role="alert">
 			<?php esc_html_e( 'The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help.', 'bundle-boss' ); ?>
 		</p>
 		<noscript>
@@ -593,8 +600,8 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 	// is scrolled out of view (JS + IntersectionObserver), so the running total
 	// and next action are always to hand on a long build without covering it.
 	?>
-	<div class="bb-tray-peek" hidden>
-		<div class="bb-peek-tier"<?php echo empty( $tiers ) ? ' hidden' : ''; ?>><i></i></div>
+	<div class="bb-tray-peek" hidden style="display: none !important;">
+		<div class="bb-peek-tier"<?php echo empty( $tiers ) ? ' hidden style="display: none !important;"' : ''; ?>><i></i></div>
 		<div class="bb-peek-row">
 			<span class="bb-peek-info"></span>
 			<button type="button" class="button alt bb-peek-cta"></button>

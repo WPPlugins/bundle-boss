@@ -22,6 +22,9 @@
 			var notice = forms[ i ].querySelector( '.bundle-boss-init-error' );
 			if ( notice ) {
 				notice.hidden = false;
+				// The markup pairs [hidden] with an inline display:none so
+				// site CSS can never repaint hidden controls; clear both.
+				notice.style.removeProperty( 'display' );
 			}
 		}
 	}
