@@ -1151,9 +1151,28 @@ body.bb-lightbox-open {
 
 /* ── Variant Quantity Grid ─────────────────────────────── */
 
-/* padding-bottom clears the ~80px sticky summary bar, so an open colour's size
-   panel (and the bottom tile rows) sit above it instead of tucking behind. */
-.bb-quantity-grid { margin: 6px 0 2px; padding-bottom: 80px; }
+/* The 80px bottom clearance served the pre-4.9 in-flow sticky bar; the order
+   tray sits in the normal flow now, so the grid keeps a normal footing. */
+.bb-quantity-grid { margin: 6px 0 2px; padding-bottom: 8px; }
+
+/* Bounded runs get a visual fill under the "Choose a total of N" head; it
+   mirrors the tier bar and turns green when the run is met. */
+.bb-grid-bar {
+    height: 8px;
+    margin: 2px 0 12px;
+    border-radius: 5px;
+    background: var(--bb-summary-bg, #f3f4f6);
+    overflow: hidden;
+}
+.bb-grid-bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 5px;
+    background: var(--bb-accent, #7c3aed);
+    transition: width 0.3s ease;
+}
+.bb-grid-ok .bb-grid-bar-fill { background: var(--bb-success-bright, #00a32a); }
 
 /* The grid replaces the per-unit stepper and the "all the same" toggle. */
 .bundle-item:has( .bb-quantity-grid ) .bb-qty-row,
@@ -1309,6 +1328,114 @@ body.bb-lightbox-open {
     color: var(--bb-ink-soft, #6b6256);
     white-space: nowrap;
 }
+
+/* Photo cells: a single-attribute grid with the "Photos" tile style shows
+   each variation's own photo, so a flavour/style run reads as picture cards.
+   Two-attribute grids keep photos on the colour tiles instead. Columns follow
+   the balanced --bb-grid-cols (even rows, never 3+1); phones drop to two. */
+.bb-grid-cells-photo { grid-template-columns: repeat( var( --bb-grid-cols, 4 ), minmax( 0, 1fr ) ); }
+@media ( max-width: 480px ) {
+    .bb-grid-cells-photo { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
+}
+.bb-grid-cell-photo {
+    padding: 8px 8px 7px;
+    gap: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+.bb-grid-cell-photo:hover { border-color: var(--bb-accent, #7c3aed); }
+.bb-grid-cell-photo .bb-grid-cell-label {
+    font-size: 0.85em;
+    color: var(--bb-ink, #1d2025);
+}
+.bb-grid-cell-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 7px;
+}
+.bb-grid-cell-photo .bb-grid-cell-label {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+}
+.bb-grid-cell-price { font-size: 0.8em; color: var(--bb-text); }
+.bb-grid-cell-filled {
+    border-color: var(--bb-accent);
+    box-shadow: inset 0 0 0 1px var(--bb-accent);
+}
+
+/* A card at rest offers ONE action: Add. The stepper only exists once a
+   quantity does, so there is never a minus to hover at rest and no click
+   can mean "remove" by accident. */
+.bb-grid-cell-photo .bb-grid-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 40px;
+    margin-top: auto; /* pin to the card's bottom edge so a two-line name never staggers the row of pills */
+    border: 1px solid var(--bb-accent, #ff6a53);
+    border-radius: 999px;
+    background: var(--bb-surface, #fff);
+    color: var(--bb-accent, #ff6a53);
+    font-size: 0.95em;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.bb-grid-cell-photo:hover .bb-grid-add,
+.bb-grid-cell-photo .bb-grid-add:focus-visible {
+    background: var(--bb-accent, #ff6a53);
+    color: #fff;
+}
+.bb-grid-cell-filled .bb-grid-add { display: none; }
+.bb-grid-cell-photo:not(.bb-grid-cell-filled) .bb-grid-stepper { display: none; }
+
+.bb-grid-cell-photo .bb-grid-stepper {
+    gap: 0;
+    width: 100%; /* same footprint as the Add pill it replaces; without it the span shrink-wraps and squeezes the count out at narrow cards */
+    margin-top: auto; /* bottom-pinned, exactly like the Add pill it morphs from */
+    border: 1px solid var(--bb-border, #e0e0e0);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--bb-surface, #fff);
+}
+/* The - and + are compact ends of the pill; the count owns the middle.
+   Card taps land on "add one more", never on "remove". On narrow cards
+   (a four-column grid in a slim theme column) the buttons give way
+   first, so the count always has room to paint. */
+.bb-quantity-grid .bb-grid-cell-photo .bb-grid-step {
+    width: auto;
+    flex: 0 1 40px;
+    min-width: 28px;
+    min-height: 40px;
+    border: 0;
+    border-radius: 0;
+    font-size: 1.1em;
+    /* the minus and plus wear the accent, same family as the Add pill's
+       glyphs; the count between them stays ink for legibility */
+    color: var(--bb-accent, #ff6a53) !important;
+}
+.bb-quantity-grid .bb-grid-cell-photo .bb-grid-step:hover {
+    background-color: var(--bb-summary-bg, #f3f4f6) !important;
+    color: var(--bb-accent, #ff6a53) !important;
+}
+.bb-grid-cell-photo .bb-grid-stepper .bb-grid-qty {
+    width: auto;
+    max-width: none;
+    min-width: 1.6em; /* the count never collapses; number inputs refuse to flex-shrink without an explicit minimum */
+    flex: 1 1 auto;
+    padding-left: 0;
+    padding-right: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 1.05em;
+    font-weight: 700;
+}
+.bb-grid-cell-filled .bb-grid-stepper { border-color: var(--bb-accent); }
 
 .bb-grid-qty {
     width: 100%;
@@ -1599,6 +1726,8 @@ body.bb-lightbox-open {
     white-space: nowrap;
 }
 .bb-yb-meta { font-size: 0.8em; color: var(--bb-muted); margin-top: 1px; }
+/* What tells two boxes of the same bundle apart: "250g · STEFANOS". */
+.bb-yb-detail { font-size: 0.8em; color: var(--bb-text); margin-top: 1px; }
 .bb-yb-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
 .bb-yb-edit { font-size: 0.82em; font-weight: 600; color: var(--bb-accent-deep, #4c1d95); text-decoration: none; }
 .bb-yb-edit:hover { text-decoration: underline; }
@@ -1824,7 +1953,10 @@ body.bb-lightbox-open {
     box-shadow: 0 4px 14px rgba(60,40,20,0.22) !important;
 }
 
-.bundle-add-to-cart:disabled {
+/* The form prefix lifts this above theme/custom button rules like
+   ".woocommerce button.button { background: ... !important }", which
+   otherwise repaint a disabled Add at full strength. */
+.bundle-boss-form .bundle-add-to-cart:disabled {
     background: var(--bb-border-strong) !important;
     color: var(--bb-muted) !important;
     border-color: var(--bb-border-strong) !important;
@@ -3000,6 +3132,27 @@ body.bb-hide-main-image div.product .entry-summary {
     padding: 14px 16px;
     margin-top: 14px;
     background: var(--bb-surface);
+}
+
+/* Sell the gift, not just offer a checkbox: icon, bold head and a one-line
+   promise, so the feature is visible before the box is ticked. */
+.bb-gift-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+.bb-gift-toggle > input { margin-top: 3px; }
+.bb-gift-icon {
+    color: var(--bb-accent, #7c3aed);
+    display: inline-flex;
+    margin-top: 2px;
+}
+.bb-gift-copy { display: flex; flex-direction: column; gap: 2px; }
+.bb-gift-copy strong { font-size: 0.98em; }
+.bb-gift-sub {
+    font-size: 0.85em;
+    color: var(--bb-text);
 }
 
 

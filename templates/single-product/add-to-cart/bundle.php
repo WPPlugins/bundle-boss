@@ -35,7 +35,12 @@ if ( ! function_exists( 'bundle_boss_item_is_choice' ) && bundle_boss_has_choice
 $discount = $product->get_bundle_discount();
 $layout   = bundle_boss_effective_layout( $product ); // 'list'/'grid' in core; add-ons may register more (e.g. step-by-step)
 $unit_layout = $product->get_bundle_unit_layout();      // 'stacked' | 'table' (per-unit arrangement)
-$tiers    = $product->get_bundle_price_tiers();
+// A 0% rung is a minimum, not an offer: it never renders as one, in the
+// server pills here or in the JS ladder (bbTiers applies the same filter).
+$tiers    = array_values( array_filter(
+	$product->get_bundle_price_tiers(),
+	function ( $bb_tier ) { return (float) ( $bb_tier['discount_pct'] ?? 0 ) > 0; }
+) );
 $is_edit  = isset( $_GET['bb_edit_key'] ) && ! empty( $_GET['bb_edit_key'] );
 $edit_key = $is_edit ? sanitize_text_field( wp_unslash( $_GET['bb_edit_key'] ) ) : '';
 
@@ -160,6 +165,7 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		data-layout="<?php echo esc_attr( $layout ); ?>"
 		data-discount="<?php echo esc_attr( $discount ); ?>"
 		data-pricing-mode="<?php echo esc_attr( $pricing_mode ); ?>"
+		data-from-price="<?php echo esc_attr( $product->get_from_price() ); ?>"
 		data-fixed-price="<?php echo esc_attr( $fixed_price ); ?>"
 			data-discount-amount="<?php echo esc_attr( $discount_amount ); ?>"
 		data-tiers="<?php echo esc_attr( wp_json_encode( array_values( $tiers ) ) ); ?>"
@@ -527,7 +533,19 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 			<div class="bundle-original-total" style="display:none;"></div>
 			<div class="bb-total-row">
 				<span class="bundle-total-label"><?php esc_html_e( 'Total', 'bundle-boss' ); ?></span>
-				<span class="bundle-total-amount"><?php echo wp_kses_post( wc_price( 'fixed' === $pricing_mode ? (float) $fixed_price : 0 ) ); ?></span>
+				<span class="bundle-total-amount"><?php
+				// Before anything is picked, £0.00 reads broken; open on the
+				// From price instead (JS takes over from the first change).
+				$bb_from = $product->get_from_price();
+				if ( 'fixed' === $pricing_mode ) {
+					echo wp_kses_post( wc_price( (float) $fixed_price ) );
+				} elseif ( $bb_from > 0 ) {
+					/* translators: %s: the bundle's lowest possible price. */
+					printf( esc_html__( 'From %s', 'bundle-boss' ), wp_kses_post( wc_price( $bb_from ) ) );
+				} else {
+					echo wp_kses_post( wc_price( 0 ) );
+				}
+				?></span>
 			</div>
 			<div class="bundle-savings" style="display:none;"></div>
 		</div>
@@ -557,7 +575,20 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		?>
 		<div class="bb-tray-cta">
 			<button type="submit" class="button alt bundle-add-to-cart" disabled>
-				<?php echo $is_edit ? esc_html__( 'Update Bundle', 'bundle-boss' ) : esc_html__( 'Add Bundle to Cart', 'bundle-boss' ); ?>
+				<?php
+				// The button follows the shop's word: Add Box to Cart on a
+				// sweets store, Add Bundle to Cart by default.
+				$bb_noun_btn = function_exists( 'mb_substr' )
+					? mb_strtoupper( mb_substr( $bb_noun, 0, 1 ) ) . mb_substr( $bb_noun, 1 )
+					: ucfirst( $bb_noun );
+				if ( $is_edit ) {
+					/* translators: %s: the bundle noun (Box, Kit, Bundle...). */
+					printf( esc_html__( 'Update %s', 'bundle-boss' ), esc_html( $bb_noun_btn ) );
+				} else {
+					/* translators: %s: the bundle noun (Box, Kit, Bundle...). */
+					printf( esc_html__( 'Add %s to Cart', 'bundle-boss' ), esc_html( $bb_noun_btn ) );
+				}
+				?>
 			</button>
 			<?php if ( $bb_is_configurable ) : // A fixed bundle has nothing different to build - quantity on its row covers "more". ?>
 			<button type="button" class="button bb-build-new" hidden style="display: none !important;">

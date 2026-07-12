@@ -331,7 +331,9 @@
                 ( row.addon && row.addon.note ? row.addon.note : '' );
             if ( Object.prototype.hasOwnProperty.call( seen, key ) ) {
                 var g = out[ seen[ key ] ];
-                g._count = ( g._count || 1 ) + 1;
+                // Rows may arrive carrying their own quantity (grid cells, box
+                // cards); merging sums real pieces, not line counts.
+                g._count = ( g._count || 1 ) + ( row._count || 1 );
                 g.price  = ( g.price || 0 ) + ( row.price || 0 );
                 if ( g.addon && row.addon ) {
                     g.addon = { note: g.addon.note, fee: ( g.addon.fee || 0 ) + ( row.addon.fee || 0 ) };
@@ -630,9 +632,10 @@
             var linePrice = unitPrice * qty * itemFactor( itemEl );
             total        += linePrice;
             recapRows.push( {
-                name:  itemDisplayName( itemEl ) + ( qty > 1 ? ' × ' + qty : '' ),
-                label: '',
-                price: linePrice,
+                name:   itemDisplayName( itemEl ),
+                label:  '',
+                _count: qty, // the recap prints ×N; the counter sums pieces
+                price:  linePrice,
             } );
 
             // Update displayed price for simple item.
@@ -756,7 +759,14 @@
                 running = total - total * ( discount / 100 );
             }
             var runningTotal = ( running > 0 ? running : 0 ) + extra;
-            totalEl.textContent = formatPrice( runningTotal );
+            // Nothing picked yet: £0.00 reads broken, the From price reads
+            // like a shop. Falls back to the plain zero when no From exists.
+            var bbFrom = parseFloat( form.dataset.fromPrice ) || 0;
+            if ( runningTotal <= 0 && bbFrom > 0 ) {
+                totalEl.textContent = bbFmt( cfg.i18n.fromPrice || 'From %s', [ formatPrice( bbFrom ) ] );
+            } else {
+                totalEl.textContent = formatPrice( runningTotal );
+            }
             submitBtn.disabled  = true;
             if ( origEl )    { origEl.style.display    = 'none'; }
             if ( savingsEl ) { savingsEl.style.display = 'none'; }
@@ -830,7 +840,11 @@
     // get_effective_discount), then writes the line total, saving and the
     // "add N more for X% off" nudge. Runs only when the bundle has tiers.
     function bbTiers( form ) {
-        try { var t = JSON.parse( form.dataset.tiers || '[]' ); return Array.isArray( t ) ? t : []; }
+        try {
+            var t = JSON.parse( form.dataset.tiers || '[]' );
+            // A 0% rung is a minimum, not an offer: never nudge toward it.
+            return Array.isArray( t ) ? t.filter( function ( x ) { return parseFloat( x.discount_pct ) > 0; } ) : [];
+        }
         catch ( e ) { return []; }
     }
     function bbTierFor( tiers, qty ) {
@@ -929,6 +943,9 @@
         var wrap  = form.querySelector( '.bb-bundle-qty' );
         var tiers = bbTiers( form );
         if ( form.bbPay === undefined ) { return; }
+        // Nothing picked yet: there is no total to restate, and writing
+        // £0.00 here would stamp over the From-price placeholder.
+        if ( ! ( form.bbPay > 0 ) ) { return; }
 
         var input = wrap ? wrap.querySelector( '.bb-qty-input' ) : null;
         var qty   = Math.max( 1, parseInt( input && input.value, 10 ) || 1 );
@@ -1294,6 +1311,16 @@
             meta.textContent = itemLabel( line.count || 0 );
             main.appendChild( meta );
 
+            // What makes THIS box different from its neighbours: variation
+            // values and typed personalisation ("250g · STEFANOS"). Blank
+            // for boxes whose title already tells the whole story.
+            if ( line.detail ) {
+                var det = document.createElement( 'div' );
+                det.className = 'bb-yb-detail';
+                det.textContent = line.detail;
+                main.appendChild( det );
+            }
+
             var actions = document.createElement( 'div' );
             actions.className = 'bb-yb-actions';
 
@@ -1418,6 +1445,12 @@
         if ( wasBuilding && ( ! opts || opts.scroll !== false ) ) {
             tray.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
         }
+
+        // What was added now lives in the panel (with its own quantity
+        // controls); the builder must not keep serving it back. Modules that
+        // can reset to a clean slate in place do so here — silently, so the
+        // confirmation state stays put until the shopper actually resumes.
+        form.dispatchEvent( new CustomEvent( 'bundle_boss:added', { bubbles: true } ) );
     }
 
     // ------------------------------------------------------------------
@@ -1454,10 +1487,16 @@
         .then( function ( r ) { return r.json(); } )
         .then( function ( data ) {
             if ( data.success ) {
-                // Edit mode: the server replaced the old line with a new one —
-                // adopt its key so a repeated Update replaces again.
+                // Edit mode ends the moment the update lands: the builder
+                // resets to a clean slate, so keeping the key would make the
+                // next fresh build silently REPLACE the line just edited.
+                // The panel's Edit link is the way back in.
                 if ( form.dataset.editKey ) {
-                    form.dataset.editKey = data.data.cart_item_key || '';
+                    form.dataset.editKey = '';
+                    btn.dataset.rest = bbFmt(
+                        cfg.i18n.addToCart || 'Add %s to Cart',
+                        [ bbCap( bbNoun( form, false ) ) ]
+                    );
                 }
                 // Add and edit share the SAME tray morph — one consistent
                 // experience; only the confirmation wording differs. The buy-more

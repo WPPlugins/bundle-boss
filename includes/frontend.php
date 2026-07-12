@@ -120,8 +120,16 @@ add_filter( 'body_class', 'bundle_boss_main_image_body_class' );
 
 function bundle_boss_main_image_body_class( $classes ) {
 	if ( function_exists( 'is_product' ) && is_product() ) {
-		$mode = bundle_boss_main_image_mode( wc_get_product( get_the_ID() ) );
-		if ( 'hide' === $mode ) {
+		$bb_product = wc_get_product( get_the_ID() );
+		$mode       = bundle_boss_main_image_mode( $bb_product );
+		// A bundle with NO images at all has nothing to show in the gallery
+		// column; reflow like hide instead of reserving half the page for a
+		// blank. A gallery without a featured image still counts as images.
+		$no_image = $bb_product instanceof WC_Product
+			&& $bb_product->is_type( 'bundle' )
+			&& ! $bb_product->get_image_id()
+			&& ! $bb_product->get_gallery_image_ids();
+		if ( 'hide' === $mode || $no_image ) {
 			$classes[] = 'bb-hide-main-image';
 		} elseif ( 'hero' === $mode ) {
 			$classes[] = 'bb-hero-main-image';
@@ -188,6 +196,10 @@ function bundle_boss_frontend_enqueue() {
 			'i18n'           => array(
 				'unavailable'   => __( 'This combination is currently unavailable', 'bundle-boss' ),
 				'youSave'       => __( 'You save', 'bundle-boss' ),
+				/* translators: %s: the bundle's lowest possible price. */
+				'fromPrice'     => __( 'From %s', 'bundle-boss' ),
+				/* translators: %s: the bundle noun (Box, Kit, Bundle...). */
+				'addToCart'     => __( 'Add %s to Cart', 'bundle-boss' ),
 				'stockOne'      => __( 'Only 1 left', 'bundle-boss' ),
 				'stockLow'      => __( 'Only {n} left', 'bundle-boss' ),
 				'stockConflict' => __( 'Not enough stock for one or more of your selections.', 'bundle-boss' ),
@@ -1379,6 +1391,46 @@ function bundle_boss_summarise_selections( array $selections ): array {
 	);
 }
 
+/**
+ * The one line that tells two boxes of the same bundle apart: variation
+ * values plus typed personalisation, resolved to labels and truncated.
+ * "250g · STEFANOS" next to "1kg · MARIA" is identity without clutter;
+ * a line with no options and no personalisation stays blank.
+ */
+function bundle_boss_line_detail( array $selections ): string {
+	$bits = array();
+
+	foreach ( $selections as $sel ) {
+		$vid = (int) ( $sel['variation_id'] ?? 0 );
+		if ( $vid ) {
+			$v = wc_get_product( $vid );
+			if ( $v ) {
+				$flat = wc_get_formatted_variation( $v, true, false );
+				if ( $flat ) { $bits[] = $flat; }
+			}
+		}
+		// Validated selections store personalisation as entry rows
+		// ({key,label,value,display,fee}) with display already resolved:
+		// select keys to option labels, uploads to file names. A checkbox's
+		// display is just "Yes", so its field label identifies it instead.
+		foreach ( (array) ( $sel['addons'] ?? array() ) as $a ) {
+			if ( ! is_array( $a ) ) { continue; }
+			$display = trim( (string) ( $a['display'] ?? '' ) );
+			if ( '' === $display ) { continue; }
+			if ( '1' === (string) ( $a['value'] ?? '' ) && __( 'Yes', 'bundle-boss' ) === $display ) {
+				$display = trim( (string) ( $a['label'] ?? '' ) ) ?: $display;
+			}
+			$bits[] = $display;
+		}
+	}
+
+	$out = implode( ' · ', array_values( array_unique( array_filter( $bits ) ) ) );
+	if ( function_exists( 'mb_substr' ) && mb_strlen( $out ) > 64 ) {
+		$out = mb_substr( $out, 0, 61 ) . '...';
+	}
+	return $out;
+}
+
 function bundle_boss_bundle_cart_state( int $bundle_id ): array {
 	$count    = 0;
 	$subtotal = 0.0;
@@ -1417,6 +1469,7 @@ function bundle_boss_bundle_cart_state( int $bundle_id ): array {
 				'qty'        => $line_qty,
 				'count'      => $summary['count'],
 				'names'      => array_slice( $summary['names'], 0, 3 ),
+				'detail'     => bundle_boss_line_detail( (array) ( $item['bundle_boss']['selections'] ?? array() ) ),
 				'price_html' => html_entity_decode( wp_strip_all_tags( wc_price( $line_sub ) ), ENT_QUOTES, 'UTF-8' ),
 				'thumb'      => $thumb,
 				'edit_url'   => add_query_arg( array( 'bb_edit_key' => $ckey ), get_permalink( $bundle_id ) ),

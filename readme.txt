@@ -4,7 +4,7 @@ Tags: product bundles, mix and match, build a box, frequently bought together, p
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.9.1
+Stable tag: 4.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -200,6 +200,15 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.9.2 - 2026-07-12 =
+* New (Pro): the size-run grid gains a Photos tile style. Single-choice grids become picture cards showing each option's photo and price. Each card opens on a single Add button; once something is in, it becomes a compact stepper. Tapping anywhere on the card adds one, a fill bar tracks the box as it fills, and chosen cards get an accent ring.
+* New: each bundle in the order panel now carries a one-line detail of its options and personalisation (for example "250g · STEFANOS"), so two builds of the same bundle are tellable apart at a glance.
+* Improved: item counts mean pieces everywhere. A box holding twelve sweets reads "12 items" in the order panel and the pinned bar, not the number of lines.
+* Improved: before anything is picked, a configurable bundle shows its real "From" price instead of £0.00, and the add button follows your bundle word ("Add box to Cart").
+* Improved: quantity-tier ladders no longer advertise a "0% off" first rung, and fixed-price pools no longer print per-item prices that are not charged.
+* Improved: a bundle without a product image now uses the full page width instead of leaving an empty image column.
+* Improved (Pro): the gift option row explains itself: add the recipient's name and a message, and they are included with the order.
 
 = 4.9.1 - 2026-07-11 =
 * Fixed: on themes or sites with custom CSS that forces button styling, the order panel could show two action buttons at once (Add to cart alongside Build a new one). Hidden panel controls can no longer be repainted by site styles, whatever the theme does.
