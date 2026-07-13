@@ -10,14 +10,101 @@
  * different product). Anything unresolved is dropped and reported,
  * never guessed.
  *
- * Images are deliberately out of scope (site-specific attachments);
- * the import report says so where it matters.
+ * Format v2 (4.11): items travel WHOLE. Instead of a hand-picked field
+ * list (v1 silently dropped everything the Builder era added: box mode
+ * and bounds, size ladders, attribute rules, personalisation kits…),
+ * the exporter copies the stored item array and only rewrites the
+ * ID-bearing keys into portable references; the importer resolves the
+ * references back and deep-sanitizes everything else. A new feature's
+ * item keys therefore travel with no exporter change at all. Bundle
+ * FEATURE META (BOGO, gift mode, tile style…) travels through one
+ * classified list below — ExportImportTest fails the suite when a new
+ * `_bundle_*` meta appears in the codebase without being classified,
+ * so the list cannot silently rot again.
+ *
+ * Images travel as references (url + filename), never as files: import
+ * re-links them when the same attachment exists in the destination
+ * media library (always true for a same-site restore) and reports the
+ * ones it could not find. Nothing is ever downloaded.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 const BUNDLE_BOSS_EXPORT_FORMAT  = 'bundle-boss-export';
-const BUNDLE_BOSS_EXPORT_VERSION = 1;
+const BUNDLE_BOSS_EXPORT_VERSION = 2;
+
+// -----------------------------------------------------------------
+// Meta classification — ONE source of truth, guarded by a test.
+//
+// Every `_bundle_*` meta key in the codebase must appear in exactly
+// one of the three lists below. ExportImportTest harvests the quoted
+// literals from includes/ and fails when it finds an unclassified
+// key, telling the author to decide: does it travel (exported), is it
+// already carried by a dedicated document section (covered), or is it
+// derived/runtime state that must not travel (runtime)?
+// -----------------------------------------------------------------
+
+/** Feature metas that travel verbatim in the document's `meta` section. */
+function bundle_boss_export_meta_keys(): array {
+	return array(
+		'_bundle_bogo_enabled',
+		'_bundle_bogo_buy',
+		'_bundle_bogo_get',
+		'_bundle_bogo_discount',
+		'_bundle_gift_enabled',
+		'_bundle_gift_wrap_fee',
+		'_bundle_grid_tile_style',
+		'_bundle_main_image_mode',
+		'_bundle_sold_individually',
+		'_bundle_virtual',
+		'_bundle_sale_anchor',
+		'_bundle_link_items',
+	);
+}
+
+/** Metas already carried by a dedicated section (settings/items/rules/related). */
+function bundle_boss_export_covered_meta_keys(): array {
+	return array(
+		'_bundle_items',
+		'_bundle_layout',
+		'_bundle_unit_layout',
+		'_bundle_pricing_mode',
+		'_bundle_discount',
+		'_bundle_discount_amount',
+		'_bundle_fixed_price',
+		'_bundle_price_tiers',
+		'_bundle_weight_mode',
+		'_bundle_sale_start',
+		'_bundle_sale_end',
+		'_bundle_manage_stock',
+		'_bundle_stock',
+		'_bundle_low_stock',
+		'_bundle_compat_rules',
+		'_bundle_related_ids',
+	);
+}
+
+/** Derived or runtime state that must never travel. */
+function bundle_boss_export_runtime_meta_keys(): array {
+	return array(
+		'_bundle_from_price',       // recomputed by recalculate_from_price() on import
+		'_bundle_boss_bundle_name', // order line meta, not bundle config
+		'_bundle_boss_contents',    // order line meta
+		'_bundle_boss_discount',    // order line meta
+		'_bundle_boss_gift',        // order line meta
+		'_bundle_boss_selections',  // order line meta
+	);
+}
+
+/**
+ * Item keys that carry attachment/product/term IDs and are rewritten
+ * into portable references on export (and resolved back on import).
+ * The completeness test asserts every `*_id`/`*_ids` item key read in
+ * the admin/builder code is either in this list or consciously local.
+ */
+function bundle_boss_export_ref_item_keys(): array {
+	return array( 'product_id', 'choice_product_ids', 'choice_category', 'choice_categories', 'box_size_overrides', 'slot_image_id' );
+}
 
 // -----------------------------------------------------------------
 // Export
@@ -50,39 +137,90 @@ function bundle_boss_export_term_ref( string $taxonomy, int $term_id ): ?array {
 	);
 }
 
+/** Portable reference for an attachment: url + filename, never the file. */
+function bundle_boss_export_image_ref( int $attachment_id ): ?array {
+	$url = $attachment_id ? wp_get_attachment_url( $attachment_id ) : '';
+	if ( ! $url ) {
+		return null;
+	}
+	$file = get_attached_file( $attachment_id );
+	return array(
+		'url'  => $url,
+		'file' => $file ? wp_basename( $file ) : wp_basename( $url ),
+	);
+}
+
+/**
+ * One bundle item as a portable array: the stored item travels whole,
+ * with only the ID-bearing keys rewritten into references.
+ */
+function bundle_boss_export_item( array $item ): array {
+	$row = $item;
+
+	$row['product'] = bundle_boss_export_product_ref( (int) ( $item['product_id'] ?? 0 ) );
+	unset( $row['product_id'] );
+
+	if ( array_key_exists( 'choice_product_ids', $item ) ) {
+		$row['choice_products'] = array_values(
+			array_filter(
+				array_map(
+					'bundle_boss_export_product_ref',
+					array_map( 'intval', (array) $item['choice_product_ids'] )
+				)
+			)
+		);
+		unset( $row['choice_product_ids'] );
+	}
+
+	if ( ! empty( $item['choice_category'] ) ) {
+		$row['choice_category'] = bundle_boss_export_term_ref( 'product_cat', (int) $item['choice_category'] );
+	} else {
+		unset( $row['choice_category'] );
+	}
+
+	if ( ! empty( $item['choice_categories'] ) ) {
+		$row['choice_categories'] = array_values(
+			array_filter(
+				array_map(
+					static function ( $t ) {
+						return bundle_boss_export_term_ref( 'product_cat', (int) $t );
+					},
+					(array) $item['choice_categories']
+				)
+			)
+		);
+	}
+
+	// Per-product size overrides are keyed by product ID: rewrite each
+	// row to { product: ref, value } so it can re-key on the other side.
+	if ( ! empty( $item['box_size_overrides'] ) && is_array( $item['box_size_overrides'] ) ) {
+		$rows = array();
+		foreach ( $item['box_size_overrides'] as $pid => $val ) {
+			$ref = bundle_boss_export_product_ref( (int) $pid );
+			if ( $ref ) {
+				$rows[] = array(
+					'product' => $ref,
+					'value'   => $val,
+				);
+			}
+		}
+		$row['box_size_overrides'] = $rows;
+	}
+
+	if ( ! empty( $item['slot_image_id'] ) ) {
+		$img = bundle_boss_export_image_ref( (int) $item['slot_image_id'] );
+		if ( $img ) {
+			$row['slot_image'] = $img;
+		}
+	}
+	unset( $row['slot_image_id'] );
+
+	return $row;
+}
+
 /** One bundle as a portable array. */
 function bundle_boss_export_bundle( Bundle_Boss_Product_Bundle $bundle ): array {
-	$items = array();
-	foreach ( $bundle->get_bundle_items() as $item ) {
-		$row = array(
-			'source'             => ( $item['source'] ?? 'fixed' ),
-			'quantity'           => (int) ( $item['quantity'] ?? 1 ),
-			'min_quantity'       => (int) ( $item['min_quantity'] ?? 1 ),
-			'max_quantity'       => (int) ( $item['max_quantity'] ?? 1 ),
-			'optional'           => ! empty( $item['optional'] ),
-			'allowed_attributes' => $item['allowed_attributes'] ?? array(),
-			'variation_display'  => $item['variation_display'] ?? 'pills',
-			'product'            => bundle_boss_export_product_ref( (int) ( $item['product_id'] ?? 0 ) ),
-		);
-		if ( ( $item['source'] ?? '' ) === 'choice' ) {
-			$row['slot_label']      = (string) ( $item['slot_label'] ?? '' );
-			$row['choice_discount'] = (float) ( $item['choice_discount'] ?? 0 );
-			$row['choice_products'] = array_values(
-				array_filter(
-					array_map(
-						'bundle_boss_export_product_ref',
-						array_map( 'intval', $item['choice_product_ids'] ?? array() )
-					)
-				)
-			);
-			$row['choice_category'] = bundle_boss_export_term_ref( 'product_cat', (int) ( $item['choice_category'] ?? 0 ) );
-			// Note: slot_image_id stays local (attachment IDs don't travel;
-			// the import page already documents that images aren't exported).
-			$row['slot_hide_image'] = ! empty( $item['slot_hide_image'] );
-			$row['slot_hero']       = ! empty( $item['slot_hero'] );
-		}
-		$items[] = $row;
-	}
+	$items = array_map( 'bundle_boss_export_item', $bundle->get_bundle_items() );
 
 	$rules = array();
 	if ( function_exists( 'bundle_boss_builder_get_rules' ) ) {
@@ -101,6 +239,11 @@ function bundle_boss_export_bundle( Bundle_Boss_Product_Bundle $bundle ): array 
 			}
 			$rules[] = $out;
 		}
+	}
+
+	$meta = array();
+	foreach ( bundle_boss_export_meta_keys() as $mk ) {
+		$meta[ $mk ] = (string) $bundle->get_meta( $mk );
 	}
 
 	return array(
@@ -123,6 +266,18 @@ function bundle_boss_export_bundle( Bundle_Boss_Product_Bundle $bundle ): array 
 			'manage_stock' => $bundle->managing_stock(),
 			'stock'        => $bundle->managing_stock() ? (int) $bundle->get_stock_quantity() : null,
 			'low_stock'    => $bundle->get_low_stock_amount() !== '' ? (int) $bundle->get_low_stock_amount() : null,
+		),
+		'meta'              => $meta,
+		'images'            => array(
+			'main'    => bundle_boss_export_image_ref( (int) $bundle->get_image_id() ),
+			'gallery' => array_values(
+				array_filter(
+					array_map(
+						'bundle_boss_export_image_ref',
+						array_map( 'intval', (array) $bundle->get_gallery_image_ids() )
+					)
+				)
+			),
 		),
 		'items'             => $items,
 		'rules'             => $rules,
@@ -221,6 +376,79 @@ function bundle_boss_resolve_term_ref( $ref ): ?array {
 }
 
 /**
+ * Resolve an image reference against THIS site's media library:
+ * exact URL first (always hits on a same-site restore), then a
+ * filename match. Returns 0 when nothing matches; files are never
+ * downloaded.
+ */
+function bundle_boss_resolve_image_ref( $ref ): int {
+	if ( ! is_array( $ref ) ) {
+		return 0;
+	}
+	if ( ! empty( $ref['url'] ) ) {
+		$id = attachment_url_to_postid( esc_url_raw( (string) $ref['url'] ) );
+		if ( $id ) {
+			return (int) $id;
+		}
+	}
+	if ( ! empty( $ref['file'] ) ) {
+		$file  = sanitize_file_name( wp_basename( (string) $ref['file'] ) );
+		$found = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- admin-initiated import, one lookup per image.
+					array(
+						'key'     => '_wp_attached_file',
+						'value'   => $file,
+						'compare' => 'LIKE',
+					),
+				),
+			)
+		);
+		if ( $found ) {
+			return (int) $found[0];
+		}
+	}
+	return 0;
+}
+
+/**
+ * Depth-capped deep sanitize for imported item fields: string values
+ * are text-fielded, scalars keep their type, keys are slug-cleaned.
+ * This is what lets unknown (future) item keys travel safely without
+ * the importer growing a field list of its own.
+ */
+function bundle_boss_import_clean( $value, int $depth = 0 ) {
+	if ( $depth > 6 ) {
+		return null;
+	}
+	if ( is_array( $value ) ) {
+		$out = array();
+		foreach ( $value as $k => $v ) {
+			$ck = is_int( $k ) ? $k : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) );
+			if ( '' === $ck && ! is_int( $ck ) ) {
+				continue;
+			}
+			$cv = bundle_boss_import_clean( $v, $depth + 1 );
+			if ( null !== $cv ) {
+				$out[ $ck ] = $cv;
+			}
+		}
+		return $out;
+	}
+	if ( is_string( $value ) ) {
+		return sanitize_text_field( $value );
+	}
+	if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) ) {
+		return $value;
+	}
+	return null;
+}
+
+/**
  * Import one exported bundle. Matches an existing bundle by slug and
  * updates it; otherwise creates a new one. Returns a per-bundle report.
  */
@@ -268,15 +496,76 @@ function bundle_boss_import_bundle( array $data ): array {
 			$allowed[ sanitize_title( $attr ) ] = array_map( 'sanitize_title', (array) $vals );
 		}
 
-		$item = array(
-			'product_id'         => 0,
-			'quantity'           => $min,
-			'min_quantity'       => $min,
-			'max_quantity'       => 0 === $max ? 0 : max( $min, $max ),
-			'optional'           => ! empty( $row['optional'] ),
-			'allowed_attributes' => $allowed,
-			'variation_display'  => ( ( $row['variation_display'] ?? '' ) === 'dropdown' ) ? 'dropdown' : 'pills',
+		// Everything the exporter passed through rides along after a deep
+		// sanitize; the reference-bearing and strictly-validated keys are
+		// stripped here and rebuilt below from their portable forms.
+		$item = (array) bundle_boss_import_clean( $row );
+		unset(
+			$item['product'],
+			$item['product_id'],
+			$item['choice_products'],
+			$item['choice_product_ids'],
+			$item['choice_category'],
+			$item['choice_categories'],
+			$item['box_size_overrides'],
+			$item['slot_image'],
+			$item['slot_image_id'],
+			$item['quantity'],
+			$item['min_quantity'],
+			$item['max_quantity'],
+			$item['optional'],
+			$item['allowed_attributes'],
+			$item['variation_display'],
+			$item['source'],
+			$item['slot_label'],
+			$item['choice_discount'],
+			$item['slot_hide_image'],
+			$item['slot_hero']
 		);
+
+		$item['quantity']           = max( 1, (int) ( $row['quantity'] ?? $min ) );
+		$item['min_quantity']       = $min;
+		$item['max_quantity']       = 0 === $max ? 0 : max( $min, $max );
+		$item['optional']           = ! empty( $row['optional'] );
+		$item['allowed_attributes'] = $allowed;
+		$item['variation_display']  = ( ( $row['variation_display'] ?? '' ) === 'dropdown' ) ? 'dropdown' : 'pills';
+		$item['product_id']         = 0;
+
+		// Per-product size overrides: re-key each exported row onto the
+		// product it resolves to here; unresolved rows are dropped loudly.
+		if ( ! empty( $row['box_size_overrides'] ) && is_array( $row['box_size_overrides'] ) ) {
+			$overrides = array();
+			foreach ( $row['box_size_overrides'] as $ovr ) {
+				if ( ! is_array( $ovr ) ) {
+					continue;
+				}
+				$pid = bundle_boss_resolve_product_ref( $ovr['product'] ?? null );
+				if ( $pid ) {
+					$overrides[ $pid ] = bundle_boss_import_clean( $ovr['value'] ?? '' );
+				} else {
+					$item_notes[] = sprintf(
+						/* translators: %s: product name */
+						__( 'A size override was dropped: product "%s" was not found on this site.', 'bundle-boss' ),
+						$ovr['product']['name'] ?? '?'
+					);
+				}
+			}
+			$item['box_size_overrides'] = $overrides;
+		}
+
+		if ( ! empty( $row['slot_image'] ) ) {
+			$img_id = bundle_boss_resolve_image_ref( $row['slot_image'] );
+			if ( $img_id ) {
+				$item['slot_image_id'] = $img_id;
+			} else {
+				$item['slot_image_id'] = 0;
+				$item_notes[]          = sprintf(
+					/* translators: %s: image filename */
+					__( 'Slot image "%s" is not in this media library, so the slot has no image. Images are matched, never downloaded.', 'bundle-boss' ),
+					$row['slot_image']['file'] ?? '?'
+				);
+			}
+		}
 
 		if ( $is_choice ) {
 			$pool = array();
@@ -307,7 +596,20 @@ function bundle_boss_import_bundle( array $data ): array {
 					);
 				}
 			}
-			if ( ! $pool && ! $category ) {
+			$categories = array();
+			foreach ( (array) ( $row['choice_categories'] ?? array() ) as $cref ) {
+				$resolved = bundle_boss_resolve_term_ref( $cref );
+				if ( $resolved ) {
+					$categories[] = $resolved['id'];
+				} else {
+					$item_notes[] = sprintf(
+						/* translators: %s: category name */
+						__( 'Category "%s" could not be resolved for a choice slot.', 'bundle-boss' ),
+						$cref['name'] ?? '?'
+					);
+				}
+			}
+			if ( ! $pool && ! $category && ! $categories ) {
 				$item_notes[] = sprintf(
 					/* translators: %s: slot label */
 					__( 'Choice slot "%s" has an empty pool after import. Review it.', 'bundle-boss' ),
@@ -319,10 +621,12 @@ function bundle_boss_import_bundle( array $data ): array {
 			$item['slot_label']         = sanitize_text_field( $row['slot_label'] ?? '' );
 			$item['choice_product_ids'] = $pool;
 			$item['choice_category']    = $category;
-			$item['choice_discount']    = max( 0, min( 100, (float) ( $row['choice_discount'] ?? 0 ) ) );
-			$item['slot_hide_image']    = ! empty( $row['slot_hide_image'] );
-			$item['slot_hero']          = ! empty( $row['slot_hero'] );
-			$item['slot_image_id']      = 0; // attachment IDs don't travel between sites
+			if ( $categories ) {
+				$item['choice_categories'] = $categories;
+			}
+			$item['choice_discount'] = max( 0, min( 100, (float) ( $row['choice_discount'] ?? 0 ) ) );
+			$item['slot_hide_image'] = ! empty( $row['slot_hide_image'] );
+			$item['slot_hero']       = ! empty( $row['slot_hero'] );
 		} else {
 			$pid = bundle_boss_resolve_product_ref( $row['product'] ?? null );
 			if ( ! $pid ) {
@@ -446,15 +750,53 @@ function bundle_boss_import_bundle( array $data ): array {
 		$bundle->set_stock_status( 'instock' );
 	}
 
-	// ---- Related -------------------------------------------------
-	$related = array();
-	foreach ( (array) ( $data['related'] ?? array() ) as $ref ) {
-		$pid = bundle_boss_resolve_product_ref( $ref );
-		if ( $pid ) {
-			$related[] = $pid;
+	// ---- Feature meta (v2 docs; a v1 doc has no meta section and
+	// leaves whatever the destination bundle already stores) ---------
+	$m = (array) ( $data['meta'] ?? array() );
+	foreach ( bundle_boss_export_meta_keys() as $mk ) {
+		if ( array_key_exists( $mk, $m ) ) {
+			$bundle->update_meta_data( $mk, sanitize_text_field( (string) $m[ $mk ] ) );
 		}
 	}
-	$bundle->update_meta_data( '_bundle_related_ids', $related );
+
+	// ---- Images (v2 docs): re-link by url/filename, never download.
+	// Unresolved references leave the destination's existing image
+	// alone, so a same-site update can only keep or improve. ---------
+	$imgs = (array) ( $data['images'] ?? array() );
+	if ( ! empty( $imgs['main'] ) ) {
+		$main_id = bundle_boss_resolve_image_ref( $imgs['main'] );
+		if ( $main_id ) {
+			$bundle->set_image_id( $main_id );
+		} else {
+			$item_notes[] = sprintf(
+				/* translators: %s: image filename */
+				__( 'Main image "%s" is not in this media library, so it was not set. Images are matched, never downloaded.', 'bundle-boss' ),
+				$imgs['main']['file'] ?? '?'
+			);
+		}
+	}
+	if ( ! empty( $imgs['gallery'] ) && is_array( $imgs['gallery'] ) ) {
+		$gallery  = array();
+		$missing  = 0;
+		foreach ( $imgs['gallery'] as $gref ) {
+			$gid = bundle_boss_resolve_image_ref( $gref );
+			if ( $gid ) {
+				$gallery[] = $gid;
+			} else {
+				++$missing;
+			}
+		}
+		if ( $gallery ) {
+			$bundle->set_gallery_image_ids( $gallery );
+		}
+		if ( $missing ) {
+			$item_notes[] = sprintf(
+				/* translators: %d: number of images */
+				_n( '%d gallery image is not in this media library and was skipped.', '%d gallery images are not in this media library and were skipped.', $missing, 'bundle-boss' ),
+				$missing
+			);
+		}
+	}
 
 	if ( method_exists( $bundle, 'recalculate_from_price' ) ) {
 		$bundle->recalculate_from_price();

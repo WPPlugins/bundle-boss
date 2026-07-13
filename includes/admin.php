@@ -1249,6 +1249,11 @@ function bundle_boss_admin_enqueue( $hook ) {
 				'all'           => __( 'all', 'bundle-boss' ),
 				'confirmRemove' => __( 'Remove this item from the bundle?', 'bundle-boss' ),
 				'nameFirst'     => __( 'Give the bundle a name before publishing. WordPress will not save a product with no name and no description, and everything set up below would be lost.', 'bundle-boss' ),
+				'customerPicks' => __( 'Customer picks', 'bundle-boss' ),
+				/* translators: %s: an option value, e.g. "100g" */
+				'always'        => __( 'Always %s', 'bundle-boss' ),
+				/* translators: %s: the option type, e.g. "Size" */
+				'attrDefault'   => __( '%s: default', 'bundle-boss' ),
 			),
 		)
 	);
@@ -1324,21 +1329,24 @@ function bundle_boss_search_products( string $term, int $page = 1 ): array {
 		);
 	}
 
-	// Match the product NAME or SKU only. WooCommerce's default 's' search also
-	// matches the description/excerpt, so a short term ("pa") pulls in products
-	// whose title does not contain it at all — confusing in a name picker.
+	// Match the product NAME, SKU, or (for an all-digits term) the product ID,
+	// so the "#123" every picker label shows is itself searchable. WooCommerce's
+	// default 's' search also matches the description/excerpt, so a short term
+	// ("pa") pulls in products whose title does not contain it at all —
+	// confusing in a name picker.
 	$narrow = function ( $search, $wp_query ) use ( $term ) {
 		if ( ! $wp_query->get( 'bb_picker_search' ) ) {
 			return $search;
 		}
 		global $wpdb;
-		$like = '%' . $wpdb->esc_like( $term ) . '%';
+		$like   = '%' . $wpdb->esc_like( $term ) . '%';
+		$id_sql = ctype_digit( $term ) ? $wpdb->prepare( " OR {$wpdb->posts}.ID = %d", (int) $term ) : '';
 		return $wpdb->prepare(
 			" AND ( {$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.ID IN "
-			. "( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_sku' AND meta_value LIKE %s ) ) ",
+			. "( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_sku' AND meta_value LIKE %s )",
 			$like,
 			$like
-		);
+		) . $id_sql . ' ) ';
 	};
 	add_filter( 'posts_search', $narrow, 10, 2 );
 

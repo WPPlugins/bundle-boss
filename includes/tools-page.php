@@ -40,7 +40,9 @@ function bundle_boss_handle_export() {
 	nocache_headers();
 	header( 'Content-Type: application/json; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename=' . $filename );
-	echo wp_json_encode( $doc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+	// JSON_PRESERVE_ZERO_FRACTION keeps whole-number floats (10.0) as floats
+	// so a round trip is byte-faithful, not just semantically equal.
+	echo wp_json_encode( $doc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION );
 	exit;
 }
 
@@ -259,7 +261,7 @@ function bundle_boss_render_tools_page() {
 		<hr style="margin:24px 0;">
 
 		<h2><?php esc_html_e( 'Import', 'bundle-boss' ); ?></h2>
-		<p><?php esc_html_e( 'Upload a BundleBoss export. Bundles are matched by slug: existing ones are updated, new ones are created as drafts of their exported status. Products are matched by SKU, then slug. Anything that cannot be found on this site is reported below, never guessed. Product images are not part of exports.', 'bundle-boss' ); ?></p>
+		<p><?php esc_html_e( 'Upload a BundleBoss export. Bundles are matched by slug: existing ones are updated, new ones are created as drafts of their exported status. Products are matched by SKU, then slug. Images are re-linked when the same file exists in this media library (always true when restoring on the same site); they are never downloaded. Anything that cannot be found on this site is reported below, never guessed.', 'bundle-boss' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
 			<input type="hidden" name="action" value="bundle_boss_import">
 			<?php wp_nonce_field( 'bundle_boss_import' ); ?>

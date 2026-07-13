@@ -27,6 +27,12 @@
             }
         }
     }
+    // NOTE: the visible "(Edit)" beside the name is pure CSS (::after on the
+    // tagged row's name link, from blocks.php). Injecting a chip element into
+    // the React-rendered anchor worked on one blocks runtime and broke on a
+    // newer one - React's re-render reconciliation stripped the whole anchor.
+    // Never mutate inside the block cart's React tree; classes on row roots
+    // (above) are the proven safe extent, re-applied by the observer.
 
     function watch() {
         tagRows();

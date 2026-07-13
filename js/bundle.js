@@ -137,6 +137,89 @@
     }
 
     // ------------------------------------------------------------------
+    // Balanced option rows. When a row of options wraps, the wrap point
+    // is whatever happens to fit, so five colours read as an awkward
+    // 4 + 1. Rebalance: keep the row count the layout needs, then
+    // spread the items evenly across those rows (3 + 2), and leave
+    // anything that fits one row alone. Computed from live widths on
+    // every resize — nothing is hard-coded per option count.
+    // ------------------------------------------------------------------
+
+    function bbBalanceRow( el ) {
+        var avail = el.parentElement ? el.parentElement.clientWidth : 0;
+        if ( avail <= 0 ) { return; }
+        // Settled at this width already — stops the ResizeObserver feedback
+        // loop our own restyle would otherwise cause.
+        if ( el.dataset.bbBalancedAt === String( avail ) ) { return; }
+        el.dataset.bbBalancedAt = String( avail );
+
+        var items = Array.prototype.filter.call( el.children, function ( c ) {
+            return c.offsetWidth > 0;
+        } );
+
+        var style = getComputedStyle( el );
+        var gap   = parseFloat( style.columnGap ) || 0;
+
+        if ( 'grid' === style.display ) {
+            // auto-fill grid: read the natural column count at this width,
+            // then re-declare the track list with the even split.
+            el.style.gridTemplateColumns = '';
+            if ( items.length < 3 ) { return; }
+            var cols = ( getComputedStyle( el ).gridTemplateColumns || '' ).split( ' ' ).filter( Boolean ).length;
+            if ( cols < 2 || items.length <= cols ) { return; }
+            var rows = Math.ceil( items.length / cols );
+            var even = Math.ceil( items.length / rows );
+            if ( even < cols ) {
+                el.style.gridTemplateColumns = 'repeat(' + even + ', minmax(0, 1fr))';
+            }
+            return;
+        }
+
+        // flex-wrap: find the narrowest width that keeps the same number of
+        // rows — that is the most even fill for variable-width chips.
+        el.style.maxWidth = '';
+        if ( items.length < 3 ) { return; }
+        var widths = items.map( function ( c ) { return c.getBoundingClientRect().width; } );
+        var rowsAt = function ( w ) {
+            var rows = 1, line = 0;
+            for ( var i = 0; i < widths.length; i++ ) {
+                var need = line > 0 ? gap + widths[ i ] : widths[ i ];
+                if ( line > 0 && line + need > w + 0.5 ) { rows++; line = widths[ i ]; }
+                else { line += need; }
+            }
+            return rows;
+        };
+        var full   = el.clientWidth || avail;
+        var target = rowsAt( full );
+        if ( target <= 1 ) { return; }
+        var lo = Math.ceil( Math.max.apply( null, widths ) );
+        var hi = Math.floor( full );
+        while ( lo < hi ) {
+            var mid = Math.floor( ( lo + hi ) / 2 );
+            if ( rowsAt( mid ) <= target ) { hi = mid; } else { lo = mid + 1; }
+        }
+        el.style.maxWidth = ( hi + 1 ) + 'px';
+    }
+
+    var bbBalanceObserver = window.ResizeObserver
+        ? new ResizeObserver( function ( entries ) {
+            entries.forEach( function ( entry ) { bbBalanceRow( entry.target ); } );
+        } )
+        : null;
+
+    function bbBalanceRows( root ) {
+        ( root || document ).querySelectorAll( '.bb-chips, .bb-grid-tiles' ).forEach( function ( el ) {
+            if ( bbBalanceObserver && ! el.dataset.bbBalanced ) {
+                el.dataset.bbBalanced = '1';
+                bbBalanceObserver.observe( el ); // fires once on observe: initial balance
+            } else {
+                delete el.dataset.bbBalancedAt;
+                bbBalanceRow( el );
+            }
+        } );
+    }
+
+    // ------------------------------------------------------------------
     // Show / hide variable unit rows based on a qty spinner value.
     // Clears hidden units so they don't contribute to totals.
     // ------------------------------------------------------------------
@@ -772,7 +855,7 @@
             submitBtn.disabled  = true;
             if ( origEl )    { origEl.style.display    = 'none'; }
             if ( savingsEl ) { savingsEl.style.display = 'none'; }
-            form.bbTotalRaw = total; form.bbExtra = extra; form.bbPay = runningTotal; form.bbComplete = false;
+            form.bbTotalRaw = total; form.bbExtra = extra; form.bbExtraSavings = extraSavings; form.bbPay = runningTotal; form.bbComplete = false;
             emitBuildChanged( form, false, runningTotal, total );
             return;
         }
@@ -796,7 +879,7 @@
                 if ( savingsEl ) { savingsEl.style.display = 'none'; }
             }
             submitBtn.disabled = false;
-            form.bbTotalRaw = total; form.bbExtra = extra; form.bbPay = fixedPrice + extra; form.bbComplete = true;
+            form.bbTotalRaw = total; form.bbExtra = extra; form.bbExtraSavings = extraSavings; form.bbPay = fixedPrice + extra; form.bbComplete = true;
             emitBuildChanged( form, true, fixedPrice + extra, total );
             return;
         }
@@ -831,7 +914,7 @@
         }
 
         submitBtn.disabled = false;
-        form.bbTotalRaw = total; form.bbExtra = extra; form.bbPay = displayedTotal; form.bbComplete = true;
+        form.bbTotalRaw = total; form.bbExtra = extra; form.bbExtraSavings = extraSavings; form.bbPay = displayedTotal; form.bbComplete = true;
         emitBuildChanged( form, true, displayedTotal, total );
     }
 
@@ -957,11 +1040,12 @@
         var origEl    = form.querySelector( '.bundle-original-total' );
         var savingsEl = form.querySelector( '.bundle-savings' );
 
-        var mode   = form.dataset.pricingMode;
-        var fixed  = parseFloat( form.dataset.fixedPrice ) || 0;
-        var raw    = form.bbTotalRaw || 0;   // pre-discount selections sum
-        var extra  = form.bbExtra || 0;      // add-on fees (never discounted)
-        var perOne = form.bbPay || 0;        // per-bundle "pay" at the base rate
+        var mode     = form.dataset.pricingMode;
+        var fixed    = parseFloat( form.dataset.fixedPrice ) || 0;
+        var raw      = form.bbTotalRaw || 0;   // selections sum (net of provider discounts, e.g. a box quantity break)
+        var extra    = form.bbExtra || 0;      // bundle extras: add-on fees (+) and BOGO savings (−)
+        var extraSav = form.bbExtraSavings || 0; // the saving already netted out of raw/extra (BOGO, box breaks)
+        var perOne   = form.bbPay || 0;        // per-bundle "pay" at the base rate
 
         var tierPct = tiers.length ? bbTierFor( tiers, qty ) : null;
         var perBundle;
@@ -975,7 +1059,11 @@
 
         perBundle = Math.round( perBundle * 100 ) / 100; // round per bundle first, like the cart, so the page total matches to the penny
         var lineTotal = perBundle * qty;
-        var was  = ( raw + extra ) * qty;    // full pre-discount line
+        // Full pre-saving line: raw/extra already carry provider and BOGO
+        // savings netted in, so add them back — otherwise a pure-BOGO or
+        // box-break saving computes to zero here and this pass hides the
+        // was/you-save lines recalcTotalBase just revealed.
+        var was  = ( raw + extra + extraSav ) * qty;
         var save = was - lineTotal;
 
         if ( totalEl ) { totalEl.textContent = formatPrice( lineTotal ); }
@@ -983,7 +1071,9 @@
             if ( origEl )    { origEl.textContent = formatPrice( was ); origEl.style.display = 'inline'; }
             if ( savingsEl ) {
                 var label = ( cfg.i18n.youSave || 'You save' ) + ' ' + formatPrice( save );
-                if ( tierPct !== null ) { label += ' (' + tierPct + '%)'; }
+                // The % is only the whole story when the saving is purely the
+                // tier (same guard as recalcTotalBase's discount label).
+                if ( tierPct !== null && extraSav <= 0 ) { label += ' (' + tierPct + '%)'; }
                 savingsEl.textContent = label; savingsEl.style.display = 'inline';
             }
         } else {
@@ -1071,6 +1161,9 @@
         recalcTotalBase( form );
         applyQtyTier( form );
         updatePeekVisibility( form );
+        // Newly rendered option rows (initial load, AJAX-injected choosers)
+        // pick up balanced wrapping here; resizes re-balance via the observer.
+        bbBalanceRows( form );
     }
 
     // ------------------------------------------------------------------

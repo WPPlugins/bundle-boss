@@ -154,6 +154,23 @@ function bundle_boss_blocks_cart_assets() {
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_list_css() );
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_warning_css() );
 	wp_add_inline_style( 'bundle-boss-blocks-cart', bundle_boss_block_cart_upsell_css() );
+	// The visible "(Edit)" beside a configurable bundle's name. The block
+	// cart drops the classic "(Edit)" name suffix and links the name itself
+	// to the edit URL instead; a name that is NOT configurable renders as
+	// plain text (no anchor), so this selector self-gates. Drawn with CSS
+	// only: injecting an element into the React-rendered anchor broke on a
+	// newer blocks runtime (React reconciliation stripped the anchor).
+	$bb_edit_label = addcslashes( ' (' . __( 'Edit', 'bundle-boss' ) . ')', "\"\\" );
+	wp_add_inline_style(
+		'bundle-boss-blocks-cart',
+		'.bundle-boss-cart-item a.wc-block-components-product-name::after{content:"' . $bb_edit_label . '";font-size:.85em;font-weight:400;text-decoration:underline;white-space:nowrap;}'
+	);
+	// A bundle line already lists its components, size and saving; the block
+	// cart printing the product's marketing short description on top is noise.
+	wp_add_inline_style(
+		'bundle-boss-blocks-cart',
+		'.bundle-boss-cart-item .wc-block-components-product-metadata__description{display:none;}'
+	);
 }
 
 /**

@@ -260,6 +260,8 @@ function bundle_boss_restore_component_stock( $order ) {
  * aggregated first so each product gets a single stock update.
  */
 function bundle_boss_adjust_component_stock( $order, string $operation ): void {
+	$notes = array();
+
 	foreach ( $order->get_items() as $item ) {
 		$selections = $item->get_meta( '_bundle_boss_selections' );
 		if ( empty( $selections ) || ! is_array( $selections ) ) {
@@ -282,9 +284,41 @@ function bundle_boss_adjust_component_stock( $order, string $operation ): void {
 
 		foreach ( $needed as $pid => $qty ) {
 			$product = wc_get_product( $pid );
-			if ( $product && $product->managing_stock() ) {
-				wc_update_product_stock( $product, $qty, $operation );
+			if ( ! $product || ! $product->managing_stock() ) {
+				continue;
+			}
+			$from = (int) $product->get_stock_quantity();
+			$new  = wc_update_product_stock( $product, $qty, $operation );
+			if ( null === $new ) {
+				continue;
+			}
+			$notes[] = $product->get_name() . ' ' . $from . '&rarr;' . (int) $new;
+
+			// WooCommerce fires its low/out-of-stock admin notifications in
+			// its own order-items path, which components never pass through:
+			// a component drained purely by bundle sales would deplete
+			// silently. Mirror core's thresholds so the shop owner gets the
+			// same emails a direct sale would have produced.
+			if ( 'decrease' === $operation ) {
+				$fresh = wc_get_product( $pid );
+				if ( (int) $new <= absint( get_option( 'woocommerce_no_stock_amount', 0 ) ) ) {
+					do_action( 'woocommerce_no_stock', $fresh );
+				} elseif ( (int) $new <= absint( wc_get_low_stock_amount( $fresh ) ) ) {
+					do_action( 'woocommerce_low_stock', $fresh );
+				}
 			}
 		}
+	}
+
+	// One aggregated order note per adjustment, mirroring core's own
+	// "Stock levels reduced" note, so the movement components make is
+	// visible on the order like every other stock movement.
+	if ( $notes ) {
+		$order->add_order_note(
+			( 'decrease' === $operation
+				? __( 'Bundle component stock reduced:', 'bundle-boss' )
+				: __( 'Bundle component stock restored:', 'bundle-boss' )
+			) . ' ' . implode( ', ', $notes )
+		);
 	}
 }

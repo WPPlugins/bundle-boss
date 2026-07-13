@@ -4,7 +4,7 @@ Tags: product bundles, mix and match, build a box, frequently bought together, p
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.10.0
+Stable tag: 4.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,10 +108,12 @@ BundleBoss is built and updated by the people who answer its support, and the ro
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/bundle-boss/`, or install via the Plugins screen.
-2. Activate it through the Plugins screen.
-3. Create a new product and choose the **Bundle** product type.
-4. Add products in the **Bundle Items** tab, set pricing in **Bundle Pricing**, optional promotions in **Bundle Promotions**.
+1. In your WordPress admin go to **Plugins > Add New**, search for **BundleBoss**, then install and activate it. WooCommerce needs to be installed and active.
+2. Go to **Products > Create a bundle**. The guided wizard takes you from picking products to a finished bundle page in a few minutes, with a live preview of what your customers will see.
+3. Prefer the full editor? Create a product and choose the **Bundle** product type: the products go on the **Bundle Items** tab, the deal (a percentage off, an amount off, or one fixed price) on **Bundle Pricing**, and extras like gift options or Buy X Get Y on **Bundle Promotions**.
+4. Publish and open the product page. The bundle is ready to sell, with live totals, per item options and stock checks built in.
+
+Want to try it before installing? Use the **Live Preview** button on this page, or browse the demo shop at https://demo.getbundleboss.com.
 
 == Frequently Asked Questions ==
 
@@ -200,6 +202,18 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.11.0 - 2026-07-13 =
+* New (Pro): box size rules become one rule per option type. A pool whose products carry several option types (say a weight and a flavour) takes one pin per type, with per-product overrides; single rules from 4.10.0 keep working unchanged.
+* New: the admin product picker finds products by ID or SKU as well as name, matching the IDs its labels already show.
+* New: bundle exports carry everything. Export format v2 travels the whole bundle (box setup, sizes and rules, promotions, gift mode, personalisation kits, tile styles) with portable product references, and re-links main, gallery and slot images when the destination media library has the files. Old export files still import.
+* Improved: the bundle wizard explains a blocked Continue instead of sitting silent.
+* Improved: rows of colour and size options spread evenly when they wrap. Five colours read as 3 and 2, never 4 with an orphan, computed from live widths on every screen size.
+* Improved: the block cart shows an Edit link beside a configurable bundle's name (the classic cart's Edit suffix never survived the block re-render), and bundle lines no longer repeat the product description under the components.
+* Improved: components drained by bundle sales now send the same low-stock and out-of-stock notifications a direct sale would, and every order notes the component stock movement.
+* Fixed: BOGO and box quantity-break bundles show their struck-through was price and "You save" line again. The buy-more pass introduced in 4.9.0 recomputed the saving as zero and hid the lines the first pass had just revealed.
+* Fixed: the cart saving line for a size-priced box read as the whole component sum instead of the actual saving (a £45 pack of five £9.90 boards said "You save £49.50" instead of £4.50).
+* Fixed: a cart line whose product stopped being a bundle no longer breaks cart and checkout; the line falls back to its stored discount.
 
 = 4.10.0 - 2026-07-13 =
 * New (Pro): build-a-box slots with variable products gain a Default size rule. Offer every product at one specific size ("only the 100g bags"), or the smallest or largest of each, or leave the choice to the customer as before. A product that does not come in the set size uses its own smallest, so nothing drops out of the pool.

@@ -477,9 +477,13 @@ function bundle_boss_wizard_render_page(): void {
 		.bbw-finish { color: #646970; font-size: 13px; text-decoration: none; }
 		.bbw-finish:hover { color: #DE3F26; text-decoration: underline; }
 		.bbw-status { color: #646970; font-size: 13px; margin-left: auto; }
+		/* The gate message ("Add at least one product to continue") was easy to
+		   miss as small grey text: when it blocks the step it speaks up. */
+		.bbw-status.bbw-status-block { color: #B5311B; font-weight: 600; animation: bbw-nudge .35s ease; }
+		@keyframes bbw-nudge { 0% { transform: translateX(0); } 30% { transform: translateX(-4px); } 60% { transform: translateX(3px); } 100% { transform: translateX(0); } }
+		@media (prefers-reduced-motion: reduce) { .bbw-status.bbw-status-block { animation: none; } }
 		.bbw-btn { border-radius: 10px; padding: 12px 26px; font-size: 15px; font-weight: 700; cursor: pointer; border: 2px solid transparent; }
 		.bbw-btn--primary { background: #DE3F26; color: #fff; }
-		.bbw-nav .bbw-btn--primary:not([hidden]) ~ .bbw-status { margin-left: 0; }
 		.bbw-btn--primary { margin-left: auto; }
 		.bbw-btn--primary:hover { background: #B5311B; }
 		.bbw-btn--primary:disabled { background: #E7B3A8; cursor: default; }
@@ -580,6 +584,7 @@ function bundle_boss_wizard_render_page(): void {
 				draftBtn.hidden = key !== 'review' || !! CFG.editId; // no draft juggling on a live bundle
 				nextBtn.textContent = key === 'review' ? ( CFG.editId ? t.saveChanges : t.publish ) : t.continue;
 				statusEl.textContent = '';
+				statusEl.classList.remove( 'bbw-status-block' );
 				if ( key === 'review' ) { suggestName(); renderPreview(); }
 			}
 
@@ -640,7 +645,17 @@ function bundle_boss_wizard_render_page(): void {
 			}
 
 			function canLeave( key ) {
-				if ( key === 'products' && state.items.length === 0 ) { statusEl.textContent = t.need; return false; }
+				if ( key === 'products' && state.items.length === 0 ) {
+					// The message was there all along, in quiet grey, and read as
+					// the button doing nothing. Blocking gets the emphatic class
+					// (colour + a nudge), re-triggered on every blocked click.
+					statusEl.textContent = t.need;
+					statusEl.classList.remove( 'bbw-status-block' );
+					void statusEl.offsetWidth; // restart the nudge animation
+					statusEl.classList.add( 'bbw-status-block' );
+					return false;
+				}
+				statusEl.classList.remove( 'bbw-status-block' );
 				return true;
 			}
 			nextBtn.addEventListener( 'click', function () {

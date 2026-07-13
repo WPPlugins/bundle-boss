@@ -170,7 +170,15 @@ function bundle_boss_set_cart_item_price( $cart ) {
 			$price  = max( 0.0, round( $sum - $amount, wc_get_price_decimals() ) );
 			$price  = (float) apply_filters( 'bundle_boss_cart_item_price', $price, $item['bundle_boss']['selections'], 0.0, $bundle );
 		} else {
-			$discount = $bundle ? $bundle->get_effective_discount( $cart_qty ) : (float) ( $item['bundle_boss']['discount'] ?? 0 );
+			// get_effective_discount() is a bundle-only method: guard on the type
+			// like the two branches above, not just on truthiness. A persisted
+			// cart line can outlive its product's type (a merchant switches that
+			// product from bundle to simple in place) — without this guard that
+			// fatals the whole cart/checkout for the customer. Fall back to the
+			// discount stored on the line when the product is no longer a bundle.
+			$discount = ( $bundle && $bundle->is_type( 'bundle' ) )
+				? $bundle->get_effective_discount( $cart_qty )
+				: (float) ( $item['bundle_boss']['discount'] ?? 0 );
 			$price    = bundle_boss_calc_selections_price( $item['bundle_boss']['selections'], $discount, $bundle );
 		}
 
@@ -411,7 +419,10 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 	$line_price = ( isset( $cart_item['data'] ) && is_object( $cart_item['data'] ) )
 		? (float) $cart_item['data']->get_price()
 		: null;
-	if ( null !== $line_price ) {
+	// The Store API can build this item data BEFORE the bundle's live price
+	// lands on the line (the block cart); a zero price here would turn the
+	// saving into the whole pre-discount sum. No price yet, no saving line.
+	if ( null !== $line_price && $line_price > 0 ) {
 		// Keep bundle-level fees (e.g. a gift-wrap charge, the one hook on
 		// bundle_boss_bundle_price) out of the saving: a fee sits in the price,
 		// not the discount, exactly as the product page treats it. BOGO uses a
@@ -419,6 +430,21 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		$bid    = (int) ( $cart_item['bundle_boss']['bundle_id'] ?? 0 );
 		$bundle = $bid ? wc_get_product( $bid ) : null;
 		$fee    = (float) apply_filters( 'bundle_boss_bundle_price', 0.0, $cart_item['bundle_boss'], $bundle );
+		// A sized box's flat pack price arrives through that same filter, but
+		// it is BASE PRICING, not a fee: leave it inside the line price so the
+		// saving reads components minus pack price, not the whole component
+		// sum. Mirrors the mode guard in bundle_boss_box_sized_flat_price
+		// (fixed/amount modes never add the size price in the first place).
+		$bb_price_mode_overrides = $bundle
+			&& method_exists( $bundle, 'get_bundle_pricing_mode' )
+			&& in_array( $bundle->get_bundle_pricing_mode(), array( 'fixed', 'amount' ), true );
+		if ( ! $bb_price_mode_overrides ) {
+			foreach ( (array) ( $cart_item['bundle_boss']['selections'] ?? array() ) as $bb_sel ) {
+				if ( isset( $bb_sel['box_size_price'] ) ) {
+					$fee -= (float) $bb_sel['box_size_price'];
+				}
+			}
+		}
 		$saving = round( $full_sum - ( $line_price - $fee ), wc_get_price_decimals() );
 		if ( $saving > 0 ) {
 			// "You save" to match the product page exactly, and a positive value
