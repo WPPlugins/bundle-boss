@@ -242,6 +242,10 @@ function bundle_boss_frontend_enqueue() {
 				'shareManual'   => __( 'Copy this link:', 'bundle-boss' ),
 				'close'         => __( 'Close', 'bundle-boss' ),
 				'viewLarger'    => __( 'View the design larger', 'bundle-boss' ),
+				// Chooser resilience: the spinner must never dead-end.
+				'loading'       => __( 'Loading options…', 'bundle-boss' ),
+				'loadFailed'    => __( 'The options did not load.', 'bundle-boss' ),
+				'tryAgain'      => __( 'Try again', 'bundle-boss' ),
 			),
 		)
 	);
@@ -1747,4 +1751,21 @@ function bundle_boss_ajax_update_line() {
 	}
 
 	wp_send_json_success( array( 'bundle' => bundle_boss_bundle_cart_state( $bundle_id ) ) );
+}
+
+// -----------------------------------------------------------------
+// Sale badge opt-out: a promoted bundle can hide the theme's Sale
+// flash while keeping the countdown, the struck-through price and the
+// on-sale state everywhere else.
+// -----------------------------------------------------------------
+
+add_filter( 'woocommerce_sale_flash', 'bundle_boss_maybe_hide_sale_flash', 20, 3 );
+
+function bundle_boss_maybe_hide_sale_flash( $html, $post, $product ) {
+	if ( $product instanceof WC_Product
+		&& $product->is_type( 'bundle' )
+		&& 'yes' === (string) $product->get_meta( '_bundle_hide_sale_badge' ) ) {
+		return '';
+	}
+	return $html;
 }

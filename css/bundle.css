@@ -1965,6 +1965,142 @@ body.bb-lightbox-open {
     transform: none !important;
 }
 
+/* ── Theme guard: small controls ─────────────────────────────────
+   Global theme form/button styles outrank our single-class rules
+   (input[type="number"] is 0-1-1, .bb-yb-qty is 0-1-0) — measured
+   live under Flatsome, which inflates inputs and reshapes buttons
+   with its own margins and heights. Restate the geometry of every
+   small control with the form prefix and !important, mirroring the
+   base rules; behavioural state (hover, disabled) stays with the
+   base rules except where repeated here to keep it alive. */
+
+.bundle-boss-form .bb-yb-stepper {
+    display: inline-flex !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--bb-border) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+.bundle-boss-form .bb-yb-stepper button,
+.bundle-boss-form .bb-yb-qty {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 26px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    background: var(--bb-surface) !important;
+    color: var(--bb-ink) !important;
+}
+
+.bundle-boss-form .bb-yb-qty {
+    border-left: 1px solid var(--bb-border) !important;
+    border-right: 1px solid var(--bb-border) !important;
+    font-size: 13px !important;
+}
+
+/* Repeated because the guard pins colour above the base rules. */
+.bundle-boss-form .bb-yb-stepper button:disabled {
+    color: var(--bb-border-strong, #cbd0d6) !important;
+}
+
+.bundle-boss-form .bb-yb-remove {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--bb-border) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    background: var(--bb-surface) !important;
+    color: var(--bb-muted) !important;
+}
+
+.bundle-boss-form .bb-yb-remove:hover {
+    color: var(--bb-accent-deep, #d4381f) !important;
+    border-color: currentColor !important;
+}
+
+.bundle-boss-form .bb-chooser-search-input {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: 1.5px solid var(--bb-border) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-size: 0.85em !important;
+    line-height: normal !important;
+}
+
+.bundle-boss-form .bb-chooser-pager button {
+    box-sizing: border-box !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 3px 10px !important;
+    border: 1px solid var(--bb-border) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-size: 1.05em !important;
+    line-height: 1 !important;
+    background: var(--bb-surface) !important;
+    color: var(--bb-text) !important;
+}
+
+.bundle-boss-form .bb-chooser-pager button:hover:not(:disabled) {
+    color: var(--bb-ink) !important;
+    border-color: var(--bb-muted) !important;
+}
+
+/* Hygiene-only pins (no fixed geometry of their own to restate):
+   themes' global input margins/shadows must not leak in. */
+.bundle-boss-form .bb-addon-input,
+.bundle-boss-form .bb-quantity-grid input[type="number"] {
+    margin: 0 !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+}
+
+.bundle-boss-form .bb-select-wrap .bundle-attr-select.bb-dropdown {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    line-height: normal !important;
+}
+
 /* ── Notices ─────────────────────────────────────────────────── */
 
 .bundle-stock-notice,
@@ -2522,6 +2658,30 @@ body.admin-bar .bundle-item {
 .bb-chooser-pager button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
+}
+
+/* Per-item price hiding (item row More options). The price elements stay in
+   the DOM so the totals JS keeps working from data; only the display goes.
+   The cart lines respect the same flag server-side. */
+.bundle-item.bb-item-price-hidden .bundle-item-price {
+    display: none !important;
+}
+
+/* Failed-load retry: rendered in the grid instead of an eternal spinner. */
+.bb-chooser-retry {
+    margin-left: 8px;
+    padding: 3px 12px;
+    border: 1px solid var(--bb-border);
+    border-radius: 6px;
+    background: var(--bb-surface);
+    color: var(--bb-text);
+    font-size: 0.85em;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.bb-chooser-retry:hover {
+    border-color: var(--bb-muted);
 }
 
 /* Chosen bar */

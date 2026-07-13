@@ -62,6 +62,49 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 		$this->update_meta_data( '_bundle_fixed_price', max( 0, $price ) );
 	}
 
+	public function get_bundle_sale_price(): float {
+		return (float) $this->get_meta( '_bundle_sale_price' );
+	}
+
+	public function set_bundle_sale_price( float $price ): void {
+		$this->update_meta_data( '_bundle_sale_price', max( 0, $price ) );
+	}
+
+	/**
+	 * Whether the promotion window (the countdown's start/end) is running
+	 * right now. Site-local naive datetimes, deliberately paired with
+	 * strtotime(), exactly as the countdown template treats them.
+	 */
+	public function sale_window_active(): bool {
+		$end = (string) $this->get_meta( '_bundle_sale_end' );
+		if ( '' === $end ) {
+			return false;
+		}
+		$start    = (string) $this->get_meta( '_bundle_sale_start' );
+		$end_ts   = (int) strtotime( $end );
+		$start_ts = $start ? (int) strtotime( $start ) : 0;
+		$now      = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- naive site-local datetimes, paired with strtotime().
+		return $end_ts > $now && ( ! $start_ts || $start_ts <= $now );
+	}
+
+	/**
+	 * The fixed price to charge and show RIGHT NOW: the promotion's sale
+	 * price while the countdown window runs (and undercuts the base), else
+	 * the base fixed price. Deliberately never persisted — the window is
+	 * time-based, so any stored copy would go stale at the boundary.
+	 */
+	public function get_bundle_effective_fixed_price(): float {
+		$fixed = $this->get_bundle_fixed_price();
+		if ( 'fixed' !== $this->get_bundle_pricing_mode() ) {
+			return $fixed;
+		}
+		$sale = $this->get_bundle_sale_price();
+		if ( $sale > 0 && $sale < $fixed && $this->sale_window_active() ) {
+			return $sale;
+		}
+		return $fixed;
+	}
+
 	// -----------------------------------------------------------------
 	// Discount amount (a fixed currency value off the sum, for 'amount' mode)
 	// -----------------------------------------------------------------
@@ -229,6 +272,8 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 			$fixed = $this->get_bundle_fixed_price();
 			$fixed = (float) apply_filters( 'bundle_boss_from_price', round( $fixed, wc_get_price_decimals() ), $this );
 			$this->update_meta_data( '_bundle_from_price', $fixed );
+			$this->sync_native_price( $fixed );
+			$this->sync_native_sale();
 			return;
 		}
 
@@ -280,6 +325,61 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 
 		$total = (float) apply_filters( 'bundle_boss_from_price', round( $total, wc_get_price_decimals() ), $this );
 		$this->update_meta_data( '_bundle_from_price', $total );
+		$this->sync_native_price( $total );
+	}
+
+	/**
+	 * Mirror the bundle's effective price onto WooCommerce's native price
+	 * props. Charging never reads these (the cart engine sets the live line
+	 * price), but the Store API, catalog sorting/filtering and structured
+	 * data all do — and nothing else keeps them true. Without the mirror, a
+	 * stray write (a quick edit, an import) owns them forever: found live on
+	 * a customer store charging £19.99 while the API and catalog said
+	 * £22.99. Regular and price are set together so WooCommerce never
+	 * mistakes the pair for a sale.
+	 */
+	private function sync_native_price( float $price ): void {
+		if ( $price <= 0 ) {
+			// An empty or unconfigured bundle keeps empty native props, so
+			// get_price() stays '' and the catalog shows the configure hint,
+			// never £0.00 — and a stray external write is cleaned, not kept.
+			$this->set_regular_price( '' );
+			$this->set_price( '' );
+			return;
+		}
+		$this->set_regular_price( (string) $price );
+		$this->set_price( (string) $price );
+	}
+
+	/**
+	 * Mirror a configured promotion onto WooCommerce's native sale fields,
+	 * so the on-sale badge, "on sale" queries and structured data follow
+	 * for free and WooCommerce's own scheduled-sales machinery flips the
+	 * stored price at the boundaries. The page and the cart never read
+	 * these — they use get_bundle_effective_fixed_price(), which is
+	 * window-precise per request.
+	 */
+	private function sync_native_sale(): void {
+		$sale  = $this->get_bundle_sale_price();
+		$fixed = $this->get_bundle_fixed_price();
+		$end   = (string) $this->get_meta( '_bundle_sale_end' );
+
+		if ( $sale > 0 && $sale < $fixed && '' !== $end ) {
+			$start = (string) $this->get_meta( '_bundle_sale_start' );
+			$this->set_sale_price( (string) $sale );
+			$this->set_date_on_sale_from( $start ? (int) strtotime( $start ) : null );
+			$this->set_date_on_sale_to( (int) strtotime( $end ) );
+			// Let WooCommerce's own rule decide what the stored price is
+			// right now (sale inside the window, regular outside it).
+			if ( $this->is_on_sale( 'edit' ) ) {
+				$this->set_price( (string) $sale );
+			}
+			return;
+		}
+
+		$this->set_sale_price( '' );
+		$this->set_date_on_sale_from( null );
+		$this->set_date_on_sale_to( null );
 	}
 
 	private function min_price_for_allowed( WC_Product_Variable $product, array $allowed ): float {
@@ -314,7 +414,13 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 		}
 		$price_html = wc_price( $from );
 		// Fixed pricing: the bundle costs exactly this — no "From" prefix.
+		// A running promotion shows as a strike-through pair, live at
+		// request time (no stale stored copy at the window boundary).
 		if ( 'fixed' === $this->get_bundle_pricing_mode() ) {
+			$effective = $this->get_bundle_effective_fixed_price();
+			if ( $effective > 0 && $effective < $from ) {
+				return '<span class="bundle-boss-fixed-price">' . wc_format_sale_price( $from, $effective ) . '</span>';
+			}
 			return '<span class="bundle-boss-fixed-price">' . $price_html . '</span>';
 		}
 		return '<span class="bundle-boss-from-price">' . esc_html__( 'From', 'bundle-boss' ) . ' ' . $price_html . '</span>';

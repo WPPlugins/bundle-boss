@@ -154,9 +154,10 @@ function bundle_boss_set_cart_item_price( $cart ) {
 		$bundle   = $bid ? wc_get_product( $bid ) : null;
 
 		if ( $bundle && $bundle->is_type( 'bundle' ) && 'fixed' === $bundle->get_bundle_pricing_mode() ) {
-			// Fixed pricing: the configured price, with tier discounts
-			// (and only tier discounts) applied on top.
-			$price = $bundle->get_bundle_fixed_price();
+			// Fixed pricing: the configured price — the promotion sale price
+			// while the countdown window runs — with tier discounts (and
+			// only tier discounts) applied on top.
+			$price = $bundle->get_bundle_effective_fixed_price();
 			$tier  = $bundle->get_tier_discount( $cart_qty );
 			if ( $tier !== null && $tier > 0 ) {
 				$price = round( $price * ( 1 - $tier / 100 ), wc_get_price_decimals() );
@@ -340,6 +341,24 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		}
 	}
 
+	// Hide-prices: a box item configured to hide per-item prices (its cards
+	// show none on the product page) must not leak them here either — this
+	// filter feeds the classic cart, checkout AND the block cart via the
+	// Store API. Resolve each selection's source item through its item_index;
+	// when any price is hidden the aggregate "You save" line is skipped too,
+	// because a sum over part of the components would misstate the saving.
+	$bb_hide_items = array();
+	$bb_hide_bid   = (int) ( $cart_item['bundle_boss']['bundle_id'] ?? 0 );
+	$bb_hide_bndl  = $bb_hide_bid ? wc_get_product( $bb_hide_bid ) : null;
+	if ( $bb_hide_bndl && $bb_hide_bndl->is_type( 'bundle' ) && method_exists( $bb_hide_bndl, 'get_bundle_items' ) ) {
+		foreach ( $bb_hide_bndl->get_bundle_items() as $bb_hide_idx => $bb_hide_item ) {
+			if ( ! empty( $bb_hide_item['hide_item_prices'] ) ) {
+				$bb_hide_items[ (int) $bb_hide_idx ] = true;
+			}
+		}
+	}
+	$bb_any_hidden = false;
+
 	$full_sum = 0.0; // the components at full price, for the saving line below
 	foreach ( $order as $bb_group_key ) {
 		$sel = $groups[ $bb_group_key ]['sel'];
@@ -365,19 +384,28 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 				$attr_parts[] = $term ? $term->name : $val;
 			}
 			// Show the chosen options and the unit price, so every component
-			// line carries a price (simple items below do the same).
-			$label     = implode( ' / ', $attr_parts );
-			$price     = wc_price( (float) $var->get_price() );
-			$full_sum += (float) $var->get_price() * $qty;
-			$value     = $label ? $label . ' · ' . $price : $price;
-			if ( $qty > 1 ) {
-				// Grid line: show "each × N" alongside the chosen options.
-				$value = ( $label ? $label . ' · ' : '' ) . sprintf(
-					/* translators: 1: unit price, 2: quantity */
-					__( '%1$s each × %2$d', 'bundle-boss' ),
-					$price,
-					$qty
-				);
+			// line carries a price (simple items below do the same) — unless
+			// this selection's source item hides its prices.
+			$label   = implode( ' / ', $attr_parts );
+			$bb_hide = isset( $sel['item_index'] ) && isset( $bb_hide_items[ (int) $sel['item_index'] ] );
+			if ( $bb_hide ) {
+				$bb_any_hidden = true;
+				$value         = $qty > 1
+					? ( $label ? $label . ' · ' : '' ) . '× ' . $qty
+					: ( $label ? $label : '× 1' );
+			} else {
+				$price     = wc_price( (float) $var->get_price() );
+				$full_sum += (float) $var->get_price() * $qty;
+				$value     = $label ? $label . ' · ' . $price : $price;
+				if ( $qty > 1 ) {
+					// Grid line: show "each × N" alongside the chosen options.
+					$value = ( $label ? $label . ' · ' : '' ) . sprintf(
+						/* translators: 1: unit price, 2: quantity */
+						__( '%1$s each × %2$d', 'bundle-boss' ),
+						$price,
+						$qty
+					);
+				}
 			}
 			$data[] = array(
 				'name'  => $product->get_name(),
@@ -387,16 +415,22 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		} elseif ( ! empty( $sel['product_id'] ) ) {
 			$product = wc_get_product( $sel['product_id'] );
 			if ( $product ) {
-				$price     = wc_price( (float) $product->get_price() );
-				$full_sum += (float) $product->get_price() * $qty;
-				$value     = $price;
-				if ( $qty > 1 ) {
-					$value = sprintf(
-						/* translators: 1: unit price, 2: quantity */
-						__( '%1$s each × %2$d', 'bundle-boss' ),
-						$price,
-						$qty
-					);
+				$bb_hide = isset( $sel['item_index'] ) && isset( $bb_hide_items[ (int) $sel['item_index'] ] );
+				if ( $bb_hide ) {
+					$bb_any_hidden = true;
+					$value         = '× ' . $qty;
+				} else {
+					$price     = wc_price( (float) $product->get_price() );
+					$full_sum += (float) $product->get_price() * $qty;
+					$value     = $price;
+					if ( $qty > 1 ) {
+						$value = sprintf(
+							/* translators: 1: unit price, 2: quantity */
+							__( '%1$s each × %2$d', 'bundle-boss' ),
+							$price,
+							$qty
+						);
+					}
 				}
 				$data[] = array(
 					'name'  => $product->get_name(),
@@ -422,7 +456,9 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 	// The Store API can build this item data BEFORE the bundle's live price
 	// lands on the line (the block cart); a zero price here would turn the
 	// saving into the whole pre-discount sum. No price yet, no saving line.
-	if ( null !== $line_price && $line_price > 0 ) {
+	// With any component price hidden, $full_sum covers only part of the
+	// components, so the saving would misstate — skip it entirely.
+	if ( null !== $line_price && $line_price > 0 && ! $bb_any_hidden ) {
 		// Keep bundle-level fees (e.g. a gift-wrap charge, the one hook on
 		// bundle_boss_bundle_price) out of the saving: a fee sits in the price,
 		// not the discount, exactly as the product page treats it. BOGO uses a
@@ -452,6 +488,22 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 			$data[] = array(
 				'name'  => __( 'You save', 'bundle-boss' ),
 				'value' => wp_strip_all_tags( wc_price( $saving ) ),
+			);
+		}
+	} elseif ( null !== $line_price && $line_price > 0 && $bb_any_hidden
+		&& $bb_hide_bndl
+		&& $bb_hide_bndl->is_type( 'bundle' )
+		&& method_exists( $bb_hide_bndl, 'get_bundle_effective_fixed_price' )
+		&& 'fixed' === $bb_hide_bndl->get_bundle_pricing_mode() ) {
+		// Hidden component prices make the component sum unusable, but a
+		// running promotion's saving is pack price against pack price — it
+		// leaks nothing, so it still gets said.
+		$bb_promo_base = $bb_hide_bndl->get_bundle_fixed_price();
+		$bb_promo_eff  = $bb_hide_bndl->get_bundle_effective_fixed_price();
+		if ( $bb_promo_eff < $bb_promo_base ) {
+			$data[] = array(
+				'name'  => __( 'You save', 'bundle-boss' ),
+				'value' => wp_strip_all_tags( wc_price( round( $bb_promo_base - $bb_promo_eff, wc_get_price_decimals() ) ) ),
 			);
 		}
 	}

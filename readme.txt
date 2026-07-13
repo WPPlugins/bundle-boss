@@ -4,7 +4,7 @@ Tags: product bundles, mix and match, build a box, frequently bought together, p
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.11.0
+Stable tag: 4.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -202,6 +202,20 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.12.0 - 2026-07-14 =
+* New (Pro): a sale price for the countdown. Set it on the Promotions tab; it is charged while the timer runs, shown struck through against the regular price on the page and in the shop, and the basket says what the promotion saves.
+* New (Pro): option restrictions on pick-one slots. Limit which options a customer can pick for whichever product they choose, for example lock a weight option to 1kg so a fixed bundle price cannot buy the small bag.
+* New (Pro): a Show or Hide switch for a box's category filter chips, for shops whose categories overlap so much the chips stop helping.
+* New: hide any item's price from the item row's More options. Hidden prices stay hidden in the cart and at checkout, and the bundle total still shows.
+* New: hide the Sale badge per bundle while a promotion runs; the countdown and the struck-through price stay.
+* Improved: picking a product in a chooser is now instant on typical pools, and if the options ever fail to load the chooser shows a working retry instead of spinning forever.
+* Improved: bundle prices stay in sync with the shop catalog, sorting and the store API, and a quick edit on a fixed-price bundle now honestly updates the bundle price.
+* Improved: the In your box summary shows photos of the products picked in a box.
+* Improved: bundle controls keep their shape on themes with heavy global form styling.
+* Fixed: changing a chosen product restores the slot exactly, so the option grid no longer rewraps narrower after Change.
+* Fixed: prices on chooser cards and the chosen bar no longer include options a slot rules out, and fixed-price bundles no longer show a per-item price on the chosen bar.
+* Fixed: saving a fixed-price box that can be checked out under-filled, or a fixed-price bundle offering options with very different prices, now shows a clear admin warning naming the fix.
 
 = 4.11.0 - 2026-07-13 =
 * New (Pro): box size rules become one rule per option type. A pool whose products carry several option types (say a weight and a flavour) takes one pin per type, with per-product overrides; single rules from 4.10.0 keep working unchanged.

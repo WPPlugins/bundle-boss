@@ -122,7 +122,9 @@ if ( $sale_active ) :
 
 <?php
 $pricing_mode    = $product->get_bundle_pricing_mode();
-$fixed_price     = $product->get_bundle_fixed_price();
+// The effective price is window-aware: the promotion sale price while the
+// countdown runs, the base fixed price otherwise.
+$fixed_price     = $product->get_bundle_effective_fixed_price();
 $discount_amount = $product->get_bundle_discount_amount();
 
 // Compatibility rule edges (source → target) so the chooser only
@@ -256,7 +258,7 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 				$is_included = false;
 			}
 			?>
-		<div class="bundle-item <?php echo $is_optional ? 'bundle-item-optional' : ''; ?> <?php echo ! $is_included ? 'bundle-item-excluded' : ''; ?> <?php echo $item_oos ? 'bundle-item-oos' : ''; ?>"
+		<div class="bundle-item <?php echo $is_optional ? 'bundle-item-optional' : ''; ?> <?php echo ! $is_included ? 'bundle-item-excluded' : ''; ?> <?php echo $item_oos ? 'bundle-item-oos' : ''; ?> <?php echo ! empty( $item['hide_item_prices'] ) ? 'bb-item-price-hidden' : ''; ?>"
 			data-item-index="<?php echo esc_attr( $item_index ); ?>"
 			data-optional="<?php echo esc_attr( $is_optional ? '1' : '0' ); ?>"
 			data-choice="<?php echo $is_choice ? '1' : '0'; ?>"
@@ -455,7 +457,19 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 							?>
 							<img src="<?php echo esc_url( $chosen_img ); ?>" alt="" class="bb-chosen-thumb">
 							<span class="bb-chosen-name"><?php echo $chosen_product ? esc_html( $chosen_product->get_name() ) : ''; ?></span>
-							<span class="bb-chosen-price"><?php echo $chosen_product ? wp_kses_post( $chosen_product->get_price_html() ) : ''; ?></span>
+							<?php
+						// Fixed-price bundles suppress the per-item price (the pack
+						// costs the pack price), matching the candidate cards; other
+						// modes show a range that honours the slot's option
+						// restrictions, not the product's full spread.
+						$bb_chosen_price_html = '';
+						if ( $chosen_product && 'fixed' !== $pricing_mode ) {
+							$bb_chosen_price_html = function_exists( 'bundle_boss_choice_price_for_item' )
+								? bundle_boss_choice_price_for_item( $chosen_product, $item )[1]
+								: $chosen_product->get_price_html();
+						}
+						?>
+						<span class="bb-chosen-price"><?php echo wp_kses_post( $bb_chosen_price_html ); ?></span>
 							<span class="bb-compat-warn" hidden></span>
 							<button type="button" class="button bb-chooser-change"><?php esc_html_e( 'Change', 'bundle-boss' ); ?></button>
 						</div>

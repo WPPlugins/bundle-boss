@@ -1493,3 +1493,21 @@
     grid-column: 1 / -1;
     order: 9;
 }
+
+/* Option restrictions live on pick-one slots only; boxes have their own
+   per-type rules. Full row: the pickers wrap side by side inside it. */
+.bundle-boss-choice-row.bb-mode-box .bb-choice-allowed {
+    display: none;
+}
+
+.bb-choice-allowed {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.bb-choice-allowed .bb-box-field-label {
+    flex-basis: 100%;
+}

@@ -251,6 +251,14 @@ function bundle_boss_render_item_row( $index, array $item = array() ) {
 				<?php esc_html_e( "Hide this item's image", 'bundle-boss' ); ?>
 			</label>
 
+			<label class="bundle-boss-hideprice-label bb-extra-field">
+				<input type="checkbox"
+						name="bundle_items[<?php echo esc_attr( $index ); ?>][hide_item_prices]"
+						value="1"
+						<?php checked( ! empty( $item['hide_item_prices'] ) ); ?>>
+				<?php esc_html_e( "Hide this item's price (the bundle total still shows)", 'bundle-boss' ); ?>
+			</label>
+
 			<span class="bundle-boss-display-label bb-extra-field<?php echo $hide_options ? ' is-hidden' : ''; ?>">
 				<?php esc_html_e( 'Show the options as', 'bundle-boss' ); ?>
 				<select name="bundle_items[<?php echo esc_attr( $index ); ?>][variation_display]"
@@ -564,6 +572,26 @@ function bundle_boss_render_promotions_panel() {
 							autocomplete="off">
 					<span class="description"><?php esc_html_e( 'Countdown runs to this moment.', 'bundle-boss' ); ?></span>
 				</span>
+			</p>
+
+			<?php $bb_sale_price = ( $is_bundle && method_exists( $product, 'get_bundle_sale_price' ) ) ? $product->get_bundle_sale_price() : 0.0; ?>
+			<p class="form-field">
+				<label for="_bundle_sale_price">
+					<?php
+					/* translators: %s: currency symbol */
+					printf( esc_html__( 'Sale price (%s)', 'bundle-boss' ), esc_html( get_woocommerce_currency_symbol() ) );
+					?>
+				</label>
+				<input type="text" id="_bundle_sale_price" name="_bundle_sale_price" class="short wc_input_price"
+						value="<?php echo esc_attr( $bb_sale_price > 0 ? wc_format_localized_price( $bb_sale_price ) : '' ); ?>">
+				<span class="description"><?php esc_html_e( 'Charged instead of the fixed price while the countdown runs, and shown struck through against it. Fixed-price bundles only; leave blank for a countdown with no price change.', 'bundle-boss' ); ?></span>
+			</p>
+
+			<p class="form-field">
+				<label for="_bundle_hide_sale_badge"><?php esc_html_e( 'Sale badge', 'bundle-boss' ); ?></label>
+				<input type="checkbox" id="_bundle_hide_sale_badge" name="_bundle_hide_sale_badge" value="yes"
+						<?php checked( $is_bundle && 'yes' === (string) $product->get_meta( '_bundle_hide_sale_badge' ) ); ?>>
+				<span class="description"><?php esc_html_e( "Hide the shop's Sale flash on this bundle while the promotion runs. The countdown and the struck-through price stay.", 'bundle-boss' ); ?></span>
 			</p>
 		</div>
 
@@ -955,6 +983,12 @@ function bundle_boss_apply_posted_product_meta( Bundle_Boss_Product_Bundle $prod
 	$product->update_meta_data( '_bundle_sale_start', $sale_start );
 	$product->update_meta_data( '_bundle_sale_end', $sale_end );
 
+	// Promotion sale price: charged instead of the fixed price while the
+	// countdown runs. Stored as a plain decimal; the engine ignores it for
+	// non-fixed pricing modes.
+	$product->set_bundle_sale_price( (float) wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['_bundle_sale_price'] ?? '' ) ) ) );
+	$product->update_meta_data( '_bundle_hide_sale_badge', isset( $_POST['_bundle_hide_sale_badge'] ) ? 'yes' : '' );
+
 	// Progress-bar anchor: with an end but no explicit start, the bar
 	// measures from the moment the sale went live — i.e. this save. Kept
 	// across later saves while the same sale runs; cleared when a real
@@ -1031,6 +1065,7 @@ function bundle_boss_apply_posted_product_meta( Bundle_Boss_Product_Bundle $prod
 			'max_quantity'       => $max_qty,
 			'optional'           => $optional,
 			'slot_hide_image'    => $hide_image,
+			'hide_item_prices'   => ! empty( $item['hide_item_prices'] ),
 			'allowed_attributes' => $allowed,
 			'variation_display'  => $var_display,
 		);
@@ -1069,11 +1104,16 @@ function bundle_boss_hydrate_post_from_bundle( Bundle_Boss_Product_Bundle $produ
 		'_bundle_discount'        => $product->get_bundle_discount(),
 		'_bundle_sale_start'      => (string) $product->get_meta( '_bundle_sale_start' ),
 		'_bundle_sale_end'        => (string) $product->get_meta( '_bundle_sale_end' ),
+		'_bundle_sale_price'      => $product->get_bundle_sale_price(),
 	);
 
 	// link_items is an isset() checkbox on save: emit the key only when on.
 	if ( 'yes' === (string) $product->get_meta( '_bundle_link_items' ) ) {
 		$post['_bundle_link_items'] = 'yes';
+	}
+	// Same isset() checkbox shape for the sale-badge opt-out.
+	if ( 'yes' === (string) $product->get_meta( '_bundle_hide_sale_badge' ) ) {
+		$post['_bundle_hide_sale_badge'] = 'yes';
 	}
 
 	// Tiers: mirror the row shape apply_posted() expects; omit when none.
@@ -1140,6 +1180,9 @@ function bundle_boss_hydrate_item_rows( Bundle_Boss_Product_Bundle $product ): a
 			}
 			if ( ! empty( $item['slot_hide_image'] ) ) {
 				$row['slot_hide_image'] = 'yes';
+			}
+			if ( ! empty( $item['hide_item_prices'] ) ) {
+				$row['hide_item_prices'] = '1';
 			}
 			if ( ! empty( $item['allowed_attributes'] ) && is_array( $item['allowed_attributes'] ) ) {
 				$row['allowed_attributes'] = $item['allowed_attributes'];
@@ -1312,6 +1355,145 @@ function bundle_boss_items_truncated_notice() {
 			esc_html__( 'This bundle is too large for your server to save in one request (it received %1$d of %2$d items), so your change was not saved and the existing items were kept. Ask your host to raise the PHP "max_input_vars" setting, or split the bundle into fewer items.', 'bundle-boss' ),
 			absint( $received ),
 			absint( $expected )
+		)
+	);
+}
+
+// -----------------------------------------------------------------
+// Admin notice: a fixed-price box whose minimum sits below its maximum
+// lets customers check out under-filled at the full price (seen live:
+// a "choose 1 to 16" hamper selling 2 sweets at the full £19.99).
+// Almost always a misconfiguration — nudge, never block.
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_process_product_meta', 'bundle_boss_box_underfill_check', 30 );
+
+function bundle_boss_box_underfill_check( $post_id ) {
+	$product = wc_get_product( $post_id );
+	if ( ! $product
+		|| ! $product->is_type( 'bundle' )
+		|| ! method_exists( $product, 'get_bundle_pricing_mode' )
+		|| 'fixed' !== $product->get_bundle_pricing_mode() ) {
+		return;
+	}
+	foreach ( $product->get_bundle_items() as $item ) {
+		// Box bounds are pure item data, so this stays quiet (and safe) on
+		// free builds where boxes never occur.
+		$min = (int) ( $item['box_min'] ?? 0 );
+		$max = (int) ( $item['box_max'] ?? 0 );
+		if ( $max > 0 && $min > 0 && $min < $max ) {
+			set_transient( 'bundle_boss_box_underfill_' . get_current_user_id(), array( $min, $max ), MINUTE_IN_SECONDS );
+			return;
+		}
+	}
+}
+
+// -----------------------------------------------------------------
+// Admin notice: a fixed-price bundle offering variation options whose
+// prices span a wide range (and nothing restricting them) sells every
+// option at the same price — seen live: a £20 bundle offering the same
+// sweet at 100g (£1) and 1kg (£20). Warn with the range; the fix is
+// the option restrictions on the slot (or a restriction on the item).
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_process_product_meta', 'bundle_boss_price_spread_check', 30 );
+
+function bundle_boss_price_spread_check( $post_id ) {
+	$product = wc_get_product( $post_id );
+	if ( ! $product
+		|| ! $product->is_type( 'bundle' )
+		|| ! method_exists( $product, 'get_bundle_pricing_mode' )
+		|| 'fixed' !== $product->get_bundle_pricing_mode() ) {
+		return;
+	}
+
+	foreach ( $product->get_bundle_items() as $item ) {
+		$allowed = (array) ( $item['allowed_attributes'] ?? array() );
+
+		// Every product this item can put in front of the customer: the
+		// fixed product, or a choice/box pool. Bounded for save-time cost.
+		$pids = ! empty( $item['product_id'] )
+			? array( (int) $item['product_id'] )
+			: ( function_exists( 'bundle_boss_get_choice_pool' ) ? array_slice( bundle_boss_get_choice_pool( $item ), 0, 40 ) : array() );
+
+		foreach ( $pids as $pid ) {
+			$p = wc_get_product( $pid );
+			if ( ! $p || ! $p->is_type( 'variable' ) ) {
+				continue;
+			}
+			$min = null;
+			$max = null;
+			foreach ( $p->get_available_variations( 'objects' ) as $v ) {
+				// Options the restriction already rules out don't count.
+				$blocked = false;
+				foreach ( $v->get_variation_attributes() as $attr_slug => $value ) {
+					$slug = str_replace( 'attribute_', '', $attr_slug );
+					if ( ! empty( $allowed[ $slug ] ) && ! in_array( sanitize_title( (string) $value ), $allowed[ $slug ], true ) ) {
+						$blocked = true;
+						break;
+					}
+				}
+				if ( $blocked ) {
+					continue;
+				}
+				$price = (float) $v->get_price();
+				if ( $price <= 0 ) {
+					continue;
+				}
+				$min = ( null === $min ) ? $price : min( $min, $price );
+				$max = ( null === $max ) ? $price : max( $max, $price );
+			}
+			if ( null !== $min && $max >= 2 * $min ) {
+				set_transient(
+					'bundle_boss_price_spread_' . get_current_user_id(),
+					array( $p->get_name(), $min, $max ),
+					MINUTE_IN_SECONDS
+				);
+				return;
+			}
+		}
+	}
+}
+
+add_action( 'admin_notices', 'bundle_boss_price_spread_notice' );
+
+function bundle_boss_price_spread_notice() {
+	$key  = 'bundle_boss_price_spread_' . get_current_user_id();
+	$data = get_transient( $key );
+	if ( ! $data ) {
+		return;
+	}
+	delete_transient( $key );
+	printf(
+		'<div class="notice notice-warning is-dismissible"><p><strong>%s</strong> %s</p></div>',
+		esc_html__( 'BundleBoss:', 'bundle-boss' ),
+		sprintf(
+			/* translators: 1: product name, 2: cheapest option price, 3: dearest option price */
+			esc_html__( 'This bundle has one fixed price, but "%1$s" offers options priced from %2$s to %3$s, so a customer can pick any of them for the same bundle price. If that is not intended, restrict the options on that item (Options customers can pick).', 'bundle-boss' ),
+			esc_html( $data[0] ),
+			esc_html( wp_strip_all_tags( wc_price( (float) $data[1] ) ) ),
+			esc_html( wp_strip_all_tags( wc_price( (float) $data[2] ) ) )
+		)
+	);
+}
+
+add_action( 'admin_notices', 'bundle_boss_box_underfill_notice' );
+
+function bundle_boss_box_underfill_notice() {
+	$key  = 'bundle_boss_box_underfill_' . get_current_user_id();
+	$data = get_transient( $key );
+	if ( ! $data ) {
+		return;
+	}
+	delete_transient( $key );
+	printf(
+		'<div class="notice notice-warning is-dismissible"><p><strong>%s</strong> %s</p></div>',
+		esc_html__( 'BundleBoss:', 'bundle-boss' ),
+		sprintf(
+			/* translators: 1: the box minimum, 2: the box maximum */
+			esc_html__( 'This bundle has a fixed price but its box accepts %1$d to %2$d items, so a customer can check out under-filled at the full price. If the box should always be full, set Minimum items equal to the maximum.', 'bundle-boss' ),
+			absint( $data[0] ),
+			absint( $data[1] )
 		)
 	);
 }

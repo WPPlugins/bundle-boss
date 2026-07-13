@@ -245,3 +245,29 @@ add_action(
 		);
 	}
 );
+
+// -----------------------------------------------------------------
+// Quick edit / bulk edit price writes. The row editors write native
+// price props directly, which for a bundle desyncs them from the
+// engine's pricing (found live: £19.99 charged while the API and
+// catalog said £22.99 after a quick edit). For a fixed-price bundle
+// the typed price becomes the fixed price — least surprise. Every
+// mode then recomputes, which restores the mirrored native price.
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_product_quick_edit_save', 'bundle_boss_row_edit_price_sync' );
+add_action( 'woocommerce_product_bulk_edit_save', 'bundle_boss_row_edit_price_sync' );
+
+function bundle_boss_row_edit_price_sync( $product ) {
+	if ( ! $product instanceof Bundle_Boss_Product_Bundle ) {
+		return;
+	}
+	if ( 'fixed' === $product->get_bundle_pricing_mode() ) {
+		$typed = (float) $product->get_regular_price();
+		if ( $typed > 0 && abs( $typed - $product->get_bundle_fixed_price() ) > 0.001 ) {
+			$product->set_bundle_fixed_price( $typed );
+		}
+	}
+	$product->recalculate_from_price();
+	$product->save();
+}

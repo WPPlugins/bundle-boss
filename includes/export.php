@@ -59,6 +59,7 @@ function bundle_boss_export_meta_keys(): array {
 		'_bundle_virtual',
 		'_bundle_sale_anchor',
 		'_bundle_link_items',
+		'_bundle_hide_sale_badge',
 	);
 }
 
@@ -76,6 +77,7 @@ function bundle_boss_export_covered_meta_keys(): array {
 		'_bundle_weight_mode',
 		'_bundle_sale_start',
 		'_bundle_sale_end',
+		'_bundle_sale_price',
 		'_bundle_manage_stock',
 		'_bundle_stock',
 		'_bundle_low_stock',
@@ -263,6 +265,7 @@ function bundle_boss_export_bundle( Bundle_Boss_Product_Bundle $bundle ): array 
 			'weight_mode'  => $bundle->get_bundle_weight_mode(),
 			'sale_start'   => (string) $bundle->get_meta( '_bundle_sale_start' ),
 			'sale_end'     => (string) $bundle->get_meta( '_bundle_sale_end' ),
+			'sale_price'   => $bundle->get_bundle_sale_price(),
 			'manage_stock' => $bundle->managing_stock(),
 			'stock'        => $bundle->managing_stock() ? (int) $bundle->get_stock_quantity() : null,
 			'low_stock'    => $bundle->get_low_stock_amount() !== '' ? (int) $bundle->get_low_stock_amount() : null,
@@ -737,6 +740,7 @@ function bundle_boss_import_bundle( array $data ): array {
 	$bundle->set_bundle_weight_mode( in_array( ( $s['weight_mode'] ?? '' ), array( 'automatic', 'manual' ), true ) ? $s['weight_mode'] : 'automatic' );
 	$bundle->update_meta_data( '_bundle_sale_start', sanitize_text_field( $s['sale_start'] ?? '' ) );
 	$bundle->update_meta_data( '_bundle_sale_end', sanitize_text_field( $s['sale_end'] ?? '' ) );
+	$bundle->set_bundle_sale_price( (float) ( $s['sale_price'] ?? 0 ) );
 
 	if ( ! empty( $s['manage_stock'] ) ) {
 		$bundle->set_manage_stock( true );

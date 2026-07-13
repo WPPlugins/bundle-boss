@@ -494,6 +494,17 @@
                 var src = img && img.getAttribute( 'src' );
                 if ( src && src.indexOf( 'woocommerce-placeholder' ) === -1 && srcs.indexOf( src ) === -1 ) { srcs.push( src ); }
             } );
+            // Build-a-box picks live on pool cards, not .bundle-item wrappers,
+            // so a box-only bundle fed the strip nothing. Cards with a
+            // positive quantity contribute their photos the same way.
+            form.querySelectorAll( '.bb-box-card' ).forEach( function ( cardEl ) {
+                if ( srcs.length >= 5 ) { return; }
+                var q = cardEl.querySelector( '.bb-box-qty' );
+                if ( ! q || ! ( parseInt( q.value, 10 ) > 0 ) ) { return; }
+                var img = cardEl.querySelector( 'img.bb-box-card-img' );
+                var src = img && img.getAttribute( 'src' );
+                if ( src && src.indexOf( 'woocommerce-placeholder' ) === -1 && srcs.indexOf( src ) === -1 ) { srcs.push( src ); }
+            } );
             // The strip summarises VARIETY — a single thumbnail would just
             // repeat the image sitting beside it (e.g. a one-item personalised
             // bundle), so it only renders once there are two distinct photos.
