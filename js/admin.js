@@ -324,4 +324,28 @@ jQuery( function ( $ ) {
         $( '#bundle_items_count' ).val( $container.find( '.bundle-boss-item-row' ).length );
     } );
 
+    // ── Nameless-publish guard ───────────────────────────────────────
+    // Core refuses to save a post whose title, content and excerpt are ALL
+    // empty, and the classic editor gives no feedback: the screen reloads and
+    // everything configured in the panels is gone. A bundle's content IS its
+    // items, so stop the submit up front and say what to do.
+    $( 'form#post' ).on( 'submit', function ( e ) {
+        if ( $( '#product-type' ).val() !== 'bundle' ) { return; }
+        if ( $.trim( $( '#title' ).val() || '' ) ) { return; }
+        var body = $( '#content' ).length ? ( window.tinyMCE && tinyMCE.get( 'content' ) && ! tinyMCE.get( 'content' ).isHidden()
+            ? tinyMCE.get( 'content' ).getContent( { format: 'text' } )
+            : $( '#content' ).val() ) : '';
+        if ( $.trim( body || '' ) || $.trim( $( '#excerpt' ).val() || '' ) ) { return; } // core will accept it
+        e.preventDefault();
+        $( '#publish, #save-post' ).removeClass( 'disabled' ).prop( 'disabled', false );
+        $( '#ajax-loading, .spinner' ).removeClass( 'is-active' );
+        if ( ! $( '#bb-name-required' ).length ) {
+            $( '<div id="bb-name-required" class="notice notice-error"><p></p></div>' )
+                .find( 'p' ).text( ( bundleBossAdmin.i18n && bundleBossAdmin.i18n.nameFirst ) || 'Give the bundle a name before publishing.' ).end()
+                .insertBefore( '#titlediv' );
+        }
+        $( 'html, body' ).animate( { scrollTop: 0 }, 150 );
+        $( '#title' ).trigger( 'focus' );
+    } );
+
 } );

@@ -829,6 +829,25 @@ function bundle_boss_commerce_hydrate_post( array $post, $product ): array {
 	return $post;
 }
 
+// Core's empty-post check refuses to save a post whose title, content and
+// excerpt are all empty, and the classic editor reloads with no explanation,
+// discarding everything in the panels. A bundle configured in its Bundle
+// Items panel is not an empty post: its items are its content. The editor JS
+// blocks that submit up front with an explanation; this is the safety net for
+// any path that slips past it, so a merchant's configuration is never eaten.
+add_filter( 'wp_insert_post_empty_content', 'bundle_boss_items_are_content', 10, 2 );
+
+function bundle_boss_items_are_content( $maybe_empty, $postarr ) {
+	if ( ! $maybe_empty || 'product' !== ( $postarr['post_type'] ?? '' ) ) {
+		return $maybe_empty;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- read-only peek to classify the save; the product save path verifies its own nonces before anything is written.
+	if ( ! empty( $_POST['bundle_items'] ) && 'bundle' === ( $_POST['product-type'] ?? '' ) ) {
+		return false;
+	}
+	return $maybe_empty;
+}
+
 add_action( 'woocommerce_process_product_meta', 'bundle_boss_save_product_meta' );
 
 function bundle_boss_save_product_meta( $post_id ) {
@@ -1229,6 +1248,7 @@ function bundle_boss_admin_enqueue( $hook ) {
 				'searchProduct' => __( 'Search for a product…', 'bundle-boss' ),
 				'all'           => __( 'all', 'bundle-boss' ),
 				'confirmRemove' => __( 'Remove this item from the bundle?', 'bundle-boss' ),
+				'nameFirst'     => __( 'Give the bundle a name before publishing. WordPress will not save a product with no name and no description, and everything set up below would be lost.', 'bundle-boss' ),
 			),
 		)
 	);

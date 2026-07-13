@@ -362,7 +362,9 @@
                 price.className   = 'bb-recap-price';
                 var recapBase     = row.label ? row.name + ' · ' + row.label : row.name;
                 name.textContent  = row._count > 1 ? recapBase + ' ×' + row._count : recapBase;
-                price.textContent = formatPrice( row.price );
+                // A box with hidden item prices keeps them out of the recap
+                // too; the total row below still shows what is charged.
+                price.textContent = row.noPrice ? '' : formatPrice( row.price );
                 li.appendChild( name );
                 li.appendChild( price );
                 list.appendChild( li );

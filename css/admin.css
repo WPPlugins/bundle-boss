@@ -1445,3 +1445,45 @@
     font-size: 12px;
     color: #50575e;
 }
+
+/* ── Build-a-box: default size rule, per-product overrides, hide-price toggle ── */
+.bundle-boss-choice-row.bb-mode-box .bb-box-sizerule,
+.bundle-boss-choice-row.bb-mode-box .bb-box-hideprices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+}
+.bb-box-varsize { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.bb-box-varsize[hidden] { display: none !important; }
+.bb-box-field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.bb-box-field-label { font-size: 12px; font-weight: 600; }
+.bb-box-sizerule-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bb-box-sizerule-row select { max-width: 220px; }
+
+/* Two-state toggle (Show | Hide) */
+.bb-toggle { display: inline-flex; border: 1px solid #c3c4c7; border-radius: 6px; overflow: hidden; background: #fff; width: max-content; }
+.bb-toggle-opt { appearance: none; border: 0; border-right: 1px solid #dcdcde; background: #fff; color: #1d2327; font: inherit; font-size: 12.5px; padding: 6px 14px; cursor: pointer; }
+.bb-toggle-opt:last-of-type { border-right: 0; }
+.bb-toggle-opt.is-on { background: #2271b1; color: #fff; font-weight: 600; }
+
+/* Per-product size overrides */
+.bb-box-overrides { margin-top: 2px; }
+.bb-box-ovr-rows { display: flex; flex-direction: column; gap: 8px; }
+.bb-box-ovr-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bb-box-ovr-uses { color: #646970; font-size: 12px; }
+.bb-box-ovr-product { min-width: 210px; }
+.bb-box-ovr-value { max-width: 130px; }
+.bb-box-ovr-rm { width: 26px; height: 26px; border: 1px solid #dcdcde; border-radius: 5px; background: #fff; color: #8a8f98; cursor: pointer; line-height: 1; }
+.bundle-boss-add-box-override { margin-top: 2px; align-self: flex-start; }
+
+/* The size-rule block is one full-width row of the choice-extra GRID (like
+   Sizes at order 10 and Quantity breaks at 11), slotted just before them.
+   A flex-basis is inert on a grid item: without the column span it sat in one
+   ~half-width track, indenting its label and wrapping the override row. */
+.bundle-boss-choice-extra > .bb-box-sizerule {
+    grid-column: 1 / -1;
+    order: 9;
+}

@@ -4,7 +4,7 @@ Tags: product bundles, mix and match, build a box, frequently bought together, p
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.9.2
+Stable tag: 4.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -200,6 +200,14 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.10.0 - 2026-07-13 =
+* New (Pro): build-a-box slots with variable products gain a Default size rule. Offer every product at one specific size ("only the 100g bags"), or the smallest or largest of each, or leave the choice to the customer as before. A product that does not come in the set size uses its own smallest, so nothing drops out of the pool.
+* New (Pro): per-product size overrides. The pool follows the default size while a product you name uses its own, for example everything at 100g and one sweet at 125g. The picker offers exactly the pool's products, including products pulled in by category.
+* New (Pro): an Item prices switch on each box slot hides the small price under every product AND keeps per-line prices out of the order panel's "What's inside" readback, for a cleaner "just pick what you like" box. The box total and From price still show.
+* New (Pro): when the size rule leaves exactly one option, the card drops its dropdown and adds with one tap. The wizard's box step carries the same controls, sized to fit it.
+* Improved (Pro): a set size that is sold out shows its product as sold out instead of quietly offering a different size, and products with several option types keep their full chooser until per-type rules arrive.
+* Fixed: publishing a bundle with no name could silently discard everything configured in its panels; WordPress refuses to save an entirely empty product and the editor gave no warning. The editor now asks for a name up front, and a bundle that has items saves safely regardless.
 
 = 4.9.2 - 2026-07-12 =
 * New (Pro): the size-run grid gains a Photos tile style. Single-choice grids become picture cards showing each option's photo and price. Each card opens on a single Add button; once something is in, it becomes a compact stepper. Tapping anywhere on the card adds one, a fill bar tracks the box as it fills, and chosen cards get an accent ring.
