@@ -115,6 +115,14 @@ function bundle_boss_render_items_panel() {
 					</label>
 					<?php bundle_boss_help_tip( __( 'Item names become links that open the product\'s own page in a new tab, so customers can check details without losing the bundle they are building.', 'bundle-boss' ) ); ?>
 				</span>
+				<span class="bundle-boss-layout-wrap">
+					<label for="_bundle_shop_button_text"><?php esc_html_e( 'Shop button:', 'bundle-boss' ); ?></label>
+					<?php bundle_boss_help_tip( __( 'The button label on shop and category listings. A bundle opens its own page to be put together, so the button links there instead of adding in one click. Leave blank to use a smart label that fits the bundle: "Build your box", "Build your bundle" or "Choose options".', 'bundle-boss' ) ); ?>
+					<input type="text" name="_bundle_shop_button_text" id="_bundle_shop_button_text"
+						value="<?php echo esc_attr( $product ? $product->get_meta( '_bundle_shop_button_text' ) : '' ); ?>"
+						placeholder="<?php echo esc_attr( ( $product && $product->is_type( 'bundle' ) ) ? $product->get_default_shop_button_label() : __( 'Choose options', 'bundle-boss' ) ); ?>"
+						maxlength="40" />
+				</span>
 			</div>
 			</details>
 
@@ -934,6 +942,11 @@ function bundle_boss_apply_posted_product_meta( Bundle_Boss_Product_Bundle $prod
 	// Item names linking to their own product pages (opt-in, off by default).
 	$product->update_meta_data( '_bundle_link_items', isset( $_POST['_bundle_link_items'] ) ? 'yes' : '' );
 
+	// Shop / archive button label. Blank falls back to the smart default
+	// derived from the bundle's shape (see get_default_shop_button_label()).
+	$shop_button = isset( $_POST['_bundle_shop_button_text'] ) ? sanitize_text_field( wp_unslash( $_POST['_bundle_shop_button_text'] ) ) : '';
+	$product->update_meta_data( '_bundle_shop_button_text', $shop_button );
+
 	// Weight mode (WC core saves the weight/dimensions fields themselves).
 	$product->set_bundle_weight_mode( 'manual' === sanitize_key( wp_unslash( $_POST['_bundle_weight_mode'] ?? '' ) ) ? 'manual' : 'auto' );
 
@@ -1114,6 +1127,12 @@ function bundle_boss_hydrate_post_from_bundle( Bundle_Boss_Product_Bundle $produ
 	// Same isset() checkbox shape for the sale-badge opt-out.
 	if ( 'yes' === (string) $product->get_meta( '_bundle_hide_sale_badge' ) ) {
 		$post['_bundle_hide_sale_badge'] = 'yes';
+	}
+	// Custom shop-button label, emitted only when the merchant set one, so
+	// editing a bundle in the wizard keeps it (blank uses the smart default).
+	$bb_shop_button = (string) $product->get_meta( '_bundle_shop_button_text' );
+	if ( '' !== $bb_shop_button ) {
+		$post['_bundle_shop_button_text'] = $bb_shop_button;
 	}
 
 	// Tiers: mirror the row shape apply_posted() expects; omit when none.

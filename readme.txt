@@ -4,7 +4,7 @@ Tags: product bundles, mix and match, build a box, frequently bought together, p
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.12.0
+Stable tag: 4.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -202,6 +202,10 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.12.1 - 2026-07-14 =
+* Fixed (Pro): with "All the same" turned on, a per-unit personalisation fee (such as a name or number priced per item) was charged for the first unit only, so the basket came up short of the price shown on the page. Every unit is now charged, and what the basket charges always matches what the page shows. Applies to the stacked, cards and table item layouts.
+* Improved: bundles now show a proper button on shop and category listings that opens the bundle to be put together, instead of the plain "Read more" link some themes rendered. The label fits the bundle automatically ("Build your box", "Build your bundle" or "Choose options"), and a new "Shop button" field lets you set your own wording.
 
 = 4.12.0 - 2026-07-14 =
 * New (Pro): a sale price for the countdown. Set it on the Promotions tab; it is charged while the timer runs, shown struck through against the regular price on the page and in the shop, and the basket says what the promotion saves.

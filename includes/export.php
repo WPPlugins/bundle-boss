@@ -60,6 +60,7 @@ function bundle_boss_export_meta_keys(): array {
 		'_bundle_sale_anchor',
 		'_bundle_link_items',
 		'_bundle_hide_sale_badge',
+		'_bundle_shop_button_text',
 	);
 }
 

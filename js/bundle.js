@@ -1197,6 +1197,19 @@
     // specific bundle quantity ("Same again" adds exactly one); otherwise the
     // buy-more stepper value (Phase 1) is used.
     function collectAddPayload( form, qtyOverride ) {
+        // Money-safe pre-pass: for every item with "all the same" on, make the
+        // hidden synced units match unit 0 exactly (variation AND
+        // personalisation) right before reading the payload. This guarantees
+        // what is charged equals what is shown, even if a just-typed name had
+        // not yet propagated through an event.
+        form.querySelectorAll( '.bundle-item' ).forEach( function ( bbSameItem ) {
+            var bbSameChk   = bbSameItem.querySelector( '.bb-same-all-check' );
+            var bbSameUnits = bbSameItem.querySelector( '.bundle-item-units' );
+            if ( bbSameChk && bbSameChk.checked && bbSameUnits ) {
+                syncUnitsFromFirst( bbSameUnits );
+            }
+        } );
+
         // Collect variable-item selections, skipping excluded optional items
         // and hidden (qty-spinner-controlled) units.
         var selections = {};
@@ -1815,6 +1828,26 @@
                     applySameAll( unitsContainer, e.target.checked );
                     if ( itemEl ) { updateItemDoneState( itemEl ); }
                     recalcTotal( form );
+                }
+                return;
+            }
+
+            // Personalisation field (name, number, message) in the FIRST unit
+            // while "all the same" is on: propagate it to the hidden synced
+            // units so each one carries it and is charged for it. Without this,
+            // "all the same" charged every unit's item price but only the first
+            // unit's personalisation fee. The unit-0 guard stops the copier's
+            // own re-dispatch (onto units 1..N) from looping.
+            if ( e.target.closest && e.target.closest( '[data-bb-addon]' ) ) {
+                var pUnit = e.target.closest( '.bundle-item-unit' );
+                if ( pUnit && pUnit.dataset.unit === '0' ) {
+                    var pItem  = e.target.closest( '.bundle-item' );
+                    var pSame  = pItem ? pItem.querySelector( '.bb-same-all-check' ) : null;
+                    var pUnits = pItem ? pItem.querySelector( '.bundle-item-units' ) : null;
+                    if ( pSame && pSame.checked && pUnits ) {
+                        syncUnitsFromFirst( pUnits );
+                        recalcTotal( form );
+                    }
                 }
                 return;
             }

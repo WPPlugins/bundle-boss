@@ -231,7 +231,10 @@ function bundle_boss_wizard_render_page(): void {
 					<?php if ( $edit_id ) : ?>
 						<p class="bbw-sub"><?php esc_html_e( 'Change what you need and save. Anything the wizard does not show is kept exactly as it is.', 'bundle-boss' ); ?></p>
 					<?php else : ?>
-						<p class="bbw-sub"><?php esc_html_e( 'Check the details, add any finishing touches, and create it. You can fine-tune everything in the editor afterwards.', 'bundle-boss' ); ?></p>
+						<p class="bbw-sub"><?php echo esc_html( $edit_id
+							? __( 'Check the details and save. You can fine-tune everything in the editor afterwards.', 'bundle-boss' )
+							: __( 'Check the details and add any finishing touches. The wizard gets the essentials in place, and you land in the full editor next, where you can add or adjust anything.', 'bundle-boss' )
+						); ?></p>
 					<?php endif; ?>
 					<?php // Visible labels outside every field: a pre-filled unlabeled input reads as a decision already made, and gets skipped. ?>
 					<div class="bbw-field">
@@ -330,6 +333,11 @@ function bundle_boss_wizard_render_page(): void {
 								<?php do_action( 'bundle_boss_main_image_options', '' ); // Pro adds "Update from the chosen colour" (hero) ?>
 								<option value="hide"><?php esc_html_e( 'Hide', 'bundle-boss' ); ?></option>
 							</select>
+						</div>
+						<div class="bbw-set">
+							<span class="bbw-set-label"><?php esc_html_e( 'Shop button', 'bundle-boss' ); ?></span>
+							<input type="text" id="bbw-shop-button" class="bbw-input" maxlength="40" autocomplete="off" placeholder="<?php esc_attr_e( 'Auto (fits the bundle)', 'bundle-boss' ); ?>">
+							<span class="bbw-optional"><?php esc_html_e( 'label on shop listings; blank picks one to fit', 'bundle-boss' ); ?></span>
 						</div>
 						<?php // The whole-bundle features. Premium-gated server-side, so the free build renders nothing here (no teasers). ?>
 						<?php if ( function_exists( 'bundle_boss_gift_mode_enabled' ) && bundle_boss_gift_mode_enabled() ) : ?>
@@ -504,7 +512,7 @@ function bundle_boss_wizard_render_page(): void {
 				editorUrl: <?php echo wp_json_encode( $edit_id ? admin_url( 'post.php?post=' . $edit_id . '&action=edit' ) : '' ); ?>
 			};
 			var STEPS = [ 'recipe', 'products', 'review' ];
-			var state = { name: '', desc: '', longDesc: '', categories: [], imageId: 0, imageUrl: '', gallery: [], items: [], layout: 'list', unitLayout: 'stacked', imageMode: 'show', tileStyle: 'swatch_name', priceMode: 'discount', discount: 10, amount: 0, fixed: 0, tiers: [], recipe: '', recipeLabel: '', giftOn: false, giftFee: '', bogoOn: false, bogoBuy: 1, bogoGet: 1, bogoDiscount: 100 };
+			var state = { name: '', desc: '', longDesc: '', categories: [], imageId: 0, imageUrl: '', gallery: [], items: [], layout: 'list', unitLayout: 'stacked', imageMode: 'show', shopButton: '', tileStyle: 'swatch_name', priceMode: 'discount', discount: 10, amount: 0, fixed: 0, tiers: [], recipe: '', recipeLabel: '', giftOn: false, giftFee: '', bogoOn: false, bogoBuy: 1, bogoGet: 1, bogoDiscount: 100 };
 			var cur = 0, previewDirty = true, nameTouched = false, busy = false, booted = false;
 			var $ = function ( s, r ) { return ( r || document ).querySelector( s ); };
 			var $$ = function ( s, r ) { return Array.prototype.slice.call( ( r || document ).querySelectorAll( s ) ); };
@@ -626,6 +634,7 @@ function bundle_boss_wizard_render_page(): void {
 				$( '#bbw-discount' ).value = state.discount;
 				$( '#bbw-unit-layout' ).value = state.unitLayout;
 				$( '#bbw-image-mode' ).value = state.imageMode;
+				$( '#bbw-shop-button' ).value = state.shopButton;
 				$( '#bbw-tile-style' ).value = state.tileStyle;
 				// Colour tiles only mean something on the Quantity grid unit layout.
 				$( '#bbw-tiles-set' ).hidden = state.unitLayout !== 'grid';
@@ -814,6 +823,7 @@ function bundle_boss_wizard_render_page(): void {
 			$( '#bbw-unit-layout' ).addEventListener( 'change', function ( e ) { state.unitLayout = e.target.value; syncControls(); previewDirty = true; renderPreview(); } );
 			$( '#bbw-tile-style' ).addEventListener( 'change', function ( e ) { state.tileStyle = e.target.value; previewDirty = true; renderPreview(); } );
 			$( '#bbw-image-mode' ).addEventListener( 'change', function ( e ) { state.imageMode = e.target.value; previewDirty = true; renderPreview(); } );
+			$( '#bbw-shop-button' ).addEventListener( 'input', function ( e ) { state.shopButton = e.target.value; } );
 			// The whole-bundle features (Pro): toggles re-render, values mark dirty.
 			if ( $( '#bbw-gift-toggle' ) ) {
 				$$( '#bbw-gift-toggle button' ).forEach( function ( b ) {
@@ -1048,6 +1058,7 @@ function bundle_boss_wizard_preview_product( array $config ): Bundle_Boss_Produc
 	$product->set_bundle_unit_layout( in_array( $config['unitLayout'] ?? '', array( 'stacked', 'cards', 'table', 'grid' ), true ) ? $config['unitLayout'] : 'stacked' );
 	$product->set_bundle_grid_tile_style( in_array( $config['tileStyle'] ?? '', array( 'swatch', 'swatch_name', 'name', 'photo' ), true ) ? $config['tileStyle'] : 'swatch_name' );
 	$product->update_meta_data( '_bundle_main_image_mode', in_array( $config['imageMode'] ?? '', array( 'hero', 'hide' ), true ) ? $config['imageMode'] : 'show' );
+	$product->update_meta_data( '_bundle_shop_button_text', sanitize_text_field( (string) ( $config['shopButton'] ?? '' ) ) );
 	// The chosen main image, so the preview can mock the page anatomy with it.
 	$preview_image = absint( $config['imageId'] ?? 0 );
 	if ( $preview_image && 'attachment' === get_post_type( $preview_image ) ) {
@@ -1189,6 +1200,7 @@ function bundle_boss_wizard_save_fields( array $config ): array {
 		'_bundle_layout'          => $layout,
 		'_bundle_unit_layout'     => $unit_layout,
 		'_bundle_main_image_mode' => $image_mode,
+		'_bundle_shop_button_text' => sanitize_text_field( (string) ( $config['shopButton'] ?? '' ) ),
 		'_bundle_grid_tile_style' => $tile_style,
 		'_bundle_pricing_mode' => $mode,
 		'_bundle_discount'        => 'discount' === $mode ? (float) ( $config['discount'] ?? 0 ) : 0,
@@ -1762,6 +1774,7 @@ function bundle_boss_wizard_edit_config( Bundle_Boss_Product_Bundle $bundle ): a
 		'layout'     => $bundle->get_bundle_layout(),
 		'unitLayout' => $bundle->get_bundle_unit_layout(),
 		'imageMode'  => (string) ( $bundle->get_meta( '_bundle_main_image_mode' ) ?: 'show' ),
+		'shopButton' => (string) $bundle->get_meta( '_bundle_shop_button_text' ),
 		'tileStyle'  => $bundle->get_bundle_grid_tile_style(),
 		'priceMode'  => $bundle->get_bundle_pricing_mode(),
 		'discount'  => (float) $bundle->get_bundle_discount(),

@@ -427,6 +427,89 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 	}
 
 	// -----------------------------------------------------------------
+	// Shop / archive button
+	// -----------------------------------------------------------------
+
+	/**
+	 * The shop-loop button label. A bundle is put together on its own page
+	 * (you cannot one-click-add an unconfigured bundle), so like a variable
+	 * product it needs an action label that links to the page, not the base
+	 * WC_Product default of "Read more" (which reads like a blog link and
+	 * renders as a muted text link on many themes instead of a real button).
+	 *
+	 * The button URL is already the permalink and the bundle does not support
+	 * AJAX add-to-cart, so the click simply opens the product page — the same
+	 * behaviour a variable product's "Select options" button has.
+	 */
+	public function add_to_cart_text() {
+		$text = ( $this->is_purchasable() && $this->is_in_stock() )
+			? $this->get_shop_button_label()
+			: __( 'Read more', 'bundle-boss' );
+
+		/**
+		 * Filter the shop/archive button label for a bundle.
+		 *
+		 * @param string                     $text    The button label.
+		 * @param Bundle_Boss_Product_Bundle $product The bundle product.
+		 */
+		$text = (string) apply_filters( 'bundle_boss_add_to_cart_text', $text, $this );
+
+		return apply_filters( 'woocommerce_product_add_to_cart_text', $text, $this );
+	}
+
+	/**
+	 * The shop-loop button label to show: a merchant override if they typed one,
+	 * otherwise a smart default that reflects what the bundle asks of the buyer.
+	 */
+	public function get_shop_button_label(): string {
+		$custom = trim( (string) $this->get_meta( '_bundle_shop_button_text' ) );
+		return '' !== $custom ? $custom : $this->get_default_shop_button_label();
+	}
+
+	/**
+	 * Smart default button label from the bundle's shape:
+	 *   - a build-a-box (a box-size slot)          => "Build your box"
+	 *   - any other choose-from-a-pool slot        => "Build your bundle"
+	 *   - a fixed set of items (pick the variants) => "Choose options"
+	 *
+	 * Read purely from the stored item data (source / select_mode / box_sizes),
+	 * so it is correct in the free build too, where the Builder's own helpers
+	 * are not loaded.
+	 */
+	public function get_default_shop_button_label(): string {
+		$has_box    = false;
+		$has_choice = false;
+		foreach ( $this->get_bundle_items() as $it ) {
+			if ( ! is_array( $it ) || 'choice' !== ( $it['source'] ?? '' ) ) {
+				continue;
+			}
+			$has_choice = true;
+			if ( 'box' === ( $it['select_mode'] ?? '' ) || ! empty( $it['box_sizes'] ) ) {
+				$has_box = true;
+				break;
+			}
+		}
+		if ( $has_box ) {
+			return __( 'Build your box', 'bundle-boss' );
+		}
+		if ( $has_choice ) {
+			return __( 'Build your bundle', 'bundle-boss' );
+		}
+		return __( 'Choose options', 'bundle-boss' );
+	}
+
+	/**
+	 * Describe the button for screen readers, matching the visible label so a
+	 * bundle never announces the base "Read more".
+	 */
+	public function add_to_cart_description() {
+		/* translators: 1: the button label (e.g. "Choose options"), 2: product name. */
+		$text = sprintf( __( '%1$s for %2$s', 'bundle-boss' ), $this->get_shop_button_label(), $this->get_name() );
+
+		return apply_filters( 'woocommerce_product_add_to_cart_description', $text, $this );
+	}
+
+	// -----------------------------------------------------------------
 	// Purchasability — delegates to WC when managing stock for bundle cap
 	// -----------------------------------------------------------------
 
