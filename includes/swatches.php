@@ -204,6 +204,13 @@ function bundle_boss_swatch_from_name( string $name ): string {
 		'brown' => '#7c4a23', 'chocolate' => '#5b3a29', 'coffee' => '#6f4e37', 'mocha' => '#6f4e37', 'espresso' => '#3c2218',
 		'tan' => '#d2b48c', 'beige' => '#e3d5b8', 'khaki' => '#c3b091', 'camel' => '#c19a6b', 'taupe' => '#b39a82',
 		'sand' => '#c2b280', 'caramel' => '#af6e4d', 'walnut' => '#5c4033', 'chestnut' => '#954535', 'nude' => '#e3bc9a',
+		// Apparel compound names, explicit so they beat the base-word fallback
+		// (e.g. "Black Ash" must read as near-black, not the light "ash").
+		'otter' => '#6b5a45', 'black ash' => '#26292e', 'oxford blue' => '#14213d',
+		'sapphire blue' => '#0f52ba', 'turquoise blue' => '#1ec8be', 'bottle green' => '#06402b',
+		'seal grey' => '#5c5b57', 'seal gray' => '#5c5b57', 'light grey' => '#d3d3d7', 'light gray' => '#d3d3d7',
+		'heather grey' => '#b6b6bb', 'heather gray' => '#b6b6bb', 'solid grey' => '#8b8f94', 'solid gray' => '#8b8f94',
+		'key lime' => '#bfef5a', 'sun orange' => '#ff7a1a', 'kelly green' => '#4cbb17',
 	);
 	$key = strtolower( trim( $name ) );
 	if ( '' === $key ) {

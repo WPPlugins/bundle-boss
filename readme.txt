@@ -4,7 +4,7 @@ Tags: product bundles, mix and match, build a box, frequently bought together, p
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 4.12.1
+Stable tag: 4.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -202,6 +202,15 @@ The free version of BundleBoss does not connect to any external service or send 
 BundleBoss Pro is a separate, paid plugin that uses Freemius for checkout, licensing and updates. None of that is included in this free version.
 
 == Changelog ==
+
+= 4.13.0 - 2026-07-14 =
+* New (Pro): whole-order personalisation. Add one block for the entire order (a logo to upload, a message, an optional paid rush), shown once with the order summary instead of repeated under a single item. Give the block your own heading, for example "Add your logo" or "Personalise your order". It is charged once and carries through to the cart, the order and the warehouse pick list.
+* Improved (Pro): the "This is a gift" note now sits with the order summary, just above the Add to Cart button, instead of below it where it was easy to miss.
+* Improved (Pro): choice slots in the editor collapse to a tidy summary line, so a bundle with several slots (a PC configurator, a gift hamper) opens as a scannable list. Click a slot to expand it, or use Collapse all; a slot you have just added opens ready to fill in.
+* Improved: colour swatches recognise more named colours (bottle green, oxford blue, heather grey and others), and size options list in natural order (S, M, L, XL) instead of alphabetically. Both are display only and never change your product data.
+* Improved: steadier fallbacks. A product with no photo shows a quiet placeholder instead of a broken image frame, an empty box row no longer leaves a grey gap, and a long slot title wraps evenly instead of dropping a single word onto its own line.
+* Fixed (Pro): marking a bundle as a gift is remembered when you edit it from the cart. The recipient, message, wrap and gift receipt used to come back blank on the edit page and could be lost on save.
+* Fixed: theme compatibility on Divi. The Add to Cart button no longer sits pushed to one side and off the panel edge, and the Change control on a chosen slot keeps its own look instead of taking on the theme's button styling.
 
 = 4.12.1 - 2026-07-14 =
 * Fixed (Pro): with "All the same" turned on, a per-unit personalisation fee (such as a name or number priced per item) was charged for the first unit only, so the basket came up short of the price shown on the page. Every unit is now charged, and what the basket charges always matches what the page shows. Applies to the stacked, cards and table item layouts.

@@ -259,6 +259,17 @@ body.admin-bar .bb-card-header {
     line-height: 1.3;
 }
 
+/* In the accordion card header the title has the whole row to use, so let a
+   long slot name spread across the available width and split evenly instead of
+   wrapping early into a ragged orphan line ("...you / would like"). The 280px
+   cap on the base rule is for the narrow Grid tile, not this full-width header.
+   text-wrap: balance is progressive — older browsers just fall back to normal
+   wrapping. */
+.bb-card-header .bb-item-name {
+    max-width: none;
+    text-wrap: balance;
+}
+
 .bb-item-meta {
     font-size: 0.75em;
     color: var(--bb-muted-light);
@@ -1716,6 +1727,9 @@ body.bb-lightbox-open {
     background-position: center;
     background-color: var(--bb-summary-bg);
 }
+/* No image? The row drops the thumbnail entirely and becomes a single column,
+   so the name/qty/price keep their normal layout — never a blank grey tile. */
+.bb-yb-row-noimg { grid-template-columns: 1fr; }
 .bb-yb-main { min-width: 0; }
 .bb-yb-name {
     font-weight: 700;
@@ -1963,6 +1977,20 @@ body.bb-lightbox-open {
     opacity: 1 !important;
     cursor: not-allowed !important;
     transform: none !important;
+}
+
+/* Theme guard: the tray CTA button. Divi's WooCommerce add-to-cart module ships
+   "body #page-container .et_pb_section .et_pb_wc_add_to_cart_0_tb_body .button
+   { margin-left: 90px }", which shoved the full-width Add button right and off
+   the tray's edge on a customer's Divi store. That rule carries no !important,
+   so ours wins regardless of its id-level specificity; pin the tray CTA buttons
+   flush to the tray column. */
+.bundle-boss-form .bb-tray-cta > .button {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    float: none !important;
 }
 
 /* ── Theme guard: small controls ─────────────────────────────────
@@ -2696,6 +2724,11 @@ body.admin-bar .bundle-item {
     border: 1px solid var(--bb-success-border);
     border-radius: 10px;
     margin-bottom: 12px;
+    /* Hug the content (name + price + Change) instead of stretching the full
+       column width — a short name left a big empty gap with the Change button
+       floating on the far right. */
+    width: fit-content;
+    max-width: 100%;
 }
 
 .bb-chosen-bar[hidden] {
@@ -2734,14 +2767,14 @@ body.admin-bar .bundle-item {
     display: none;
 }
 
-.bb-chooser-change {
+.bundle-boss-form .bb-chosen-bar .bb-chooser-change {
     flex-shrink: 0;
     margin-left: auto;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--bb-surface) !important;
-    color: var(--bb-success) !important;
+    background: var(--bb-surface, #fff) !important;
+    color: var(--bb-success, #166534) !important;
     border: 1.5px solid #86efac !important;
     border-radius: 100px !important;
     padding: 5px 16px !important;
@@ -2755,14 +2788,14 @@ body.admin-bar .bundle-item {
     transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
 }
 
-.bb-chooser-change:hover {
-    background: var(--bb-success) !important;
-    color: var(--bb-surface) !important;
-    border-color: var(--bb-success) !important;
+.bundle-boss-form .bb-chosen-bar .bb-chooser-change:hover {
+    background: var(--bb-success, #166534) !important;
+    color: var(--bb-surface, #fff) !important;
+    border-color: var(--bb-success, #166534) !important;
     transform: translateY(-1px);
 }
 
-.bb-chooser-change:active {
+.bundle-boss-form .bb-chosen-bar .bb-chooser-change:active {
     transform: translateY(0);
 }
 

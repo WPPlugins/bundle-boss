@@ -971,6 +971,90 @@ function bundle_boss_get_share_chosen( array $build ): array {
 }
 
 /**
+ * Natural size ordinal for a size label/slug, or null when unrecognised. Covers
+ * XS..8XL (both "2XL" and "XXL" notations), the S/M/L words, and numeric/waist
+ * sizes ("30", "32W"). Case- and separator-insensitive.
+ */
+function bundle_boss_size_rank( $value ): ?float {
+	$s = str_replace( array( ' ', '-', '_' ), '', strtolower( trim( (string) $value ) ) );
+	static $words = array(
+		'xxs' => 5, 'xs' => 10, 'extrasmall' => 10, 's' => 20, 'small' => 20, 'sm' => 20,
+		'm' => 30, 'medium' => 30, 'med' => 30, 'l' => 40, 'large' => 40, 'lg' => 40,
+		'xl' => 50, 'extralarge' => 50, 'xxl' => 60, '2xl' => 60, 'xxxl' => 70, '3xl' => 70,
+		'xxxxl' => 80, '4xl' => 80, 'xxxxxl' => 90, '5xl' => 90, '6xl' => 100, '7xl' => 110, '8xl' => 120,
+		'onesize' => 900, 'os' => 900, 'freesize' => 900,
+	);
+	if ( isset( $words[ $s ] ) ) {
+		return (float) $words[ $s ];
+	}
+	if ( preg_match( '/^(\d{1,3})w?$/', $s, $m ) ) {
+		return 1000.0 + (float) $m[1]; // numeric / waist sizes, after the letter run
+	}
+	return null;
+}
+
+/**
+ * Display-only ordering for a variable item's SIZE options in the configurator.
+ * WooCommerce returns options in whatever order the merchant left them (often
+ * alphabetical: "4XL, 5XL, Large, Medium, Small"), which reads wrong. When the
+ * values are recognisably a size axis (most map to a size), reorder into the
+ * natural run; unrecognised values keep their place, and non-size attributes are
+ * returned untouched. NEVER modifies stored product data — only our render order.
+ *
+ * @param string[] $options Attribute option values.
+ * @return string[]
+ */
+function bundle_boss_sort_size_options( array $options ): array {
+	$n = count( $options );
+	if ( $n < 3 ) {
+		return $options; // too few to matter
+	}
+	$rows   = array();
+	$ranked = 0;
+	foreach ( array_values( $options ) as $i => $v ) {
+		$r = bundle_boss_size_rank( $v );
+		if ( null !== $r ) {
+			++$ranked;
+		}
+		$rows[] = array( 'v' => $v, 'i' => $i, 'r' => $r );
+	}
+	// Only act when this really is a size axis (>= 60% recognised), so colour /
+	// material / any other attribute is never reordered.
+	if ( $ranked < (int) ceil( $n * 0.6 ) ) {
+		return $options;
+	}
+	usort(
+		$rows,
+		static function ( $a, $b ) {
+			$ra = null === $a['r'] ? PHP_FLOAT_MAX : $a['r'];
+			$rb = null === $b['r'] ? PHP_FLOAT_MAX : $b['r'];
+			return ( $ra === $rb ) ? ( $a['i'] <=> $b['i'] ) : ( $ra <=> $rb );
+		}
+	);
+	return array_map( static function ( $row ) { return $row['v']; }, $rows );
+}
+
+/**
+ * Apply size ordering to whichever axis of a variable item's attribute map is a
+ * size axis (display-only). A `bundle_boss_auto_sort_sizes` filter (default on)
+ * lets a site turn it off wholesale.
+ *
+ * @param array<string,string[]> $attributes attribute_slug => option values.
+ * @return array<string,string[]>
+ */
+function bundle_boss_sort_size_axes( array $attributes ): array {
+	if ( ! apply_filters( 'bundle_boss_auto_sort_sizes', true ) ) {
+		return $attributes;
+	}
+	foreach ( $attributes as $slug => $opts ) {
+		if ( is_array( $opts ) ) {
+			$attributes[ $slug ] = bundle_boss_sort_size_options( $opts );
+		}
+	}
+	return $attributes;
+}
+
+/**
  * Render the configuration UI for one bundle item product — the qty stepper,
  * "all the same" toggle and per-unit variation pickers (variable products),
  * or the simple-item price block. Used by the product page template for
@@ -1003,7 +1087,7 @@ function bundle_boss_render_item_config( $item_index, WC_Product $item_product, 
 	if ( $is_var ) :
 		$variations    = bundle_boss_slugify_variation_attributes( $item_product->get_available_variations() );
 		$filtered_vars = bundle_boss_filter_variations( $variations, $allowed );
-		$attributes    = $item_product->get_variation_attributes();
+		$attributes    = bundle_boss_sort_size_axes( $item_product->get_variation_attributes() );
 
 		if ( $has_range ) : ?>
 	<div class="bundle-item-qty-control bb-qty-row">

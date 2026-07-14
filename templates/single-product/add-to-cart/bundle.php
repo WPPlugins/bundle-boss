@@ -494,7 +494,7 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		<?php endforeach; ?>
 	</div><!-- .bundle-items -->
 
-	<?php do_action( 'bundle_boss_after_bundle_items', $layout, $bundle_items ); ?>
+	<?php do_action( 'bundle_boss_after_bundle_items', $layout, $bundle_items, $product ); ?>
 
 	</div><!-- .bb-build-col -->
 	<div class="bb-tray-col">
@@ -541,6 +541,14 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		<?php if ( $bb_cart_count > 0 ) : ?>
 		<script type="application/json" class="bb-cart-state"><?php echo wp_json_encode( bundle_boss_bundle_cart_state( $product->get_id() ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
 		<?php endif; ?>
+
+		<?php
+		// Commit-point options (Pro): gift mode renders here, right before the
+		// Total and the Add button, so the gift note sits where the customer
+		// finishes the order (it used to hide below the Add button). Modules hook
+		// bundle_boss_tray_options; any fee they add folds into the Total below.
+		do_action( 'bundle_boss_tray_options', $product );
+		?>
 
 		<div class="bb-summary-totals">
 			<?php // Always present (hidden); any saving source — %-discount, tiers, or a Pro promo like BOGO — reveals "was X / you save Y". ?>

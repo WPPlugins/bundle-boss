@@ -84,6 +84,8 @@ function bundle_boss_export_covered_meta_keys(): array {
 		'_bundle_low_stock',
 		'_bundle_compat_rules',
 		'_bundle_related_ids',
+		'_bundle_order_addons', // carried in the settings section (settings.order_addons)
+		'_bundle_order_addons_title', // carried in the settings section (settings.order_addons_title)
 	);
 }
 
@@ -96,6 +98,7 @@ function bundle_boss_export_runtime_meta_keys(): array {
 		'_bundle_boss_discount',    // order line meta
 		'_bundle_boss_gift',        // order line meta
 		'_bundle_boss_selections',  // order line meta
+		'_bundle_boss_order_addons', // order line meta (whole-order personalisation)
 	);
 }
 
@@ -270,6 +273,12 @@ function bundle_boss_export_bundle( Bundle_Boss_Product_Bundle $bundle ): array 
 			'manage_stock' => $bundle->managing_stock(),
 			'stock'        => $bundle->managing_stock() ? (int) $bundle->get_stock_quantity() : null,
 			'low_stock'    => $bundle->get_low_stock_amount() !== '' ? (int) $bundle->get_low_stock_amount() : null,
+			// Whole-order personalisation field defs (Pro). Empty when unused, so
+			// the section is present but inert for bundles without it.
+			'order_addons'       => $bundle->get_bundle_order_addons(),
+			// The seller's custom heading for that block (a plain meta, read
+			// directly so this free file never touches the premium helper).
+			'order_addons_title' => (string) $bundle->get_meta( '_bundle_order_addons_title' ),
 		),
 		'meta'              => $meta,
 		'images'            => array(
@@ -742,6 +751,23 @@ function bundle_boss_import_bundle( array $data ): array {
 	$bundle->update_meta_data( '_bundle_sale_start', sanitize_text_field( $s['sale_start'] ?? '' ) );
 	$bundle->update_meta_data( '_bundle_sale_end', sanitize_text_field( $s['sale_end'] ?? '' ) );
 	$bundle->set_bundle_sale_price( (float) ( $s['sale_price'] ?? 0 ) );
+
+	// Whole-order personalisation field defs (Pro). Deep-cleaned like every other
+	// imported structure; the setter re-sanitises and enforces the order-scope
+	// shape (and is a no-op-safe empty in the free build).
+	if ( isset( $s['order_addons'] ) && is_array( $s['order_addons'] ) ) {
+		$bundle->set_bundle_order_addons( (array) bundle_boss_import_clean( $s['order_addons'] ) );
+	}
+	// The seller's custom heading for that block travels with it (a plain meta,
+	// so it round-trips in the free build too and is simply unused until Pro).
+	if ( isset( $s['order_addons_title'] ) ) {
+		$bb_ot = sanitize_text_field( (string) $s['order_addons_title'] );
+		if ( '' !== $bb_ot ) {
+			$bundle->update_meta_data( '_bundle_order_addons_title', $bb_ot );
+		} else {
+			$bundle->delete_meta_data( '_bundle_order_addons_title' );
+		}
+	}
 
 	if ( ! empty( $s['manage_stock'] ) ) {
 		$bundle->set_manage_stock( true );

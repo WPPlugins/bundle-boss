@@ -3,6 +3,22 @@
 
     var cfg = window.bundleBoss || {};
 
+    // Never show a broken image inside the configurator: a missing thumbnail
+    // size (e.g. thumbnails not regenerated after images were added) falls back
+    // to the full-size image, then hides — instead of a broken icon. Works for
+    // server-rendered AND JS-swapped images. Image `error` events don't bubble,
+    // so this listens in the capture phase.
+    document.addEventListener( 'error', function ( e ) {
+        var img = e.target;
+        if ( ! ( img instanceof HTMLImageElement ) || img.dataset.bbFellBack ) { return; }
+        if ( ! img.closest || ! img.closest( '.bundle-boss-form' ) ) { return; }
+        img.dataset.bbFellBack = '1';
+        var full = img.getAttribute( 'data-full' );
+        if ( full && img.src !== full ) { img.src = full; return; }
+        img.style.display = 'none';
+        img.classList.add( 'bb-thumb-empty' );
+    }, true );
+
     // ------------------------------------------------------------------
     // Price formatting
     // ------------------------------------------------------------------
@@ -1403,13 +1419,17 @@
 
         lines.forEach( function ( line ) {
             var row = document.createElement( 'div' );
-            row.className = 'bb-yb-row';
+            // No image? Collapse the row to a single column and render no
+            // thumbnail at all — never a blank grey placeholder box.
+            row.className = 'bb-yb-row' + ( line.thumb ? '' : ' bb-yb-row-noimg' );
             row.dataset.key = line.key;
 
-            var thumb = document.createElement( 'span' );
-            thumb.className = 'bb-yb-thumb' + ( line.thumb ? '' : ' bb-yb-thumb-empty' );
-            if ( line.thumb ) { thumb.style.backgroundImage = 'url("' + line.thumb + '")'; }
-            row.appendChild( thumb );
+            if ( line.thumb ) {
+                var thumb = document.createElement( 'span' );
+                thumb.className = 'bb-yb-thumb';
+                thumb.style.backgroundImage = 'url("' + line.thumb + '")';
+                row.appendChild( thumb );
+            }
 
             var main = document.createElement( 'div' );
             main.className = 'bb-yb-main';

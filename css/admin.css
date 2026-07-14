@@ -759,6 +759,52 @@
     box-shadow: inset 3px 0 0 #7c3aed;
 }
 
+/* Collapsible slots: the caret in the header folds the slot down to its
+   summary line (badge, mode, name, qty); the config + personalisation body
+   hides, so a bundle with several slots stays scannable. */
+.bb-slot-collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: none;
+    color: #50575e;
+    cursor: pointer;
+}
+.bb-slot-collapse:hover {
+    background: #f0f0f1;
+    border-color: #dcdcde;
+    color: #1d2327;
+}
+.bb-slot-collapse:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 0;
+}
+.bb-slot-collapse-caret {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 20px;
+    transition: transform 0.15s ease;
+}
+.bundle-boss-choice-row.bb-collapsed .bb-slot-collapse-caret {
+    transform: rotate(-90deg);
+}
+.bundle-boss-choice-row.bb-collapsed .bundle-boss-choice-config,
+.bundle-boss-choice-row.bb-collapsed .bb-personalisation-admin,
+.bundle-boss-choice-row.bb-collapsed .bb-row-extra {
+    display: none !important;
+}
+.bundle-boss-collapse-all {
+    margin-left: 4px;
+}
+
 .bundle-boss-choice-badge {
     display: inline-flex;
     align-items: center;
@@ -1313,6 +1359,34 @@
 .bb-personalisation-count { color: #646970; font-weight: 400; }
 
 .bb-addon-defs { margin: 10px 0; display: grid; gap: 8px; }
+
+/* Whole-order personalisation: the seller's "Section title" field. WooCommerce's
+   options-panel base styling floats EVERY <label> into a left gutter with a
+   negative margin, which stranded this label's text and help tip out to the side.
+   Force it back to a normal stacked field: label (with its inline help tip) above
+   a capped-width input. */
+.bb-order-addons-title-field { margin: 0 0 14px; overflow: visible; }
+.bb-order-addons-title-field > label {
+    display: block !important;
+    float: none !important;
+    clear: none !important;
+    width: auto !important;
+    margin: 0 0 5px !important;
+    padding: 0 !important;
+    font-weight: 600;
+}
+.bb-order-addons-title-field > label .woocommerce-help-tip {
+    float: none !important;
+    margin: 0 0 0 6px;
+    font-weight: 400;
+}
+.bb-order-addons-title-field > .widefat {
+    display: block;
+    float: none !important;
+    width: 100% !important;
+    max-width: 440px;
+    margin: 0 !important;
+}
 
 /* Each field as a calm card rather than a cramped row. */
 .bb-addon-row {

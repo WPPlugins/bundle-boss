@@ -188,6 +188,48 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 	}
 
 	// -----------------------------------------------------------------
+	// Whole-order (bundle-level) personalisation add-ons. A kit of fields
+	// configured ONCE on the bundle, shown ONCE at the end of the configurator
+	// and applied to the WHOLE order (not a single component), then carried to
+	// cart, order and the pick list. Same field-def shape as the per-item
+	// add-ons, minus `scope` (these are implicitly order-scoped) and with
+	// fee_mode limited to once|char (never per-unit). Empty by default, so a
+	// bundle with none configured behaves exactly as before.
+	// -----------------------------------------------------------------
+
+	public function get_bundle_order_addons(): array {
+		$defs = $this->get_meta( '_bundle_order_addons' );
+		return is_array( $defs ) ? $defs : array();
+	}
+
+	public function set_bundle_order_addons( array $defs ): void {
+		// ONE sanitiser for item and order add-ons, defined in the Pro
+		// personalisation module. Absent in the free build, where order add-ons
+		// can only arrive pre-sanitised (and deep-cleaned) through an import.
+		if ( function_exists( 'bundle_boss_personalisation_sanitize_field_defs' ) ) {
+			$defs = bundle_boss_personalisation_sanitize_field_defs( $defs );
+		}
+		// Enforce the order-scope shape: no per-field scope, and a charge is
+		// taken once for the order or per letter, never per unit.
+		foreach ( $defs as $i => $def ) {
+			if ( ! is_array( $def ) ) {
+				unset( $defs[ $i ] );
+				continue;
+			}
+			unset( $defs[ $i ]['scope'] );
+			if ( isset( $defs[ $i ]['fee_mode'] ) ) {
+				$defs[ $i ]['fee_mode'] = ( 'char' === $defs[ $i ]['fee_mode'] ) ? 'char' : 'once';
+			}
+		}
+		$defs = array_values( $defs );
+		if ( empty( $defs ) ) {
+			$this->delete_meta_data( '_bundle_order_addons' );
+			return;
+		}
+		$this->update_meta_data( '_bundle_order_addons', $defs );
+	}
+
+	// -----------------------------------------------------------------
 	// Price tiers  [ [ 'min_qty' => int, 'discount_pct' => float ], ... ]
 	// When a customer has N of this bundle in their cart, the highest
 	// matching tier discount replaces the base discount.
