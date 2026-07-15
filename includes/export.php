@@ -99,6 +99,7 @@ function bundle_boss_export_runtime_meta_keys(): array {
 		'_bundle_boss_gift',        // order line meta
 		'_bundle_boss_selections',  // order line meta
 		'_bundle_boss_order_addons', // order line meta (whole-order personalisation)
+		'_bundle_boss_components_reduced', // order line meta: how much stock this line still owes back
 	);
 }
 

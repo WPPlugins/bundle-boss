@@ -32,6 +32,31 @@ if ( ! function_exists( 'bundle_boss_item_is_choice' ) && bundle_boss_has_choice
 	return;
 }
 
+// A bundle that manages its own stock and has sold out cannot be bought: WC_Cart
+// refuses the add with "Sorry, this product cannot be purchased." Guard on the
+// SAME predicate the cart refuses on, so the page and the cart can never
+// disagree — the bug this replaces was them disagreeing, and the shopper only
+// finding out after configuring the whole bundle and pressing the button.
+//
+// Everything else already knew: the wrapper carries WC's "outofstock" class, the
+// JSON-LD says schema.org/OutOfStock, and the shop loop drops to "Read more" via
+// add_to_cart_text(). This page was the last one still looking buyable. A stock
+// cap is how a merchant sells a limited run, so selling out is the expected end
+// state, not an edge case.
+//
+// wc_get_stock_html() is WooCommerce's own, so the wording, markup and the
+// merchant's "stock display format" setting match every other product type. A
+// bundle not managing stock is always in stock and purchasable, so it never
+// reaches this and renders exactly as before.
+//
+// A preview stands down: the wizard's product is unsaved, so exists() is false
+// and with it is_purchasable() — nothing to do with stock — and a merchant
+// previewing a sold-out bundle still needs to see their layout.
+if ( ! bundle_boss_wizard_previewing() && ! $product->is_purchasable() ) {
+	echo wc_get_stock_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce's own template output.
+	return;
+}
+
 $discount = $product->get_bundle_discount();
 $layout   = bundle_boss_effective_layout( $product ); // 'list'/'grid' in core; add-ons may register more (e.g. step-by-step)
 $unit_layout = $product->get_bundle_unit_layout();      // 'stacked' | 'table' (per-unit arrangement)
@@ -167,9 +192,16 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 		data-layout="<?php echo esc_attr( $layout ); ?>"
 		data-discount="<?php echo esc_attr( $discount ); ?>"
 		data-pricing-mode="<?php echo esc_attr( $pricing_mode ); ?>"
-		data-from-price="<?php echo esc_attr( $product->get_from_price() ); ?>"
-		data-fixed-price="<?php echo esc_attr( $fixed_price ); ?>"
-			data-discount-amount="<?php echo esc_attr( $discount_amount ); ?>"
+		<?php
+		// Display basis, all three. The JS builds the running total by summing
+		// data-unit-price (already converted) and then subtracts/replaces it
+		// with these — so a raw figure here would be subtracted from a
+		// converted one and the tray would contradict the price above it.
+		// Charging never reads these: the cart re-prices from the raw meta.
+		?>
+		data-from-price="<?php echo esc_attr( bundle_boss_price_to_display( $product, (float) $product->get_from_price() ) ); ?>"
+		data-fixed-price="<?php echo esc_attr( bundle_boss_price_to_display( $product, (float) $fixed_price ) ); ?>"
+			data-discount-amount="<?php echo esc_attr( bundle_boss_price_to_display( $product, (float) $discount_amount ) ); ?>"
 		data-tiers="<?php echo esc_attr( wp_json_encode( array_values( $tiers ) ) ); ?>"
 		data-compat-edges="<?php echo esc_attr( wp_json_encode( $compat_edges ) ); ?>"
 		data-edit-key="<?php echo esc_attr( $edit_key ); ?>">
@@ -302,7 +334,11 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 						<div class="bb-item-meta">
 							<?php if ( $is_box && function_exists( 'bundle_boss_box_has_sizes' ) && bundle_boss_box_has_sizes( $item ) ) : ?>
 								<?php
-								$bb_prices = array_map( static fn( $s ) => (float) $s['price'], bundle_boss_box_sizes( $item ) );
+								// Display basis, like the size buttons this line restates.
+									$bb_prices = array_map(
+										static fn( $s ) => bundle_boss_price_to_display( $product, (float) $s['price'] ),
+										bundle_boss_box_sizes( $item )
+									);
 								echo esc_html(
 									sprintf(
 										/* translators: 1: lowest size price, 2: highest size price */
@@ -410,7 +446,11 @@ $bb_noun_plural = bundle_boss_bundle_noun( $product, true );
 						// pick-one chooser (build-a-box shows a pool of products with
 						// quantity steppers). Returns true when handled; a pick-one slot,
 						// or the free build, leaves the chooser below untouched.
-						$bb_slot_handled = (bool) apply_filters( 'bundle_boss_render_choice_slot_body', false, $item_index, $item );
+						// $product (the bundle) rides along so a module can render its
+						// prices in the store's tax basis: a box's size prices are
+						// merchant-typed flat amounts, and the bundle is what the line
+						// is finally priced and taxed as.
+						$bb_slot_handled = (bool) apply_filters( 'bundle_boss_render_choice_slot_body', false, $item_index, $item, $product );
 						if ( ! $bb_slot_handled ) :
 						?>
 						<div class="bb-chooser" data-item-index="<?php echo esc_attr( $item_index ); ?>"

@@ -2519,10 +2519,31 @@ body.admin-bar .bundle-item {
 
 /* ── Builder: choice slot chooser ─────────────────────────────── */
 
+/* Options fill the row they land on. Two things conspired to leave a slot with
+   few options looking half-empty:
+   1. "auto-fill" reserves a track for every 150px of width whether or not an
+      option lands in it, so a 700px column reserved four tracks and a 900px one
+      reserved five — when no slot had more than three options. "auto-fit" drops
+      the tracks nothing uses.
+   2. A candidate is a <button>, and a button does not stretch into its grid
+      track the way a div does: it sizes to its content (~210px) and stops. So
+      even a full-width track left the card stranded at 210px, and the layout
+      only ever looked filled because auto-fill's tracks happened to be narrower
+      than that. width:100% is what makes a card take the track it was given.
+   The cap keeps a lone option a card rather than a banner. It only bites where
+   one card would get more than 340px, and the card then centres in its track.
+   The configurator pins its own auto-fill grid at a higher specificity, so its
+   tracks stay ~150-220px and the width below is a no-op there. */
 .bb-chooser-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 10px;
+}
+
+.bb-chooser-grid .bb-candidate {
+    width: 100%;
+    max-width: 340px;
+    justify-self: center;
 }
 
 .bb-chooser-loading,
@@ -2767,15 +2788,21 @@ body.admin-bar .bundle-item {
     display: none;
 }
 
+/* Filled, not outline. An outline (green text on white) reads only while the
+   text stays green: Divi's Theme Builder ships an id-level ".button { color:
+   #fff !important }" that a class selector cannot outrank, which turned the
+   text white and left it white-on-white — invisible until hover, when the
+   background alone went green. A solid green fill reads with white OR green
+   text, so the label survives whatever colour a theme forces on it. */
 .bundle-boss-form .bb-chosen-bar .bb-chooser-change {
     flex-shrink: 0;
     margin-left: auto;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--bb-surface, #fff) !important;
-    color: var(--bb-success, #166534) !important;
-    border: 1.5px solid #86efac !important;
+    background: var(--bb-success, #166534) !important;
+    color: #fff !important;
+    border: 1.5px solid var(--bb-success, #166534) !important;
     border-radius: 100px !important;
     padding: 5px 16px !important;
     font-size: 0.78em !important;
@@ -2789,9 +2816,9 @@ body.admin-bar .bundle-item {
 }
 
 .bundle-boss-form .bb-chosen-bar .bb-chooser-change:hover {
-    background: var(--bb-success, #166534) !important;
-    color: var(--bb-surface, #fff) !important;
-    border-color: var(--bb-success, #166534) !important;
+    background: #0f4a29 !important;
+    color: #fff !important;
+    border-color: #0f4a29 !important;
     transform: translateY(-1px);
 }
 

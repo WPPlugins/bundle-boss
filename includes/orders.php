@@ -20,6 +20,18 @@ function bundle_boss_save_order_item_meta( $item, $cart_item_key, $cart_item, $o
 	$item->add_meta_data( '_bundle_boss_discount', $meta['discount'] ?? 0, true );
 	$item->add_meta_data( '_bundle_boss_selections', $meta['selections'] ?? array(), true );
 
+	// The two bundle-level options that carry MONEY: gift wrap and whole-order
+	// personalisation both price through the bundle_boss_bundle_price seam,
+	// which reads them off this array. Unsaved, a re-order rebuilt the line
+	// without them and quietly charged less than the original order (their
+	// human-readable lines were saved, so the loss was invisible on the order).
+	if ( ! empty( $meta['gift'] ) ) {
+		$item->add_meta_data( '_bundle_boss_gift', $meta['gift'], true );
+	}
+	if ( ! empty( $meta['order_addons'] ) ) {
+		$item->add_meta_data( '_bundle_boss_order_addons', $meta['order_addons'], true );
+	}
+
 	// ---- Aggregate identical selections into pick-friendly contents ----
 	// Keyed by variation_id (or product_id for simples):
 	//   [ product_id, variation_id, sku, name, options, qty ]
@@ -89,7 +101,14 @@ function bundle_boss_save_order_item_meta( $item, $cart_item_key, $cart_item, $o
 			$value .= ( $value ? ' · ' : '' ) . 'SKU: ' . $row['sku'];
 		}
 		foreach ( (array) ( $row['addons'] ?? array() ) as $bb_addon ) {
-			$value .= ( $value ? ' · ' : '' ) . ( $bb_addon['label'] ?? '' ) . ': ' . ( $bb_addon['display'] ?? '' );
+			// A "once for the set" field is stored on one unit but covers the
+			// whole run, so say so — the warehouse packs from this line, and a
+			// logo for all five shirts must not read as a logo for one.
+			$bb_all = ( 'item' === ( $bb_addon['scope'] ?? '' ) )
+				/* translators: %s: the component's name, e.g. "Polo Shirt" */
+				? ' (' . sprintf( __( 'applies to every %s', 'bundle-boss' ), $row['name'] ) . ')'
+				: '';
+			$value .= ( $value ? ' · ' : '' ) . ( $bb_addon['label'] ?? '' ) . ': ' . ( $bb_addon['display'] ?? '' ) . $bb_all;
 		}
 		$item->add_meta_data( $row['name'], $value ?: '× 1' );
 	}
@@ -117,6 +136,8 @@ add_filter(
 				'_bundle_boss_discount',
 				'_bundle_boss_selections',
 				'_bundle_boss_contents',
+				'_bundle_boss_gift',
+				'_bundle_boss_order_addons',
 			)
 		);
 	}
@@ -218,6 +239,13 @@ function bundle_boss_render_admin_pick_list( $item_id, $item, $product ) {
 									<?php else : ?>
 										<?php echo esc_html( $bb_addon['display'] ?? '' ); ?>
 									<?php endif; ?>
+									<?php if ( 'item' === ( $bb_addon['scope'] ?? '' ) ) : ?>
+										<?php // Captured once for the whole run — the picker must not brand only the first one. ?>
+										<span class="bundle-boss-pick-all"><?php
+											/* translators: %s: the component's name, e.g. "Polo Shirt" */
+											echo esc_html( sprintf( __( 'applies to every %s', 'bundle-boss' ), $row['name'] ) );
+										?></span>
+									<?php endif; ?>
 								</span>
 							<?php endforeach; ?>
 						</span>
@@ -253,6 +281,186 @@ function bundle_boss_restore_component_stock( $order ) {
 	bundle_boss_adjust_component_stock( $order, 'increase' );
 }
 
+// -----------------------------------------------------------------
+// Restore component stock when a REFUND restocks.
+//
+// Refunds do not travel the path above. WooCommerce restocks a refund in
+// wc_restock_refunded_items(), which never fires woocommerce_restore_order_stock
+// and bails on any line whose own product is not managing stock:
+//
+//     if ( ! $item_stock_reduced || ! $qty_to_refund || ! $product || ! $product->managing_stock() ) {
+//         continue;
+//     }
+//
+// Our line's product is the BUNDLE, whose components manage stock rather than
+// the bundle itself, so core skips it and its woocommerce_restock_refunded_item
+// never fires for us either. There is no hook to catch, which is why this stayed
+// invisible: every refund left the components permanently short, and the
+// merchant's shelf drifted down until the shop refused to sell what it had.
+// -----------------------------------------------------------------
+
+add_action( 'woocommerce_refund_created', 'bundle_boss_restock_refunded_components', 10, 2 );
+
+function bundle_boss_restock_refunded_components( $refund_id, $args ): void {
+	// Restock unticked is the merchant saying the goods did not come back (a
+	// damaged return, a goodwill refund). Inventing stock there is an oversell.
+	if ( empty( $args['restock_items'] ) || empty( $args['line_items'] ) ) {
+		return;
+	}
+
+	$refund = wc_get_order( $refund_id );
+	$order  = $refund ? wc_get_order( $refund->get_parent_id() ) : null;
+	if ( ! $order ) {
+		return;
+	}
+
+	// If this order never took stock off the shelf, there is nothing to give
+	// back, and handing some over would INVENT inventory the shop does not have
+	// — it would then oversell it to somebody else. The per-line tally cannot
+	// tell us this on its own: it is absent both for a line that predates the
+	// tracking (stock WAS taken, by the old code, so a refund should restore)
+	// and for one that never sold at all. WooCommerce knows the difference and
+	// records it; wc_maybe_reduce_stock_levels() gates itself on this same flag.
+	if ( ! $order->get_data_store()->get_stock_reduced( $order->get_id() ) ) {
+		return;
+	}
+
+	$notes = array();
+	foreach ( (array) $args['line_items'] as $item_id => $line ) {
+		$qty  = absint( $line['qty'] ?? 0 );
+		$item = $qty ? $order->get_item( (int) $item_id ) : null;
+		if ( ! $item ) {
+			continue;
+		}
+		// Never give back more than this line actually took.
+		$units = min( $qty, bundle_boss_item_components_taken( $item ) );
+		if ( $units > 0 ) {
+			$notes = array_merge( $notes, bundle_boss_move_item_components( $item, 'increase', $units ) );
+		}
+	}
+
+	bundle_boss_note_component_movement( $order, 'increase', $notes );
+}
+
+/**
+ * The raw running tally on this line, or NULL when the line predates the
+ * tracking entirely.
+ *
+ * Kept separate from bundle_boss_item_components_taken() because the two answer
+ * different questions, and conflating them double-counted: the taken() fallback
+ * below reports the line quantity for an untracked line, and using that as the
+ * BASE of the first decrease recorded a 1-bundle sale as 2 taken.
+ */
+function bundle_boss_item_components_tally( $item ): ?int {
+	$meta = $item->get_meta( '_bundle_boss_components_reduced' );
+	if ( '' === $meta || null === $meta ) {
+		return null;
+	}
+	return max( 0, (int) $meta );
+}
+
+/**
+ * How many bundle units' worth of components this line has taken off the shelf,
+ * and therefore the most that may ever be given back.
+ *
+ * Mirrors WooCommerce's own _reduced_stock bookkeeping. No tally means the line
+ * predates this tracking, so fall back to the line quantity: an order placed
+ * before the upgrade must still restore in full on cancel, exactly as it did
+ * before.
+ */
+function bundle_boss_item_components_taken( $item ): int {
+	$tally = bundle_boss_item_components_tally( $item );
+	return null === $tally ? max( 1, (int) $item->get_quantity() ) : $tally;
+}
+
+/**
+ * Move ONE order line's components by $units bundles, and return the note
+ * fragments describing what moved.
+ *
+ * Split out from the whole-order walk because a refund moves a single line by a
+ * PARTIAL quantity: refunding one box of three puts back one box of components,
+ * not three and not none.
+ */
+function bundle_boss_move_item_components( $item, string $operation, int $units ): array {
+	$notes      = array();
+	$selections = $item->get_meta( '_bundle_boss_selections' );
+	if ( $units < 1 || empty( $selections ) || ! is_array( $selections ) ) {
+		return $notes;
+	}
+
+	// Aggregate: product/variation id => units needed. A grid selection
+	// carries its own quantity (one entry standing for N units), so the
+	// stock move must honour it — matching the cart's demand maths and the
+	// "× N" the customer was shown. Per-unit selections have no qty and
+	// count as a single unit each.
+	$needed = array();
+	foreach ( $selections as $sel ) {
+		$pid = ! empty( $sel['variation_id'] ) ? (int) $sel['variation_id'] : (int) ( $sel['product_id'] ?? 0 );
+		if ( $pid ) {
+			$needed[ $pid ] = ( $needed[ $pid ] ?? 0 ) + $units * max( 1, (int) ( $sel['qty'] ?? 1 ) );
+		}
+	}
+
+	foreach ( $needed as $pid => $qty ) {
+		$product = wc_get_product( $pid );
+		if ( ! $product || ! $product->managing_stock() ) {
+			continue;
+		}
+		$from = (int) $product->get_stock_quantity();
+		$new  = wc_update_product_stock( $product, $qty, $operation );
+		if ( null === $new ) {
+			continue;
+		}
+		$notes[] = $product->get_name() . ' ' . $from . '&rarr;' . (int) $new;
+
+		// WooCommerce fires its low/out-of-stock admin notifications in
+		// its own order-items path, which components never pass through:
+		// a component drained purely by bundle sales would deplete
+		// silently. Mirror core's thresholds so the shop owner gets the
+		// same emails a direct sale would have produced.
+		if ( 'decrease' === $operation ) {
+			$fresh = wc_get_product( $pid );
+			if ( (int) $new <= absint( get_option( 'woocommerce_no_stock_amount', 0 ) ) ) {
+				do_action( 'woocommerce_no_stock', $fresh );
+			} elseif ( (int) $new <= absint( wc_get_low_stock_amount( $fresh ) ) ) {
+				do_action( 'woocommerce_low_stock', $fresh );
+			}
+		}
+	}
+
+	// Keep the running tally, so a later refund or cancel knows what is left to
+	// give back and can never double-restore. A decrease counts up from the RAW
+	// tally (nothing tracked yet means zero taken so far); a restore counts down
+	// from what may be given back, which for a legacy line is its quantity.
+	$tally = bundle_boss_item_components_tally( $item );
+	$item->update_meta_data(
+		'_bundle_boss_components_reduced',
+		'decrease' === $operation
+			? ( $tally ?? 0 ) + $units
+			: max( 0, bundle_boss_item_components_taken( $item ) - $units )
+	);
+	$item->save();
+
+	return $notes;
+}
+
+/**
+ * One aggregated order note per adjustment, mirroring core's own "Stock levels
+ * reduced" note, so the movement components make is visible on the order like
+ * every other stock movement.
+ */
+function bundle_boss_note_component_movement( $order, string $operation, array $notes ): void {
+	if ( ! $notes ) {
+		return;
+	}
+	$order->add_order_note(
+		( 'decrease' === $operation
+			? __( 'Bundle component stock reduced:', 'bundle-boss' )
+			: __( 'Bundle component stock restored:', 'bundle-boss' )
+		) . ' ' . implode( ', ', $notes )
+	);
+}
+
 /**
  * Adjust component stock for every bundle line in an order.
  * Each selection represents one unit per bundle, so the adjustment
@@ -263,62 +471,15 @@ function bundle_boss_adjust_component_stock( $order, string $operation ): void {
 	$notes = array();
 
 	foreach ( $order->get_items() as $item ) {
-		$selections = $item->get_meta( '_bundle_boss_selections' );
-		if ( empty( $selections ) || ! is_array( $selections ) ) {
-			continue;
+		$units = max( 1, (int) $item->get_quantity() );
+		if ( 'increase' === $operation ) {
+			// Give back what this line still owes, not the whole line: a cancel
+			// AFTER a partial refund must not restore the units the refund
+			// already put back.
+			$units = min( $units, bundle_boss_item_components_taken( $item ) );
 		}
-		$line_qty = max( 1, (int) $item->get_quantity() );
-
-		// Aggregate: product/variation id => units needed. A grid selection
-		// carries its own quantity (one entry standing for N units), so the
-		// stock move must honour it — matching the cart's demand maths and the
-		// "× N" the customer was shown. Per-unit selections have no qty and
-		// count as a single unit each.
-		$needed = array();
-		foreach ( $selections as $sel ) {
-			$pid = ! empty( $sel['variation_id'] ) ? (int) $sel['variation_id'] : (int) ( $sel['product_id'] ?? 0 );
-			if ( $pid ) {
-				$needed[ $pid ] = ( $needed[ $pid ] ?? 0 ) + $line_qty * max( 1, (int) ( $sel['qty'] ?? 1 ) );
-			}
-		}
-
-		foreach ( $needed as $pid => $qty ) {
-			$product = wc_get_product( $pid );
-			if ( ! $product || ! $product->managing_stock() ) {
-				continue;
-			}
-			$from = (int) $product->get_stock_quantity();
-			$new  = wc_update_product_stock( $product, $qty, $operation );
-			if ( null === $new ) {
-				continue;
-			}
-			$notes[] = $product->get_name() . ' ' . $from . '&rarr;' . (int) $new;
-
-			// WooCommerce fires its low/out-of-stock admin notifications in
-			// its own order-items path, which components never pass through:
-			// a component drained purely by bundle sales would deplete
-			// silently. Mirror core's thresholds so the shop owner gets the
-			// same emails a direct sale would have produced.
-			if ( 'decrease' === $operation ) {
-				$fresh = wc_get_product( $pid );
-				if ( (int) $new <= absint( get_option( 'woocommerce_no_stock_amount', 0 ) ) ) {
-					do_action( 'woocommerce_no_stock', $fresh );
-				} elseif ( (int) $new <= absint( wc_get_low_stock_amount( $fresh ) ) ) {
-					do_action( 'woocommerce_low_stock', $fresh );
-				}
-			}
-		}
+		$notes = array_merge( $notes, bundle_boss_move_item_components( $item, $operation, $units ) );
 	}
 
-	// One aggregated order note per adjustment, mirroring core's own
-	// "Stock levels reduced" note, so the movement components make is
-	// visible on the order like every other stock movement.
-	if ( $notes ) {
-		$order->add_order_note(
-			( 'decrease' === $operation
-				? __( 'Bundle component stock reduced:', 'bundle-boss' )
-				: __( 'Bundle component stock restored:', 'bundle-boss' )
-			) . ' ' . implode( ', ', $notes )
-		);
-	}
+	bundle_boss_note_component_movement( $order, $operation, $notes );
 }

@@ -135,6 +135,18 @@ function bundle_boss_render_items_panel() {
 			?>
 			<input type="hidden" id="bundle_items_count" name="bundle_items_count" value="" />
 
+			<?php
+			// A place for controls that act on the LIST rather than add to it, so
+			// they sit above the rows they govern. A "collapse everything" control
+			// exists to save you scrolling, so putting it under the list (next to
+			// the Add buttons, as it first shipped) means scrolling past the whole
+			// thing to reach it, and mixes a view control in with create actions.
+			// Empty and invisible until a module puts something here.
+			?>
+			<div class="bb-items-toolbar">
+				<?php do_action( 'bundle_boss_items_toolbar' ); ?>
+			</div>
+
 			<div id="bundle-boss-items">
 				<?php foreach ( $bundle_items as $index => $item ) : ?>
 					<?php

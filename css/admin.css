@@ -801,6 +801,58 @@
 .bundle-boss-choice-row.bb-collapsed .bb-row-extra {
     display: none !important;
 }
+/* The list's own toolbar: controls that act on the rows, above the rows. Stays
+   invisible when empty (a free build has nothing to put here) so it never
+   leaves a gap. */
+.bb-items-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+}
+.bb-items-toolbar:empty {
+    display: none;
+}
+/* A view control, not an action: a link, never the weight of "+ Add Product".
+   But a link you can SEE, in WordPress's own link blue. The first attempt made
+   it 12px grey and Stefanos could not find it, which is its own kind of broken:
+   a control nobody spots may as well not ship.
+
+   It carries the same caret the slot headers use, so it reads as the all-slots
+   version of a control you already know rather than a stray link. */
+.bb-items-toolbar .bundle-boss-collapse-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 0 8px;
+    padding: 2px 2px 2px 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #2271b1;
+    text-decoration: none;
+    border-radius: 2px;
+}
+.bb-items-toolbar .bundle-boss-collapse-all:hover,
+.bb-items-toolbar .bundle-boss-collapse-all:focus {
+    color: #135e96;
+    background: #f0f6fc;
+}
+.bb-items-toolbar .bundle-boss-collapse-all .bb-collapse-all-text {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.bb-collapse-all-caret {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.15s ease;
+}
+/* Points DOWN to collapse (fold them away), UP to expand: the same direction
+   language as the per-slot carets, which rotate when their slot folds. */
+.bundle-boss-collapse-all[data-state="expand"] .bb-collapse-all-caret {
+    transform: rotate(180deg);
+}
 .bundle-boss-collapse-all {
     margin-left: 4px;
 }

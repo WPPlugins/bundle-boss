@@ -454,18 +454,27 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 		if ( $from <= 0 ) {
 			return '<span class="bundle-boss-no-price">' . esc_html__( 'Configure to see price', 'bundle-boss' ) . '</span>';
 		}
-		$price_html = wc_price( $from );
+		// Show the price in the store's chosen tax basis and carry its
+		// "ex/inc VAT" suffix, exactly as a native product does — the raw
+		// figure with a bare wc_price() honoured neither, so a bundle read
+		// out of step with the rest of the catalogue on tax-display stores.
+		// Charging is unaffected (the cart engine prices the line from the
+		// raw component prices), so this is purely how the price reads.
+		$from_display = bundle_boss_price_to_display( $this, $from );
+		$suffix       = $this->get_price_suffix( $from, 1 );
+		$price_html   = wc_price( $from_display );
 		// Fixed pricing: the bundle costs exactly this — no "From" prefix.
 		// A running promotion shows as a strike-through pair, live at
 		// request time (no stale stored copy at the window boundary).
 		if ( 'fixed' === $this->get_bundle_pricing_mode() ) {
 			$effective = $this->get_bundle_effective_fixed_price();
 			if ( $effective > 0 && $effective < $from ) {
-				return '<span class="bundle-boss-fixed-price">' . wc_format_sale_price( $from, $effective ) . '</span>';
+				$effective_display = bundle_boss_price_to_display( $this, $effective );
+				return '<span class="bundle-boss-fixed-price">' . wc_format_sale_price( $from_display, $effective_display ) . $suffix . '</span>';
 			}
-			return '<span class="bundle-boss-fixed-price">' . $price_html . '</span>';
+			return '<span class="bundle-boss-fixed-price">' . $price_html . $suffix . '</span>';
 		}
-		return '<span class="bundle-boss-from-price">' . esc_html__( 'From', 'bundle-boss' ) . ' ' . $price_html . '</span>';
+		return '<span class="bundle-boss-from-price">' . esc_html__( 'From', 'bundle-boss' ) . ' ' . $price_html . $suffix . '</span>';
 	}
 
 	// -----------------------------------------------------------------
@@ -555,11 +564,34 @@ class Bundle_Boss_Product_Bundle extends WC_Product {
 	// Purchasability — delegates to WC when managing stock for bundle cap
 	// -----------------------------------------------------------------
 
+	/**
+	 * WC's own is_purchasable() ends in "'' !== $this->get_price()", and a bundle
+	 * has no price of its own — it is computed from whatever the shopper
+	 * configures — so a bundle whose from-price works out to nothing would be
+	 * judged unbuyable. Dropping that one clause is the ONLY reason this override
+	 * exists, so everything else has to match WC:
+	 *
+	 *   - the woocommerce_is_purchasable filter, which is how catalog-mode,
+	 *     wholesale-only, B2B gating and request-a-quote plugins say "not for
+	 *     sale". Skipping it left bundles on sale on a shop that had turned
+	 *     selling off, while every other product type obeyed.
+	 *   - the publish check (and WC's edit_post escape hatch, which is how a shop
+	 *     manager tests a bundle before it goes live). Excluding only 'trash' let
+	 *     a DRAFT bundle into the cart — and since the add-to-cart endpoint takes
+	 *     a bundle_id straight from the request, an unpublished bundle only
+	 *     needed its id guessed.
+	 *
+	 * The stock clause is ours on purpose: a bundle that manages its own stock
+	 * and has sold out is not for sale. The product page reads this same
+	 * predicate, so the page and the cart cannot disagree.
+	 */
 	public function is_purchasable(): bool {
-		if ( $this->managing_stock() && ! $this->is_in_stock() ) {
-			return false;
-		}
-		return $this->exists() && 'trash' !== $this->get_status();
+		$purchasable = $this->exists()
+			&& ( 'publish' === $this->get_status() || current_user_can( 'edit_post', $this->get_id() ) )
+			&& ! ( $this->managing_stock() && ! $this->is_in_stock() );
+
+		/** This filter is documented in woocommerce/includes/abstracts/abstract-wc-product.php */
+		return (bool) apply_filters( 'woocommerce_is_purchasable', $purchasable, $this );
 	}
 
 	public function is_in_stock(): bool {

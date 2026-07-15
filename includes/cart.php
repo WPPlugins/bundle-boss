@@ -125,6 +125,19 @@ function bundle_boss_order_again_cart_item_data( $cart_item_data, $item, $order 
 		'selections'  => $selections,
 		'unique'      => uniqid( 'reorder-', true ),
 	);
+
+	// Restore the bundle-level options that carry money. bundle_boss_bundle_price
+	// reads these off the line, so dropping them re-orders the same bundle for
+	// less than it cost the first time. Only set when present, so a line saved
+	// before these were persisted re-orders exactly as it does today.
+	$gift = $item->get_meta( '_bundle_boss_gift' );
+	if ( ! empty( $gift ) ) {
+		$cart_item_data['bundle_boss']['gift'] = $gift;
+	}
+	$order_addons = $item->get_meta( '_bundle_boss_order_addons' );
+	if ( ! empty( $order_addons ) ) {
+		$cart_item_data['bundle_boss']['order_addons'] = $order_addons;
+	}
 	return $cart_item_data;
 }
 
@@ -166,7 +179,13 @@ function bundle_boss_set_cart_item_price( $cart ) {
 		} elseif ( $bundle && $bundle->is_type( 'bundle' ) && 'amount' === $bundle->get_bundle_pricing_mode() ) {
 			// Amount pricing: the chosen items added up, minus a fixed currency
 			// amount, floored at zero. Tiers (which are %) don't apply here.
-			$sum    = bundle_boss_calc_selections_price( $item['bundle_boss']['selections'], 0.0, $bundle );
+			// The plain SUM, not calc_selections_price(): that helper fires the
+			// additive bundle_boss_cart_item_price seam itself, so using it here
+			// and then firing the seam again below charged every personalisation
+			// fee twice (and compounded BOGO). The seam fires exactly once, after
+			// the discount — matching the other two modes, where a fee is never
+			// discounted.
+			$sum    = bundle_boss_sum_selections( $item['bundle_boss']['selections'], $bundle );
 			$amount = $bundle->get_bundle_discount_amount();
 			$price  = max( 0.0, round( $sum - $amount, wc_get_price_decimals() ) );
 			$price  = (float) apply_filters( 'bundle_boss_cart_item_price', $price, $item['bundle_boss']['selections'], 0.0, $bundle );
@@ -186,7 +205,11 @@ function bundle_boss_set_cart_item_price( $cart ) {
 		// Bundle-level fee seam (Builder: gift wrap, etc.). No-op unless a module
 		// hooks it; passes the whole bundle_boss cart data so a module can read
 		// bundle-level options that don't live on the selections (a gift toggle).
-		$price = (float) apply_filters( 'bundle_boss_bundle_price', $price, $item['bundle_boss'], $bundle );
+		// The LINE quantity rides along because set_price() below sets a UNIT
+		// price that WooCommerce multiplies by it: a per-box fee (gift wrap)
+		// wants that multiplication, a once-for-the-order fee (a logo setup)
+		// has to divide itself out of it.
+		$price = (float) apply_filters( 'bundle_boss_bundle_price', $price, $item['bundle_boss'], $bundle, max( 1, (int) ( $item['quantity'] ?? 1 ) ) );
 
 		$item['data']->set_price( $price );
 
@@ -209,7 +232,15 @@ function bundle_boss_set_cart_item_price( $cart ) {
 	}
 }
 
-function bundle_boss_calc_selections_price( array $selections, float $discount, $bundle = null ): float {
+/**
+ * The chosen components added up, before any bundle-level pricing and before
+ * the fee seam. Split out of bundle_boss_calc_selections_price() so a caller
+ * that needs its own discount arithmetic (amount mode) can get the plain sum
+ * without firing bundle_boss_cart_item_price — that filter is ADDITIVE (it is
+ * how personalisation fees get charged), so firing it twice on one line
+ * charges the fee twice.
+ */
+function bundle_boss_sum_selections( array $selections, $bundle = null ): float {
 	$total = 0.0;
 	foreach ( $selections as $sel ) {
 		$component = ! empty( $sel['variation_id'] )
@@ -226,6 +257,11 @@ function bundle_boss_calc_selections_price( array $selections, float $discount, 
 		// per-unit selections have no qty and count as a single unit.
 		$total += $unit * max( 1, (int) ( $sel['qty'] ?? 1 ) );
 	}
+	return $total;
+}
+
+function bundle_boss_calc_selections_price( array $selections, float $discount, $bundle = null ): float {
+	$total = bundle_boss_sum_selections( $selections, $bundle );
 	$price = $discount > 0 ? round( $total * ( 1 - $discount / 100 ), wc_get_price_decimals() ) : $total;
 	return (float) apply_filters( 'bundle_boss_cart_item_price', $price, $selections, $discount, $bundle );
 }
@@ -394,7 +430,12 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 					? ( $label ? $label . ' · ' : '' ) . '× ' . $qty
 					: ( $label ? $label : '× 1' );
 			} else {
-				$price     = wc_price( (float) $var->get_price() );
+				// Shown in the cart's tax basis, like every other price on that
+				// page: raw, this printed the inc-VAT figure next to
+				// WooCommerce's own ex-VAT line total. $full_sum stays RAW —
+				// it is arithmetic, not display, and the saving below subtracts
+				// it from the equally-raw line price.
+				$price     = wc_price( bundle_boss_price_to_display( $var, (float) $var->get_price(), 'cart' ) );
 				$full_sum += (float) $var->get_price() * $qty;
 				$value     = $label ? $label . ' · ' . $price : $price;
 				if ( $qty > 1 ) {
@@ -420,7 +461,7 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 					$bb_any_hidden = true;
 					$value         = '× ' . $qty;
 				} else {
-					$price     = wc_price( (float) $product->get_price() );
+					$price     = wc_price( bundle_boss_price_to_display( $product, (float) $product->get_price(), 'cart' ) );
 					$full_sum += (float) $product->get_price() * $qty;
 					$value     = $price;
 					if ( $qty > 1 ) {
@@ -485,9 +526,19 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		if ( $saving > 0 ) {
 			// "You save" to match the product page exactly, and a positive value
 			// like the component lines above (no stray minus sign).
+			//
+			// The subtraction above is raw-minus-raw, so the figure is sound —
+			// but it is money being SHOWN, so it converts here like the
+			// component prices, against the bundle, which is what the line is
+			// taxed as. Printed raw it understated the saving on a store that
+			// enters prices ex tax and displays them inc: £20 where the shopper
+			// sees £120 become £96 and saves £24.
+			$bb_saving_show = ( $bundle instanceof WC_Product )
+				? bundle_boss_price_to_display( $bundle, $saving, 'cart' )
+				: $saving;
 			$data[] = array(
 				'name'  => __( 'You save', 'bundle-boss' ),
-				'value' => wp_strip_all_tags( wc_price( $saving ) ),
+				'value' => wp_strip_all_tags( wc_price( $bb_saving_show ) ),
 			);
 		}
 	} elseif ( null !== $line_price && $line_price > 0 && $bb_any_hidden
@@ -501,9 +552,18 @@ function bundle_boss_cart_item_data( $data, $cart_item ) {
 		$bb_promo_base = $bb_hide_bndl->get_bundle_fixed_price();
 		$bb_promo_eff  = $bb_hide_bndl->get_bundle_effective_fixed_price();
 		if ( $bb_promo_eff < $bb_promo_base ) {
+			// Both are raw stored pack prices, so the subtraction is sound —
+			// but the result is money being SHOWN, in the same panel as the
+			// saving above, so it converts the same way. Raw, this branch
+			// printed a different basis from its own sibling.
+			$bb_promo_saving = bundle_boss_price_to_display(
+				$bb_hide_bndl,
+				round( $bb_promo_base - $bb_promo_eff, wc_get_price_decimals() ),
+				'cart'
+			);
 			$data[] = array(
 				'name'  => __( 'You save', 'bundle-boss' ),
-				'value' => wp_strip_all_tags( wc_price( round( $bb_promo_base - $bb_promo_eff, wc_get_price_decimals() ) ) ),
+				'value' => wp_strip_all_tags( wc_price( $bb_promo_saving ) ),
 			);
 		}
 	}

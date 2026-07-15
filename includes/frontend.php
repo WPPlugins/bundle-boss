@@ -325,6 +325,43 @@ function bundle_boss_shade_hex( string $hex, float $amount ): string {
 // -----------------------------------------------------------------
 
 /**
+ * The amount to *display* for a bundle-side price, in the store's chosen tax
+ * basis (the "Display prices in the shop" setting). This is display only:
+ * charging never reads it — the cart engine prices the line from the raw
+ * component prices (see bundle_boss_set_cart_item_price) and WooCommerce
+ * applies tax there. It mirrors what WC_Product::get_price_html() does for a
+ * normal product, so a bundle's shown price reads in the same incl/excl-tax
+ * basis as the rest of the catalogue instead of the raw stored figure.
+ *
+ * $ref is the product whose tax status/class applies: the component product
+ * for an item price, the bundle itself for a box-size or whole-bundle price.
+ * With taxes off (or a non-taxable product) WooCommerce returns the figure
+ * unchanged, so this is a no-op on stores that do not charge tax.
+ *
+ * @param WC_Product $ref The product whose tax status/class governs the price.
+ * @param float      $raw The raw stored price.
+ * @return float The price to display, in the shop's tax basis.
+ */
+function bundle_boss_price_to_display( WC_Product $ref, float $raw, string $context = 'shop' ): float {
+	if ( $raw <= 0 ) {
+		return 0.0;
+	}
+	// WooCommerce has TWO display settings — "in the shop" and "during cart and
+	// checkout" — and a store may set them differently, so the caller says which
+	// one applies. Core reads the right option itself: 'cart' picks
+	// woocommerce_tax_display_cart, anything else woocommerce_tax_display_shop.
+	// We require WC 8.0 and display_context landed in 7.6, so it is always there.
+	return (float) wc_get_price_to_display(
+		$ref,
+		array(
+			'price'           => $raw,
+			'qty'             => 1,
+			'display_context' => $context,
+		)
+	);
+}
+
+/**
  * Filter variation data to only include variations whose attributes
  * are within the admin-set allowed set.
  */
@@ -1374,7 +1411,15 @@ function bundle_boss_render_item_config( $item_index, WC_Product $item_product, 
 
 		<?php
 	else :
-		$price       = (float) $item_product->get_price();
+		// The figure the shop shows for this product, in the store's chosen tax
+		// basis — so an item's price here reads exactly as it does on the shop
+		// page, and the running total the JS sums out of data-unit-price agrees
+		// with the bundle's own price. Charging never reads this: the cart
+		// re-prices the line from the raw component prices server-side (see
+		// bundle_boss_set_cart_item_price). Variable items already come through
+		// WooCommerce's own tax-aware `display_price`, so they need no
+		// equivalent here.
+		$price       = bundle_boss_price_to_display( $item_product, (float) $item_product->get_price() );
 		$initial_qty = $prefill_qty > 0
 			? max( $min_qty, min( $max_qty, $prefill_qty ) )
 			: $min_qty;
@@ -1535,20 +1580,39 @@ function bundle_boss_bundle_cart_state( int $bundle_id ): array {
 		// add_to_cart() doesn't do that itself — so recalc first (this also
 		// runs our tier price filter, so the subtotal reflects the tier).
 		WC()->cart->calculate_totals();
+
+		// Every figure below has to land in the SAME tax basis, and in the one
+		// the shop displays — the tray sits directly under the bundle's own
+		// price, and the browser subtracts these two for "You save".
+		// line_subtotal is always ex-tax, while the raw component prices follow
+		// the store's "enter prices inclusive of tax" setting. On a tax-
+		// inclusive store the two therefore disagreed by exactly the VAT, and
+		// subtracting them left the VAT sitting in the saving. See
+		// TrayTaxBasisTest.
+		$show_incl = 'incl' === get_option( 'woocommerce_tax_display_shop' );
+
 		foreach ( WC()->cart->get_cart() as $ckey => $item ) {
 			if ( (int) ( $item['bundle_boss']['bundle_id'] ?? 0 ) !== $bundle_id ) {
 				continue;
 			}
-			$line_qty  = max( 1, (int) ( $item['quantity'] ?? 1 ) );
-			$line_sub  = (float) ( $item['line_subtotal'] ?? 0 );
+			$line_qty = max( 1, (int) ( $item['quantity'] ?? 1 ) );
+			// WooCommerce has already worked this line's tax out against the
+			// real rates, so taking its figure keeps the tray penny-identical
+			// to the cart instead of re-deriving the tax here.
+			$line_sub = (float) ( $item['line_subtotal'] ?? 0 )
+				+ ( $show_incl ? (float) ( $item['line_subtotal_tax'] ?? 0 ) : 0.0 );
 			$count    += $line_qty;
 			$subtotal += $line_sub;
 
 			// Full price = the components at 0% discount, matching what the
 			// building state shows as "was" — so the saving reads the same
-			// before and after adding.
+			// before and after adding. Converted to the display basis for the
+			// same reason as the subtotal above: these two get subtracted.
 			if ( function_exists( 'bundle_boss_calc_selections_price' ) ) {
-				$full += bundle_boss_calc_selections_price( (array) ( $item['bundle_boss']['selections'] ?? array() ), 0.0, $bundle ) * $line_qty;
+				$raw_full = bundle_boss_calc_selections_price( (array) ( $item['bundle_boss']['selections'] ?? array() ), 0.0, $bundle ) * $line_qty;
+				$full    += ( $bundle instanceof WC_Product )
+					? bundle_boss_price_to_display( $bundle, $raw_full )
+					: $raw_full;
 			}
 
 			$summary = bundle_boss_summarise_selections( (array) ( $item['bundle_boss']['selections'] ?? array() ) );
@@ -1648,6 +1712,21 @@ function bundle_boss_bundle_is_configurable( $product ): bool {
 	// Gift options are per-box choices too (message, wrap).
 	if ( ! $configurable && 'yes' === $product->get_meta( '_bundle_gift_enabled' ) ) {
 		$configurable = true;
+	}
+
+	// Whole-order personalisation is personalisation: two orders of the same
+	// bundle differ by the logo uploaded against them, exactly as item-level
+	// add-ons differ by the name typed on them. Read off the stored meta for
+	// the same reason as the item addons above — the verdict must not depend on
+	// which files a context happens to load.
+	// Calling this "fixed" did real damage: identical adds merged into one
+	// quantity-N line, which charged a once-only fee once per unit, and the
+	// merged line got no edit link, so nobody could correct a wrong logo.
+	if ( ! $configurable ) {
+		$order_addons = $product->get_meta( '_bundle_order_addons' );
+		if ( ! empty( $order_addons ) && is_array( $order_addons ) ) {
+			$configurable = true;
+		}
 	}
 
 	return (bool) apply_filters( 'bundle_boss_bundle_is_configurable', $configurable, $product );

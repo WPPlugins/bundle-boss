@@ -23,8 +23,29 @@
     // Price formatting
     // ------------------------------------------------------------------
 
+    // The store's price precision. Written out rather than "|| 2" because ZERO
+    // is falsy in JS, so the shorthand turns a legitimate 0-decimal store (yen,
+    // forint, króna) into a 2-decimal one and prints ¥9,499.05 for ¥9,499. The
+    // configurator and FBT scripts already do it this way; this file was the
+    // odd one out.
+    function priceDecimals() {
+        var d = parseInt( cfg.decimals, 10 );
+        return ( isNaN( d ) || d < 0 ) ? 2 : d;
+    }
+
+    // Round money to the store's precision, which is what the cart does before
+    // it multiplies by the line quantity (see bundle_boss_set_cart_item_price:
+    // round( ..., wc_get_price_decimals() ) then set_price()). The page has to
+    // round identically or the two disagree — on a 0-decimal store a per-bundle
+    // half-unit goes up here and down server-side, and the page quotes a total
+    // the cart will not charge.
+    function roundMoney( amount ) {
+        var factor = Math.pow( 10, priceDecimals() );
+        return Math.round( ( parseFloat( amount ) || 0 ) * factor ) / factor;
+    }
+
     function formatPrice( amount ) {
-        var decimals  = parseInt( cfg.decimals, 10 ) || 2;
+        var decimals  = priceDecimals();
         var decSep    = cfg.decimalSep   || '.';
         var thousSep  = cfg.thousandSep  || ',';
         var fmt       = cfg.priceFormat  || '%1$s%2$s';
@@ -1084,7 +1105,7 @@
             perBundle = raw * ( 1 - tierPct / 100 ) + extra;   // tier REPLACES the base % (default mode)
         }
 
-        perBundle = Math.round( perBundle * 100 ) / 100; // round per bundle first, like the cart, so the page total matches to the penny
+        perBundle = roundMoney( perBundle ); // round per bundle first, like the cart, so the page total matches the charge
         var lineTotal = perBundle * qty;
         // Full pre-saving line: raw/extra already carry provider and BOGO
         // savings netted in, so add them back — otherwise a pure-BOGO or
@@ -1717,9 +1738,34 @@
     // Init
     // ------------------------------------------------------------------
 
+    // Theme guard: some themes (Divi's Theme Builder is one) put a large margin
+    // on the WooCommerce add-to-cart button through an ID-level !important rule a
+    // stylesheet cannot outrank. Our tray CTA button is full width, so that
+    // margin shoves it off the panel. Pin margin:0 INLINE — an inline !important
+    // sits above every stylesheet in the cascade, so it wins whatever the theme
+    // did, with no theme names or IDs hardcoded — scoped to our own tray buttons,
+    // and re-applied if the CTA swaps its buttons (e.g. the added-state controls).
+    function bbGuardTrayButtons( form ) {
+        var cta = form.querySelector( '.bb-tray-cta' );
+        if ( ! cta ) { return; }
+        var pin = function () {
+            cta.querySelectorAll( '.button' ).forEach( function ( b ) {
+                b.style.setProperty( 'margin', '0', 'important' );
+            } );
+        };
+        pin();
+        // childList only, so re-pinning (which touches the style attribute) can
+        // never feed back into the observer.
+        new MutationObserver( pin ).observe( cta, { childList: true, subtree: true } );
+    }
+
     document.addEventListener( 'DOMContentLoaded', function () {
         var form = document.getElementById( 'bundle-boss-form' );
         if ( ! form ) { return; }
+
+        // Hold our tray CTA button against hostile theme margins before anything
+        // else runs (see bbGuardTrayButtons).
+        bbGuardTrayButtons( form );
 
         // How many of this bundle are already in the cart — seeds the building-
         // state tier projection so the bar reads correctly after a page reload
