@@ -1,0 +1,3982 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BundleBoss 5.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bundle-boss\n"
+"PO-Revision-Date: 2026-08-31 12:00+0000\n"
+"Last-Translator: BossMage <support@bossmage.com>\n"
+"Language-Team: Danish\n"
+"Language: da_DK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: BundleBoss dev tools\n"
+
+msgid "BundleBoss - Product Bundles, Mix and Match & Build a Box for WooCommerce"
+msgstr "BundleBoss - Varepakker, mix & match og byg din egen boks til WooCommerce"
+
+msgid "https://bossmage.com/bundleboss/"
+msgstr "https://bossmage.com/bundleboss/"
+
+msgid "Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently."
+msgstr "Fleksible varepakker til WooCommerce. Administratoren fastlægger varer og antal, og kunderne tilpasser hver vare for sig."
+
+msgid "Stefanos Konstantinou"
+msgstr "Stefanos Konstantinou"
+
+msgid "Two copies of BundleBoss are active (the free version and BundleBoss Premium). Please keep only one active: deactivate the free version on the Plugins screen. Your bundles are safe."
+msgstr "Der er to kopier af BundleBoss aktive (gratisversionen og BundleBoss Premium). Behold kun én aktiv: deaktiver gratisversionen på siden Plugins. Dine pakker er i sikkerhed."
+
+msgid "Activate WooCommerce"
+msgstr "Aktivér WooCommerce"
+
+msgid "Install WooCommerce"
+msgstr "Installer WooCommerce"
+
+msgid "BundleBoss works inside WooCommerce, so it needs WooCommerce installed and active."
+msgstr "BundleBoss fungerer inde i WooCommerce, så WooCommerce skal være installeret og aktiveret."
+
+msgid "BundleBoss"
+msgstr "BundleBoss"
+
+msgid "Bundles"
+msgstr "Pakker"
+
+msgid "Stacked"
+msgstr "Stablet"
+
+msgid "Compact cards"
+msgstr "Kompakte kort"
+
+msgid "Table"
+msgstr "Tabel"
+
+msgid "One tidy row per item."
+msgstr "Én overskuelig række pr. vare."
+
+msgid "New"
+msgstr "Ny"
+
+msgid "Recommended"
+msgstr "Anbefalet"
+
+msgid "Photos joined by plus signs."
+msgstr "Fotos forbundet med plustegn."
+
+msgid "Rows, top to bottom."
+msgstr "Rækker, oppefra og ned."
+
+msgid "Photo forward, side by side."
+msgstr "Billedet i fokus, side om side."
+
+msgid "One decision at a time."
+msgstr "Ét valg ad gangen."
+
+msgid "Options left, order rail right."
+msgstr "Muligheder til venstre, ordrepanel til højre."
+
+msgid "Pick one"
+msgstr "Vælg én"
+
+msgid "Pick many"
+msgstr "Vælg flere"
+
+msgid "Build a box"
+msgstr "Byg din egen boks"
+
+msgid "%1$s · needs BundleBoss Pro. Kept as it is; shoppers do not see it until Pro is active."
+msgstr "%1$s · kræver BundleBoss Pro. Bevares, som den er; kunderne ser den først, når Pro er aktiv."
+
+msgid "Remove product"
+msgstr "Fjern vare"
+
+msgid "Add products to this bundle. For variable products, customers configure each unit independently."
+msgstr "Tilføj varer til denne pakke. For varer med varianter tilpasser kunderne hver enhed for sig."
+
+msgid "Prefer a guided setup? Use the bundle wizard."
+msgstr "Foretrækker du en guidet opsætning? Brug pakkeguiden."
+
+msgid "+ Add product"
+msgstr "+ Tilføj vare"
+
+msgid "A product that is always part of the bundle. Customers pick its size/colour, not the product itself."
+msgstr "En vare, der altid er en del af pakken. Kunderne vælger størrelse/farve, ikke selve varen."
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "How the items are arranged on the product page."
+msgstr "Hvordan varerne er placeret på varesiden."
+
+msgid "This bundle has things to choose, so shoppers see it as Slim list."
+msgstr "Denne pakke har noget at vælge, så kunderne ser den som Smal liste."
+
+msgid "Show repeated items as"
+msgstr "Vis gentagne varer som"
+
+msgid "for products with choices, in a range or a box"
+msgstr "for varer med valg, med et antalsinterval eller i en boks"
+
+msgid "How a customer sets the options for each unit when buying several of the same product."
+msgstr "Hvordan en kunde vælger muligheder for hver enhed, når der købes flere af samme vare."
+
+msgid "In a box with the Gallery, Accordion or Order pad look, Table opens each product to the table and the other choices open the quantity grid."
+msgstr "I en boks med udseendet Galleri, Harmonika eller Bestillingsblok åbner Tabel hver vare i tabellen, og de andre valg åbner antalsgitteret."
+
+msgid "A picker per unit, stacked."
+msgstr "En vælger pr. enhed, stablet."
+
+msgid "Tight cards, side by side."
+msgstr "Tætte kort, side om side."
+
+msgid "Everything in rows."
+msgstr "Alt i rækker."
+
+msgid "Colour by size, a qty in each cell."
+msgstr "Farve × størrelse, et antal i hver celle."
+
+msgid "Not used by a box with the Simple look."
+msgstr "Bruges ikke af en boks med udseendet Enkel."
+
+msgid "On the bundle page"
+msgstr "På pakkesiden"
+
+msgid "Link items to their product pages"
+msgstr "Link varer til deres varesider"
+
+msgid "Each item's page opens in a new tab, so the bundle in progress is not lost."
+msgstr "Hver vares side åbner i en ny fane, så den påbegyndte pakke ikke går tabt."
+
+msgid "Show the regular price of items on sale"
+msgstr "Vis normalprisen for varer på tilbud"
+
+msgid "An item with a sale price shows its regular price crossed out beside it, as on its own page."
+msgstr "En vare med tilbudspris viser sin normalpris overstreget ved siden af, som på sin egen side."
+
+msgid "Show each item's SKU"
+msgstr "Vis hver vares varenummer"
+
+msgid "Each item shows its SKU under its name. An item with variations shows the SKU of the one chosen."
+msgstr "Hver vare viser sit varenummer under navnet. En vare med varianter viser varenummeret for den valgte."
+
+msgid "Let shoppers change quantities and remove items in the summary"
+msgstr "Lad kunderne ændre antal og fjerne varer i oversigten"
+
+msgid "Each line under What's inside gets − and + for its quantity, and an optional item gets × to take it out."
+msgstr "Hver linje under Indhold får − og + til antallet, og en valgfri vare får × til at fjerne den."
+
+msgid "Show a short line under each item"
+msgstr "Vis en kort linje under hver vare"
+
+msgid "Slim list and Photo row"
+msgstr "Smal liste og Fotorække"
+
+msgid "The first words of each item's short description, on one line under its name. An item without one shows its name alone."
+msgstr "De første ord fra hver vares korte beskrivelse på én linje under navnet. En vare uden kort beskrivelse viser kun sit navn."
+
+msgid "Line under the button"
+msgstr "Linje under knappen"
+
+msgid "Gift wrapped in one box"
+msgstr "Gaveindpakket i én æske"
+
+msgid "A short line under the add button, in your own words. Leave it empty to show nothing."
+msgstr "En kort linje under knappen, med dine egne ord. Lad feltet stå tomt for ikke at vise noget."
+
+msgid "Main product photo"
+msgstr "Varens hovedbillede"
+
+msgid "Show"
+msgstr "Vis"
+
+msgid "Hide"
+msgstr "Skjul"
+
+msgid "Hide suits bundles where the items below show their own photos."
+msgstr "Skjul passer til pakker, hvor varerne nedenfor viser deres egne billeder."
+
+msgid "Where items appear"
+msgstr "Hvor varerne vises"
+
+msgid "With the product details"
+msgstr "Sammen med varedetaljerne"
+
+msgid "Below, across the full page"
+msgstr "Nedenfor, i hele sidens bredde"
+
+msgid "WooCommerce shows the items in the column next to the product details, which is about a third of the page. A bundle with a lot to choose from can take the full width below instead. The photo, title, price and description stay where they are."
+msgstr "WooCommerce viser varerne i kolonnen ved siden af varedetaljerne, som udgør cirka en tredjedel af siden. En pakke med meget at vælge imellem kan i stedet bruge hele bredden nedenfor. Billedet, titlen, prisen og beskrivelsen bliver, hvor de er."
+
+msgid "Shop button"
+msgstr "Knap i webshoppen"
+
+msgid "Select options"
+msgstr "Vælg muligheder"
+
+msgid "On shop and category listings, the button opens the bundle's page when there is something to choose, and adds it to the cart when there is nothing to choose. Leave blank for an automatic label."
+msgstr "På webshop- og kategorisider åbner knappen pakkens side, når der er noget at vælge, og lægger den i kurven, når der ikke er noget at vælge. Lad feltet stå tomt for en automatisk tekst."
+
+msgid "Pro adds choice slots, build-a-box, per-item personalisation, the Step by step and Configurator layouts, and offers across products, such as 3 for 2 on a category."
+msgstr "Pro tilføjer valgpladser, byg din egen boks, personalisering pr. vare, layouterne Trin for trin og Konfigurator samt tilbud på tværs af produkter, f.eks. 3 for 2 i en kategori."
+
+msgid "See BundleBoss Pro"
+msgstr "Se BundleBoss Pro"
+
+msgid "in the trash"
+msgstr "i papirkurven"
+
+msgid "not published"
+msgstr "ikke udgivet"
+
+msgid "This product no longer exists (#%d)"
+msgstr "Denne vare findes ikke længere (#%d)"
+
+msgid "Qty %d"
+msgstr "Antal %d"
+
+msgid "%1$d to %2$d"
+msgstr "%1$d til %2$d"
+
+msgid "%d or more"
+msgstr "%d eller flere"
+
+msgctxt "a chip on a bundle item that has a note for shoppers"
+msgid "Note"
+msgstr "Bemærkning"
+
+msgid "More options"
+msgstr "Flere muligheder"
+
+msgid "Quantity"
+msgstr "Antal"
+
+msgid "Qty"
+msgstr "Stk"
+
+msgid "Up to"
+msgstr "Op til"
+
+msgid "Set Up to above Qty to let the customer choose how many; leave it blank for no limit."
+msgstr "Sæt Op til højere end Stk, så kunden selv kan vælge antallet; lad feltet stå tomt for ingen grænse."
+
+msgid "Shopper can skip this item"
+msgstr "Kunden kan springe denne vare over"
+
+msgid "Note for shoppers"
+msgstr "Bemærkning til kunderne"
+
+msgid "(optional)"
+msgstr "(valgfri)"
+
+msgid "e.g. One kit per door opening. Openings over 3 m need two."
+msgstr "f.eks. Ét sæt pr. døråbning. Åbninger over 3 m kræver to."
+
+msgid "Shown above the quantity. Tell shoppers how many they need."
+msgstr "Vises over antallet. Fortæl kunderne, hvor mange de skal bruge."
+
+msgid "Shoppers see"
+msgstr "Kunderne ser"
+
+msgid "On the page"
+msgstr "På siden"
+
+msgid "Hide this item's photo"
+msgstr "Skjul denne vares billede"
+
+msgid "Hide this item's price (the bundle total still shows)"
+msgstr "Skjul denne vares pris (pakkens total vises stadig)"
+
+msgid "Show the options as"
+msgstr "Vis mulighederne som"
+
+msgid "Buttons"
+msgstr "Knapper"
+
+msgid "Dropdown"
+msgstr "Rullemenu"
+
+msgid "Options customers can pick"
+msgstr "Muligheder, kunderne kan vælge"
+
+msgid "(leave all unselected to allow everything)"
+msgstr "(lad alle være fravalgt for at tillade alt)"
+
+msgid "%1$d of %2$d offered"
+msgstr "%1$d af %2$d tilbydes"
+
+msgid "All %d offered"
+msgstr "Alle %d tilbydes"
+
+msgid "Change"
+msgstr "Skift"
+
+msgid "Filter…"
+msgstr "Filtrer…"
+
+msgid "Offer all"
+msgstr "Tilbyd alle"
+
+msgid "Clear"
+msgstr "Ryd"
+
+msgid "How to price it"
+msgstr "Hvordan prisen sættes"
+
+msgid "A percentage off"
+msgstr "En procentrabat"
+
+msgid "An amount off"
+msgstr "Et beløb i rabat"
+
+msgid "One fixed price"
+msgstr "Én fast pris"
+
+msgid "The chosen items added up, minus a percentage."
+msgstr "De valgte varer lagt sammen, minus en procentsats."
+
+msgid "Items at %1$s50 with 10%% off sell for %1$s45."
+msgstr "Varer til 50 %1$s med 10%% rabat sælges for 45 %1$s."
+
+msgid "The chosen items added up, minus a set amount."
+msgstr "De valgte varer lagt sammen, minus et fast beløb."
+
+msgid "Items at %1$s50 with %1$s5 off sell for %1$s45."
+msgstr "Varer til 50 %1$s med 5 %1$s i rabat sælges for 45 %1$s."
+
+msgid "The same price whatever the customer picks."
+msgstr "Samme pris, uanset hvad kunden vælger."
+
+msgid "Items at %1$s50 can sell as one %1$s39.99 pack."
+msgstr "Varer til 50 %1$s kan sælges som én pakke til 39,99 %1$s."
+
+msgid "Bundle discount (%)"
+msgstr "Pakkerabat (%)"
+
+msgid "The price is the chosen items added up, minus this. 0 means no discount."
+msgstr "Prisen er de valgte varer lagt sammen, minus dette. 0 betyder ingen rabat."
+
+msgid "Bundle price (%s)"
+msgstr "Pakkepris (%s)"
+
+msgid "The bundle always sells for this price, regardless of which options the customer chooses."
+msgstr "Pakken sælges altid til denne pris, uanset hvilke muligheder kunden vælger."
+
+msgid "Amount off (%s)"
+msgstr "Rabatbeløb (%s)"
+
+msgid "The price is the chosen items added up, minus this fixed amount. 0 means no discount."
+msgstr "Prisen er de valgte varer lagt sammen, minus dette faste beløb. 0 betyder ingen rabat."
+
+msgid "Running a sale? The sale price and its dates live on the Sale countdown timer row in Bundle Promotions."
+msgstr "Kører du et tilbud? Tilbudsprisen og dens datoer findes i rækken Nedtælling til tilbud under Pakkekampagner."
+
+msgid "Bulk discounts"
+msgstr "Mængderabatter"
+
+msgid "Reward buying several bundles at once. With a percentage off, a bulk discount replaces it from that many bundles up; with one fixed price, it comes off that price. An amount off takes no bulk discount."
+msgstr "Beløn køb af flere pakker på én gang. Med en procentrabat erstatter en mængderabat den fra så mange pakker og op; med én fast pris trækkes den fra den pris. Et beløb i rabat giver ingen mængderabat."
+
+msgid "From"
+msgstr "Fra"
+
+msgid "bundles,"
+msgstr "pakker,"
+
+msgid "% off"
+msgstr "% rabat"
+
+msgid "Remove this bulk discount"
+msgstr "Fjern denne mængderabat"
+
+msgid "+ Add a bulk discount"
+msgstr "+ Tilføj en mængderabat"
+
+msgid "Tax status"
+msgstr "Momsstatus"
+
+msgid "Whether the bundle is taxed. Choose \"None\" to make it tax-exempt."
+msgstr "Om pakken er momspligtig. Vælg \"Ingen\" for at gøre den momsfri."
+
+msgid "Taxable"
+msgstr "Momspligtig"
+
+msgid "Shipping only"
+msgstr "Kun forsendelse"
+
+msgctxt "Tax status"
+msgid "None"
+msgstr "Ingen"
+
+msgid "Tax class"
+msgstr "Momsklasse"
+
+msgid "Pick a reduced or zero-rate class for goods taxed below the standard rate."
+msgstr "Vælg en reduceret klasse eller nulsats for varer med lavere moms end standardsatsen."
+
+msgid "Itemise on the order"
+msgstr "Specificér på ordren"
+
+msgid "Record each component as its own priced and taxed order line, instead of one bundle line, so stock control and any ERP or POS integration can read native product lines. The shopper still buys and pays for the bundle as one; only the order record is itemised."
+msgstr "Registrér hver del som sin egen ordrelinje med pris og moms i stedet for én pakkelinje, så lagerstyring og eventuel ERP- eller kassesystemintegration kan læse almindelige varelinjer. Kunden køber og betaler stadig for pakken som én; kun ordreposten specificeres."
+
+msgid "Exclude from coupons"
+msgstr "Udeluk fra rabatkoder"
+
+msgid "Coupons will not discount this bundle. Percentage and fixed product coupons skip it, and a fixed cart discount comes off the other items in the cart instead. Useful when the bundle price is already discounted, so codes cannot stack on top."
+msgstr "Rabatkoder giver ikke rabat på denne pakke. Procent- og faste varerabatkoder springer den over, og en fast kurvrabat trækkes i stedet fra de andre varer i kurven. Nyttigt, når pakkeprisen allerede er nedsat, så koder ikke kan lægges oveni."
+
+msgid "Everything this bundle can offer on top of the products, always all on screen. A feature that is off is one calm line, so you always know what exists without anything shouting."
+msgstr "Alt, hvad denne pakke kan tilbyde ud over varerne, altid synligt. En funktion, der er slået fra, er én rolig linje, så du altid ved, hvad der findes, uden at noget råber op."
+
+msgid "Runs until %s."
+msgstr "Kører til %s."
+
+msgid "Running."
+msgstr "Kører."
+
+msgid "Sale starts"
+msgstr "Tilbuddet starter"
+
+msgid "Select date & time…"
+msgstr "Vælg dato og tidspunkt…"
+
+msgid "Leave blank to start immediately."
+msgstr "Lad feltet stå tomt for at starte med det samme."
+
+msgid "Sale ends"
+msgstr "Tilbuddet slutter"
+
+msgid "Countdown runs to this moment."
+msgstr "Nedtællingen kører til dette tidspunkt."
+
+msgid "Sale price (%s)"
+msgstr "Tilbudspris (%s)"
+
+msgid "Charged instead of the fixed price while the countdown runs, and shown struck through against it. Fixed-price bundles only; leave blank for a countdown with no price change."
+msgstr "Opkræves i stedet for den faste pris, mens nedtællingen kører, og den faste pris vises overstreget ved siden af. Kun pakker med fast pris; lad feltet stå tomt for en nedtælling uden prisændring."
+
+msgid "Sale badge"
+msgstr "Tilbudsmærke"
+
+msgid "Hide the shop's Sale flash on this bundle while the promotion runs. The countdown and the struck-through price stay."
+msgstr "Skjul webshoppens Tilbud!-mærke på denne pakke, mens kampagnen kører. Nedtællingen og den overstregede pris bliver."
+
+msgid "Sale countdown timer"
+msgstr "Nedtælling til tilbud"
+
+msgid "A live countdown bar on the product page while the sale is active."
+msgstr "En live nedtællingsbjælke på varesiden, mens tilbuddet er aktivt."
+
+msgid "Bought separately"
+msgstr "Købt enkeltvis"
+
+msgid "Under a fixed price, once every choice is made: what the items cost bought one by one, and what the shopper saves."
+msgstr "Ved fast pris, når alle valg er truffet: hvad varerne koster købt enkeltvis, og hvad kunden sparer."
+
+msgid "Shown under the price."
+msgstr "Vises under prisen."
+
+msgid "Related bundles"
+msgstr "Relaterede pakker"
+
+msgid "Search for a bundle…"
+msgstr "Søg efter en pakke…"
+
+msgid "You might also like"
+msgstr "Du vil måske også synes om"
+
+msgid "Hand picked bundles shown in a carousel below this one."
+msgstr "Håndplukkede pakker vist i en karrusel under denne."
+
+msgid "%d bundle suggested."
+msgid_plural "%d bundles suggested."
+msgstr[0] "%d pakke foreslået."
+msgstr[1] "%d pakker foreslået."
+
+msgid "Docs"
+msgstr "Dokumentation"
+
+msgid "Build your first bundle"
+msgstr "Byg din første pakke"
+
+msgid "Bundle items & quantities"
+msgstr "Pakkens varer og antal"
+
+msgid "Pricing & discounts"
+msgstr "Priser og rabatter"
+
+msgid "Layouts: which one to use"
+msgstr "Layouts: hvilket du skal bruge"
+
+msgid "Colour swatches"
+msgstr "Farveprøver"
+
+msgid "Colours & branding"
+msgstr "Farver og branding"
+
+msgid "Right where it is today. Guides, the wizard for a fresh start, and a line to us."
+msgstr "Hjælpen er lige her. Vejledninger, guiden til en ny start og en direkte linje til os."
+
+msgid "Wizard"
+msgstr "Guide"
+
+msgid "Start a bundle with the wizard"
+msgstr "Start en pakke med guiden"
+
+msgid "A guided setup that builds a new bundle, the same bundle you would build here."
+msgstr "En guidet opsætning, der bygger en ny pakke, den samme pakke, som du ville bygge her."
+
+msgid "Open"
+msgstr "Åbn"
+
+msgid "Documentation"
+msgstr "Dokumentation"
+
+msgid "Every feature, with pictures. Opens in a new tab."
+msgstr "Alle funktioner, med billeder. Åbner i en ny fane."
+
+msgid "Guides"
+msgstr "Vejledninger"
+
+msgid "Guides & how-tos"
+msgstr "Guider og vejledninger"
+
+msgid "Step-by-step help for every feature. Each link opens in a new tab."
+msgstr "Trin-for-trin-hjælp til alle funktioner. Hvert link åbner i en ny fane."
+
+msgid "Limit total bundles available"
+msgstr "Begræns det samlede antal pakker"
+
+msgid "Sets a stock count for the bundle itself so it cannot oversell."
+msgstr "Sætter et lagerantal for selve pakken, så den ikke kan oversælges."
+
+msgid "Sold individually"
+msgstr "Sælges enkeltvist"
+
+msgid "Limit purchases to one of this bundle per order."
+msgstr "Begræns køb til én af denne pakke pr. ordre."
+
+msgid "Stock quantity"
+msgstr "Antal på lager"
+
+msgid "Total number of this bundle that can be sold."
+msgstr "Samlet antal af denne pakke, der kan sælges."
+
+msgid "Low stock threshold"
+msgstr "Grænse for lavt lager"
+
+msgid "Send a low stock notification when stock reaches this level. Leave blank to use the store default."
+msgstr "Send en besked om lav lagerbeholdning, når lageret når dette niveau. Lad feltet stå tomt for at bruge webshoppens standard."
+
+msgid "Virtual bundle"
+msgstr "Virtuel pakke"
+
+msgid "A digital or service bundle with nothing to ship. Skips shipping and delivery."
+msgstr "En digital pakke eller servicepakke uden noget at sende. Springer forsendelse og levering over."
+
+msgid "Bundle weight"
+msgstr "Pakkens vægt"
+
+msgid "Automatic: sum of chosen products"
+msgstr "Automatisk: summen af de valgte varer"
+
+msgid "Manual: use the weight set above"
+msgstr "Manuel: brug vægten angivet ovenfor"
+
+msgid "Search for a product…"
+msgstr "Søg efter en vare…"
+
+msgid "all"
+msgstr "alle"
+
+msgid "Remove this item from the bundle?"
+msgstr "Fjern denne vare fra pakken?"
+
+msgid "Give the bundle a name before publishing. WordPress will not save a product with no name and no description, and everything set up below would be lost."
+msgstr "Giv pakken et navn, før du udgiver. WordPress gemmer ikke en vare uden navn og uden beskrivelse, og alt, der er sat op nedenfor, ville gå tabt."
+
+msgid "Customer picks"
+msgstr "Kunden vælger"
+
+msgid "Always %s"
+msgstr "Altid %s"
+
+msgid "%s: default"
+msgstr "%s: standard"
+
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d vare"
+msgstr[1] "%d varer"
+
+msgid "%d pick list"
+msgid_plural "%d pick lists"
+msgstr[0] "%d valgliste"
+msgstr[1] "%d valglister"
+
+msgid "off"
+msgstr "rabat"
+
+msgid "Fixed"
+msgstr "Fast"
+
+msgid "%d bulk discount"
+msgid_plural "%d bulk discounts"
+msgstr[0] "%d mængderabat"
+msgstr[1] "%d mængderabatter"
+
+msgid "Buy X, get Y"
+msgstr "Køb X, få Y"
+
+msgid "related bundle"
+msgstr "relateret pakke"
+
+msgid "related bundles"
+msgstr "relaterede pakker"
+
+msgid "sale badge hidden"
+msgstr "tilbudsmærke skjult"
+
+msgid "%d more available"
+msgid_plural "%d more available"
+msgstr[0] "%d ekstra til rådighed"
+msgstr[1] "%d ekstra til rådighed"
+
+msgid "Nothing on"
+msgstr "Intet slået til"
+
+msgid "%d available"
+msgid_plural "%d available"
+msgstr[0] "%d tilgængelig"
+msgstr[1] "%d tilgængelige"
+
+msgid "Edit"
+msgstr "Rediger"
+
+msgid "Close"
+msgstr "Luk"
+
+msgid "Not offered in this bundle."
+msgstr "Tilbydes ikke i denne pakke."
+
+msgid "Done"
+msgstr "Færdig"
+
+msgid "On"
+msgstr "Til"
+
+msgid "Off"
+msgstr "Fra"
+
+msgid "Bundle"
+msgstr "Pakke"
+
+msgid "Product"
+msgstr "Vare"
+
+msgid "In stock"
+msgstr "På lager"
+
+msgid "Out of stock"
+msgstr "Ikke på lager"
+
+msgid "cap"
+msgstr "maks."
+
+msgid "photo hidden"
+msgstr "billede skjult"
+
+msgid "Use this card name"
+msgstr "Brug dette navn på kortet"
+
+msgid "Keep the name as it was"
+msgstr "Behold navnet, som det var"
+
+msgid "Toggle %s"
+msgstr "Slå %s til/fra"
+
+msgid "Unavailable: needs BundleBoss Pro"
+msgstr "Ikke tilgængelig: kræver BundleBoss Pro"
+
+msgid "An optional item needs BundleBoss Pro"
+msgstr "En valgfri vare kræver BundleBoss Pro"
+
+msgid "Unavailable: an item is on hold"
+msgstr "Ikke tilgængelig: en vare er sat i bero"
+
+msgid "Unavailable: an item is missing"
+msgstr "Ikke tilgængelig: en vare mangler"
+
+msgid "An optional item is on hold"
+msgstr "En valgfri vare er sat i bero"
+
+msgid "An optional item is missing"
+msgstr "En valgfri vare mangler"
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "needs BundleBoss Pro"
+msgstr "kræver BundleBoss Pro"
+
+msgid "a deleted product (was #%d)"
+msgstr "en slettet vare (var #%d)"
+
+msgid "it does not offer the included answer"
+msgstr "den tilbyder ikke det inkluderede svar"
+
+msgid "Shoppers cannot buy this bundle: it includes %s."
+msgstr "Kunderne kan ikke købe denne pakke: den indeholder %s."
+
+msgid "Shoppers no longer see the optional %s."
+msgstr "Kunderne ser ikke længere de valgfrie varer: %s."
+
+msgid "The rest of the bundle still sells."
+msgstr "Resten af pakken sælges stadig."
+
+msgid "Activate your BundleBoss Pro licence to sell it again. Updating the bundle keeps the item as it is."
+msgstr "Aktivér din BundleBoss Pro-licens for at sælge den igen. Når du opdaterer pakken, bevares varen, som den er."
+
+msgid "Restore the product, or remove it from the bundle and update."
+msgstr "Gendan varen, eller fjern den fra pakken og opdatér."
+
+msgid "Under Other product options, choose an answer the product offers, or set the question to Not offered for it."
+msgstr "Under Andre varemuligheder skal du vælge et svar, som varen tilbyder, eller sætte spørgsmålet til Tilbydes ikke for den."
+
+msgid "BundleBoss:"
+msgstr "BundleBoss:"
+
+msgid "and %d more"
+msgstr "og %d til"
+
+msgid "%1$s is part of these bundles: %2$s. Shoppers cannot buy them until it is restored or removed from them."
+msgstr "%1$s er en del af disse pakker: %2$s. Kunderne kan ikke købe dem, før varen er gendannet eller fjernet fra dem."
+
+msgid "%1$s was an optional extra in: %2$s. Those bundles still sell without it."
+msgstr "%1$s var en valgfri ekstravare i: %2$s. Disse pakker sælges stadig uden den."
+
+msgid "This bundle is set to \"One fixed price\" but the price is empty, so it would sell for nothing. Enter the price, or switch to \"A percentage off the items\"."
+msgstr "Denne pakke er sat til \"Én fast pris\", men prisen er tom, så den ville blive solgt gratis. Angiv prisen, eller skift til \"En procentrabat på varerne\"."
+
+msgid "This bundle is too large for your server to save in one request (it received %1$d of %2$d items), so your change was not saved and the existing items were kept. Ask your host to raise the PHP \"max_input_vars\" setting, or split the bundle into fewer items."
+msgstr "Denne pakke er for stor til, at din server kan gemme den i én forespørgsel (den modtog %1$d af %2$d varer), så din ændring blev ikke gemt, og de eksisterende varer blev bevaret. Bed din webhost om at hæve PHP-indstillingen \"max_input_vars\", eller del pakken op i færre varer."
+
+msgid "This bundle has one fixed price, but \"%1$s\" offers options priced from %2$s to %3$s, so a customer can pick any of them for the same bundle price. If that is not intended, restrict the options on that item (Options customers can pick)."
+msgstr "Denne pakke har én fast pris, men \"%1$s\" tilbyder muligheder med priser fra %2$s til %3$s, så en kunde kan vælge en hvilken som helst af dem til samme pakkepris. Hvis det ikke er meningen, så begræns mulighederne for den vare (Muligheder, kunderne kan vælge)."
+
+msgid "Permission denied."
+msgstr "Adgang nægtet."
+
+msgid "Per-unit choices come from this product: %s. Edit them on the product."
+msgstr "Valgene pr. enhed kommer fra denne vare: %s. Rediger dem på varen."
+
+msgid "%s has no variation a customer can buy, so this bundle cannot be added to the cart. Add its variations and their prices in WooCommerce."
+msgid_plural "%s have no variation a customer can buy, so this bundle cannot be added to the cart. Add their variations and prices in WooCommerce."
+msgstr[0] "%s har ingen variant, som en kunde kan købe, så denne pakke kan ikke lægges i kurven. Tilføj dens varianter og deres priser i WooCommerce."
+msgstr[1] "%s har ingen variant, som en kunde kan købe, så denne pakke kan ikke lægges i kurven. Tilføj deres varianter og priser i WooCommerce."
+
+msgctxt "a tag on a feature new in this release"
+msgid "New"
+msgstr "Ny"
+
+msgid "Bundle pages can work like any product"
+msgstr "Pakkesider kan fungere som enhver anden vare"
+
+msgid "A quantity box, the same button after adding, and no reload. Your bundle pages stay as they are until you choose it."
+msgstr "Et antalsfelt, den samme knap efter tilføjelse og ingen genindlæsning. Dine pakkesider forbliver, som de er, indtil du vælger det til."
+
+msgid "Try it"
+msgstr "Prøv det"
+
+msgid "Not now"
+msgstr "Ikke nu"
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "Du har desværre ikke tilladelse til at gøre dette."
+
+msgid "Change it any time in Tools > Appearance."
+msgstr "Skift det når som helst under Værktøjer > Udseende."
+
+msgid "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgid_plural "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgstr[0] "%1$s: opdateret og lagt sammen med den samme linje i din kurv (%2$d i alt)."
+msgstr[1] "%1$s: opdateret og lagt sammen med den samme linje i din kurv (%2$d i alt)."
+
+msgid "%s updated."
+msgstr "%s opdateret."
+
+msgid "%1$d %2$s in your cart"
+msgid_plural "%1$d %2$s in your cart"
+msgstr[0] "%1$d %2$s i din kurv"
+msgstr[1] "%1$d %2$s i din kurv"
+
+msgid "Another plugin or the theme printed text into the BundleBoss reply to %1$s. BundleBoss removed it, so the shopper's request still worked. The text began: %2$s"
+msgstr "Et andet plugin eller temaet skrev tekst ind i BundleBoss-svaret på %1$s. BundleBoss fjernede den, så kundens forespørgsel virkede alligevel. Teksten begyndte: %2$s"
+
+msgid "Whether an offer made this line free."
+msgstr "Om et tilbud gjorde denne linje gratis."
+
+msgid "Whether this free line shows only Free, without its own price struck."
+msgstr "Om denne gratis linje kun viser Gratis, uden sin egen pris overstreget."
+
+msgid "A bundle line: \"edit\" when the shopper can change it, \"bundle\" when it is fixed, empty for any other line."
+msgstr "En pakkelinje: \"edit\", når kunden kan ændre den, \"bundle\", når den er fast, tom for alle andre linjer."
+
+msgid "Add %1$d more %2$s to unlock %3$s%% off."
+msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
+msgstr[0] "Tilføj %1$d %2$s mere for at få %3$s%% rabat."
+msgstr[1] "Tilføj %1$d %2$s mere for at få %3$s%% rabat."
+
+msgid "+ Add another like this"
+msgstr "+ Tilføj en mere som denne"
+
+msgid "or configure a different one"
+msgstr "eller lav andre valg"
+
+msgid "Tier-discount upsell callouts for bundles in the cart."
+msgstr "Opfordringer til trinrabat for pakker i kurven."
+
+msgid "Component-stock shortages for bundles in the cart."
+msgstr "Mangel på lager for dele af pakker i kurven."
+
+msgid "Frequently-bought-together offers to show in the cart."
+msgstr "Tilbud af typen Købes ofte sammen, der vises i kurven."
+
+msgid "Free items the cart can add under a buy one, get one offer."
+msgstr "Gratis varer, som kurven kan tilføje via et tilbud af typen køb én, få én."
+
+msgid "Gifts the shopper can choose from under an offer."
+msgstr "Gaver, kunden kan vælge mellem via et tilbud."
+
+msgid "A gift still to be chosen, said at the checkout."
+msgstr "En gave, der endnu ikke er valgt, nævnt ved kassen."
+
+msgid "What the offers save, as a price."
+msgstr "Hvad tilbuddene sparer, som en pris."
+
+msgid "Total savings"
+msgstr "Samlet besparelse"
+
+msgid "Free"
+msgstr "Gratis"
+
+msgid "BossMage"
+msgstr "BossMage"
+
+msgid "Home"
+msgstr "Hjem"
+
+msgid "Configurable product bundles, build-a-box, and quantity-break pricing."
+msgstr "Tilpasbare varepakker, byg din egen boks og mængdepriser."
+
+msgid "Create a bundle"
+msgstr "Opret en pakke"
+
+msgid "Tools"
+msgstr "Værktøjer"
+
+msgid "Product options, custom fields, personalisation and add-ons on any product."
+msgstr "Varemuligheder, brugerdefinerede felter, personalisering og tilvalg på alle varer."
+
+msgid "Option sets"
+msgstr "Mulighedssæt"
+
+msgid "Positions"
+msgstr "Trykområder"
+
+msgid "AddOnBoss"
+msgstr "AddOnBoss"
+
+msgid "Your commerce toolkit, in one place."
+msgstr "Dine e-handelsværktøjer samlet ét sted."
+
+msgctxt "a plugin of the family is installed and switched on"
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Some items in this bundle have sold out, so it cannot be made up right now."
+msgstr "Nogle varer i denne pakke er udsolgt, så den kan ikke sammensættes lige nu."
+
+msgid "Only enough stock left for %1$d %2$s."
+msgid_plural "Only enough stock left for %1$d %2$s."
+msgstr[0] "Lageret rækker kun til %1$d %2$s."
+msgstr[1] "Lageret rækker kun til %1$d %2$s."
+
+msgid "Nothing in this bundle manages stock, so there is no limit on how many you can sell."
+msgstr "Intet i denne pakke styrer lager, så der er ingen grænse for, hvor mange du kan sælge."
+
+msgid "a component"
+msgstr "en komponent"
+
+msgid "Today's stock will not make up a single one of these."
+msgstr "Dagens lager rækker ikke til nogen af disse."
+
+msgid "Today's stock will make %d of these."
+msgid_plural "Today's stock will make %d of these."
+msgstr[0] "Dagens lager rækker til %d af disse."
+msgstr[1] "Dagens lager rækker til %d af disse."
+
+msgid "The limit is this bundle's own stock, not its components."
+msgstr "Grænsen er pakkens eget lager, ikke dens dele."
+
+msgid "%1$s runs out first: %2$d in stock, %3$d used per bundle."
+msgstr "%1$s slipper op først: %2$d på lager, %3$d bruges pr. pakke."
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Photos"
+msgstr "Billeder"
+
+msgid "Your choice"
+msgstr "Dit valg"
+
+msgid "Swatches"
+msgstr "Farveprøver"
+
+msgid "Swatches + names"
+msgstr "Farveprøver + navne"
+
+msgid "Names"
+msgstr "Navne"
+
+msgid "Invalid bundle."
+msgstr "Ugyldig pakke."
+
+msgid "This product is currently unavailable."
+msgstr "Denne vare er ikke tilgængelig i øjeblikket."
+
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d vare"
+msgstr[1] "%d varer"
+
+msgid "%1$d for %2$s"
+msgstr "%1$d for %2$s"
+
+msgid "%s each"
+msgstr "%s pr. stk."
+
+msgid "%1$d for %2$d"
+msgstr "%1$d for %2$d"
+
+msgid "Sorry, \"%s\" is out of stock."
+msgstr "Beklager, \"%s\" er ikke på lager."
+
+msgid "Sorry, only %1$d of \"%2$s\" still available."
+msgstr "Beklager, der er kun %1$d af \"%2$s\" tilbage."
+
+msgid "%s% off unlocked"
+msgstr "%s% rabat opnået"
+
+msgid "Filter by category"
+msgstr "Filtrer på varekategori"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "View %s in a new tab"
+msgstr "Se %s i en ny fane"
+
+msgid "Sold out"
+msgstr "Udsolgt"
+
+msgid "Choose %1$d to %2$d"
+msgstr "Vælg %1$d til %2$d"
+
+msgid "Add as many as you like"
+msgstr "Tilføj så mange, du vil"
+
+msgid "Deal"
+msgstr "Tilbud"
+
+msgid "Kit"
+msgstr "Kit"
+
+msgid "That item is no longer on offer."
+msgstr "Den vare tilbydes ikke længere."
+
+msgid "Choose %s first."
+msgstr "Vælg %s først."
+
+msgid "That item could not be added."
+msgstr "Den vare kunne ikke tilføjes."
+
+msgid "This page has expired. Refresh it and try again."
+msgstr "Siden er udløbet. Genindlæs den, og prøv igen."
+
+msgid "From %s"
+msgstr "Fra %s"
+
+msgid "Add options for “%s”"
+msgstr "Tilføj muligheder for “%s”"
+
+msgid "Add"
+msgstr "Tilføj"
+
+msgid "Adding…"
+msgstr "Tilføjer…"
+
+msgid "Choose options"
+msgstr "Vælg muligheder"
+
+msgid "Add options"
+msgstr "Tilføj muligheder"
+
+msgid "The shop's security blocked this request. Please try again in a moment."
+msgstr "Webshoppens sikkerhed blokerede denne anmodning. Prøv igen om et øjeblik."
+
+msgid "We couldn't confirm the add. Check your cart before trying again."
+msgstr "Vi kunne ikke bekræfte, at den blev tilføjet. Tjek din kurv, før du prøver igen."
+
+msgid "Add product"
+msgstr "Tilføj vare"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "Remove file"
+msgstr "Fjern fil"
+
+msgid "Choose…"
+msgstr "Vælg…"
+
+msgid "Back"
+msgstr "Tilbage"
+
+msgid "Next"
+msgstr "Næste"
+
+msgid "Gift options"
+msgstr "Gavemuligheder"
+
+msgid "Remove %s"
+msgstr "Fjern %s"
+
+msgid "Fewer"
+msgstr "Færre"
+
+msgid "More"
+msgstr "Flere"
+
+msgid "free"
+msgstr "gratis"
+
+msgid "Buy one, get one"
+msgstr "Køb én, få én"
+
+msgid "Buy 1, get 1 free"
+msgstr "Køb 1, få 1 gratis"
+
+msgid "Buy"
+msgstr "Køb"
+
+msgid "How many to buy"
+msgstr "Hvor mange der skal købes"
+
+msgid "How many come with them"
+msgstr "Hvor mange der følger med"
+
+msgid "Reward"
+msgstr "Belønning"
+
+msgid "Once per order"
+msgstr "Én gang pr. ordre"
+
+msgid "How often"
+msgstr "Hvor ofte"
+
+msgid "Cancel"
+msgstr "Annullér"
+
+msgid "Search"
+msgstr "Søg"
+
+msgid "Categories"
+msgstr "Kategorier"
+
+msgid "Products"
+msgstr "Varer"
+
+msgid "Nothing found."
+msgstr "Intet fundet."
+
+msgid "Starts %s"
+msgstr "Starter %s"
+
+msgid "Ended"
+msgstr "Afsluttet"
+
+msgid "Delete for good"
+msgstr "Slet permanent"
+
+msgctxt "how a choice name is written inside Choose your %s"
+msgid "lower"
+msgstr "lower"
+
+msgid "Change options for “%s”"
+msgstr "Skift muligheder for “%s”"
+
+msgid "View cart"
+msgstr "Se kurv"
+
+msgid "%1$s × %2$d"
+msgstr "%1$s × %2$d"
+
+msgid "Free gift"
+msgstr "Gratis gave"
+
+msgid "Offer"
+msgstr "Tilbud"
+
+msgid "+%d more"
+msgstr "+%d mere"
+
+msgid "Buy %1$d, get %2$d %3$s"
+msgstr "Køb %1$d, få %2$d %3$s"
+
+msgid "Undo"
+msgstr "Fortryd"
+
+msgid "Brand colour"
+msgstr "Brandfarve"
+
+msgid "Preview"
+msgstr "Forhåndsvisning"
+
+msgid "Offer ends %s"
+msgstr "Tilbuddet slutter %s"
+
+msgid "✓ Added"
+msgstr "✓ Tilføjet"
+
+msgid "If you return an item and the rest no longer qualify for the offer, the saving is deducted from your refund."
+msgstr "Hvis du returnerer en vare, og resten ikke længere opfylder betingelserne for tilbuddet, trækkes besparelsen fra din refundering."
+
+msgid "any"
+msgstr "ubegrænset"
+
+msgid "Included"
+msgstr "Inkluderet"
+
+msgid "%s, once for the bundle"
+msgstr "%s, én gang for pakken"
+
+msgid "Choose one to add your %s."
+msgstr "Vælg én for at tilføje: %s."
+
+msgid "Optional"
+msgstr "Valgfri"
+
+msgid "Options"
+msgstr "Muligheder"
+
+msgid "Shop page"
+msgstr "Shopside"
+
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Price"
+msgstr "Pris"
+
+msgid "applies to every %s"
+msgstr "gælder for hver enkelt %s"
+
+msgid "Pick at least %d product"
+msgid_plural "Pick at least %d products"
+msgstr[0] "Vælg mindst %d vare"
+msgstr[1] "Vælg mindst %d varer"
+
+msgid "Search options…"
+msgstr "Søg i muligheder…"
+
+msgid "Search options"
+msgstr "Søg i muligheder"
+
+msgid "Loading options…"
+msgstr "Indlæser muligheder…"
+
+msgid "Previous page"
+msgstr "Forrige side"
+
+msgid "Next page"
+msgstr "Næste side"
+
+msgid "An item in this bundle is no longer available. Please refresh the page."
+msgstr "En vare i denne pakke er ikke længere tilgængelig. Opdatér siden."
+
+msgid "Slot %d"
+msgstr "Plads %d"
+
+msgid "%1$s and %2$s"
+msgstr "%1$s og %2$s"
+
+msgid "%1$s: %2$s."
+msgstr "%1$s: %2$s."
+
+msgid "Item %d"
+msgstr "Vare %d"
+
+msgid "See it on your shop"
+msgstr "Se den i din webshop"
+
+msgid "Once your bundle is published, its page link appears here."
+msgstr "Når din pakke er udgivet, vises linket til dens side her."
+
+msgid "View your bundle"
+msgstr "Se din pakke"
+
+msgid "%1$d of %2$d done"
+msgstr "%1$d af %2$d færdige"
+
+msgid "Want a hand building this bundle?"
+msgstr "Vil du have hjælp til at bygge denne pakke?"
+
+msgid "The guided wizard sets everything up for you: pick what you are making and add your products. Or set it up yourself with the editor below."
+msgstr "Guiden sætter det hele op for dig: vælg, hvad du laver, og tilføj dine varer. Eller sæt det selv op med editoren nedenfor."
+
+msgid "Use the guided wizard"
+msgstr "Brug guiden"
+
+msgid "I'll set it up myself"
+msgstr "Jeg sætter det selv op"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Review"
+msgstr "Gennemgang"
+
+msgid "Steps"
+msgstr "Trin"
+
+msgid "What are you creating?"
+msgstr "Hvad vil du oprette?"
+
+msgid "Pick a starting point. We set it up for you, so you just add your products."
+msgstr "Vælg et udgangspunkt. Vi sætter det op for dig, så du kun skal tilføje dine varer."
+
+msgid "Or copy a bundle you have"
+msgstr "Eller kopier en pakke, du har"
+
+msgid "Same items and price, saved as a draft for you to change."
+msgstr "Samme varer og pris, gemt som kladde, så du kan ændre den."
+
+msgid "Bundle to copy"
+msgstr "Pakke, der skal kopieres"
+
+msgid "Search your bundles…"
+msgstr "Søg i dine pakker…"
+
+msgid "Copy it"
+msgstr "Kopier den"
+
+msgid "The wizard is new. Found something confusing or missing?"
+msgstr "Guiden er ny. Er der noget, der er forvirrende eller mangler?"
+
+msgid "This bundle's products"
+msgstr "Pakkens varer"
+
+msgid "Add your products"
+msgstr "Tilføj dine varer"
+
+msgid "Add products with the search, remove with the cross. A customer choice keeps its whole setup, and everything you do not touch is kept exactly as it is."
+msgstr "Tilføj varer med søgningen, og fjern dem med krydset. Et kundevalg beholder hele sin opsætning, og alt, du ikke rører, forbliver præcis som det er."
+
+msgid "Always in the bundle"
+msgstr "Altid i pakken"
+
+msgid "Everyone gets these."
+msgstr "Alle får disse."
+
+msgid "Review and save"
+msgstr "Gennemgå og gem"
+
+msgid "Review and create"
+msgstr "Gennemgå og opret"
+
+msgid "Change what you need and save. Anything the wizard does not show is kept exactly as it is."
+msgstr "Ret det, du har brug for, og gem. Alt, hvad guiden ikke viser, forbliver præcis som det er."
+
+msgid "Check the details and save. You can fine-tune everything in the editor afterwards."
+msgstr "Tjek oplysningerne, og gem. Du kan finjustere det hele i editoren bagefter."
+
+msgid "Check the details and add any finishing touches. The wizard gets the essentials in place. Once your bundle is made, the full editor is one click away for anything else."
+msgstr "Tjek oplysningerne, og læg sidste hånd på det. Guiden får det vigtigste på plads. Når din pakke er lavet, er den fulde editor et klik væk til alt andet."
+
+msgid "Bundle name"
+msgstr "Pakkenavn"
+
+msgid "Short description"
+msgstr "Kort beskrivelse"
+
+msgid "optional"
+msgstr "valgfri"
+
+msgid "Shown next to the price on the product page."
+msgstr "Vises ved siden af prisen på varesiden."
+
+msgid "Full description"
+msgstr "Fuld beskrivelse"
+
+msgid "The main description lower down the product page."
+msgstr "Hovedbeskrivelsen længere nede på varesiden."
+
+msgid "Images"
+msgstr "Billeder"
+
+msgid "Set main image"
+msgstr "Angiv hovedbillede"
+
+msgid "Add gallery images"
+msgstr "Tilføj galleribilleder"
+
+msgid "Click an image to remove it"
+msgstr "Klik på et billede for at fjerne det"
+
+msgid "Add a bulk discount"
+msgstr "Tilføj en mængderabat"
+
+msgid "Bulk discounts work with a percentage off or one fixed price."
+msgstr "Mængderabatter virker med en procentrabat eller én fast pris."
+
+msgid "Gift wrap fee"
+msgstr "Gebyr for gaveindpakning"
+
+msgid "get"
+msgstr "få"
+
+msgid "at"
+msgstr "med"
+
+msgid "More display options"
+msgstr "Flere visningsmuligheder"
+
+msgid "only changes items a customer can buy several of"
+msgstr "ændrer kun varer, som en kunde kan købe flere af"
+
+msgid "Colour tiles"
+msgstr "Farvevisning"
+
+msgid "Main image"
+msgstr "Hovedbillede"
+
+msgid "Auto (fits the bundle)"
+msgstr "Auto (tilpasses pakken)"
+
+msgid "label on shop listings; blank picks one to fit"
+msgstr "knaptekst på varelister; står den tom, vælges en passende"
+
+msgid "Building your preview…"
+msgstr "Bygger din forhåndsvisning…"
+
+msgid "Bundle preview"
+msgstr "Forhåndsvisning af pakke"
+
+msgid "Open the full editor"
+msgstr "Åbn den fulde editor"
+
+msgid "Make another bundle"
+msgstr "Lav en pakke mere"
+
+msgid "Finish in the editor instead"
+msgstr "Gør det færdigt i editoren i stedet"
+
+msgid "Save as draft"
+msgstr "Gem som kladde"
+
+msgid "Continue"
+msgstr "Fortsæt"
+
+msgid "%s · has options (size, colour…)"
+msgstr "%s · har muligheder (størrelse, farve…)"
+
+msgid "%s · this exact variation, fixed"
+msgstr "%s · præcis denne variant, fast"
+
+msgid "out of stock"
+msgstr "ikke på lager"
+
+msgid "Publish bundle"
+msgstr "Udgiv pakke"
+
+msgid "Saving…"
+msgstr "Gemmer…"
+
+msgid "Add at least one product to continue."
+msgstr "Tilføj mindst én vare for at fortsætte."
+
+msgid "Creating…"
+msgstr "Opretter…"
+
+msgid "Could not build the preview."
+msgstr "Forhåndsvisningen kunne ikke bygges."
+
+msgid "Could not create the bundle."
+msgstr "Pakken kunne ikke oprettes."
+
+msgid "Enter the bundle price. Without one, it would sell for nothing."
+msgstr "Indtast pakkens pris. Uden en pris ville den blive solgt for ingenting."
+
+msgid "100% off gives the bundle away. Enter a smaller percentage."
+msgstr "100 % rabat giver pakken væk. Indtast en mindre procentsats."
+
+msgid "A bulk discount of 100% gives the bundle away. Enter a smaller percentage."
+msgstr "100 % mængderabat giver pakken væk. Indtast en mindre procentsats."
+
+msgid "Less than the %1$s%% everyone gets, so buying %2$s or more would cost more each."
+msgstr "Mindre end de %1$s %% alle får, så køb af %2$s eller flere ville koste mere pr. pakke."
+
+msgid "A bulk discount counts whole bundles and replaces the %s%% off from that many up."
+msgstr "En mængderabat tæller hele pakker og erstatter de %s %% rabat fra så mange og op."
+
+msgid "A bulk discount counts whole bundles and comes off the fixed price from that many up."
+msgstr "En mængderabat tæller hele pakker og trækkes fra den faste pris fra så mange og op."
+
+msgid "Copying…"
+msgstr "Kopierer…"
+
+msgid "Could not copy that bundle."
+msgstr "Pakken kunne ikke kopieres."
+
+msgid "Choose a bundle to copy first."
+msgstr "Vælg først en pakke at kopiere."
+
+msgid "%s is out of stock, so the bundle cannot be bought until it is back. You can still publish it."
+msgstr "%s er ikke på lager, så pakken kan ikke købes, før den er tilbage. Du kan stadig udgive den."
+
+msgid "%s are out of stock, so the bundle cannot be bought until they are back. You can still publish it."
+msgstr "%s er ikke på lager, så pakken kan ikke købes, før de er tilbage. Du kan stadig udgive den."
+
+msgid "%s is out of stock. It is optional, so the bundle still sells without it."
+msgstr "%s er ikke på lager. Den er valgfri, så pakken sælges stadig uden den."
+
+msgid "%s are out of stock. They are optional, so the bundle still sells without them."
+msgstr "%s er ikke på lager. De er valgfrie, så pakken sælges stadig uden dem."
+
+msgid "The same %1$s%% everyone gets, so buying %2$s or more saves nothing extra."
+msgstr "De samme %1$s %% alle får, så køb af %2$s eller flere sparer ikke ekstra."
+
+msgid "A bulk discount counts whole bundles and comes off the items from that many up."
+msgstr "En mængderabat tæller hele pakker og trækkes fra varerne fra så mange og op."
+
+msgid "Items bought one by one"
+msgstr "Varer købt enkeltvis"
+
+msgid "Bundle price"
+msgstr "Pakkepris"
+
+msgid "Shoppers save"
+msgstr "Kunderne sparer"
+
+msgid "%1$s (%2$s%%)"
+msgstr "%1$s (%2$s %%)"
+
+msgid "That is %s more than buying the items one by one, so shoppers see no saving."
+msgstr "Det er %s mere end at købe varerne enkeltvis, så kunderne ser ingen besparelse."
+
+msgid "%1$s or more: %2$s each"
+msgstr "%1$s eller flere: %2$s pr. pakke"
+
+msgid "%s is live"
+msgstr "%s er live"
+
+msgid "%s is saved as a draft"
+msgstr "%s er gemt som kladde"
+
+msgid "Shoppers can buy it now."
+msgstr "Kunderne kan købe den nu."
+
+msgid "Only you can see it until you publish it."
+msgstr "Kun du kan se den, indtil du udgiver den."
+
+msgid "View it in your shop"
+msgstr "Se den i din butik"
+
+msgid "Preview it in your shop"
+msgstr "Forhåndsvis den i din butik"
+
+msgid "Listed in your shop and its search"
+msgstr "Vises i din butik og i dens søgning"
+
+msgid "Hidden from your shop listings and search"
+msgstr "Skjult fra din butiks oversigter og søgning"
+
+msgid "Listed in your shop, hidden from search"
+msgstr "Vises i din butik, skjult fra søgning"
+
+msgid "Found by search, hidden from your shop listings"
+msgstr "Findes via søgning, skjult fra din butiks oversigter"
+
+msgid "In %s"
+msgstr "I %s"
+
+msgid "Not in a category yet. Add one in the editor so it shows on your category pages."
+msgstr "Ikke i en kategori endnu. Tilføj en i editoren, så den vises på dine kategorisider."
+
+msgid "These are sold together at a discount. Add the products that go in it."
+msgstr "Disse sælges samlet med rabat. Tilføj de varer, der indgår."
+
+msgid "These are sold together for one price. Add the products that go in it."
+msgstr "Disse sælges samlet til én pris. Tilføj de varer, der indgår."
+
+msgid "Add the product your offer runs on. You set \"buy how many, get how many\" next."
+msgstr "Tilføj den vare, dit tilbud gælder for. Du angiver \"køb hvor mange, få hvor mange\" i næste trin."
+
+msgid "Add the products customers choose from to build their kit."
+msgstr "Tilføj de varer, kunderne vælger imellem for at bygge deres kit."
+
+msgid "Add the products that go in the gift set."
+msgstr "Tilføj de varer, der indgår i gavesættet."
+
+msgid "Add the products customers can pick from to fill their box."
+msgstr "Tilføj de varer, kunderne kan vælge imellem for at fylde deres boks."
+
+msgid "or one fixed price"
+msgstr "eller én fast pris"
+
+msgid "or a percentage off"
+msgstr "eller en procentrabat"
+
+msgid "Choose images"
+msgstr "Vælg billeder"
+
+msgid "Save changes"
+msgstr "Gem ændringer"
+
+msgid "Customers choose one"
+msgstr "Kunderne vælger én"
+
+msgid "Customers choose %d"
+msgstr "Kunderne vælger %d"
+
+msgid "This choice can only be edited in the full editor."
+msgstr "Dette valg kan kun redigeres i den fulde editor."
+
+msgid "Open the editor"
+msgstr "Åbn editoren"
+
+msgid "This item has a quantity range, set in the editor."
+msgstr "Denne vare har et antalsinterval, som angives i editoren."
+
+msgid "Choose one or more…"
+msgstr "Vælg en eller flere…"
+
+msgid "or more bundles,"
+msgstr "eller flere pakker,"
+
+msgid "% off each"
+msgstr "% rabat pr. pakke"
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Open in the full editor"
+msgstr "Åbn i den fulde editor"
+
+msgid "Discounted set"
+msgstr "Sæt med rabat"
+
+msgid "A few products sold together for a percentage off."
+msgstr "Nogle få varer, der sælges samlet med procentrabat."
+
+msgctxt "bundle noun: a few products sold together"
+msgid "Set"
+msgstr "Sæt"
+
+msgid "Fixed-price kit"
+msgstr "Kit til fast pris"
+
+msgid "A set of products for one simple price."
+msgstr "Et sæt varer til én enkel pris."
+
+msgid "At this percentage the cheapest version of this bundle would cost nothing. Enter a smaller percentage."
+msgstr "Med denne procentsats ville den billigste udgave af pakken koste ingenting. Indtast en mindre procentsats."
+
+msgid "%1$s off covers the whole price of this bundle (%2$s for its cheapest version), so it would sell for nothing. Enter a smaller amount."
+msgstr "%1$s i rabat dækker hele pakkens pris (%2$s for den billigste udgave), så den ville blive solgt for ingenting. Indtast et mindre beløb."
+
+msgid "Your bundle"
+msgstr "Din pakke"
+
+msgid "That bundle could not be previewed."
+msgstr "Pakken kunne ikke forhåndsvises."
+
+msgid "Add a product first."
+msgstr "Tilføj en vare først."
+
+msgid "This is a preview of how the bundle looks. Options and Add to cart work on the live product."
+msgstr "Dette er en forhåndsvisning af, hvordan pakken ser ud. Valg og Læg i kurv virker på det rigtige produkt."
+
+msgid "You save %s"
+msgstr "Du sparer %s"
+
+msgid "Works on the live product."
+msgstr "Virker på det rigtige produkt."
+
+msgid "Add to cart · %s"
+msgstr "Læg i kurv · %s"
+
+msgid "Swaps to match the chosen colour"
+msgstr "Skifter, så det passer til den valgte farve"
+
+msgid "Preview of your unsaved changes. Nothing here is live yet."
+msgstr "Forhåndsvisning af dine ikke-gemte ændringer. Intet her er udgivet endnu."
+
+msgid "That bundle could not be edited."
+msgstr "Pakken kunne ikke redigeres."
+
+msgid "A bundle needs at least one product."
+msgstr "En pakke skal have mindst én vare."
+
+msgid "You cannot publish products."
+msgstr "Du kan ikke udgive produkter."
+
+msgid "New bundle"
+msgstr "Ny pakke"
+
+msgid "Could not create the product."
+msgstr "Varen kunne ikke oprettes."
+
+msgid "\"%s\" was updated."
+msgstr "\"%s\" blev opdateret."
+
+msgid "Edit in wizard"
+msgstr "Rediger i guiden"
+
+msgid "Customers fill a box of %s"
+msgstr "Kunderne fylder en kasse med %s"
+
+msgid "Customers choose %1$d to %2$d"
+msgstr "Kunderne vælger %1$d til %2$d"
+
+msgid "Customers choose up to %d"
+msgstr "Kunderne vælger op til %d"
+
+msgid "Customers choose at least %d"
+msgstr "Kunderne vælger mindst %d"
+
+msgid "Customers choose any number"
+msgstr "Kunderne vælger et valgfrit antal"
+
+msgid "You just made your first bundle with the new wizard. If anything felt confusing or missing, we would honestly like to hear it."
+msgstr "Du har lige lavet din første pakke med den nye guide. Hvis noget var forvirrende eller manglede, vil vi rigtig gerne høre om det."
+
+msgid "Tell us directly."
+msgstr "Fortæl os det direkte."
+
+msgid "Tell us in the support forum."
+msgstr "Fortæl os det i supportforummet."
+
+msgid "This bundle has no products configured yet."
+msgstr "Denne pakke har endnu ingen varer konfigureret."
+
+msgid "This bundle needs to be configured first. Please choose its contents on the product page."
+msgstr "Denne pakke skal konfigureres først. Vælg indholdet på varesiden."
+
+msgid "Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again."
+msgstr "Beklager, en vare i en af dine pakker er ikke længere tilgængelig. Ret din kurv, og prøv igen."
+
+msgid "Sorry, \"%s\" in your bundle is out of stock. Please edit your cart and try again."
+msgstr "Beklager, \"%s\" i din pakke er ikke på lager. Ret din kurv, og prøv igen."
+
+msgid "Sorry, we do not have enough \"%1$s\" in stock (%2$d available). Please reduce the quantity in your cart and try again."
+msgstr "Beklager, vi har ikke nok af \"%1$s\" på lager (%2$d tilgængelige). Sænk antallet i din kurv, og prøv igen."
+
+msgid "Option surcharges"
+msgstr "Tillæg for muligheder"
+
+msgid "%s once"
+msgstr "%s én gang"
+
+msgid "You save"
+msgstr "Du sparer"
+
+msgid "%s by buying together"
+msgstr "%s ved at købe samlet"
+
+msgid "%1$s on %2$d %3$s"
+msgid_plural "%1$s on %2$d %3$s"
+msgstr[0] "%1$s på %2$d %3$s"
+msgstr[1] "%1$s på %2$d %3$s"
+
+msgid "%1$s per %2$s"
+msgstr "%1$s pr. %2$s"
+
+msgid "%1$s each × %2$d"
+msgstr "%1$s pr. stk. × %2$d"
+
+msgid "Configure to see price"
+msgstr "Konfigurer for at se prisen"
+
+msgid "Read more"
+msgstr "Læs mere"
+
+msgid "Build your box"
+msgstr "Byg din egen boks"
+
+msgid "Build your bundle"
+msgstr "Byg din egen pakke"
+
+msgid "%1$s for %2$s"
+msgstr "%1$s for %2$s"
+
+msgid "Downloads in your bundle"
+msgstr "Downloads i din pakke"
+
+msgid "Draft"
+msgstr "Kladde"
+
+msgid "Last saved"
+msgstr "Sidst gemt"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Shows the bundle as the form is set right now, before you save."
+msgstr "Viser pakken, som formularen er indstillet lige nu, før du gemmer."
+
+msgid "Open the product page"
+msgstr "Åbn varesiden"
+
+msgid "Save the bundle once and its page previews here."
+msgstr "Gem pakken én gang, så vises en forhåndsvisning af siden her."
+
+msgid "Updating…"
+msgstr "Opdaterer…"
+
+msgid "Updated just now"
+msgstr "Opdateret lige nu"
+
+msgid "Add an item to see the preview."
+msgstr "Tilføj en vare for at se forhåndsvisningen."
+
+msgid "The %1$s layout is interactive, so this preview shows your items in the List view. Save and open the product page to see the real %2$s."
+msgstr "Layoutet %1$s er interaktivt, så denne forhåndsvisning viser dine varer i listevisningen. Gem, og åbn varesiden for at se %2$s i funktion."
+
+msgid "A non-bundle product already uses this slug."
+msgstr "En vare, der ikke er en pakke, bruger allerede denne korttitel (slug)."
+
+msgid "A size override was dropped: product \"%s\" was not found on this site."
+msgstr "En tilsidesat størrelse blev fjernet: varen \"%s\" blev ikke fundet på dette websted."
+
+msgid "An expanded product was dropped: \"%s\" was not found on this site."
+msgstr "En udvidet vare blev fjernet: \"%s\" blev ikke fundet på dette websted."
+
+msgid "Some removed variations of \"%s\" no longer exist here, so they were not removed again."
+msgstr "Nogle fjernede varianter af \"%s\" findes ikke længere her, så de blev ikke fjernet igen."
+
+msgid "Slot image \"%s\" is not in this media library, so the slot has no image. Images are matched, never downloaded."
+msgstr "Pladsbilledet \"%s\" er ikke i dette mediebibliotek, så pladsen har intet billede. Billeder matches, de downloades aldrig."
+
+msgid "Pool product \"%1$s\" not found on this site, so it was dropped from \"%2$s\"."
+msgstr "Puljevaren \"%1$s\" blev ikke fundet på dette websted, så den blev fjernet fra \"%2$s\"."
+
+msgid "Category \"%s\" could not be resolved for a choice slot."
+msgstr "Kategorien \"%s\" kunne ikke findes for en valgplads."
+
+msgid "Choice slot \"%s\" has no products to offer after import. Review it."
+msgstr "Valgpladsen \"%s\" har ingen varer at tilbyde efter importen. Gennemgå den."
+
+msgid "Product \"%s\" not found on this site, so its bundle item was skipped."
+msgstr "Varen \"%s\" blev ikke fundet på dette websted, så dens pakkevare blev sprunget over."
+
+msgid "A rule was dropped because one of its slots did not import."
+msgstr "En regel blev fjernet, fordi en af dens pladser ikke blev importeret."
+
+msgid "Rule removed: the tag or category \"%s\" does not exist on this site."
+msgstr "Reglen blev fjernet: tagget eller kategorien \"%s\" findes ikke på dette websted."
+
+msgid "Created missing term \"%s\"."
+msgstr "Den manglende term \"%s\" blev oprettet."
+
+msgid "Main image \"%s\" is not in this media library, so it was not set. Images are matched, never downloaded."
+msgstr "Hovedbilledet \"%s\" er ikke i dette mediebibliotek, så det blev ikke angivet. Billeder matches, de downloades aldrig."
+
+msgid "%d gallery image is not in this media library and was skipped."
+msgid_plural "%d gallery images are not in this media library and were skipped."
+msgstr[0] "%d galleribillede er ikke i dette mediebibliotek og blev sprunget over."
+msgstr[1] "%d galleribilleder er ikke i dette mediebibliotek og blev sprunget over."
+
+msgid "This file is not a BundleBoss export."
+msgstr "Denne fil er ikke en BundleBoss-eksport."
+
+msgid "This export was made by a newer BundleBoss version. Update the plugin first."
+msgstr "Denne eksport blev lavet af en nyere version af BundleBoss. Opdatér pluginnet først."
+
+msgid "The export contains no bundles."
+msgstr "Eksporten indeholder ingen pakker."
+
+msgid "Products to offer"
+msgstr "Varer, der skal tilbydes"
+
+msgid "Discount"
+msgstr "Rabat"
+
+msgid "off the extras when added together"
+msgstr "på ekstravarerne, når de tilføjes samlet"
+
+msgid "Each opens in a new tab, so the page in progress is not lost."
+msgstr "Hver åbner i en ny fane, så den side, du arbejder på, ikke går tabt."
+
+msgid "Two to four work best; extras start unticked."
+msgstr "To til fire virker bedst; ekstravarer starter uden flueben."
+
+msgid "Frequently bought together"
+msgstr "Købes ofte sammen"
+
+msgid "Offer products with this one"
+msgstr "Tilbyd varer sammen med denne"
+
+msgid "Under Add to cart, and again in the cart."
+msgstr "Under Tilføj til kurv og igen i kurven."
+
+msgid "In a box under Add to cart."
+msgstr "I et panel under Tilføj til kurv."
+
+msgctxt "bundle noun, singular"
+msgid "bundle"
+msgstr "pakke"
+
+msgid "A few products shoppers can tick to add with this %s, right above its Total."
+msgstr "Et par varer, som kunderne kan sætte flueben ved og tilføje sammen med denne vare (%s), lige over dens Total."
+
+msgid "Bought together"
+msgstr "Købes sammen"
+
+msgid "Build your %s"
+msgstr "Byg selv: %s"
+
+msgid "See the %s"
+msgstr "Se: %s"
+
+msgid "Choose items"
+msgstr "Vælg varer"
+
+msgid "Rated %1$s out of 5 from %2$d review"
+msgid_plural "Rated %1$s out of 5 from %2$d reviews"
+msgstr[0] "Bedømt %1$s ud af 5 baseret på %2$d anmeldelse"
+msgstr[1] "Bedømt %1$s ud af 5 baseret på %2$d anmeldelser"
+
+msgid "Save %s%% when you buy them together"
+msgstr "Spar %s%%, når du køber dem samlet"
+
+msgid "This item:"
+msgstr "Denne vare:"
+
+msgid "In your cart"
+msgstr "I din kurv"
+
+msgid "Choose options for “%s”"
+msgstr "Vælg muligheder for “%s”"
+
+msgid "Options for %s"
+msgstr "Muligheder for %s"
+
+msgid "Express pay returns when nothing is ticked."
+msgstr "Ekspresbetaling vises igen, når intet er markeret."
+
+msgid "The discount applies once this item is in your cart."
+msgstr "Rabatten gælder, når denne vare er i din kurv."
+
+msgid "Add selected to cart"
+msgstr "Tilføj valgte til kurv"
+
+msgid "Choose items to buy together"
+msgstr "Vælg varer, der skal købes sammen"
+
+msgid "%d item added to your cart."
+msgid_plural "%d items added to your cart."
+msgstr[0] "%d vare er tilføjet til din kurv."
+msgstr[1] "%d varer er tilføjet til din kurv."
+
+msgid "%1$d extra with your %2$s: +%3$s"
+msgid_plural "%1$d extras with your %2$s: +%3$s"
+msgstr[0] "%1$d ekstravare med %2$s: +%3$s"
+msgstr[1] "%1$d ekstravarer med %2$s: +%3$s"
+
+msgid "Add %d item to cart"
+msgid_plural "Add %d items to cart"
+msgstr[0] "Tilføj %d vare til kurv"
+msgstr[1] "Tilføj %d varer til kurv"
+
+msgid "Add both to cart"
+msgstr "Tilføj begge til kurv"
+
+msgid "Add all %d to cart"
+msgid_plural "Add all %d to cart"
+msgstr[0] "Tilføj alle %d til kurv"
+msgstr[1] "Tilføj alle %d til kurv"
+
+msgid "Bought together with %s"
+msgstr "Købt sammen med %s"
+
+msgid "%1$s isn't available in %2$s."
+msgstr "%1$s findes ikke i %2$s."
+
+msgid "%s%% off"
+msgstr "%s%% rabat"
+
+msgid "In a box under Add to cart on simple and variable pages, above the Total on bundle pages. Each product sets its own picks in its BundleBoss tab."
+msgstr "I et panel under Tilføj til kurv på simple og variable varesider, over Total på pakkesider. Hver vare angiver sine egne valg på sin BundleBoss-fane."
+
+msgid "Most shown"
+msgstr "Maks. antal viste"
+
+msgid "Extras start"
+msgstr "Ekstravarer starter"
+
+msgid "Unticked, always"
+msgstr "Altid uden flueben"
+
+msgid "You have unsaved changes"
+msgstr "Du har ændringer, der ikke er gemt"
+
+msgid "an option"
+msgstr "en mulighed"
+
+msgid "Also added: %s."
+msgstr "Også tilføjet: %s."
+
+msgid "Make your first bundle"
+msgstr "Lav din første pakke"
+
+msgid "The guided set-up walks you through it: products, saving, done."
+msgstr "Den guidede opsætning fører dig igennem det: varer, gem, færdig."
+
+msgid "Create your first bundle"
+msgstr "Opret din første pakke"
+
+msgid "Place a test order"
+msgstr "Afgiv en testordre"
+
+msgid "Order it like a shopper would; any test payment will do."
+msgstr "Bestil den, som en kunde ville gøre; enhver testbetaling duer."
+
+msgid "Order it yourself"
+msgstr "Bestil den selv"
+
+msgid "Your first bundle"
+msgstr "Din første pakke"
+
+msgid "Dismiss this guide for good"
+msgstr "Luk denne guide for altid"
+
+msgid "All three done: your bundle is live and selling. Dismiss this guide whenever you like."
+msgstr "Alle tre er færdige: din pakke er udgivet og sælger. Luk denne guide, når du vil."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or as many as they like."
+msgstr "Kunderne betaler %1$s, uanset om de vælger %2$d eller så mange, de vil."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or %3$d items."
+msgstr "Kunderne betaler %1$s, uanset om de vælger %2$d eller %3$d varer."
+
+msgid "Always %d items"
+msgstr "Altid %d varer"
+
+msgid "Price each item"
+msgstr "Sæt pris på hver vare"
+
+msgid "This is intended"
+msgstr "Det er meningen"
+
+msgid "Same price for %d or more items"
+msgstr "Samme pris for %d eller flere varer"
+
+msgid "Same price for %1$d to %2$d items"
+msgstr "Samme pris for %1$d til %2$d varer"
+
+msgid "%d bundle charges the same price however many items a shopper picks."
+msgid_plural "%d bundles charge the same price however many items a shopper picks."
+msgstr[0] "%d pakke har samme pris, uanset hvor mange varer en kunde vælger."
+msgstr[1] "%d pakker har samme pris, uanset hvor mange varer en kunde vælger."
+
+msgid "Review the bundle"
+msgid_plural "Review the bundles"
+msgstr[0] "Gennemgå pakken"
+msgstr[1] "Gennemgå pakkerne"
+
+msgid "This combination is currently unavailable"
+msgstr "Denne kombination er ikke tilgængelig i øjeblikket"
+
+msgid "You save %s by buying together"
+msgstr "Du sparer %s ved at købe samlet"
+
+msgid "Bought separately: %s"
+msgstr "Købt separat: %s"
+
+msgid "Add %s to cart"
+msgstr "Tilføj %s til kurv"
+
+msgid "Only 1 left"
+msgstr "Kun 1 tilbage"
+
+msgid "Only {n} left"
+msgstr "Kun {n} tilbage"
+
+msgid "Not enough stock for one or more of your selections."
+msgstr "Ikke nok på lager til et eller flere af dine valg."
+
+msgid "Choose your %s"
+msgstr "Vælg %s"
+
+msgid "Enter your %s"
+msgstr "Indtast %s"
+
+msgid "Add a file"
+msgstr "Tilføj en fil"
+
+msgid "Tick this box"
+msgstr "Markér dette felt"
+
+msgid "Fill this in"
+msgstr "Udfyld dette"
+
+msgid "%s choice still needed."
+msgid_plural "%s choices still needed."
+msgstr[0] "%s valg mangler."
+msgstr[1] "%s valg mangler."
+
+msgid "%s still to choose"
+msgid_plural "%s still to choose"
+msgstr[0] "%s tilbage at vælge"
+msgstr[1] "%s tilbage at vælge"
+
+msgid "%s too many"
+msgstr "%s for mange"
+
+msgid "Finish this item to add your %s."
+msgstr "Færdiggør denne vare, før du tilføjer: %s."
+
+msgid "Add at least one item to your %s."
+msgstr "%s: tilføj mindst én vare."
+
+msgid "The bundle could not be added to the cart. Please try again."
+msgstr "Pakken kunne ikke tilføjes til kurven. Prøv igen."
+
+msgid "We couldn't reach the shop. Check your connection and try again."
+msgstr "Vi kunne ikke få forbindelse til webshoppen. Tjek din forbindelse, og prøv igen."
+
+msgid "Something on the shop stopped the bundle being added. Please try again, or contact the shop."
+msgstr "Noget i webshoppen forhindrede, at pakken blev tilføjet. Prøv igen, eller kontakt webshoppen."
+
+msgid "Could not update your cart."
+msgstr "Din kurv kunne ikke opdateres."
+
+msgid "Bundle added to your cart."
+msgstr "Pakken er tilføjet til din kurv."
+
+msgid "Add %1$s more %2$s to unlock %3$s% off"
+msgstr "Tilføj %1$s %2$s mere for at få %3$s% rabat"
+
+msgid "Add %1$s more %2$s to reach %3$s% off"
+msgstr "Tilføj %1$s %2$s mere for at nå %3$s% rabat"
+
+msgid "%s added to your cart"
+msgstr "%s er tilføjet til din kurv"
+
+msgid "%s updated in your cart"
+msgstr "%s opdateret i din kurv"
+
+msgid "Editing"
+msgstr "Redigerer"
+
+msgid "Update"
+msgstr "Opdatér"
+
+msgid "Update %s"
+msgstr "Opdatér %s"
+
+msgid "Update %1$d %2$s"
+msgstr "Opdatér %1$d %2$s"
+
+msgid "Cart · %1$s %2$s · %3$s"
+msgstr "Kurv · %1$s %2$s · %3$s"
+
+msgid "Checkout · %s"
+msgstr "Kasse · %s"
+
+msgid "%1$d %2$s · %3$s"
+msgid_plural "%1$d %2$s · %3$s"
+msgstr[0] "%1$d %2$s · %3$s"
+msgstr[1] "%1$d %2$s · %3$s"
+
+msgid "Checkout"
+msgstr "Kasse"
+
+msgid "%s item"
+msgstr "%s vare"
+
+msgid "%s items"
+msgstr "%s varer"
+
+msgid "Reduce quantity of %s"
+msgstr "Reducer antallet af %s"
+
+msgid "Increase quantity of %s"
+msgstr "Øg antallet af %s"
+
+msgid "Add back"
+msgstr "Tilføj igen"
+
+msgid "Add back %s"
+msgstr "Tilføj %s igen"
+
+msgid "Removed: %s"
+msgstr "Fjernet: %s"
+
+msgid "Added back: %s"
+msgstr "Tilføjet igen: %s"
+
+msgid "Your %s"
+msgstr "Dine %s"
+
+msgid "Decrease quantity"
+msgstr "Reducer antallet"
+
+msgid "Increase quantity"
+msgstr "Øg antallet"
+
+msgid "Link copied ✓"
+msgstr "Link kopieret ✓"
+
+msgid "Copy this link:"
+msgstr "Kopier dette link:"
+
+msgid "View the design larger"
+msgstr "Vis designet større"
+
+msgid "The options did not load."
+msgstr "Mulighederne kunne ikke indlæses."
+
+msgid "Try again"
+msgstr "Prøv igen"
+
+msgid "Pages"
+msgstr "Sider"
+
+msgid "Page %s"
+msgstr "Side %s"
+
+msgid "%1$s to %2$s of %3$s"
+msgstr "%1$s til %2$s af %3$s"
+
+msgid "Showing %1$s to %2$s of %3$s"
+msgstr "Viser %1$s til %2$s af %3$s"
+
+msgid "No options found."
+msgstr "Ingen muligheder fundet."
+
+msgid "Please choose again."
+msgstr "Vælg igen."
+
+msgid "Check compatibility"
+msgstr "Tjek kompatibilitet"
+
+msgid "Uploading…"
+msgstr "Uploader…"
+
+msgid "Upload failed"
+msgstr "Upload fejlede"
+
+msgid "Please choose a photo: %s."
+msgstr "Vælg et billede: %s."
+
+msgid "Add your photo to continue"
+msgstr "Tilføj dit billede for at fortsætte"
+
+msgid "Still to choose: %s"
+msgstr "Mangler at vælge: %s"
+
+msgctxt "a photo still to add, in the Still to choose list"
+msgid "photo"
+msgstr "billede"
+
+msgctxt "joins the choices in the Still to choose list"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Please select at least %1$d item for %2$s."
+msgid_plural "Please select at least %1$d items for %2$s."
+msgstr[0] "Vælg mindst %1$d vare til %2$s."
+msgstr[1] "Vælg mindst %1$d varer til %2$s."
+
+msgid "Please complete all selections for %s."
+msgstr "Foretag alle valg for %s."
+
+msgid "Invalid variation selected."
+msgstr "Ugyldig variant valgt."
+
+msgid "Sorry, \"%1$s (%2$s)\" is out of stock."
+msgstr "Beklager, \"%1$s (%2$s)\" er ikke på lager."
+
+msgid "An invalid option was selected."
+msgstr "Der blev valgt en ugyldig mulighed."
+
+msgid "Sorry, only %1$d of \"%2$s (%3$s)\" still available."
+msgstr "Beklager, kun %1$d af \"%2$s (%3$s)\" er stadig tilgængelige."
+
+msgid "Please choose at least %1$d item for %2$s."
+msgid_plural "Please choose at least %1$d items for %2$s."
+msgstr[0] "Vælg mindst %1$d vare til %2$s."
+msgstr[1] "Vælg mindst %1$d varer til %2$s."
+
+msgid "Please choose at most %1$d item for %2$s."
+msgid_plural "Please choose at most %1$d items for %2$s."
+msgstr[0] "Vælg højst %1$d vare til %2$s."
+msgstr[1] "Vælg højst %1$d varer til %2$s."
+
+msgid "Included on every item: %s"
+msgstr "Inkluderet på hver vare: %s"
+
+msgid "View image"
+msgstr "Vis billede"
+
+msgid "Hide image"
+msgstr "Skjul billede"
+
+msgid "Also included: %s"
+msgstr "Også inkluderet: %s"
+
+msgid "Included on every item:"
+msgstr "Inkluderet på hver vare:"
+
+msgid "Included once for the bundle: %1$s, %2$s"
+msgstr "Inkluderet én gang for pakken: %1$s, %2$s"
+
+msgid "Included once for the bundle: %s"
+msgstr "Inkluderet én gang for pakken: %s"
+
+msgid "Included: %s"
+msgstr "Inkluderet: %s"
+
+msgid "Not on this item: %s"
+msgstr "Ikke på denne vare: %s"
+
+msgid "Configure once and every unit follows. Switch off afterwards to adjust single units."
+msgstr "Konfigurer én gang, så får alle enheder det samme. Slå det fra bagefter for at tilpasse enkelte enheder."
+
+msgid "All the same"
+msgstr "Alle ens"
+
+msgctxt "bundle noun, singular"
+msgid "box"
+msgstr "boks"
+
+msgctxt "bundle noun, plural"
+msgid "boxes"
+msgstr "bokse"
+
+msgctxt "bundle noun, plural"
+msgid "bundles"
+msgstr "pakker"
+
+msgid "No selections received."
+msgstr "Ingen valg modtaget."
+
+msgid "Could not add bundle to cart."
+msgstr "Pakken kunne ikke tilføjes til kurven."
+
+msgid "\"%s\" has been added to your cart."
+msgstr "\"%s\" er blevet tilføjet til din kurv."
+
+msgid "Slim list"
+msgstr "Smal liste"
+
+msgid "Photo row"
+msgstr "Fotorække"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Grid"
+msgstr "Gitter"
+
+msgid "Buy 1, get the 2nd %s"
+msgstr "Køb 1, få nr. 2 %s"
+
+msgid "half price"
+msgstr "til halv pris"
+
+msgid "at %s%% off"
+msgstr "med %s%% rabat"
+
+msgid "Shown by the price, on the product’s card in the shop, in the cart and on the order."
+msgstr "Vises ved prisen, på varens kort i webshoppen, i kurven og på ordren."
+
+msgid "At what price"
+msgstr "Til hvilken pris"
+
+msgid "as saved"
+msgstr "som gemt"
+
+msgid "Percentage off"
+msgstr "Procentrabat"
+
+msgid "With every one bought"
+msgstr "Hver gang"
+
+msgid "up to"
+msgstr "op til"
+
+msgid "Most per order"
+msgstr "Højst pr. ordre"
+
+msgid "per order"
+msgstr "pr. ordre"
+
+msgid "A badge on the product’s card"
+msgstr "En mærkat på varens kort"
+
+msgid "%1$s to %2$s"
+msgstr "%1$s til %2$s"
+
+msgid "Add %1$d, save %2$s"
+msgstr "Tilføj %1$d, spar %2$s"
+
+msgid "Add %1$d, one of them %2$s"
+msgstr "Tilføj %1$d, én af dem %2$s"
+
+msgid "Add %1$d, %2$d of them %3$s"
+msgstr "Tilføj %1$d, %2$d af dem %3$s"
+
+msgid "Add %1$d: %2$s %3$s"
+msgstr "Tilføj %1$d: %2$s %3$s"
+
+msgid "%1$s %2$s, added to your cart automatically"
+msgstr "%1$s %2$s, lægges automatisk i din kurv"
+
+msgid "Discount applied in your cart"
+msgstr "Rabatten anvendes i din kurv"
+
+msgid "Choose it in your cart"
+msgstr "Vælg den i din kurv"
+
+msgid "Choose it in your cart, then add it"
+msgstr "Vælg den i din kurv, og tilføj den derefter"
+
+msgid "The %s is out of stock."
+msgstr "%s er ikke på lager."
+
+msgid "If you return an item and the rest no longer qualify for the offer, the %s saving is deducted from your refund."
+msgstr "Hvis du returnerer en vare, og resten ikke længere opfylder betingelserne for tilbuddet, trækkes besparelsen på %s fra din refundering."
+
+msgid "Options charged per item"
+msgstr "Muligheder, der opkræves pr. vare"
+
+msgid "See details"
+msgstr "Se detaljer"
+
+msgid "2nd half price"
+msgstr "Nr. 2 til halv pris"
+
+msgid "2nd %s%% off"
+msgstr "Nr. 2 med %s%% rabat"
+
+msgid "2nd %s"
+msgstr "Nr. 2 %s"
+
+msgid "Add %d more for free"
+msgid_plural "Add %d more for free"
+msgstr[0] "Tilføj %d mere, gratis"
+msgstr[1] "Tilføj %d mere, gratis"
+
+msgid "Add %1$d more, get it %2$s"
+msgid_plural "Add %1$d more, get them %2$s"
+msgstr[0] "Tilføj %1$d mere, få den %2$s"
+msgstr[1] "Tilføj %1$d mere, få dem %2$s"
+
+msgid "Add %1$d more, %2$d of them %3$s"
+msgstr "Tilføj %1$d mere, %2$d af dem %3$s"
+
+msgid "Add %1$d more, one of them %2$s"
+msgstr "Tilføj %1$d mere, én af dem %2$s"
+
+msgid "Add %1$d for %2$s"
+msgid_plural "Add %1$d for %2$s"
+msgstr[0] "Tilføj %1$d for %2$s"
+msgstr[1] "Tilføj %1$d for %2$s"
+
+msgid "Add %d, free"
+msgid_plural "Add %d, free"
+msgstr[0] "Tilføj %d, gratis"
+msgstr[1] "Tilføj %d, gratis"
+
+msgid "Add %1$d, options %2$s"
+msgid_plural "Add %1$d, options %2$s"
+msgstr[0] "Tilføj %1$d, muligheder %2$s"
+msgstr[1] "Tilføj %1$d, muligheder %2$s"
+
+msgid "You’ve qualified for a free gift. Choose it in your cart."
+msgstr "Du har kvalificeret dig til en gratis gave. Vælg den i din kurv."
+
+msgid "You’ve qualified for a gift. Choose it in your cart."
+msgstr "Du har kvalificeret dig til en gave. Vælg den i din kurv."
+
+msgid "Offer applied: %1$d %2$s in your cart."
+msgid_plural "Offer applied: %1$d %2$s in your cart."
+msgstr[0] "Tilbud anvendt: %1$d %2$s i din kurv."
+msgstr[1] "Tilbud anvendt: %1$d %2$s i din kurv."
+
+msgid "Offer applied: %1$s %2$s in your cart."
+msgstr "Tilbud anvendt: %1$s %2$s i din kurv."
+
+msgid "%d in your cart."
+msgid_plural "%d in your cart."
+msgstr[0] "%d i din kurv."
+msgstr[1] "%d i din kurv."
+
+msgid "Add %1$d more, the most expensive is %2$s"
+msgid_plural "Add %1$d more, the most expensive is %2$s"
+msgstr[0] "Tilføj %1$d mere, den dyreste bliver %2$s"
+msgstr[1] "Tilføj %1$d mere, den dyreste bliver %2$s"
+
+msgid "Add %1$d more, the cheapest is %2$s"
+msgid_plural "Add %1$d more, the cheapest is %2$s"
+msgstr[0] "Tilføj %1$d mere, den billigste bliver %2$s"
+msgstr[1] "Tilføj %1$d mere, den billigste bliver %2$s"
+
+msgid "Shop all products in this offer"
+msgstr "Se alle varer i tilbuddet"
+
+msgid "Add %1$s, get %2$s %3$s"
+msgstr "Tilføj %1$s, få %2$s %3$s"
+
+msgid "your free gift"
+msgstr "din gratis gave"
+
+msgid "your gift"
+msgstr "din gave"
+
+msgid "your free %s"
+msgstr "gratis %s"
+
+msgid "your %s from the offer"
+msgstr "%s fra tilbuddet"
+
+msgid "Not in your order yet: %s. Choose it in your cart."
+msgid_plural "Not in your order yet: %s. Choose them in your cart."
+msgstr[0] "Endnu ikke i din ordre: %s. Vælg den i din kurv."
+msgstr[1] "Endnu ikke i din ordre: %s. Vælg dem i din kurv."
+
+msgctxt "offer status"
+msgid "Archived"
+msgstr "Arkiveret"
+
+msgid "Running"
+msgstr "Kører"
+
+msgid "Scheduled"
+msgstr "Planlagt"
+
+msgid "Paused"
+msgstr "Sat på pause"
+
+msgid "Archived"
+msgstr "Arkiveret"
+
+msgid "%d offer archived."
+msgid_plural "%d offers archived."
+msgstr[0] "%d tilbud arkiveret."
+msgstr[1] "%d tilbud arkiveret."
+
+msgid "%d offer restored, paused."
+msgid_plural "%d offers restored, paused."
+msgstr[0] "%d tilbud genskabt, sat på pause."
+msgstr[1] "%d tilbud genskabt, sat på pause."
+
+msgid "%d offer paused."
+msgid_plural "%d offers paused."
+msgstr[0] "%d tilbud sat på pause."
+msgstr[1] "%d tilbud sat på pause."
+
+msgid "%d offer running."
+msgid_plural "%d offers running."
+msgstr[0] "%d tilbud kører."
+msgstr[1] "%d tilbud kører."
+
+msgid "%d offer deleted."
+msgid_plural "%d offers deleted."
+msgstr[0] "%d tilbud slettet."
+msgstr[1] "%d tilbud slettet."
+
+msgid "Search offers by name, product, category, tag or brand"
+msgstr "Søg i tilbud efter navn, vare, kategori, tag eller varemærke"
+
+msgid "Search offers"
+msgstr "Søg i tilbud"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "All types (%s)"
+msgstr "Alle typer (%s)"
+
+msgid "Offers by status"
+msgstr "Tilbud efter status"
+
+msgid "Filtering this page. Press Enter to search all %s offers."
+msgstr "Filtrerer denne side. Tryk på Enter for at søge i alle %s tilbud."
+
+msgid "Restore"
+msgstr "Genskab"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Run"
+msgstr "Kør"
+
+msgid "Archive"
+msgstr "Arkivér"
+
+msgid "Select every offer on this page"
+msgstr "Vælg alle tilbud på denne side"
+
+msgid "Select"
+msgstr "Vælg"
+
+msgid "More for %s"
+msgstr "Flere handlinger for %s"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "On/off"
+msgstr "Til/fra"
+
+msgid "Select %s"
+msgstr "Vælg %s"
+
+msgid "%s offer"
+msgid_plural "%s offers"
+msgstr[0] "%s tilbud"
+msgstr[1] "%s tilbud"
+
+msgid "Per page"
+msgstr "Pr. side"
+
+msgid "Inside bundles · %d"
+msgid_plural "Inside bundles · %d"
+msgstr[0] "I pakker · %d"
+msgstr[1] "I pakker · %d"
+
+msgid "A bundle's own Buy X, get Y is set in its Bundle Promotions tab."
+msgstr "En pakkes eget »Køb X, få Y« indstilles på fanen Pakkekampagner."
+
+msgid "No offers on this page match. Press Enter to search them all."
+msgstr "Ingen tilbud på denne side matcher. Tryk på Enter for at søge i dem alle."
+
+msgid "No offers match."
+msgstr "Ingen tilbud matcher."
+
+msgid "Clear the search to see them all."
+msgstr "Ryd søgningen for at se dem alle."
+
+msgid "Offers for one product are set on that product, in its BundleBoss tab, and listed here too: pause any of them here."
+msgstr "Tilbud for en enkelt vare indstilles på varen, på dens BundleBoss-fane, og vises også her: du kan sætte dem på pause her."
+
+msgid "Offers"
+msgstr "Tilbud"
+
+msgid "Not running"
+msgstr "Kører ikke"
+
+msgid "Set on the product"
+msgstr "Indstillet på varen"
+
+msgid "Set here"
+msgstr "Indstillet her"
+
+msgid "That offer is gone. Reload the page."
+msgstr "Det tilbud findes ikke længere. Genindlæs siden."
+
+msgid "Offer deleted."
+msgstr "Tilbud slettet."
+
+msgid "Loading offers…"
+msgstr "Indlæser tilbud…"
+
+msgid "Offer badge on shop pages"
+msgstr "Tilbudsmærkat på shopsider"
+
+msgid "Only on products in a running offer, naming the offer."
+msgstr "Kun på varer i et kørende tilbud, med tilbuddets navn."
+
+msgid "No offers yet"
+msgstr "Ingen tilbud endnu"
+
+msgid "Set an offer on any product, in its BundleBoss tab."
+msgstr "Indstil et tilbud på en hvilken som helst vare, på dens BundleBoss-fane."
+
+msgid "%d selected"
+msgstr "%d valgt"
+
+msgid "Press again to delete for good"
+msgstr "Tryk igen for at slette permanent"
+
+msgid "Delete %d offers for good?"
+msgstr "Slet %d tilbud permanent?"
+
+msgid "The offer has ended, so the free %s is not in this cart."
+msgstr "Tilbuddet er udløbet, så %s, som var gratis, er ikke i denne kurv."
+
+msgid "Your free %s: choose its options"
+msgstr "%s gratis: vælg muligheder"
+
+msgid "Your %s from the offer: choose its options"
+msgstr "%s fra tilbuddet: vælg muligheder"
+
+msgid "%s is back at its original price."
+msgstr "%s er tilbage til sin oprindelige pris."
+
+msgid "Rebuilt from order #%s at today's prices."
+msgstr "Genskabt fra ordre #%s til dagens priser."
+
+msgid "Today's offer is applied again."
+msgstr "Dagens tilbud er anvendt igen."
+
+msgid "Includes the %d in your cart"
+msgid_plural "Includes the %d in your cart"
+msgstr[0] "Inkluderer %d, der allerede er i din kurv"
+msgstr[1] "Inkluderer de %d, der allerede er i din kurv"
+
+msgid "Add %1$d more %2$s, get it %3$s"
+msgid_plural "Add %1$d more %2$s, get them %3$s"
+msgstr[0] "Tilføj %1$d %2$s mere, få den %3$s"
+msgstr[1] "Tilføj %1$d %2$s mere, få dem %3$s"
+
+msgid "Add %1$d more %2$s, %3$d of them %4$s"
+msgstr "Tilføj %1$d %2$s mere, %3$d af dem %4$s"
+
+msgid "Add %1$d more %2$s, one of them %3$s"
+msgstr "Tilføj %1$d %2$s mere, én af dem %3$s"
+
+msgid "save %s"
+msgstr "spar %s"
+
+msgid "Buy %1$d, get %2$s %3$s"
+msgstr "Køb %1$d, få %2$s %3$s"
+
+msgid "Get %1$s %2$s"
+msgstr "Få %1$s %2$s"
+
+msgid "Up to %1$d %2$s per order"
+msgid_plural "Up to %1$d %2$s per order"
+msgstr[0] "Op til %1$d %2$s pr. ordre"
+msgstr[1] "Op til %1$d %2$s pr. ordre"
+
+msgid "No code needed"
+msgstr "Ingen kode nødvendig"
+
+msgid "The free %s was removed from your cart because the offer no longer applies."
+msgstr "Gratisvaren %s blev fjernet fra din kurv, fordi tilbuddet ikke længere gælder."
+
+msgid "The %s was removed from your cart because its offer no longer applies."
+msgstr "%s blev fjernet fra din kurv, fordi tilbuddet ikke længere gælder."
+
+msgid "Charged per item"
+msgstr "Opkræves pr. vare"
+
+msgid "Total savings:"
+msgstr "Samlet besparelse:"
+
+msgid "If one comes back and the rest no longer make the deal, take %s off its refund."
+msgstr "Hvis en vare returneres, og resten ikke længere opfylder tilbuddet, så træk %s fra dens refundering."
+
+msgid "If one item of the deal comes back, its share is %s; any other one, its full price."
+msgstr "Hvis en vare fra tilbuddet returneres, er dens andel %s; for alle andre gælder fuld pris."
+
+msgid "If one item of the deal comes back, its share is %s."
+msgstr "Hvis en vare fra tilbuddet returneres, er dens andel %s."
+
+msgid "If you return the %1$s and the rest no longer qualify for the offer, the %2$s saving is deducted from your refund."
+msgstr "Hvis du returnerer %1$s, og resten ikke længere opfylder betingelserne for tilbuddet, trækkes besparelsen på %2$s fra din refundering."
+
+msgid "Got it"
+msgstr "Forstået"
+
+msgid "Skip tour"
+msgstr "Afslut rundvisning"
+
+msgid "Add a product"
+msgstr "Tilføj en vare"
+
+msgid "BundleBoss is ready. Add a new product, pick the Bundle type, and this short tour will walk you through the rest."
+msgstr "BundleBoss er klar. Tilføj en ny vare, vælg typen Pakke, så guider denne korte rundvisning dig gennem resten."
+
+msgid "Pick the Bundle type"
+msgstr "Vælg typen Pakke"
+
+msgid "Choose “Bundle” here. The product data tabs below switch to bundle mode the moment you do."
+msgstr "Vælg “Pakke” her. Varedatafanerne nedenfor skifter til pakketilstand, så snart du gør det."
+
+msgid "Add your items"
+msgstr "Tilføj dine varer"
+
+msgid "Bundle Items is where the bundle takes shape: search for products, set quantities, and mark items optional if shoppers may leave them out."
+msgstr "Pakkevarer er der, hvor pakken tager form: søg efter varer, angiv antal, og markér varer som valgfrie, hvis kunderne må udelade dem."
+
+msgid "Decide the price"
+msgstr "Bestem prisen"
+
+msgid "Bundle Pricing sets the cost: a percentage off the items added up, a set amount off, or one fixed price for the whole bundle."
+msgstr "Pakkepriser fastsætter prisen: en procentrabat på varernes samlede pris, et fast beløb i rabat eller én fast pris for hele pakken."
+
+msgid "Publish it"
+msgstr "Udgiv"
+
+msgid "That’s it. Publish, and your product page shows the finished bundle automatically. Every screen here has “?” tips when you need detail."
+msgstr "Det var det. Udgiv, så viser din vareside automatisk den færdige pakke. Hver skærm her har “?”-tips, når du har brug for detaljer."
+
+msgid "Pack size"
+msgstr "Pakningsstørrelse"
+
+msgid "Selected items"
+msgstr "Valgte varer"
+
+msgid "Item"
+msgstr "Vare"
+
+msgid "Bundle discount"
+msgstr "Pakkerabat"
+
+msgid "Bundle contents: pick list"
+msgstr "Pakkeindhold: plukliste"
+
+msgid "SKU"
+msgstr "Varenummer"
+
+msgid "download"
+msgstr "download"
+
+msgid "Stock reduced for bundle contents:"
+msgstr "Lagerantal reduceret for pakkeindhold:"
+
+msgid "Stock restored for bundle contents:"
+msgstr "Lagerantal genskabt for pakkeindhold:"
+
+msgid "Search products"
+msgstr "Søg varer"
+
+msgid "Bundle Items"
+msgstr "Pakkevarer"
+
+msgid "Bundle Pricing"
+msgstr "Pakkepriser"
+
+msgid "Bundle Promotions"
+msgstr "Pakkekampagner"
+
+msgid "Bundle Display"
+msgstr "Pakkevisning"
+
+msgid "Help"
+msgstr "Hjælp"
+
+msgid "Bundle orders so far"
+msgstr "Pakkeordrer indtil videre"
+
+msgid "Your bundles are selling."
+msgstr "Dine pakker sælger."
+
+msgid "If BundleBoss has been good for your shop, a short review on WordPress.org helps other shops find it. If something isn't right, tell us in the support forum and we'll fix it."
+msgstr "Hvis BundleBoss har været godt for din webshop, hjælper en kort anmeldelse på WordPress.org andre webshops med at finde det. Hvis noget ikke er i orden, så skriv til os i supportforummet, så retter vi det."
+
+msgid "Leave a review"
+msgstr "Skriv en anmeldelse"
+
+msgid "Something isn't right"
+msgstr "Noget er ikke i orden"
+
+msgid "No thanks"
+msgstr "Nej tak"
+
+msgid "Swatch colour"
+msgstr "Farve på farveprøve"
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option."
+msgstr "Valgfri. Når den er angivet, viser BundleBoss en farveprøve i stedet for en tekstetiket for denne mulighed."
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option. Clear the field to go back to text."
+msgstr "Valgfri. Når den er angivet, viser BundleBoss en farveprøve i stedet for en tekstetiket for denne mulighed. Ryd feltet for at gå tilbage til tekst."
+
+msgid "Swatch"
+msgstr "Farveprøve"
+
+msgid "No file uploaded."
+msgstr "Ingen fil uploadet."
+
+msgid "The file is not valid JSON."
+msgstr "Filen er ikke gyldig JSON."
+
+msgid "The link you followed has expired."
+msgstr "Det link, du fulgte, er udløbet."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "BundleBoss Tools"
+msgstr "BundleBoss-værktøjer"
+
+msgid "Settings saved."
+msgstr "Indstillinger gemt."
+
+msgid "Import failed."
+msgstr "Import mislykkedes."
+
+msgid "Import finished: %1$s, %2$s."
+msgstr "Import fuldført: %1$s, %2$s."
+
+msgid "%d bundle created"
+msgid_plural "%d bundles created"
+msgstr[0] "%d pakke oprettet"
+msgstr[1] "%d pakker oprettet"
+
+msgid "%d updated"
+msgid_plural "%d updated"
+msgstr[0] "%d opdateret"
+msgstr[1] "%d opdateret"
+
+msgid "Back up and move your bundles, and control how they look on your storefront."
+msgstr "Sikkerhedskopiér og flyt dine pakker, og styr, hvordan de ser ud i din webshop."
+
+msgid "Upgrade to BundleBoss Pro"
+msgstr "Opgradér til BundleBoss Pro"
+
+msgid "You are on the free version. Pro adds the power features:"
+msgstr "Du bruger gratisversionen. Pro giver dig de avancerede funktioner:"
+
+msgid "Step by step and Configurator layouts, and build a box"
+msgstr "Layouterne Trin for trin og Konfigurator samt Byg din egen boks"
+
+msgid "Choice slots with compatibility rules"
+msgstr "Valgpladser med kompatibilitetsregler"
+
+msgid "Per-item personalisation and file uploads"
+msgstr "Personalisering og filupload pr. vare"
+
+msgid "The variation quantity grid (order by size and colour)"
+msgstr "Gitteret til variantantal (bestil efter størrelse og farve)"
+
+msgid "Offers across products (3 for 2 on a category, a free gift) and gift mode"
+msgstr "Tilbud på tværs af produkter (3 for 2 i en kategori, en gratis gave) og gavetilstand"
+
+msgid "See Pro plans"
+msgstr "Se Pro-planer"
+
+msgid "Export"
+msgstr "Eksportér"
+
+msgid "bundle on this store"
+msgid_plural "bundles on this store"
+msgstr[0] "pakke i denne webshop"
+msgstr[1] "pakker i denne webshop"
+
+msgid "Download them all as one portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site."
+msgstr "Download dem alle som én flytbar JSON-fil: varer, valgpuljer, regler, priser og kampagner. Brug den som sikkerhedskopi eller til at flytte pakker til et andet websted."
+
+msgid "Download export"
+msgstr "Download eksport"
+
+msgid "Import"
+msgstr "Importér"
+
+msgid "Upload a BundleBoss export. Existing bundles are updated, new ones are created as drafts."
+msgstr "Upload en BundleBoss-eksport. Eksisterende pakker opdateres, nye oprettes som kladder."
+
+msgid "How matching works"
+msgstr "Sådan fungerer matchningen"
+
+msgid "Bundles are matched by slug: existing ones are updated, new ones are created, and each keeps the status it was exported with (published, draft or private). Products are matched by SKU, then slug. Images are re-linked when the same file exists in this media library (always true when restoring on the same site); they are never downloaded. Anything that cannot be found on this site is reported after the import, never guessed."
+msgstr "Pakker matches efter slug: eksisterende opdateres, nye oprettes, og hver beholder den status, den blev eksporteret med (udgivet, kladde eller privat). Varer matches efter varenummer og derefter slug. Billeder genforbindes, når den samme fil findes i dette mediebibliotek (altid tilfældet ved gendannelse på samme websted); de downloades aldrig. Alt, der ikke kan findes på dette websted, rapporteres efter importen og gættes aldrig."
+
+msgid "Appearance"
+msgstr "Udseende"
+
+msgid "How your bundle pages look and speak on the storefront."
+msgstr "Hvordan dine pakkesider ser ud og lyder i webshoppen."
+
+msgid "The accent used across the builder: buttons, highlights and links. Leave it empty for the default, which is built to sit cleanly on any theme."
+msgstr "Accentfarven, der bruges i hele byggeren: knapper, fremhævninger og links. Lad feltet være tomt for standarden, som er lavet til at passe pænt til ethvert tema."
+
+msgid "Bundle word"
+msgstr "Pakkeord"
+
+msgid "What your shoppers call one of these: \"box\", \"kit\", \"hamper\", \"case\". Leave empty for automatic: \"box\" for build-a-box bundles, \"bundle\" for everything else."
+msgstr "Hvad dine kunder kalder en af disse: \"boks\", \"kit\", \"gavekurv\", \"æske\". Lad feltet være tomt for automatisk: \"boks\" for pakker af typen Byg din egen boks, \"pakke\" for alt andet."
+
+msgid "Singular"
+msgstr "Ental"
+
+msgid "box"
+msgstr "boks"
+
+msgid "Plural"
+msgstr "Flertal"
+
+msgid "boxes"
+msgstr "bokse"
+
+msgid "Your shoppers see"
+msgstr "Dine kunder ser"
+
+msgid "2+ %s: 10% off"
+msgstr "2+ %s: 10% rabat"
+
+msgid "Bundle label"
+msgstr "Pakke-etiket"
+
+msgid "The small label that marks a bundle on your shop's product cards and above its title on its own page."
+msgstr "Den lille etiket, der markerer en pakke på butikkens produktkort og over dens titel på dens egen side."
+
+msgid "Show it"
+msgstr "Vis den"
+
+msgid "Rounded"
+msgstr "Afrundet"
+
+msgid "Friendly, the default"
+msgstr "Venlig, standard"
+
+msgid "Soft"
+msgstr "Blød"
+
+msgid "Sits between the two"
+msgstr "Midt imellem"
+
+msgid "Square"
+msgstr "Firkantet"
+
+msgid "Sharp and technical"
+msgstr "Skarp og teknisk"
+
+msgid "Corner style"
+msgstr "Hjørnestil"
+
+msgid "How round the builder's cards, buttons and chips are. Colour swatches stay round whatever you pick."
+msgstr "Hvor runde byggerens kort, knapper og chips er. Farveprøver forbliver runde, uanset hvad du vælger."
+
+msgid "Colours from your swatch plugin"
+msgstr "Farver fra dit plugin til farveprøver"
+
+msgid "Show the colours you set in Qode or VillaTheme Variation Swatches as dots in your bundles, as on your product pages."
+msgstr "Vis de farver, du har valgt i Qode eller VillaTheme Variation Swatches, som prikker i dine pakker, ligesom på dine varesider."
+
+msgid "Show them as dots"
+msgstr "Vis dem som prikker"
+
+msgid "Ready to add again"
+msgstr "Klar til at tilføje igen"
+
+msgid "Works like any product: a quantity box, the same button after adding, no reload. Item cards stay open."
+msgstr "Fungerer som enhver vare: et antalsfelt, den samme knap efter tilføjelse, ingen genindlæsning. Varekortene forbliver åbne."
+
+msgid "List the bundles in the cart"
+msgstr "Vis pakkerne i kurven"
+
+msgid "Shows the %1$s already in the cart and a %2$s button. Item cards fold."
+msgstr "Viser de %1$s, der allerede er i kurven, og knappen %2$s. Varekortene foldes sammen."
+
+msgid "Build a new %s"
+msgstr "Byg på ny: %s"
+
+msgid "After adding to the cart"
+msgstr "Efter tilføjelse til kurven"
+
+msgid "What the bundle page does once a bundle is in the cart."
+msgstr "Hvad pakkesiden gør, når en pakke er i kurven."
+
+msgid "Optional items"
+msgstr "Valgfrie varer"
+
+msgid "Items a shopper can leave out of a bundle. Turn this off to start them left out, so shoppers add the ones they want."
+msgstr "Varer, som en kunde kan udelade fra en pakke. Slå dette fra, så de starter udeladt, og kunderne selv tilføjer dem, de vil have."
+
+msgid "Start them included"
+msgstr "Start med dem i pakken"
+
+msgid "Data"
+msgstr "Data"
+
+msgid "Delete all BundleBoss data when the plugin is uninstalled"
+msgstr "Slet alle BundleBoss-data, når pluginnet afinstalleres"
+
+msgid "Off by default. Deactivating or uninstalling normally keeps every bundle safe. Turn this on only if you want uninstalling to permanently remove all bundle products, their configuration and plugin settings."
+msgstr "Fra som standard. Deaktivering eller afinstallation bevarer normalt alle pakker. Slå kun dette til, hvis afinstallation skal fjerne alle pakker, deres konfiguration og pluginindstillinger permanent."
+
+msgid "Uninstalling will permanently delete your %d bundle and every setting. Download an export first."
+msgid_plural "Uninstalling will permanently delete all %d bundles and every setting. Download an export first."
+msgstr[0] "Afinstallation sletter %d pakke og alle indstillinger permanent. Download en eksport først."
+msgstr[1] "Afinstallation sletter alle %d pakker og alle indstillinger permanent. Download en eksport først."
+
+msgid "%s (included)"
+msgstr "%s (inkluderet)"
+
+msgid "Dismiss"
+msgstr "Luk"
+
+msgid "What's new"
+msgstr "Nyheder"
+
+msgid "Add to cart like any product"
+msgstr "Tilføj til kurv som enhver vare"
+
+msgid "A quantity box, and the same button after adding. Choose it in Tools > Appearance."
+msgstr "Et antalsfelt og den samme knap efter tilføjelse. Vælg det under Værktøjer > Udseende."
+
+msgid "Free gifts by spend now show at the top of the cart."
+msgstr "Gratis gaver ved køb over et bestemt beløb vises nu øverst i kurven."
+
+msgid "This bundle is currently unavailable."
+msgstr "Denne pakke er ikke tilgængelig lige nu."
+
+msgid "Sale Ending in"
+msgstr "Tilbuddet slutter om"
+
+msgid "Days"
+msgstr "Dage"
+
+msgid "Hrs"
+msgstr "Timer"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Sec"
+msgstr "Sek"
+
+msgid "1 %1$s: %2$s%% off"
+msgstr "1 %1$s: %2$s%% rabat"
+
+msgid "%s off"
+msgstr "%s rabat"
+
+msgid "%1$d+ %2$s: %3$s%% off"
+msgstr "%1$d+ %2$s: %3$s%% rabat"
+
+msgid "In this bundle"
+msgstr "I denne pakke"
+
+msgid "Choose a size · %s"
+msgstr "Vælg en størrelse · %s"
+
+msgid "Choose a size · %1$s to %2$s"
+msgstr "Vælg en størrelse · %1$s til %2$s"
+
+msgid "Add %1$d to %2$d"
+msgstr "Tilføj %1$d til %2$d"
+
+msgid "Add %d"
+msgstr "Tilføj %d"
+
+msgid "Add at least %d"
+msgstr "Tilføj mindst %d"
+
+msgid "Add up to %d"
+msgstr "Tilføj op til %d"
+
+msgid "Choose 1 option · quantity %d or more"
+msgstr "Vælg 1 mulighed · mindst %d stk."
+
+msgid "Choose 1 option · quantity %1$d to %2$d"
+msgstr "Vælg 1 mulighed · %1$d til %2$d stk."
+
+msgid "Choose 1 option · quantity %d"
+msgstr "Vælg 1 mulighed · %d stk."
+
+msgid "Choose 1 option"
+msgstr "Vælg 1 mulighed"
+
+msgid "Choose %d or more"
+msgstr "Vælg %d eller flere"
+
+msgid "Include %s"
+msgstr "Inkludér %s"
+
+msgid "Editing %1$d identical %2$s"
+msgstr "Redigerer %1$d identiske %2$s"
+
+msgid "In your %s"
+msgstr "Indhold (%s)"
+
+msgid "What's inside"
+msgstr "Indhold"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "How many?"
+msgstr "Hvor mange?"
+
+msgid "Bundle quantity"
+msgstr "Antal pakker"
+
+msgid "Start another %s"
+msgstr "Start igen: %s"
+
+msgid "Picks cleared"
+msgstr "Valg ryddet"
+
+msgid "The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help."
+msgstr "Pakkebyggeren kunne ikke indlæses. Genindlæs siden. Hvis det bliver ved med at ske, så kontakt os, så hjælper vi dig."
+
+msgid "This bundle builder needs JavaScript enabled to choose options and add it to your cart."
+msgstr "Pakkebyggeren skal have JavaScript slået til, for at du kan vælge muligheder og lægge pakken i kurven."
+
+msgid "You Might Also Like"
+msgstr "Du vil måske også synes om"
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "Configure →"
+msgstr "Konfigurer →"
+
+msgid "Gift message"
+msgstr "Gavebesked"
+
+msgid "Choose an option"
+msgstr "Vælg en mulighed"
+
+msgid "Add gift wrap"
+msgstr "Tilføj gaveindpakning"
+
+msgid "Personalisation"
+msgstr "Personalisering"
+
+msgid "Invalid choice slot."
+msgstr "Ugyldig valgplads."
+
+msgid "%d%% off"
+msgstr "%d%% rabat"
+
+msgid "Sale"
+msgstr "Tilbud"
+
+msgid "Popular"
+msgstr "Populær"
+
+msgid "Limited to %1$d by your %2$s choice"
+msgstr "Begrænset til %1$d på grund af dit valg i %2$s"
+
+msgid "This product is not available for this slot."
+msgstr "Denne vare er ikke tilgængelig for denne plads."
+
+msgid "%d more item"
+msgid_plural "%d more items"
+msgstr[0] "%d vare mere"
+msgstr[1] "%d varer mere"
+
+msgid "Upgrade for %s"
+msgstr "Opgradér for %s"
+
+msgid "Upgrade"
+msgstr "Opgradér"
+
+msgid "%1$s · %2$s each"
+msgstr "%1$s · %2$s pr. stk."
+
+msgid "Your box is full. %s less per item, and your picks stay."
+msgstr "Din boks er fuld. %s mindre pr. vare, og dine valg bevares."
+
+msgid "%1$s · %2$d more items"
+msgstr "%1$s · %2$d varer mere"
+
+msgid "Your box is full. Your picks stay."
+msgstr "Din boks er fuld. Dine valg bevares."
+
+msgid "%1$s chosen. Pick %2$d more."
+msgstr "%1$s er valgt. Vælg %2$d mere."
+
+msgid "Buy one, get one free"
+msgstr "Køb én, få én gratis"
+
+msgid "Buy %1$d, get %2$d free"
+msgstr "Køb %1$d, få %2$d gratis"
+
+msgid "Buy %1$d, get %2$d at %3$d%% off"
+msgstr "Køb %1$d, få %2$d med %3$d%% rabat"
+
+msgid "your box"
+msgstr "din boks"
+
+msgid "Please choose a size for \"%s\"."
+msgstr "Vælg en størrelse til \"%s\"."
+
+msgid "Please add items to \"%s\"."
+msgstr "Tilføj varer til \"%s\"."
+
+msgid "Please add at least %1$d item to \"%2$s\"."
+msgid_plural "Please add at least %1$d items to \"%2$s\"."
+msgstr[0] "Tilføj mindst %1$d vare til \"%2$s\"."
+msgstr[1] "Tilføj mindst %1$d varer til \"%2$s\"."
+
+msgid "You can add at most %1$d to \"%2$s\"."
+msgstr "Du kan højst tilføje %1$d til \"%2$s\"."
+
+msgid "Please choose at most %1$d different item for \"%2$s\"."
+msgid_plural "Please choose at most %1$d different items for \"%2$s\"."
+msgstr[0] "Vælg højst %1$d forskellig vare til \"%2$s\"."
+msgstr[1] "Vælg højst %1$d forskellige varer til \"%2$s\"."
+
+msgid "An item chosen for \"%s\" is not available."
+msgstr "En vare, der er valgt til \"%s\", er ikke tilgængelig."
+
+msgid "You can add at most %1$d of each item to \"%2$s\"."
+msgstr "Du kan højst tilføje %1$d af hver vare til \"%2$s\"."
+
+msgid "An item in this box is no longer available. Please refresh the page."
+msgstr "En vare i denne boks er ikke længere tilgængelig. Genindlæs siden."
+
+msgid "Please choose options for \"%s\"."
+msgstr "Vælg muligheder for \"%s\"."
+
+msgctxt "the size of a build-your-own box (small, medium, large), on its cart line"
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Choose a size to start"
+msgstr "Vælg en størrelse for at starte"
+
+msgid "%1$s of %2$s kinds"
+msgstr "%1$s af %2$s slags"
+
+msgid "add %1$s more for %2$s% off"
+msgstr "tilføj %1$s mere for %2$s% rabat"
+
+msgid "biggest saving"
+msgstr "største besparelse"
+
+msgid "%1$s+ items: %2$s%% off"
+msgstr "%1$s+ varer: %2$s%% rabat"
+
+msgid "%s%%"
+msgstr "%s%%"
+
+msgid "Choose a size"
+msgstr "Vælg en størrelse"
+
+msgid "Now fill it"
+msgstr "Fyld den nu"
+
+msgid "Search items…"
+msgstr "Søg varer…"
+
+msgid "Search items"
+msgstr "Søg varer"
+
+msgid "View %s larger"
+msgstr "Vis større billede: %s"
+
+msgid "Select options for %s"
+msgstr "Vælg muligheder for %s"
+
+msgid "%s chosen"
+msgid_plural "%s chosen"
+msgstr[0] "%s valgt"
+msgstr[1] "%s valgt"
+
+msgid "You’ve picked %1$d of %2$d. Remove one to add another."
+msgstr "Du har valgt %1$d af %2$d. Fjern en for at tilføje en anden."
+
+msgid "Choose options for %s"
+msgstr "Vælg muligheder for %s"
+
+msgid "Remove one %s"
+msgstr "Fjern et eksemplar af %s"
+
+msgid "Quantity of %s"
+msgstr "Antal af %s"
+
+msgid "Add one %s"
+msgstr "Tilføj et eksemplar af %s"
+
+msgid "No items match your search."
+msgstr "Ingen varer matcher din søgning."
+
+msgid "Choose %d"
+msgstr "Vælg %d"
+
+msgid "Choose up to %d"
+msgstr "Vælg op til %d"
+
+msgid "Choose at least %d"
+msgstr "Vælg mindst %d"
+
+msgid "The choice you picked for \"%s\" is no longer available. Please refresh the page to see the current choices."
+msgstr "Det, du valgte til \"%s\", er ikke længere tilgængeligt. Genindlæs siden for at se de aktuelle valg."
+
+msgid "An invalid option was selected for \"%s\"."
+msgstr "Der blev valgt en ugyldig mulighed for \"%s\"."
+
+msgid "Your box"
+msgstr "Din boks"
+
+msgid "option"
+msgstr "mulighed"
+
+msgid "%s added to your cart."
+msgstr "%s er tilføjet til din kurv."
+
+msgid "Choose %s"
+msgstr "Vælg %s"
+
+msgid "You may also like"
+msgstr "Du vil måske også synes om"
+
+msgid "Choose"
+msgstr "Vælg"
+
+msgctxt "a list of file types"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgctxt "the last of a list of file types"
+msgid "%1$s or %2$s"
+msgstr "%1$s eller %2$s"
+
+msgid "%1$s, up to %2$s MB"
+msgstr "%1$s, op til %2$s MB"
+
+msgid "Required"
+msgstr "Påkrævet"
+
+msgid "Width"
+msgstr "Bredde"
+
+msgid "Height"
+msgstr "Højde"
+
+msgid "Choose a photo"
+msgstr "Vælg billede"
+
+msgid "Choose file"
+msgstr "Vælg fil"
+
+msgid "or drag it here"
+msgstr "eller træk den hertil"
+
+msgid "Download template"
+msgstr "Download skabelon"
+
+msgid "per character"
+msgstr "pr. tegn"
+
+msgid "per square %s"
+msgstr "pr. %s²"
+
+msgid "per unit entered"
+msgstr "pr. indtastet enhed"
+
+msgid "Your build"
+msgstr "Din sammensætning"
+
+msgid "Start choosing"
+msgstr "Begynd at vælge"
+
+msgid "item in your build"
+msgstr "vare i din sammensætning"
+
+msgid "items in your build"
+msgstr "varer i din sammensætning"
+
+msgid "Lowest price"
+msgstr "Laveste pris"
+
+msgctxt "shopper price line, as in Save £5"
+msgid "Save"
+msgstr "Spar"
+
+msgid "Selected"
+msgstr "Valgt"
+
+msgid "Bundle steps"
+msgstr "Pakketrin"
+
+msgid "Share this build"
+msgstr "Del denne sammensætning"
+
+msgid "Please choose a product for \"%s\"."
+msgstr "Vælg en vare til \"%s\"."
+
+msgid "The selected product is not available for \"%s\"."
+msgstr "Den valgte vare er ikke tilgængelig for \"%s\"."
+
+msgid "Gift"
+msgstr "Gave"
+
+msgid "Gift recipient"
+msgstr "Gavemodtager"
+
+msgid "Gift wrap"
+msgstr "Gaveindpakning"
+
+msgid "Gift receipt"
+msgstr "Gavekvittering"
+
+msgid "Requested"
+msgstr "Ønsket"
+
+msgid "This is a gift"
+msgstr "Dette er en gave"
+
+msgid "Add the recipient's name and a message, and we include them with the order."
+msgstr "Tilføj modtagerens navn og en hilsen, så sender vi dem med ordren."
+
+msgid "Recipient name"
+msgstr "Modtagerens navn"
+
+msgid "Include a gift receipt (no prices for the recipient)"
+msgstr "Vedlæg en gavekvittering (uden priser til modtageren)"
+
+msgid "Add a run of %s across every colour"
+msgstr "Tilføj %s i alle farver"
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+msgid "chosen"
+msgstr "valgt"
+
+msgid "%s sold out"
+msgstr "%s: udsolgt"
+
+msgid "Choose a total of %d"
+msgstr "Vælg i alt %d"
+
+msgid "Choose %1$d to %2$d in total"
+msgstr "Vælg %1$d til %2$d i alt"
+
+msgid "Choose up to %d in total"
+msgstr "Vælg op til %d i alt"
+
+msgid "Choose at least %d in total"
+msgstr "Vælg mindst %d i alt"
+
+msgid "Choose your quantities"
+msgstr "Vælg antal"
+
+msgid "Another product"
+msgstr "En anden vare"
+
+msgid "Mix and match"
+msgstr "Mix & match"
+
+msgid "Buy A + B, get C"
+msgstr "Køb A + B, få C"
+
+msgid "Choose a gift"
+msgstr "Vælg en gave"
+
+msgid "and"
+msgstr "og"
+
+msgid "Free. Options you add are charged as usual."
+msgstr "Gratis. Muligheder, du tilføjer, betales som normalt."
+
+msgid "Free with %s"
+msgstr "Gratis ved køb af %s"
+
+msgid "On offer with %s"
+msgstr "Tilbud ved køb af %s"
+
+msgid "Add gift"
+msgstr "Tilføj gave"
+
+msgid "Choose this"
+msgstr "Vælg denne"
+
+msgid "Added: %s"
+msgstr "Tilføjet: %s"
+
+msgid "Your free %1$s could not be added: %2$s Choose it in your cart."
+msgstr "Gratisvaren %1$s kunne ikke tilføjes: %2$s Vælg den i din kurv."
+
+msgid "Choose your free gift"
+msgstr "Vælg din gratis gave"
+
+msgid "Choose your gift"
+msgstr "Vælg din gave"
+
+msgid "%1$d for %2$d, most expensive product free"
+msgstr "%1$d for %2$d, dyreste vare gratis"
+
+msgid "%1$d for %2$d, cheapest product free"
+msgstr "%1$d for %2$d, billigste vare gratis"
+
+msgid "Buy %1$d, get the most expensive %2$s"
+msgstr "Køb %1$d, få den dyreste %2$s"
+
+msgid "Buy %1$d, get the cheapest %2$s"
+msgstr "Køb %1$d, få den billigste %2$s"
+
+msgid "Buy %1$d, get the %2$d most expensive %3$s"
+msgstr "Køb %1$d, få de %2$d dyreste %3$s"
+
+msgid "Buy %1$d, get the %2$d cheapest %3$s"
+msgstr "Køb %1$d, få de %2$d billigste %3$s"
+
+msgid "Buy %1$s, get %2$s %3$s"
+msgstr "Køb %1$s, få %2$s %3$s"
+
+msgid "Buy %d, choose a free gift"
+msgid_plural "Buy %d, choose a free gift"
+msgstr[0] "Køb %d, vælg en gratis gave"
+msgstr[1] "Køb %d, vælg en gratis gave"
+
+msgid "Buy %1$d, choose a gift %2$s"
+msgstr "Køb %1$d, vælg en gave %2$s"
+
+msgid "On selected %s"
+msgstr "På udvalgte %s"
+
+msgid "Your free gift"
+msgstr "Din gratis gave"
+
+msgid "Your gift"
+msgstr "Din gave"
+
+msgid "If you return items from the %s offer and the rest no longer qualify, the saving is deducted from your refund."
+msgstr "Hvis du returnerer varer fra tilbuddet \"%s\", og resten ikke længere opfylder betingelserne, trækkes besparelsen fra din refundering."
+
+msgid "If you return the qualifying items, return the %s too."
+msgstr "Hvis du returnerer de varer, der udløste tilbuddet, skal du også returnere %s."
+
+msgid "You keep the %s even if you return the qualifying items."
+msgstr "Du beholder %s, selv hvis du returnerer de varer, der udløste tilbuddet."
+
+msgid "If you return the qualifying items, return the %1$s too, or keep it and %2$s is deducted from your refund."
+msgstr "Hvis du returnerer de varer, der udløste tilbuddet, skal du også returnere %1$s. Beholder du gratisvaren, trækkes %2$s fra din refundering."
+
+msgid "Discount codes can’t be used with %s."
+msgstr "Rabatkoder kan ikke bruges sammen med \"%s\"."
+
+msgid "%s saves more than this code, so the code was not applied."
+msgstr "\"%s\" sparer mere end denne kode, så koden blev ikke anvendt."
+
+msgid "Code %s saves more, so this offer was not applied."
+msgstr "Koden %s sparer mere, så dette tilbud blev ikke anvendt."
+
+msgid "Free gift with %s spend"
+msgstr "Gratis gave, når du handler for %s"
+
+msgid "You’ve qualified for %s."
+msgstr "Du har kvalificeret dig til %s."
+
+msgid "Choose your gifts"
+msgstr "Vælg dine gaver"
+
+msgctxt "an amount still to spend"
+msgid "%s more"
+msgstr "%s mere"
+
+msgid "%1$s of %2$s towards your next free gift"
+msgstr "%1$s af %2$s mod din næste gratis gave"
+
+msgid "You’ve qualified for every free gift."
+msgstr "Du har kvalificeret dig til alle gratis gaver."
+
+msgid "get your %s gift back"
+msgid_plural "get your %s gifts back"
+msgstr[0] "få din gave ved køb for %s tilbage"
+msgstr[1] "få dine gaver ved køb for %s tilbage"
+
+msgid "choose your next %s"
+msgstr "vælge næste %s"
+
+msgid "choose %s"
+msgstr "vælge %s"
+
+msgid "%1$s of %2$s towards a free gift"
+msgstr "%1$s af %2$s mod en gratis gave"
+
+msgid "Free gift removed: %1$s. Your cart is under %2$s."
+msgid_plural "Free gifts removed: %1$s. Your cart is under %2$s."
+msgstr[0] "Gratis gave fjernet: %1$s. Din kurv er under %2$s."
+msgstr[1] "Gratis gaver fjernet: %1$s. Din kurv er under %2$s."
+
+msgid "Free gifts removed: %s."
+msgstr "Gratis gaver fjernet: %s."
+
+msgid "Free gift removed: %s."
+msgstr "Gratis gave fjernet: %s."
+
+msgid "Free gifts added back: %s."
+msgstr "Gratis gaver tilføjet igen: %s."
+
+msgid "Free gift added back: %s."
+msgstr "Gratis gave tilføjet igen: %s."
+
+msgid "Not added back: %1$s. Your %2$s gift is already chosen."
+msgid_plural "Not added back: %1$s. Your %2$s gifts are already chosen."
+msgstr[0] "Ikke tilføjet igen: %1$s. Din gave ved køb for %2$s er allerede valgt."
+msgstr[1] "Ikke tilføjet igen: %1$s. Dine gaver ved køb for %2$s er allerede valgt."
+
+msgid "Update gift"
+msgstr "Opdatér gave"
+
+msgid "You’ve qualified for a free gift: %1$schoose your gift%2$s."
+msgstr "Du har kvalificeret dig til en gratis gave: %1$svælg din gave%2$s."
+
+msgid "You keep the %s even if you return items."
+msgid_plural "You keep the %s even if you return items."
+msgstr[0] "Du beholder %s, selv hvis du returnerer varer."
+msgstr[1] "Du beholder %s, selv hvis du returnerer varer."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too:"
+msgstr "Hvis en returnering bringer din ordre under beløbet for en gave, skal du også returnere gaven:"
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund:"
+msgstr "Hvis en returnering bringer din ordre under beløbet for en gave, skal du også returnere gaven. Beholder du den, trækkes dens pris fra din refundering:"
+
+msgid "%1$s spend: %2$s"
+msgstr "Køb for %1$s: %2$s"
+
+msgid "%1$s spend: %2$s (%3$s)"
+msgstr "Køb for %1$s: %2$s (%3$s)"
+
+msgid "If a return takes your order below %1$s, return the %2$s too."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too."
+msgstr[0] "Hvis en returnering bringer din ordre under %1$s, skal du også returnere %2$s."
+msgstr[1] "Hvis en returnering bringer din ordre under %1$s, skal du også returnere %2$s."
+
+msgid "If a return takes your order below %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too, or keep them and %3$s is deducted from your refund."
+msgstr[0] "Hvis en returnering bringer din ordre under %1$s, skal du også returnere %2$s. Beholder du gaven, trækkes %3$s fra din refundering."
+msgstr[1] "Hvis en returnering bringer din ordre under %1$s, skal du også returnere %2$s. Beholder du gaverne, trækkes %3$s fra din refundering."
+
+msgid "You keep your free gift even if you return items."
+msgid_plural "You keep your free gifts even if you return items."
+msgstr[0] "Du beholder din gratis gave, selv hvis du returnerer varer."
+msgstr[1] "Du beholder dine gratis gaver, selv hvis du returnerer varer."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too."
+msgstr "Hvis en returnering bringer din ordre under beløbet for en gave, skal du også returnere gaven."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund."
+msgstr "Hvis en returnering bringer din ordre under beløbet for en gave, skal du også returnere gaven. Beholder du den, trækkes dens pris fra din refundering."
+
+msgid "Free gifts with %1$s or %2$s spend"
+msgstr "Gratis gaver, når du handler for %1$s eller %2$s"
+
+msgid " or "
+msgstr " eller "
+
+msgid "a free gift"
+msgstr "en gratis gave"
+
+msgid "%d free gift"
+msgid_plural "%d free gifts"
+msgstr[0] "%d gratis gave"
+msgstr[1] "%d gratis gaver"
+
+msgid "Spend %1$s to %2$s"
+msgstr "Handl for %1$s for at %2$s"
+
+msgid "Spend %1$s more to %2$s"
+msgstr "Handl for %1$s mere for at %2$s"
+
+msgid "free gift"
+msgstr "gratis gave"
+
+msgid "Choose %d free gift"
+msgid_plural "Choose %d free gifts"
+msgstr[0] "Vælg %d gratis gave"
+msgstr[1] "Vælg %d gratis gaver"
+
+msgid "Counted after discounts, before delivery. Free gifts and gift cards don’t count."
+msgstr "Beregnes efter rabatter, før levering. Gratis gaver og gavekort tæller ikke med."
+
+msgid "Counted after discounts, before delivery. Free gifts aren’t counted towards the spend."
+msgstr "Beregnes efter rabatter, før levering. Gratis gaver tæller ikke med i beløbet."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts and gift cards don’t count."
+msgstr "Beregnes efter rabatter, før levering og moms. Gratis gaver og gavekort tæller ikke med."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts aren’t counted towards the spend."
+msgstr "Beregnes efter rabatter, før levering og moms. Gratis gaver tæller ikke med i beløbet."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts and gift cards don’t count."
+msgstr "Beregnes efter rabatter, før levering og moms. Gratis gaver og gavekort tæller ikke med."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts aren’t counted towards the spend."
+msgstr "Beregnes efter rabatter, før levering og moms. Gratis gaver tæller ikke med i beløbet."
+
+msgid "Choose %d more free gift."
+msgid_plural "Choose %d more free gifts."
+msgstr[0] "Vælg %d gratis gave mere."
+msgstr[1] "Vælg %d gratis gaver mere."
+
+msgid "Keep your %s gifts, or change them below."
+msgstr "Behold dine gaver ved køb for %s, eller skift dem nedenfor."
+
+msgid "Keep your %s gift, or change it below."
+msgstr "Behold din gave ved køb for %s, eller skift den nedenfor."
+
+msgid "Added: %s. Remove"
+msgstr "Tilføjet: %s. Fjern"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Free with %s spend"
+msgstr "Gratis ved køb for %s"
+
+msgid "Change your free gift: %s"
+msgstr "Skift din gratis gave: %s"
+
+msgid "Ready to choose"
+msgstr "Klar til at vælge"
+
+msgid "With %s spend"
+msgstr "Når du handler for %s"
+
+msgid "%1$d of %2$d added"
+msgstr "%1$d af %2$d tilføjet"
+
+msgctxt "the price an offer item sells at"
+msgid "for %s"
+msgstr "for %s"
+
+msgid "Free %s"
+msgstr "%s gratis"
+
+msgid "%1$s with %2$s"
+msgstr "%1$s ved køb af %2$s"
+
+msgid "Free %s removed."
+msgstr "Gratisvaren %s er fjernet."
+
+msgid "Add it back, free"
+msgstr "Tilføj igen, gratis"
+
+msgid "Add it back"
+msgstr "Tilføj igen"
+
+msgid "Choose its options"
+msgstr "Vælg muligheder"
+
+msgid "Choose your free %s"
+msgstr "Vælg %s (gratis)"
+
+msgid "Choose your %s from the offer"
+msgstr "Vælg %s fra tilbuddet"
+
+msgid "Choose its options and add it to your cart. It’s free. Options are charged as usual."
+msgstr "Vælg muligheder, og læg varen i kurven. Den er gratis. Muligheder betales som normalt."
+
+msgid "Choose its options and add it to your cart. It’s at the offer price. Options are charged as usual."
+msgstr "Vælg muligheder, og læg varen i kurven. Den koster tilbudsprisen. Muligheder betales som normalt."
+
+msgid "“%s” has already been used with this email. Remove its free item to continue."
+msgstr "“%s” er allerede brugt med denne e-mail. Fjern gratisvaren for at fortsætte."
+
+msgid "If you return the %1$s, return the %2$s too."
+msgstr "Hvis du returnerer %1$s, skal du også returnere %2$s."
+
+msgid "You keep the %2$s even if you return the %1$s."
+msgstr "Du beholder %2$s, selv hvis du returnerer %1$s."
+
+msgid "If you return the %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgstr "Hvis du returnerer %1$s, skal du også returnere %2$s. Beholder du gratisvaren, trækkes %3$s fra din refundering."
+
+msgid "Please choose %1$s for %2$s."
+msgstr "Vælg %1$s til %2$s."
+
+msgid "Please choose %s."
+msgstr "Vælg %s."
+
+msgid "%1$s does not come with the %2$s you chose. Please choose another."
+msgstr "%1$s fås ikke med dit valg af %2$s. Vælg en anden mulighed."
+
+msgid "Pick at least one"
+msgstr "Vælg mindst én"
+
+msgid "%s included. Add more if you like."
+msgstr "%s er inkluderet. Tilføj flere, hvis du vil."
+
+msgid "+%s once"
+msgstr "+%s én gang"
+
+msgid "+%s each"
+msgstr "+%s pr. stk."
+
+msgid "Up to +%s each"
+msgstr "Op til +%s pr. stk."
+
+msgid "+%1$s to +%2$s each"
+msgstr "+%1$s til +%2$s pr. stk."
+
+msgid "bundle"
+msgstr "pakke"
+
+msgid "Tick any that apply, for the whole %s."
+msgstr "Sæt kryds ved dem, der passer, for hele indholdet (%s)."
+
+msgid "Tick any that apply, for every %1$s in this %2$s."
+msgstr "Sæt kryds ved dem, der passer, for hver %1$s (%2$s)."
+
+msgid "Tick any that apply, for every item in this %s."
+msgstr "Sæt kryds ved dem, der passer, for hver vare (%s)."
+
+msgid "One choice for the whole %s."
+msgstr "Ét valg for hele indholdet (%s)."
+
+msgid "One choice for every %1$s in this %2$s."
+msgstr "Ét valg for hver %1$s (%2$s)."
+
+msgid "One choice for every item in this %s."
+msgstr "Ét valg for hver vare (%s)."
+
+msgid "Tick at least one to add your %s."
+msgstr "%s: sæt kryds ved mindst én for at tilføje."
+
+msgid "Some items in your %s do not come with this choice."
+msgstr "%s: nogle varer fås ikke med dette valg."
+
+msgid "%s in total"
+msgstr "%s i alt"
+
+msgid "Tick any that go together, for every item you pick here."
+msgstr "Sæt kryds ved dem, der passer sammen, for hver vare, du vælger her."
+
+msgid "Tick any that go together."
+msgstr "Sæt kryds ved dem, der passer sammen."
+
+msgid "Tick any that apply, for every item you pick here."
+msgstr "Sæt kryds ved dem, der passer, for hver vare, du vælger her."
+
+msgid "Tick any that apply."
+msgstr "Sæt kryds ved dem, der passer."
+
+msgid "One choice for every item you pick here."
+msgstr "Ét valg for hver vare, du vælger her."
+
+msgid "Some items here do not come with this choice."
+msgstr "Nogle varer her fås ikke med dette valg."
+
+msgid "Tick at least one for this item."
+msgstr "Sæt kryds ved mindst én for denne vare."
+
+msgid "Choose one for this item."
+msgstr "Vælg én for denne vare."
+
+msgid "Add your branding (applies to every item)"
+msgstr "Tilføj din branding (gælder alle varer)"
+
+msgid "Applies to every item"
+msgstr "Gælder alle varer"
+
+msgid "Please complete \"%s\"."
+msgstr "Udfyld \"%s\"."
+
+msgid "That is a lot of files at once. Please wait a moment and try again."
+msgstr "Det er mange filer på én gang. Vent et øjeblik, og prøv igen."
+
+msgid "No file received."
+msgstr "Ingen fil modtaget."
+
+msgid "This upload field is not available."
+msgstr "Dette uploadfelt er ikke tilgængeligt."
+
+msgid "Upload failed, please try again."
+msgstr "Upload mislykkedes, prøv igen."
+
+msgid "That file is too large (max %s)."
+msgstr "Filen er for stor (maks. %s)."
+
+msgid "Sorry, that file type is not allowed."
+msgstr "Beklager, den filtype er ikke tilladt."
+
+msgid "Could not save the file."
+msgstr "Filen kunne ikke gemmes."
+
+msgid "BundleBoss personalisation"
+msgstr "BundleBoss-personalisering"
+
+msgid "applies to all of them"
+msgstr "gælder for dem alle"
+
+msgid "Personalise this item"
+msgstr "Personalisér denne vare"
+
+msgid "Personalise all"
+msgstr "Personalisér alle"
+
+msgid "for each"
+msgstr "pr. stk."
+
+msgid "once"
+msgstr "én gang"
+
+msgid "per letter"
+msgstr "pr. bogstav"
+
+msgid "Added"
+msgstr "Tilføjet"
+
+msgid "%d added"
+msgstr "%d tilføjet"
+
+msgid "%1$d of %2$d"
+msgstr "%1$d af %2$d"
+
+msgid "You can add up to %d."
+msgstr "Du kan tilføje op til %d."
+
+msgid "your extras"
+msgstr "dine tilvalg"
+
+msgid "Please pick at least %1$d product for \"%2$s\"."
+msgid_plural "Please pick at least %1$d products for \"%2$s\"."
+msgstr[0] "Vælg mindst %1$d vare til \"%2$s\"."
+msgstr[1] "Vælg mindst %1$d varer til \"%2$s\"."
+
+msgid "You can pick up to %1$d item for \"%2$s\"."
+msgid_plural "You can pick up to %1$d items for \"%2$s\"."
+msgstr[0] "Du kan vælge op til %1$d vare til \"%2$s\"."
+msgstr[1] "Du kan vælge op til %1$d varer til \"%2$s\"."
+
+msgid "\"%s\" is out of stock."
+msgstr "\"%s\" er ikke på lager."
+
+msgid "Quantity grid (order by colour and size)"
+msgstr "Antalsgitter (bestil efter farve og størrelse)"
+
+msgid "biggest saving unlocked"
+msgstr "største besparelse opnået"
+
+msgid "%1$s+ pieces: %2$s%% off"
+msgstr "%1$s+ stk.: %2$s%% rabat"
+
+msgid "must have"
+msgstr "skal indeholde"
+
+msgid "must not have"
+msgstr "må ikke indeholde"
+
+msgid "can have at most"
+msgstr "må højst indeholde"
+
+msgid "is shown"
+msgstr "vises"
+
+msgid "is hidden"
+msgstr "skjules"
+
+msgid "May not be compatible with your %s choice"
+msgstr "Passer måske ikke sammen med dit valg i %s"
+
+msgid "\"%1$s\" (%2$s) %3$s."
+msgstr "\"%1$s\" (%2$s) %3$s."
+
+msgid "%1$s: maximum %2$d with your %3$s choice."
+msgstr "%1$s: højst %2$d med dit valg i %3$s."

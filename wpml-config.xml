@@ -1,24 +1,84 @@
 <wpml-config>
 	<!--
-	Translated bundles: settings fields copy to every translation and
-	stay in sync; _bundle_items copies ONCE so translators can localize
-	slot labels in the translated bundle without their edits being
-	overwritten on the next original-language save. Product/term IDs
-	inside the meta stay in the original language — the plugin maps them
-	to the browsed language at render time via wpml_object_id (see
-	includes/multilingual.php).
+	A translated bundle carries the same BundleBoss settings as the original
+	and stays in step with it (WPML, and Polylang, which reads this file too):
+	one configuration for every language, so a price, a discount, an item or
+	a layout is never set twice, and a bundle edited later never leaves its
+	translations selling the old one.
+
+	Every bundle setting has to be listed here. WPML's Translation Editor
+	carries a field into a translation only when this file names it: a bundle
+	translated that way arrived with 10 of its 38 settings and no price
+	(WPML sandbox, 24 Nov 2026).
+
+	A bundle's own lines of text (its note, its shop button, the order
+	questions' heading) and a product's name on box cards are translated with
+	the product: WPML's Translation Editor offers them beside the title.
+
+	The words INSIDE the settings (slot names, item notes, box size names,
+	personalisation questions and answers, pack labels) are listed for
+	translation as strings in the group "BundleBoss" (WPML String Translation;
+	Polylang Languages, Translations) and read back in the language being
+	browsed, so the settings themselves stay one copy in step with the
+	original. See includes/multilingual.php.
+
+	Product and category ids inside the settings stay in the original
+	language; the plugin maps them to the language being browsed as it reads
+	them (wpml_object_id).
 	-->
 	<custom-fields>
-		<custom-field action="copy-once">_bundle_items</custom-field>
+		<custom-field action="copy">_bundle_items</custom-field>
 		<custom-field action="copy">_bundle_compat_rules</custom-field>
 		<custom-field action="copy">_bundle_layout</custom-field>
+		<custom-field action="copy">_bundle_unit_layout</custom-field>
+		<custom-field action="copy">_bundle_grid_tile_style</custom-field>
+		<custom-field action="copy">_bundle_item_lines</custom-field>
+		<custom-field action="copy">_bundle_main_image_mode</custom-field>
+		<custom-field action="copy">_bundle_builder_width</custom-field>
+		<custom-field action="copy">_bundle_link_items</custom-field>
+		<custom-field action="copy">_bundle_show_regular</custom-field>
+		<custom-field action="copy">_bundle_show_sku</custom-field>
+		<custom-field action="copy">_bundle_summary_edit</custom-field>
+		<custom-field action="translate" style="line" label="Bundle note">_bundle_buy_note</custom-field>
+		<custom-field action="translate" style="line" label="Shop button text">_bundle_shop_button_text</custom-field>
+		<custom-field action="copy">_bundle_worth_line</custom-field>
+		<custom-field action="copy">_bundle_boss_itemise_order</custom-field>
+		<custom-field action="copy">_bundle_boss_no_coupons</custom-field>
+		<custom-field action="copy">_bundle_weight_mode</custom-field>
 		<custom-field action="copy">_bundle_pricing_mode</custom-field>
 		<custom-field action="copy">_bundle_discount</custom-field>
+		<custom-field action="copy">_bundle_discount_amount</custom-field>
 		<custom-field action="copy">_bundle_fixed_price</custom-field>
+		<custom-field action="copy">_bundle_fixed_range_ok</custom-field>
 		<custom-field action="copy">_bundle_price_tiers</custom-field>
-		<custom-field action="copy">_bundle_weight_mode</custom-field>
 		<custom-field action="copy">_bundle_sale_start</custom-field>
 		<custom-field action="copy">_bundle_sale_end</custom-field>
+		<custom-field action="copy">_bundle_sale_price</custom-field>
+		<custom-field action="copy">_bundle_hide_sale_badge</custom-field>
+		<custom-field action="copy">_bundle_sale_anchor</custom-field>
+		<custom-field action="copy">_bundle_from_price</custom-field>
 		<custom-field action="copy">_bundle_related_ids</custom-field>
+		<custom-field action="copy">_bundle_option_bump_mode</custom-field>
+		<custom-field action="copy">_bundle_choice_prices</custom-field>
+		<custom-field action="copy">_bundle_share_enabled</custom-field>
+		<custom-field action="copy">_bundle_gift_enabled</custom-field>
+		<custom-field action="copy">_bundle_gift_wrap_fee</custom-field>
+		<custom-field action="copy">_bundle_bogo_enabled</custom-field>
+		<custom-field action="copy">_bundle_bogo_buy</custom-field>
+		<custom-field action="copy">_bundle_bogo_get</custom-field>
+		<custom-field action="copy">_bundle_bogo_discount</custom-field>
+		<custom-field action="copy">_bundle_bigger_box</custom-field>
+		<custom-field action="copy">_bundle_order_addons</custom-field>
+		<custom-field action="translate" style="line" label="Order questions heading">_bundle_order_addons_title</custom-field>
+		<custom-field action="translate" style="line" label="Name on box cards">_bundle_boss_card_name</custom-field>
+		<custom-field action="copy">_bb_packs</custom-field>
+		<custom-field action="copy">_bb_fbt_enabled</custom-field>
+		<custom-field action="copy">_bb_fbt_product_ids</custom-field>
+		<custom-field action="copy">_bb_fbt_discount</custom-field>
+		<custom-field action="copy">_bb_fbt_link_items</custom-field>
 	</custom-fields>
+	<admin-texts>
+		<key name="bundle_boss_noun_singular" />
+		<key name="bundle_boss_noun_plural" />
+	</admin-texts>
 </wpml-config>

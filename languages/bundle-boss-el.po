@@ -1,106 +1,1195 @@
-# Greek translation for BundleBoss — STOREFRONT DRAFT.
-# Machine-drafted 2026-07-10 for the Kentorama demo; every string needs a
-# native review by Stefanos before this ships anywhere public or goes to
-# translate.wordpress.org. Admin strings are deliberately untranslated for
-# now (they fall back to English); this file covers what a CUSTOMER sees.
 msgid ""
 msgstr ""
-"Project-Id-Version: BundleBoss 4.8.0\n"
-"Report-Msgid-Bugs-To: support@getbundleboss.com\n"
+"Project-Id-Version: BundleBoss 5.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bundle-boss\n"
+"PO-Revision-Date: 2026-08-31 12:00+0000\n"
+"Last-Translator: BossMage <support@bossmage.com>\n"
+"Language-Team: Greek\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: draft\n"
+"X-Generator: BundleBoss dev tools\n"
 
-# ── Product page template ─────────────────────────────────────────
+msgid "BundleBoss - Product Bundles, Mix and Match & Build a Box for WooCommerce"
+msgstr "BundleBoss - Σετ προϊόντων, Mix and Match και Φτιάξτε το πακέτο σας για WooCommerce"
 
-msgid "This bundle has no products configured yet."
-msgstr "Αυτό το σετ δεν έχει ακόμη προϊόντα."
+msgid "https://bossmage.com/bundleboss/"
+msgstr "https://bossmage.com/bundleboss/"
 
-msgid "Sorry, this product is currently unavailable. Please contact the shop."
-msgstr "Λυπούμαστε, το προϊόν δεν είναι διαθέσιμο αυτή τη στιγμή. Παρακαλούμε επικοινωνήστε με το κατάστημα."
+msgid "Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently."
+msgstr "Ευέλικτα σετ προϊόντων για WooCommerce. Ο διαχειριστής ορίζει τα προϊόντα και τις ποσότητες, και κάθε πελάτης διαμορφώνει κάθε τεμάχιο ξεχωριστά."
 
-msgid "Sale Ending in"
-msgstr "Η προσφορά λήγει σε"
+msgid "Stefanos Konstantinou"
+msgstr "Στέφανος Κωνσταντίνου"
 
-msgid "Days"
-msgstr "Ημέρες"
+msgid "Two copies of BundleBoss are active (the free version and BundleBoss Premium). Please keep only one active: deactivate the free version on the Plugins screen. Your bundles are safe."
+msgstr "Είναι ενεργά δύο αντίγραφα του BundleBoss (η δωρεάν έκδοση και το BundleBoss Premium). Κρατήστε μόνο ένα ενεργό: απενεργοποιήστε τη δωρεάν έκδοση στην οθόνη Πρόσθετα. Τα σετ σας είναι ασφαλή."
 
-msgid "Hrs"
-msgstr "Ώρες"
+msgid "Activate WooCommerce"
+msgstr "Ενεργοποίηση WooCommerce"
 
-msgid "Min"
-msgstr "Λεπ."
+msgid "Install WooCommerce"
+msgstr "Εγκατάσταση WooCommerce"
 
-msgid "Sec"
-msgstr "Δευτ."
+msgid "BundleBoss works inside WooCommerce, so it needs WooCommerce installed and active."
+msgstr "Το BundleBoss λειτουργεί μέσα στο WooCommerce, γι’ αυτό χρειάζεται το WooCommerce εγκατεστημένο και ενεργό."
 
-#, php-format
-msgid "1 bundle: %s%% off"
-msgstr "1 σετ: έκπτωση %s%%"
+msgid "BundleBoss"
+msgstr "BundleBoss"
 
-#, php-format
-msgid "%s off"
-msgstr "έκπτωση %s"
+msgid "Bundles"
+msgstr "Σετ"
 
-#, php-format
-msgid "%1$d+ bundles: %2$s%% off"
-msgstr "%1$d+ σετ: έκπτωση %2$s%%"
+msgid "Stacked"
+msgstr "Σε στοίβα"
+
+msgid "Compact cards"
+msgstr "Συμπαγείς κάρτες"
+
+msgid "Table"
+msgstr "Πίνακας"
+
+msgid "One tidy row per item."
+msgstr "Μία τακτοποιημένη γραμμή ανά είδος."
+
+msgid "New"
+msgstr "Νέο"
+
+msgid "Recommended"
+msgstr "Προτεινόμενο"
+
+msgid "Photos joined by plus signs."
+msgstr "Φωτογραφίες ενωμένες με σύμβολα συν."
+
+msgid "Rows, top to bottom."
+msgstr "Σειρές, από πάνω προς τα κάτω."
+
+msgid "Photo forward, side by side."
+msgstr "Με έμφαση στη φωτογραφία, δίπλα δίπλα."
+
+msgid "One decision at a time."
+msgstr "Μία απόφαση κάθε φορά."
+
+msgid "Options left, order rail right."
+msgstr "Επιλογές αριστερά, σύνοψη παραγγελίας δεξιά."
+
+msgid "Pick one"
+msgstr "Επιλογή ενός"
+
+msgid "Pick many"
+msgstr "Επιλογή πολλών"
+
+msgid "Build a box"
+msgstr "Φτιάξτε το πακέτο σας"
+
+msgid "%1$s · needs BundleBoss Pro. Kept as it is; shoppers do not see it until Pro is active."
+msgstr "%1$s · απαιτεί BundleBoss Pro. Διατηρείται όπως είναι· οι πελάτες δεν το βλέπουν μέχρι να ενεργοποιηθεί το Pro."
+
+msgid "Remove product"
+msgstr "Αφαίρεση προϊόντος"
+
+msgid "Add products to this bundle. For variable products, customers configure each unit independently."
+msgstr "Προσθέστε προϊόντα σε αυτό το σετ. Στα μεταβλητά προϊόντα, κάθε πελάτης διαμορφώνει κάθε τεμάχιο ξεχωριστά."
+
+msgid "Prefer a guided setup? Use the bundle wizard."
+msgstr "Προτιμάτε καθοδήγηση; Χρησιμοποιήστε τον οδηγό δημιουργίας σετ."
+
+msgid "+ Add product"
+msgstr "+ Προσθήκη προϊόντος"
+
+msgid "A product that is always part of the bundle. Customers pick its size/colour, not the product itself."
+msgstr "Ένα προϊόν που είναι πάντα μέρος του σετ. Ο πελάτης διαλέγει μέγεθος ή χρώμα, όχι το ίδιο το προϊόν."
+
+msgid "Layout"
+msgstr "Διάταξη"
+
+msgid "How the items are arranged on the product page."
+msgstr "Πώς τακτοποιούνται τα είδη στη σελίδα του προϊόντος."
+
+msgid "This bundle has things to choose, so shoppers see it as Slim list."
+msgstr "Αυτό το σετ έχει επιλογές, οπότε οι πελάτες το βλέπουν ως Λεπτή λίστα."
+
+msgid "Show repeated items as"
+msgstr "Εμφάνιση επαναλαμβανόμενων ειδών ως"
+
+msgid "for products with choices, in a range or a box"
+msgstr "για προϊόντα με επιλογές, σε ποσότητα ή σε πακέτο"
+
+msgid "How a customer sets the options for each unit when buying several of the same product."
+msgstr "Πώς ορίζει ο πελάτης τις επιλογές κάθε τεμαχίου όταν αγοράζει περισσότερα από το ίδιο προϊόν."
+
+msgid "In a box with the Gallery, Accordion or Order pad look, Table opens each product to the table and the other choices open the quantity grid."
+msgstr "Σε πακέτο με εμφάνιση Gallery, Accordion ή Order pad, η επιλογή Πίνακας ανοίγει κάθε προϊόν σε πίνακα και οι υπόλοιπες επιλογές ανοίγουν το πλέγμα ποσοτήτων."
+
+msgid "A picker per unit, stacked."
+msgstr "Ένας επιλογέας ανά τεμάχιο, ο ένας κάτω από τον άλλο."
+
+msgid "Tight cards, side by side."
+msgstr "Μικρές κάρτες, δίπλα δίπλα."
+
+msgid "Everything in rows."
+msgstr "Όλα σε γραμμές."
+
+msgid "Colour by size, a qty in each cell."
+msgstr "Χρώμα ανά μέγεθος, ποσότητα σε κάθε κελί."
+
+msgid "Not used by a box with the Simple look."
+msgstr "Δεν χρησιμοποιείται από πακέτο με εμφάνιση Simple."
+
+msgid "On the bundle page"
+msgstr "Στη σελίδα του σετ"
+
+msgid "Link items to their product pages"
+msgstr "Σύνδεση των ειδών με τις σελίδες προϊόντος τους"
+
+msgid "Each item's page opens in a new tab, so the bundle in progress is not lost."
+msgstr "Η σελίδα κάθε είδους ανοίγει σε νέα καρτέλα, ώστε να μη χαθεί το σετ που ετοιμάζεται."
+
+msgid "Show the regular price of items on sale"
+msgstr "Εμφάνιση της κανονικής τιμής των ειδών σε προσφορά"
+
+msgid "An item with a sale price shows its regular price crossed out beside it, as on its own page."
+msgstr "Ένα είδος με τιμή προσφοράς δείχνει δίπλα της την κανονική τιμή διαγραμμένη, όπως στη σελίδα του."
+
+msgid "Show each item's SKU"
+msgstr "Εμφάνιση του κωδικού προϊόντος κάθε είδους"
+
+msgid "Each item shows its SKU under its name. An item with variations shows the SKU of the one chosen."
+msgstr "Κάθε είδος δείχνει τον κωδικό προϊόντος κάτω από το όνομά του. Ένα είδος με παραλλαγές δείχνει τον κωδικό της παραλλαγής που επιλέχθηκε."
+
+msgid "Let shoppers change quantities and remove items in the summary"
+msgstr "Να επιτρέπεται στους πελάτες να αλλάζουν ποσότητες και να αφαιρούν είδη στη σύνοψη"
+
+msgid "Each line under What's inside gets − and + for its quantity, and an optional item gets × to take it out."
+msgstr "Κάθε γραμμή στο «Τι περιέχει» έχει − και + για την ποσότητα, και ένα προαιρετικό είδος έχει × για να αφαιρεθεί."
+
+msgid "Show a short line under each item"
+msgstr "Εμφάνιση μιας σύντομης γραμμής κάτω από κάθε είδος"
+
+msgid "Slim list and Photo row"
+msgstr "Λεπτή λίστα και Σειρά φωτογραφιών"
+
+msgid "The first words of each item's short description, on one line under its name. An item without one shows its name alone."
+msgstr "Οι πρώτες λέξεις της σύντομης περιγραφής κάθε είδους, σε μία γραμμή κάτω από το όνομά του. Ένα είδος χωρίς σύντομη περιγραφή δείχνει μόνο το όνομά του."
+
+msgid "Line under the button"
+msgstr "Γραμμή κάτω από το κουμπί"
+
+msgid "Gift wrapped in one box"
+msgstr "Συσκευασμένο ως δώρο σε ένα κουτί"
+
+msgid "A short line under the add button, in your own words. Leave it empty to show nothing."
+msgstr "Μια σύντομη γραμμή κάτω από το κουμπί, με δικά σας λόγια. Αφήστε το κενό για να μην εμφανίζεται τίποτα."
+
+msgid "Main product photo"
+msgstr "Κύρια φωτογραφία προϊόντος"
+
+msgid "Show"
+msgstr "Εμφάνιση"
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "Hide suits bundles where the items below show their own photos."
+msgstr "Η απόκρυψη ταιριάζει σε σετ όπου τα είδη από κάτω δείχνουν τις δικές τους φωτογραφίες."
+
+msgid "Where items appear"
+msgstr "Πού εμφανίζονται τα είδη"
+
+msgid "With the product details"
+msgstr "Μαζί με τα στοιχεία του προϊόντος"
+
+msgid "Below, across the full page"
+msgstr "Από κάτω, σε όλο το πλάτος"
+
+msgid "WooCommerce shows the items in the column next to the product details, which is about a third of the page. A bundle with a lot to choose from can take the full width below instead. The photo, title, price and description stay where they are."
+msgstr "Το WooCommerce δείχνει τα είδη στη στήλη δίπλα στα στοιχεία του προϊόντος, περίπου στο ένα τρίτο της σελίδας. Ένα σετ με πολλές επιλογές μπορεί αντ' αυτού να πάρει όλο το πλάτος από κάτω. Η φωτογραφία, ο τίτλος, η τιμή και η περιγραφή μένουν στη θέση τους."
+
+msgid "Shop button"
+msgstr "Κουμπί καταστήματος"
+
+msgid "Select options"
+msgstr "Επιλογή προϊόντος"
+
+msgid "On shop and category listings, the button opens the bundle's page when there is something to choose, and adds it to the cart when there is nothing to choose. Leave blank for an automatic label."
+msgstr "Στις λίστες καταστήματος και κατηγοριών, το κουμπί ανοίγει τη σελίδα του σετ όταν υπάρχει κάτι να επιλέξετε και το προσθέτει στο καλάθι όταν δεν υπάρχει τίποτα να επιλέξετε. Αφήστε το κενό για αυτόματη ετικέτα."
+
+msgid "Pro adds choice slots, build-a-box, per-item personalisation, the Step by step and Configurator layouts, and offers across products, such as 3 for 2 on a category."
+msgstr "Το Pro προσθέτει θέσεις επιλογής, το «φτιάξτε το πακέτο σας», προσωποποίηση ανά είδος, τις διατάξεις Βήμα βήμα και Διαμορφωτής, και προσφορές σε πολλά προϊόντα, όπως 3 με 2 σε μια κατηγορία."
+
+msgid "See BundleBoss Pro"
+msgstr "Δείτε το BundleBoss Pro"
+
+msgid "in the trash"
+msgstr "στα Διαγραμμένα"
+
+msgid "not published"
+msgstr "μη δημοσιευμένο"
+
+msgid "This product no longer exists (#%d)"
+msgstr "Αυτό το προϊόν δεν υπάρχει πλέον (#%d)"
+
+msgid "Qty %d"
+msgstr "Ποσ. %d"
+
+msgid "%1$d to %2$d"
+msgstr "%1$d έως %2$d"
+
+msgid "%d or more"
+msgstr "%d ή περισσότερα"
+
+msgctxt "a chip on a bundle item that has a note for shoppers"
+msgid "Note"
+msgstr "Σημείωση"
+
+msgid "More options"
+msgstr "Περισσότερες επιλογές"
+
+msgid "Quantity"
+msgstr "Ποσότητα"
+
+msgid "Qty"
+msgstr "Ποσ."
+
+msgid "Up to"
+msgstr "Έως"
+
+msgid "Set Up to above Qty to let the customer choose how many; leave it blank for no limit."
+msgstr "Ορίστε το Έως πάνω από την Ποσότητα για να διαλέγει ο πελάτης πόσα θέλει. Αφήστε το κενό για χωρίς όριο."
+
+msgid "Shopper can skip this item"
+msgstr "Ο πελάτης μπορεί να παραλείψει αυτό το είδος"
+
+msgid "Note for shoppers"
+msgstr "Σημείωση για τους πελάτες"
+
+msgid "(optional)"
+msgstr "(προαιρετικό)"
+
+msgid "e.g. One kit per door opening. Openings over 3 m need two."
+msgstr "π.χ. Ένα κιτ ανά άνοιγμα πόρτας. Για ανοίγματα άνω των 3 m χρειάζονται δύο."
+
+msgid "Shown above the quantity. Tell shoppers how many they need."
+msgstr "Εμφανίζεται πάνω από την ποσότητα. Πείτε στους πελάτες πόσα χρειάζονται."
+
+msgid "Shoppers see"
+msgstr "Οι πελάτες βλέπουν"
+
+msgid "On the page"
+msgstr "Στη σελίδα"
+
+msgid "Hide this item's photo"
+msgstr "Απόκρυψη της φωτογραφίας αυτού του είδους"
+
+msgid "Hide this item's price (the bundle total still shows)"
+msgstr "Απόκρυψη της τιμής αυτού του είδους (το σύνολο του σετ εμφανίζεται κανονικά)"
+
+msgid "Show the options as"
+msgstr "Εμφάνιση των επιλογών ως"
+
+msgid "Buttons"
+msgstr "Κουμπιά"
+
+msgid "Dropdown"
+msgstr "Αναπτυσσόμενο μενού"
+
+msgid "Options customers can pick"
+msgstr "Επιλογές που μπορεί να διαλέξει ο πελάτης"
+
+msgid "(leave all unselected to allow everything)"
+msgstr "(αφήστε τα όλα κενά για να επιτρέπονται όλα)"
+
+msgid "%1$d of %2$d offered"
+msgstr "Προσφέρονται %1$d από %2$d"
+
+msgid "All %d offered"
+msgstr "Προσφέρονται και οι %d"
+
+msgid "Change"
+msgstr "Αλλαγή"
+
+msgid "Filter…"
+msgstr "Φιλτράρισμα…"
+
+msgid "Offer all"
+msgstr "Προσφορά όλων"
+
+msgid "Clear"
+msgstr "Καθαρισμός"
+
+msgid "How to price it"
+msgstr "Πώς θα τιμολογηθεί"
+
+msgid "A percentage off"
+msgstr "Ποσοστό έκπτωσης"
+
+msgid "An amount off"
+msgstr "Ποσό έκπτωσης"
+
+msgid "One fixed price"
+msgstr "Μία σταθερή τιμή"
+
+msgid "The chosen items added up, minus a percentage."
+msgstr "Το άθροισμα των επιλεγμένων ειδών, μείον ένα ποσοστό."
+
+msgid "Items at %1$s50 with 10%% off sell for %1$s45."
+msgstr "Είδη αξίας %1$s50 με έκπτωση 10%% πωλούνται %1$s45."
+
+msgid "The chosen items added up, minus a set amount."
+msgstr "Το άθροισμα των επιλεγμένων ειδών, μείον ένα σταθερό ποσό."
+
+msgid "Items at %1$s50 with %1$s5 off sell for %1$s45."
+msgstr "Είδη αξίας %1$s50 με έκπτωση %1$s5 πωλούνται %1$s45."
+
+msgid "The same price whatever the customer picks."
+msgstr "Η ίδια τιμή ό,τι κι αν διαλέξει ο πελάτης."
+
+msgid "Items at %1$s50 can sell as one %1$s39.99 pack."
+msgstr "Είδη αξίας %1$s50 μπορούν να πωληθούν ως ένα πακέτο %1$s39.99."
+
+msgid "Bundle discount (%)"
+msgstr "Έκπτωση σετ (%)"
+
+msgid "The price is the chosen items added up, minus this. 0 means no discount."
+msgstr "Η τιμή είναι το άθροισμα των επιλεγμένων ειδών, μείον αυτό. Το 0 σημαίνει χωρίς έκπτωση."
+
+msgid "Bundle price (%s)"
+msgstr "Τιμή σετ (%s)"
+
+msgid "The bundle always sells for this price, regardless of which options the customer chooses."
+msgstr "Το σετ πωλείται πάντα σε αυτή την τιμή, όποιες επιλογές κι αν κάνει ο πελάτης."
+
+msgid "Amount off (%s)"
+msgstr "Ποσό έκπτωσης (%s)"
+
+msgid "The price is the chosen items added up, minus this fixed amount. 0 means no discount."
+msgstr "Η τιμή είναι το άθροισμα των επιλεγμένων ειδών, μείον αυτό το σταθερό ποσό. Το 0 σημαίνει χωρίς έκπτωση."
+
+msgid "Running a sale? The sale price and its dates live on the Sale countdown timer row in Bundle Promotions."
+msgstr "Τρέχετε προσφορά; Η τιμή προσφοράς και οι ημερομηνίες της βρίσκονται στη γραμμή Αντίστροφη μέτρηση προσφοράς, στις Προωθήσεις σετ."
+
+msgid "Bulk discounts"
+msgstr "Εκπτώσεις ποσότητας"
+
+msgid "Reward buying several bundles at once. With a percentage off, a bulk discount replaces it from that many bundles up; with one fixed price, it comes off that price. An amount off takes no bulk discount."
+msgstr "Ανταμείψτε την αγορά πολλών σετ μαζί. Με ποσοστιαία έκπτωση, η έκπτωση ποσότητας την αντικαθιστά από αυτόν τον αριθμό σετ και πάνω· με μία σταθερή τιμή, αφαιρείται από αυτή την τιμή. Η έκπτωση ποσού δεν δέχεται έκπτωση ποσότητας."
+
+msgid "From"
+msgstr "Από"
+
+msgid "bundles,"
+msgstr "σετ,"
+
+msgid "% off"
+msgstr "% έκπτωση"
+
+msgid "Remove this bulk discount"
+msgstr "Αφαίρεση αυτής της έκπτωσης ποσότητας"
+
+msgid "+ Add a bulk discount"
+msgstr "+ Προσθήκη έκπτωσης ποσότητας"
+
+msgid "Tax status"
+msgstr "Φορολογική κατάσταση"
+
+msgid "Whether the bundle is taxed. Choose \"None\" to make it tax-exempt."
+msgstr "Αν το σετ φορολογείται. Επιλέξτε «Καμία» για να το απαλλάξετε από φόρο."
+
+msgid "Taxable"
+msgstr "Φορολογήσιμο"
+
+msgid "Shipping only"
+msgstr "Μόνο στα μεταφορικά"
+
+msgctxt "Tax status"
+msgid "None"
+msgstr "Καμία"
+
+msgid "Tax class"
+msgstr "Φορολογική κλάση"
+
+msgid "Pick a reduced or zero-rate class for goods taxed below the standard rate."
+msgstr "Διαλέξτε μειωμένη ή μηδενική κλάση για αγαθά που φορολογούνται κάτω από τον κανονικό συντελεστή."
+
+msgid "Itemise on the order"
+msgstr "Αναλυτική καταχώριση στην παραγγελία"
+
+msgid "Record each component as its own priced and taxed order line, instead of one bundle line, so stock control and any ERP or POS integration can read native product lines. The shopper still buys and pays for the bundle as one; only the order record is itemised."
+msgstr "Καταχωρίζει κάθε συστατικό ως δική του γραμμή παραγγελίας, με τιμή και φόρο, αντί για μία γραμμή σετ, ώστε ο έλεγχος αποθέματος και κάθε ενσωμάτωση ERP ή POS να διαβάζουν κανονικές γραμμές προϊόντων. Ο πελάτης εξακολουθεί να αγοράζει και να πληρώνει το σετ ως ένα. Μόνο η καταγραφή της παραγγελίας γίνεται αναλυτική."
+
+msgid "Exclude from coupons"
+msgstr "Εξαίρεση από τα κουπόνια"
+
+msgid "Coupons will not discount this bundle. Percentage and fixed product coupons skip it, and a fixed cart discount comes off the other items in the cart instead. Useful when the bundle price is already discounted, so codes cannot stack on top."
+msgstr "Τα κουπόνια δεν θα εκπίπτουν αυτό το σετ. Τα κουπόνια ποσοστού και σταθερού ποσού προϊόντος το προσπερνούν, και μια σταθερή έκπτωση καλαθιού αφαιρείται από τα υπόλοιπα είδη. Χρήσιμο όταν η τιμή του σετ είναι ήδη μειωμένη, ώστε να μη σωρεύονται κωδικοί από πάνω."
+
+msgid "Everything this bundle can offer on top of the products, always all on screen. A feature that is off is one calm line, so you always know what exists without anything shouting."
+msgstr "Ό,τι μπορεί να προσφέρει αυτό το σετ πέρα από τα προϊόντα, πάντα όλα στην οθόνη. Μια απενεργοποιημένη δυνατότητα είναι μία διακριτική γραμμή, ώστε να ξέρετε πάντα τι υπάρχει χωρίς τίποτα να φωνάζει."
+
+msgid "Runs until %s."
+msgstr "Τρέχει έως %s."
+
+msgid "Running."
+msgstr "Σε εξέλιξη."
+
+msgid "Sale starts"
+msgstr "Η προσφορά ξεκινά"
+
+msgid "Select date & time…"
+msgstr "Επιλέξτε ημερομηνία και ώρα…"
+
+msgid "Leave blank to start immediately."
+msgstr "Αφήστε το κενό για άμεση έναρξη."
+
+msgid "Sale ends"
+msgstr "Η προσφορά λήγει"
+
+msgid "Countdown runs to this moment."
+msgstr "Η αντίστροφη μέτρηση τρέχει έως αυτή τη στιγμή."
+
+msgid "Sale price (%s)"
+msgstr "Τιμή προσφοράς (%s)"
+
+msgid "Charged instead of the fixed price while the countdown runs, and shown struck through against it. Fixed-price bundles only; leave blank for a countdown with no price change."
+msgstr "Χρεώνεται αντί της σταθερής τιμής όσο τρέχει η αντίστροφη μέτρηση, και εμφανίζεται με τη σταθερή τιμή διαγραμμένη δίπλα της. Μόνο για σετ σταθερής τιμής. Αφήστε το κενό για αντίστροφη μέτρηση χωρίς αλλαγή τιμής."
+
+msgid "Sale badge"
+msgstr "Σήμα προσφοράς"
+
+msgid "Hide the shop's Sale flash on this bundle while the promotion runs. The countdown and the struck-through price stay."
+msgstr "Απόκρυψη του σήματος Προσφορά του καταστήματος σε αυτό το σετ όσο τρέχει η προώθηση. Η αντίστροφη μέτρηση και η διαγραμμένη τιμή παραμένουν."
+
+msgid "Sale countdown timer"
+msgstr "Αντίστροφη μέτρηση προσφοράς"
+
+msgid "A live countdown bar on the product page while the sale is active."
+msgstr "Μια ζωντανή μπάρα αντίστροφης μέτρησης στη σελίδα του προϊόντος όσο η προσφορά είναι ενεργή."
+
+msgid "Bought separately"
+msgstr "Αγορασμένα χωριστά"
+
+msgid "Under a fixed price, once every choice is made: what the items cost bought one by one, and what the shopper saves."
+msgstr "Κάτω από μια σταθερή τιμή, μόλις γίνουν όλες οι επιλογές: πόσο κοστίζουν τα είδη αγορασμένα ένα ένα και πόσο εξοικονομεί ο πελάτης."
+
+msgid "Shown under the price."
+msgstr "Εμφανίζεται κάτω από την τιμή."
+
+msgid "Related bundles"
+msgstr "Σχετικά σετ"
+
+msgid "Search for a bundle…"
+msgstr "Αναζήτηση σετ…"
+
+msgid "You might also like"
+msgstr "Μπορεί επίσης να σας αρέσει"
+
+msgid "Hand picked bundles shown in a carousel below this one."
+msgstr "Επιλεγμένα σετ που εμφανίζονται σε καρουζέλ κάτω από αυτό."
+
+msgid "%d bundle suggested."
+msgid_plural "%d bundles suggested."
+msgstr[0] "Προτείνεται %d σετ."
+msgstr[1] "Προτείνονται %d σετ."
+
+msgid "Docs"
+msgstr "Τεκμηρίωση"
+
+msgid "Build your first bundle"
+msgstr "Φτιάξτε το πρώτο σας σετ"
+
+msgid "Bundle items & quantities"
+msgstr "Είδη και ποσότητες σετ"
+
+msgid "Pricing & discounts"
+msgstr "Τιμές και εκπτώσεις"
+
+msgid "Layouts: which one to use"
+msgstr "Διατάξεις: ποια να διαλέξετε"
+
+msgid "Colour swatches"
+msgstr "Δείγματα χρωμάτων"
+
+msgid "Colours & branding"
+msgstr "Χρώματα και ταυτότητα"
+
+msgid "Right where it is today. Guides, the wizard for a fresh start, and a line to us."
+msgstr "Εδώ, εκεί που το χρειάζεστε. Οδηγοί, ο οδηγός δημιουργίας για νέο ξεκίνημα, και μια γραμμή επικοινωνίας μαζί μας."
+
+msgid "Wizard"
+msgstr "Οδηγός δημιουργίας"
+
+msgid "Start a bundle with the wizard"
+msgstr "Ξεκινήστε ένα σετ με τον οδηγό δημιουργίας"
+
+msgid "A guided setup that builds a new bundle, the same bundle you would build here."
+msgstr "Μια καθοδηγούμενη διαδικασία που φτιάχνει ένα νέο σετ, το ίδιο σετ που θα φτιάχνατε κι εδώ."
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Documentation"
+msgstr "Τεκμηρίωση"
+
+msgid "Every feature, with pictures. Opens in a new tab."
+msgstr "Κάθε δυνατότητα, με εικόνες. Ανοίγει σε νέα καρτέλα."
+
+msgid "Guides"
+msgstr "Οδηγοί"
+
+msgid "Guides & how-tos"
+msgstr "Οδηγοί και οδηγίες βήμα βήμα"
+
+msgid "Step-by-step help for every feature. Each link opens in a new tab."
+msgstr "Βοήθεια βήμα βήμα για κάθε δυνατότητα. Κάθε σύνδεσμος ανοίγει σε νέα καρτέλα."
+
+msgid "Limit total bundles available"
+msgstr "Όριο συνολικά διαθέσιμων σετ"
+
+msgid "Sets a stock count for the bundle itself so it cannot oversell."
+msgstr "Ορίζει απόθεμα για το ίδιο το σετ, ώστε να μην πωληθεί πέρα από το διαθέσιμο."
+
+msgid "Sold individually"
+msgstr "Πωλείται μεμονωμένα"
+
+msgid "Limit purchases to one of this bundle per order."
+msgstr "Περιορίζει την αγορά σε ένα σετ αυτού του τύπου ανά παραγγελία."
+
+msgid "Stock quantity"
+msgstr "Ποσότητα αποθέματος"
+
+msgid "Total number of this bundle that can be sold."
+msgstr "Συνολικός αριθμός σετ αυτού του τύπου που μπορούν να πωληθούν."
+
+msgid "Low stock threshold"
+msgstr "Όριο χαμηλού αποθέματος"
+
+msgid "Send a low stock notification when stock reaches this level. Leave blank to use the store default."
+msgstr "Στέλνει ειδοποίηση χαμηλού αποθέματος όταν το απόθεμα φτάσει σε αυτό το επίπεδο. Αφήστε το κενό για την προεπιλογή του καταστήματος."
+
+msgid "Virtual bundle"
+msgstr "Εικονικό σετ"
+
+msgid "A digital or service bundle with nothing to ship. Skips shipping and delivery."
+msgstr "Ένα ψηφιακό σετ ή σετ υπηρεσιών χωρίς τίποτα προς αποστολή. Παραλείπει μεταφορικά και παράδοση."
+
+msgid "Bundle weight"
+msgstr "Βάρος σετ"
+
+msgid "Automatic: sum of chosen products"
+msgstr "Αυτόματο: άθροισμα των επιλεγμένων προϊόντων"
+
+msgid "Manual: use the weight set above"
+msgstr "Χειροκίνητο: χρήση του βάρους που ορίστηκε παραπάνω"
+
+msgid "Search for a product…"
+msgstr "Αναζήτηση προϊόντος…"
+
+msgid "all"
+msgstr "όλες"
+
+msgid "Remove this item from the bundle?"
+msgstr "Να αφαιρεθεί αυτό το είδος από το σετ;"
+
+msgid "Give the bundle a name before publishing. WordPress will not save a product with no name and no description, and everything set up below would be lost."
+msgstr "Δώστε όνομα στο σετ πριν τη δημοσίευση. Το WordPress δεν αποθηκεύει προϊόν χωρίς όνομα και χωρίς περιγραφή, και όλα όσα ρυθμίστηκαν παρακάτω θα χάνονταν."
+
+msgid "Customer picks"
+msgstr "Ο πελάτης διαλέγει"
+
+msgid "Always %s"
+msgstr "Πάντα %s"
+
+msgid "%s: default"
+msgstr "%s: προεπιλογή"
+
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d προϊόν"
+msgstr[1] "%d προϊόντα"
+
+msgid "%d pick list"
+msgid_plural "%d pick lists"
+msgstr[0] "%d λίστα επιλογής"
+msgstr[1] "%d λίστες επιλογής"
+
+msgid "off"
+msgstr "έκπτωση"
+
+msgid "Fixed"
+msgstr "Σταθερή"
+
+msgid "%d bulk discount"
+msgid_plural "%d bulk discounts"
+msgstr[0] "%d έκπτωση ποσότητας"
+msgstr[1] "%d εκπτώσεις ποσότητας"
+
+msgid "Buy X, get Y"
+msgstr "Αγοράζετε Χ, παίρνετε Υ"
+
+msgid "related bundle"
+msgstr "σχετικό σετ"
+
+msgid "related bundles"
+msgstr "σχετικά σετ"
+
+msgid "sale badge hidden"
+msgstr "σήμα προσφοράς κρυμμένο"
+
+msgid "%d more available"
+msgid_plural "%d more available"
+msgstr[0] "%d ακόμη διαθέσιμη"
+msgstr[1] "%d ακόμη διαθέσιμες"
+
+msgid "Nothing on"
+msgstr "Τίποτα ενεργό"
+
+msgid "%d available"
+msgid_plural "%d available"
+msgstr[0] "%d διαθέσιμο"
+msgstr[1] "%d διαθέσιμα"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Not offered in this bundle."
+msgstr "Δεν προσφέρεται σε αυτό το σετ."
+
+msgid "Done"
+msgstr "Έγινε"
+
+msgid "On"
+msgstr "Ενεργό"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "Bundle"
+msgstr "Σετ"
+
+msgid "Product"
+msgstr "Προϊόν"
+
+msgid "In stock"
+msgstr "Σε απόθεμα"
+
+msgid "Out of stock"
+msgstr "Εξαντλημένο"
+
+msgid "cap"
+msgstr "όριο"
+
+msgid "photo hidden"
+msgstr "φωτογραφία κρυμμένη"
+
+msgid "Use this card name"
+msgstr "Χρήση αυτού του ονόματος κάρτας"
+
+msgid "Keep the name as it was"
+msgstr "Διατήρηση του ονόματος όπως ήταν"
+
+msgid "Toggle %s"
+msgstr "Εναλλαγή %s"
+
+msgid "Unavailable: needs BundleBoss Pro"
+msgstr "Μη διαθέσιμο: απαιτεί BundleBoss Pro"
+
+msgid "An optional item needs BundleBoss Pro"
+msgstr "Ένα προαιρετικό είδος απαιτεί BundleBoss Pro"
+
+msgid "Unavailable: an item is on hold"
+msgstr "Μη διαθέσιμο: ένα είδος είναι σε αναμονή"
+
+msgid "Unavailable: an item is missing"
+msgstr "Μη διαθέσιμο: λείπει ένα είδος"
+
+msgid "An optional item is on hold"
+msgstr "Ένα προαιρετικό είδος είναι σε αναμονή"
+
+msgid "An optional item is missing"
+msgstr "Λείπει ένα προαιρετικό είδος"
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "needs BundleBoss Pro"
+msgstr "απαιτεί BundleBoss Pro"
+
+msgid "a deleted product (was #%d)"
+msgstr "ένα οριστικά διαγραμμένο προϊόν (ήταν το #%d)"
+
+msgid "it does not offer the included answer"
+msgstr "δεν προσφέρει την απάντηση που περιλαμβάνεται"
+
+msgid "Shoppers cannot buy this bundle: it includes %s."
+msgstr "Οι πελάτες δεν μπορούν να αγοράσουν αυτό το σετ: περιλαμβάνει %s."
+
+msgid "Shoppers no longer see the optional %s."
+msgstr "Οι πελάτες δεν βλέπουν πλέον τα προαιρετικά είδη: %s."
+
+msgid "The rest of the bundle still sells."
+msgstr "Το υπόλοιπο σετ πωλείται κανονικά."
+
+msgid "Activate your BundleBoss Pro licence to sell it again. Updating the bundle keeps the item as it is."
+msgstr "Ενεργοποιήστε την άδεια BundleBoss Pro για να το πουλάτε ξανά. Αν ενημερώσετε το σετ, το είδος διατηρείται όπως είναι."
+
+msgid "Restore the product, or remove it from the bundle and update."
+msgstr "Επαναφέρετε το προϊόν ή αφαιρέστε το από το σετ και ενημερώστε."
+
+msgid "Under Other product options, choose an answer the product offers, or set the question to Not offered for it."
+msgstr "Στο «Other product options», επιλέξτε μια απάντηση που προσφέρει το προϊόν ή ορίστε την ερώτηση σε «Not offered» για αυτό."
+
+msgid "BundleBoss:"
+msgstr "BundleBoss:"
+
+msgid "and %d more"
+msgstr "και %d ακόμη"
+
+msgid "%1$s is part of these bundles: %2$s. Shoppers cannot buy them until it is restored or removed from them."
+msgstr "Το προϊόν «%1$s» είναι μέρος αυτών των σετ: %2$s. Οι πελάτες δεν μπορούν να τα αγοράσουν μέχρι να το επαναφέρετε ή να το αφαιρέσετε από αυτά."
+
+msgid "%1$s was an optional extra in: %2$s. Those bundles still sell without it."
+msgstr "Το προϊόν «%1$s» ήταν προαιρετικό είδος σε: %2$s. Αυτά τα σετ πωλούνται κανονικά χωρίς αυτό."
+
+msgid "This bundle is set to \"One fixed price\" but the price is empty, so it would sell for nothing. Enter the price, or switch to \"A percentage off the items\"."
+msgstr "Αυτό το σετ είναι ρυθμισμένο σε «Μία σταθερή τιμή» αλλά η τιμή είναι κενή, οπότε θα πωλούνταν δωρεάν. Συμπληρώστε την τιμή ή αλλάξτε σε «Ποσοστό έκπτωσης»."
+
+msgid "This bundle is too large for your server to save in one request (it received %1$d of %2$d items), so your change was not saved and the existing items were kept. Ask your host to raise the PHP \"max_input_vars\" setting, or split the bundle into fewer items."
+msgstr "Αυτό το σετ είναι πολύ μεγάλο για να το αποθηκεύσει ο διακομιστής σας σε ένα αίτημα (έλαβε %1$d από %2$d είδη), οπότε η αλλαγή δεν αποθηκεύτηκε και τα υπάρχοντα είδη διατηρήθηκαν. Ζητήστε από τον πάροχό σας να αυξήσει τη ρύθμιση PHP «max_input_vars», ή χωρίστε το σετ σε λιγότερα είδη."
+
+msgid "This bundle has one fixed price, but \"%1$s\" offers options priced from %2$s to %3$s, so a customer can pick any of them for the same bundle price. If that is not intended, restrict the options on that item (Options customers can pick)."
+msgstr "Αυτό το σετ έχει μία σταθερή τιμή, αλλά το «%1$s» προσφέρει επιλογές με τιμές από %2$s έως %3$s, οπότε ο πελάτης μπορεί να διαλέξει οποιαδήποτε στην ίδια τιμή σετ. Αν δεν είναι αυτό το ζητούμενο, περιορίστε τις επιλογές σε εκείνο το είδος (Επιλογές που μπορεί να διαλέξει ο πελάτης)."
+
+msgid "Permission denied."
+msgstr "Δεν επιτρέπεται η πρόσβαση."
+
+msgid "Per-unit choices come from this product: %s. Edit them on the product."
+msgstr "Οι επιλογές ανά τεμάχιο προέρχονται από αυτό το προϊόν: %s. Επεξεργαστείτε τις στο προϊόν."
+
+msgid "%s has no variation a customer can buy, so this bundle cannot be added to the cart. Add its variations and their prices in WooCommerce."
+msgid_plural "%s have no variation a customer can buy, so this bundle cannot be added to the cart. Add their variations and prices in WooCommerce."
+msgstr[0] "Το προϊόν %s δεν έχει καμία παραλλαγή που μπορεί να αγοράσει ένας πελάτης, οπότε αυτό το σετ δεν μπορεί να προστεθεί στο καλάθι. Προσθέστε τις παραλλαγές του και τις τιμές τους στο WooCommerce."
+msgstr[1] "Τα προϊόντα %s δεν έχουν καμία παραλλαγή που μπορεί να αγοράσει ένας πελάτης, οπότε αυτό το σετ δεν μπορεί να προστεθεί στο καλάθι. Προσθέστε τις παραλλαγές τους και τις τιμές τους στο WooCommerce."
+
+msgctxt "a tag on a feature new in this release"
+msgid "New"
+msgstr "Νέο"
+
+msgid "Bundle pages can work like any product"
+msgstr "Οι σελίδες των σετ μπορούν να λειτουργούν όπως κάθε προϊόν"
+
+msgid "A quantity box, the same button after adding, and no reload. Your bundle pages stay as they are until you choose it."
+msgstr "Πεδίο ποσότητας, το ίδιο κουμπί μετά την προσθήκη και χωρίς επαναφόρτωση. Οι σελίδες των σετ σας μένουν όπως είναι μέχρι να το επιλέξετε."
+
+msgid "Try it"
+msgstr "Δοκιμάστε το"
+
+msgid "Not now"
+msgstr "Όχι τώρα"
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "Λυπούμαστε, δεν επιτρέπεται αυτή η ενέργεια."
+
+msgid "Change it any time in Tools > Appearance."
+msgstr "Μπορείτε να το αλλάξετε όποτε θέλετε στα Εργαλεία > Εμφάνιση."
+
+msgid "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgid_plural "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgstr[0] "%1$s: οι αλλαγές αποθηκεύτηκαν και ενώθηκε με το ίδιο που ήταν ήδη στο καλάθι σας (%2$d συνολικά)."
+msgstr[1] "%1$s: οι αλλαγές αποθηκεύτηκαν και ενώθηκε με το ίδιο που ήταν ήδη στο καλάθι σας (%2$d συνολικά)."
+
+msgid "%s updated."
+msgstr "%s: οι αλλαγές αποθηκεύτηκαν."
+
+msgid "%1$d %2$s in your cart"
+msgid_plural "%1$d %2$s in your cart"
+msgstr[0] "%1$d %2$s στο καλάθι σας"
+msgstr[1] "%1$d %2$s στο καλάθι σας"
+
+msgid "Another plugin or the theme printed text into the BundleBoss reply to %1$s. BundleBoss removed it, so the shopper's request still worked. The text began: %2$s"
+msgstr "Ένα άλλο πρόσθετο ή το θέμα τύπωσε κείμενο στην απάντηση του BundleBoss στο %1$s. Το BundleBoss το αφαίρεσε, οπότε το αίτημα του πελάτη λειτούργησε κανονικά. Το κείμενο ξεκινούσε: %2$s"
+
+msgid "Whether an offer made this line free."
+msgstr "Αν μια προσφορά έκανε αυτή τη γραμμή δωρεάν."
+
+msgid "Whether this free line shows only Free, without its own price struck."
+msgstr "Αν αυτή η δωρεάν γραμμή δείχνει μόνο Δωρεάν, χωρίς τη διαγραμμένη τιμή της."
+
+msgid "A bundle line: \"edit\" when the shopper can change it, \"bundle\" when it is fixed, empty for any other line."
+msgstr "Μια γραμμή σετ: \"edit\" όταν ο πελάτης μπορεί να την αλλάξει, \"bundle\" όταν είναι σταθερή, κενό για κάθε άλλη γραμμή."
+
+msgid "Add %1$d more %2$s to unlock %3$s%% off."
+msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
+msgstr[0] "Προσθέστε ακόμη %1$d %2$s για να ξεκλειδώσετε έκπτωση %3$s%%."
+msgstr[1] "Προσθέστε ακόμη %1$d %2$s για να ξεκλειδώσετε έκπτωση %3$s%%."
+
+msgid "+ Add another like this"
+msgstr "+ Προσθέστε άλλο ένα ίδιο"
+
+msgid "or configure a different one"
+msgstr "ή διαμορφώστε ένα διαφορετικό"
+
+msgid "Tier-discount upsell callouts for bundles in the cart."
+msgstr "Προτροπές κλιμακωτής έκπτωσης για σετ στο καλάθι."
+
+msgid "Component-stock shortages for bundles in the cart."
+msgstr "Ελλείψεις αποθέματος συστατικών για σετ στο καλάθι."
+
+msgid "Frequently-bought-together offers to show in the cart."
+msgstr "Προσφορές «Αγοράζονται συχνά μαζί» για εμφάνιση στο καλάθι."
+
+msgid "Free items the cart can add under a buy one, get one offer."
+msgstr "Δωρεάν προϊόντα που το καλάθι μπορεί να προσθέσει με μια προσφορά «αγοράστε ένα, πάρτε ένα»."
+
+msgid "Gifts the shopper can choose from under an offer."
+msgstr "Δώρα από τα οποία μπορεί να διαλέξει ο πελάτης σε μια προσφορά."
+
+msgid "A gift still to be chosen, said at the checkout."
+msgstr "Ένα δώρο που απομένει να επιλεγεί, στο ταμείο."
+
+msgid "What the offers save, as a price."
+msgstr "Πόσα εξοικονομούν οι προσφορές, ως τιμή."
+
+msgid "Total savings"
+msgstr "Συνολική εξοικονόμηση"
+
+msgid "Free"
+msgstr "Δωρεάν"
+
+msgid "BossMage"
+msgstr "BossMage"
+
+msgid "Home"
+msgstr "Αρχική"
+
+msgid "Configurable product bundles, build-a-box, and quantity-break pricing."
+msgstr "Διαμορφώσιμα σετ προϊόντων, «φτιάξτε το πακέτο σας» και κλιμακωτές τιμές ποσότητας."
+
+msgid "Create a bundle"
+msgstr "Δημιουργία σετ"
+
+msgid "Tools"
+msgstr "Εργαλεία"
+
+msgid "Product options, custom fields, personalisation and add-ons on any product."
+msgstr "Επιλογές προϊόντος, προσαρμοσμένα πεδία, προσωποποίηση και πρόσθετα σε οποιοδήποτε προϊόν."
+
+msgid "Option sets"
+msgstr "Ομάδες επιλογών"
+
+msgid "Positions"
+msgstr "Θέσεις"
+
+msgid "AddOnBoss"
+msgstr "AddOnBoss"
+
+msgid "Your commerce toolkit, in one place."
+msgstr "Τα εργαλεία του καταστήματός σας, σε ένα μέρος."
+
+msgctxt "a plugin of the family is installed and switched on"
+msgid "Active"
+msgstr "Ενεργό"
+
+msgid "Some items in this bundle have sold out, so it cannot be made up right now."
+msgstr "Κάποια είδη αυτού του σετ έχουν εξαντληθεί, οπότε δεν μπορεί να συμπληρωθεί αυτή τη στιγμή."
+
+msgid "Only enough stock left for %1$d %2$s."
+msgid_plural "Only enough stock left for %1$d %2$s."
+msgstr[0] "Το απόθεμα φτάνει μόνο για %1$d %2$s."
+msgstr[1] "Το απόθεμα φτάνει μόνο για %1$d %2$s."
+
+msgid "Nothing in this bundle manages stock, so there is no limit on how many you can sell."
+msgstr "Τίποτα σε αυτό το σετ δεν διαχειρίζεται απόθεμα, οπότε δεν υπάρχει όριο στο πόσα μπορείτε να πουλήσετε."
+
+msgid "a component"
+msgstr "ένα συστατικό"
+
+msgid "Today's stock will not make up a single one of these."
+msgstr "Με το σημερινό απόθεμα δεν συμπληρώνεται ούτε ένα από αυτά."
+
+msgid "Today's stock will make %d of these."
+msgid_plural "Today's stock will make %d of these."
+msgstr[0] "Με το σημερινό απόθεμα συμπληρώνεται %d από αυτά."
+msgstr[1] "Με το σημερινό απόθεμα συμπληρώνονται %d από αυτά."
+
+msgid "The limit is this bundle's own stock, not its components."
+msgstr "Το όριο είναι το απόθεμα του ίδιου του σετ, όχι των συστατικών του."
+
+msgid "%1$s runs out first: %2$d in stock, %3$d used per bundle."
+msgstr "Το %1$s εξαντλείται πρώτο: %2$d σε απόθεμα, %3$d ανά σετ."
+
+msgid "None"
+msgstr "Κανένα"
+
+msgid "Photos"
+msgstr "Φωτογραφίες"
 
 msgid "Your choice"
 msgstr "Η επιλογή σας"
 
-#, php-format
-msgid "View %s in a new tab"
-msgstr "Προβολή του %s σε νέα καρτέλα"
+msgid "Swatches"
+msgstr "Δείγματα"
 
-#, php-format
-msgid "Choose a size · %1$s to %2$s"
-msgstr "Επιλέξτε μέγεθος · %1$s έως %2$s"
+msgid "Swatches + names"
+msgstr "Δείγματα + ονόματα"
 
-#, php-format
-msgid "Choose 1 option · quantity %d or more"
-msgstr "Επιλέξτε 1 · ποσότητα %d ή περισσότερα"
+msgid "Names"
+msgstr "Ονόματα"
 
-#, php-format
-msgid "Choose 1 option · quantity %1$d to %2$d"
-msgstr "Επιλέξτε 1 · ποσότητα %1$d έως %2$d"
+msgid "Invalid bundle."
+msgstr "Μη έγκυρο σετ."
 
-#, php-format
-msgid "Choose 1 option · quantity %d"
-msgstr "Επιλέξτε 1 · ποσότητα %d"
+msgid "This product is currently unavailable."
+msgstr "Αυτό το προϊόν δεν είναι διαθέσιμο αυτή τη στιγμή."
 
-msgid "Choose 1 option"
-msgstr "Επιλέξτε 1"
-
-#, php-format
-msgid "Choose %d or more"
-msgstr "Επιλέξτε %d ή περισσότερα"
-
-#, php-format
-msgid "Choose %1$d to %2$d"
-msgstr "Επιλέξτε %1$d έως %2$d"
-
-#, php-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] "%d τεμάχιο"
 msgstr[1] "%d τεμάχια"
 
-msgid "Out of stock"
-msgstr "Εξαντλημένο"
+msgid "%1$d for %2$s"
+msgstr "%1$d με %2$s"
 
-#, php-format
-msgid "Include %s"
-msgstr "Προσθήκη %s"
+msgid "%s each"
+msgstr "%s το τεμάχιο"
+
+msgid "%1$d for %2$d"
+msgstr "%1$d στην τιμή των %2$d"
+
+msgid "Sorry, \"%s\" is out of stock."
+msgstr "Λυπούμαστε, το \"%s\" είναι εξαντλημένο."
+
+msgid "Sorry, only %1$d of \"%2$s\" still available."
+msgstr "Λυπούμαστε, μόνο %1$d από το \"%2$s\" είναι ακόμη διαθέσιμα."
+
+msgid "%s% off unlocked"
+msgstr "Ξεκλειδώσατε έκπτωση %s%"
+
+msgid "Filter by category"
+msgstr "Φίλτρο κατά κατηγορία"
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "View %s in a new tab"
+msgstr "Προβολή του %s σε νέα καρτέλα"
+
+msgid "Sold out"
+msgstr "Εξαντλήθηκε"
+
+msgid "Choose %1$d to %2$d"
+msgstr "Διαλέξτε %1$d έως %2$d"
+
+msgid "Add as many as you like"
+msgstr "Προσθέστε όσα θέλετε"
+
+msgid "Deal"
+msgstr "Προσφορά"
+
+msgid "Kit"
+msgstr "Κιτ"
+
+msgid "That item is no longer on offer."
+msgstr "Αυτό το προϊόν δεν προτείνεται πια."
+
+msgid "Choose %s first."
+msgstr "Επιλέξτε πρώτα %s."
+
+msgid "That item could not be added."
+msgstr "Δεν ήταν δυνατή η προσθήκη αυτού του προϊόντος."
+
+msgid "This page has expired. Refresh it and try again."
+msgstr "Η σελίδα έληξε. Ανανεώστε τη και δοκιμάστε ξανά."
+
+msgid "From %s"
+msgstr "Από %s"
+
+msgid "Add options for “%s”"
+msgstr "Προσθέστε επιλογές για “%s”"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Adding…"
+msgstr "Προσθήκη…"
+
+msgid "Choose options"
+msgstr "Διαλέξτε επιλογές"
+
+msgid "Add options"
+msgstr "Προσθέστε επιλογές"
+
+msgid "The shop's security blocked this request. Please try again in a moment."
+msgstr "Το σύστημα ασφαλείας του καταστήματος απέκλεισε αυτό το αίτημα. Δοκιμάστε ξανά σε λίγο."
+
+msgid "We couldn't confirm the add. Check your cart before trying again."
+msgstr "Δεν ήταν δυνατή η επιβεβαίωση της προσθήκης. Ελέγξτε το καλάθι σας πριν δοκιμάσετε ξανά."
+
+msgid "Add product"
+msgstr "Προσθήκη προϊόντος"
+
+msgid "Yes"
+msgstr "Ναι"
+
+msgid "Ready"
+msgstr "Έτοιμο"
+
+msgid "Remove file"
+msgstr "Αφαίρεση αρχείου"
+
+msgid "Choose…"
+msgstr "Διαλέξτε…"
+
+msgid "Back"
+msgstr "Πίσω"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "Gift options"
+msgstr "Επιλογές δώρου"
+
+msgid "Remove %s"
+msgstr "Αφαίρεση %s"
+
+msgid "Fewer"
+msgstr "Λιγότερα"
+
+msgid "More"
+msgstr "Περισσότερα"
+
+msgid "free"
+msgstr "δωρεάν"
+
+msgid "Buy one, get one"
+msgstr "Αγοράστε ένα, πάρτε ένα"
+
+msgid "Buy 1, get 1 free"
+msgstr "1+1 δώρο"
+
+msgid "Buy"
+msgstr "Αγοράζετε"
+
+msgid "How many to buy"
+msgstr "Πόσα να αγοραστούν"
+
+msgid "How many come with them"
+msgstr "Πόσα έρχονται μαζί"
+
+msgid "Reward"
+msgstr "Ανταμοιβή"
+
+msgid "Once per order"
+msgstr "Μία φορά ανά παραγγελία"
+
+msgid "How often"
+msgstr "Πόσο συχνά"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "Categories"
+msgstr "Κατηγορίες"
+
+msgid "Products"
+msgstr "Προϊόντα"
+
+msgid "Nothing found."
+msgstr "Δεν βρέθηκε τίποτα."
+
+msgid "Starts %s"
+msgstr "Ξεκινά %s"
+
+msgid "Ended"
+msgstr "Έληξε"
+
+msgid "Delete for good"
+msgstr "Οριστική διαγραφή"
+
+msgctxt "how a choice name is written inside Choose your %s"
+msgid "lower"
+msgstr "lower"
+
+msgid "Change options for “%s”"
+msgstr "Αλλάξτε επιλογές για “%s”"
+
+msgid "View cart"
+msgstr "Προβολή καλαθιού"
+
+msgid "%1$s × %2$d"
+msgstr "%1$s × %2$d"
+
+msgid "Free gift"
+msgstr "Δωρεάν δώρο"
+
+msgid "Offer"
+msgstr "Προσφορά"
+
+msgid "+%d more"
+msgstr "+%d ακόμη"
+
+msgid "Buy %1$d, get %2$d %3$s"
+msgstr "Αγοράστε %1$d, πάρτε %2$d %3$s"
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Brand colour"
+msgstr "Χρώμα επωνυμίας"
+
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
+msgid "Offer ends %s"
+msgstr "Η προσφορά λήγει %s"
+
+msgid "✓ Added"
+msgstr "✓ Προστέθηκε"
+
+msgid "If you return an item and the rest no longer qualify for the offer, the saving is deducted from your refund."
+msgstr "Αν επιστρέψετε ένα προϊόν και τα υπόλοιπα δεν καλύπτουν πια την προσφορά, η έκπτωση αφαιρείται από την επιστροφή χρημάτων."
+
+msgid "any"
+msgstr "χωρίς όριο"
 
 msgid "Included"
 msgstr "Περιλαμβάνεται"
 
-msgid "Add"
-msgstr "Προσθήκη"
+msgid "%s, once for the bundle"
+msgstr "%s, μία φορά για το σετ"
+
+msgid "Choose one to add your %s."
+msgstr "Κάντε μία επιλογή για να προσθέσετε το %s σας στο καλάθι."
+
+msgid "Optional"
+msgstr "Προαιρετικό"
+
+msgid "Options"
+msgstr "Επιλογές"
+
+msgid "Shop page"
+msgstr "Σελίδα καταστήματος"
+
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Price"
+msgstr "Τιμή"
+
+msgid "applies to every %s"
+msgstr "ισχύει για κάθε %s"
+
+msgid "Pick at least %d product"
+msgid_plural "Pick at least %d products"
+msgstr[0] "Επιλέξτε τουλάχιστον %d προϊόν"
+msgstr[1] "Επιλέξτε τουλάχιστον %d προϊόντα"
 
 msgid "Search options…"
 msgstr "Αναζήτηση επιλογών…"
@@ -117,20 +1206,1924 @@ msgstr "Προηγούμενη σελίδα"
 msgid "Next page"
 msgstr "Επόμενη σελίδα"
 
-msgid "Change"
-msgstr "Αλλαγή"
+msgid "An item in this bundle is no longer available. Please refresh the page."
+msgstr "Ένα είδος αυτού του σετ δεν είναι πλέον διαθέσιμο. Ανανεώστε τη σελίδα."
 
-msgid "What's in this bundle"
-msgstr "Τι περιλαμβάνει το σετ"
+msgid "Slot %d"
+msgstr "Θέση %d"
+
+msgid "%1$s and %2$s"
+msgstr "%1$s και %2$s"
+
+msgid "%1$s: %2$s."
+msgstr "%1$s: %2$s."
+
+msgid "Item %d"
+msgstr "Τεμάχιο %d"
+
+msgid "See it on your shop"
+msgstr "Δείτε το στο κατάστημά σας"
+
+msgid "Once your bundle is published, its page link appears here."
+msgstr "Μόλις δημοσιευτεί το σετ σας, εδώ θα εμφανιστεί ο σύνδεσμος της σελίδας του."
+
+msgid "View your bundle"
+msgstr "Δείτε το σετ σας"
+
+msgid "%1$d of %2$d done"
+msgstr "%1$d από %2$d ολοκληρώθηκαν"
+
+msgid "Want a hand building this bundle?"
+msgstr "Θέλετε βοήθεια για να φτιάξετε αυτό το σετ;"
+
+msgid "The guided wizard sets everything up for you: pick what you are making and add your products. Or set it up yourself with the editor below."
+msgstr "Ο καθοδηγούμενος οδηγός τα ρυθμίζει όλα για εσάς: διαλέξτε τι φτιάχνετε και προσθέστε τα προϊόντα σας. Ή ρυθμίστε το μόνοι σας με τον επεξεργαστή παρακάτω."
+
+msgid "Use the guided wizard"
+msgstr "Χρήση του καθοδηγούμενου οδηγού"
+
+msgid "I'll set it up myself"
+msgstr "Θα το ρυθμίσω μόνος μου"
+
+msgid "Start"
+msgstr "Έναρξη"
+
+msgid "Review"
+msgstr "Έλεγχος"
+
+msgid "Steps"
+msgstr "Βήματα"
+
+msgid "What are you creating?"
+msgstr "Τι δημιουργείτε;"
+
+msgid "Pick a starting point. We set it up for you, so you just add your products."
+msgstr "Διαλέξτε ένα σημείο εκκίνησης. Το ρυθμίζουμε εμείς, κι εσείς απλώς προσθέτετε τα προϊόντα σας."
+
+msgid "Or copy a bundle you have"
+msgstr "Ή αντιγράψτε ένα σετ που έχετε"
+
+msgid "Same items and price, saved as a draft for you to change."
+msgstr "Ίδια προϊόντα και τιμή, αποθηκευμένο ως πρόχειρο για να το αλλάξετε."
+
+msgid "Bundle to copy"
+msgstr "Σετ προς αντιγραφή"
+
+msgid "Search your bundles…"
+msgstr "Αναζήτηση στα σετ σας…"
+
+msgid "Copy it"
+msgstr "Αντιγραφή"
+
+msgid "The wizard is new. Found something confusing or missing?"
+msgstr "Ο οδηγός είναι καινούργιος. Κάτι σας μπέρδεψε ή σας έλειψε;"
+
+msgid "This bundle's products"
+msgstr "Τα προϊόντα αυτού του σετ"
+
+msgid "Add your products"
+msgstr "Προσθέστε τα προϊόντα σας"
+
+msgid "Add products with the search, remove with the cross. A customer choice keeps its whole setup, and everything you do not touch is kept exactly as it is."
+msgstr "Προσθέστε προϊόντα με την αναζήτηση και αφαιρέστε με το Χ. Μια επιλογή πελάτη κρατά όλη τη ρύθμισή της, και ό,τι δεν αγγίξετε μένει ακριβώς όπως είναι."
+
+msgid "Always in the bundle"
+msgstr "Πάντα στο σετ"
+
+msgid "Everyone gets these."
+msgstr "Αυτά τα παίρνουν όλοι."
+
+msgid "Review and save"
+msgstr "Έλεγχος και αποθήκευση"
+
+msgid "Review and create"
+msgstr "Έλεγχος και δημιουργία"
+
+msgid "Change what you need and save. Anything the wizard does not show is kept exactly as it is."
+msgstr "Αλλάξτε ό,τι χρειάζεστε και αποθηκεύστε. Ό,τι δεν δείχνει ο οδηγός μένει ακριβώς όπως είναι."
+
+msgid "Check the details and save. You can fine-tune everything in the editor afterwards."
+msgstr "Ελέγξτε τα στοιχεία και αποθηκεύστε. Μετά μπορείτε να τα ρυθμίσετε όλα λεπτομερώς στον επεξεργαστή."
+
+msgid "Check the details and add any finishing touches. The wizard gets the essentials in place. Once your bundle is made, the full editor is one click away for anything else."
+msgstr "Ελέγξτε τα στοιχεία και δώστε τις τελευταίες πινελιές. Ο οδηγός βάζει τα βασικά στη θέση τους. Μόλις δημιουργηθεί το σετ σας, ο πλήρης επεξεργαστής απέχει ένα κλικ για οτιδήποτε άλλο."
+
+msgid "Bundle name"
+msgstr "Όνομα σετ"
+
+msgid "Short description"
+msgstr "Σύντομη περιγραφή"
+
+msgid "optional"
+msgstr "προαιρετικό"
+
+msgid "Shown next to the price on the product page."
+msgstr "Εμφανίζεται δίπλα στην τιμή στη σελίδα του προϊόντος."
+
+msgid "Full description"
+msgstr "Πλήρης περιγραφή"
+
+msgid "The main description lower down the product page."
+msgstr "Η κύρια περιγραφή, πιο κάτω στη σελίδα του προϊόντος."
+
+msgid "Images"
+msgstr "Εικόνες"
+
+msgid "Set main image"
+msgstr "Ορισμός κύριας εικόνας"
+
+msgid "Add gallery images"
+msgstr "Προσθήκη εικόνων συλλογής"
+
+msgid "Click an image to remove it"
+msgstr "Κάντε κλικ σε μια εικόνα για να την αφαιρέσετε"
+
+msgid "Add a bulk discount"
+msgstr "Προσθήκη έκπτωσης ποσότητας"
+
+msgid "Bulk discounts work with a percentage off or one fixed price."
+msgstr "Οι εκπτώσεις ποσότητας λειτουργούν με ποσοστιαία έκπτωση ή με μία σταθερή τιμή."
+
+msgid "Gift wrap fee"
+msgstr "Χρέωση συσκευασίας δώρου"
+
+msgid "get"
+msgstr "παίρνετε"
+
+msgid "at"
+msgstr "με"
+
+msgid "More display options"
+msgstr "Περισσότερες επιλογές εμφάνισης"
+
+msgid "only changes items a customer can buy several of"
+msgstr "αλλάζει μόνο είδη από τα οποία ο πελάτης μπορεί να αγοράσει περισσότερα"
+
+msgid "Colour tiles"
+msgstr "Πλακίδια χρωμάτων"
+
+msgid "Main image"
+msgstr "Κύρια εικόνα"
+
+msgid "Auto (fits the bundle)"
+msgstr "Αυτόματο (προσαρμόζεται στο σετ)"
+
+msgid "label on shop listings; blank picks one to fit"
+msgstr "ετικέτα στις λίστες καταστήματος. Κενό: επιλέγεται μία κατάλληλη"
+
+msgid "Building your preview…"
+msgstr "Ετοιμάζεται η προεπισκόπησή σας…"
+
+msgid "Bundle preview"
+msgstr "Προεπισκόπηση σετ"
+
+msgid "Open the full editor"
+msgstr "Άνοιγμα του πλήρους επεξεργαστή"
+
+msgid "Make another bundle"
+msgstr "Δημιουργία νέου σετ"
+
+msgid "Finish in the editor instead"
+msgstr "Ολοκλήρωση στον επεξεργαστή"
+
+msgid "Save as draft"
+msgstr "Αποθήκευση ως προσχέδιο"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
+msgid "%s · has options (size, colour…)"
+msgstr "%s · έχει επιλογές (μέγεθος, χρώμα…)"
+
+msgid "%s · this exact variation, fixed"
+msgstr "%s · ακριβώς αυτή η παραλλαγή, σταθερή"
+
+msgid "out of stock"
+msgstr "εξαντλημένο"
+
+msgid "Publish bundle"
+msgstr "Δημοσίευση σετ"
+
+msgid "Saving…"
+msgstr "Αποθήκευση…"
+
+msgid "Add at least one product to continue."
+msgstr "Προσθέστε τουλάχιστον ένα προϊόν για να συνεχίσετε."
+
+msgid "Creating…"
+msgstr "Δημιουργία…"
+
+msgid "Could not build the preview."
+msgstr "Δεν ήταν δυνατή η δημιουργία της προεπισκόπησης."
+
+msgid "Could not create the bundle."
+msgstr "Δεν ήταν δυνατή η δημιουργία του σετ."
+
+msgid "Enter the bundle price. Without one, it would sell for nothing."
+msgstr "Εισαγάγετε την τιμή του σετ. Χωρίς τιμή, θα πουλιόταν δωρεάν."
+
+msgid "100% off gives the bundle away. Enter a smaller percentage."
+msgstr "Η έκπτωση 100% χαρίζει το σετ. Εισαγάγετε μικρότερο ποσοστό."
+
+msgid "A bulk discount of 100% gives the bundle away. Enter a smaller percentage."
+msgstr "Έκπτωση ποσότητας 100% χαρίζει το σετ. Εισαγάγετε μικρότερο ποσοστό."
+
+msgid "Less than the %1$s%% everyone gets, so buying %2$s or more would cost more each."
+msgstr "Λιγότερο από το %1$s%% που παίρνουν όλοι, οπότε η αγορά %2$s ή περισσότερων θα κόστιζε περισσότερο το καθένα."
+
+msgid "A bulk discount counts whole bundles and replaces the %s%% off from that many up."
+msgstr "Η έκπτωση ποσότητας μετρά ολόκληρα σετ και αντικαθιστά την έκπτωση %s%% από αυτόν τον αριθμό και πάνω."
+
+msgid "A bulk discount counts whole bundles and comes off the fixed price from that many up."
+msgstr "Η έκπτωση ποσότητας μετρά ολόκληρα σετ και αφαιρείται από τη σταθερή τιμή από αυτόν τον αριθμό και πάνω."
+
+msgid "Copying…"
+msgstr "Αντιγραφή…"
+
+msgid "Could not copy that bundle."
+msgstr "Δεν ήταν δυνατή η αντιγραφή του σετ."
+
+msgid "Choose a bundle to copy first."
+msgstr "Επιλέξτε πρώτα ένα σετ για αντιγραφή."
+
+msgid "%s is out of stock, so the bundle cannot be bought until it is back. You can still publish it."
+msgstr "Το %s είναι εξαντλημένο, οπότε το σετ δεν μπορεί να αγοραστεί μέχρι να ξαναέρθει. Μπορείτε ακόμα να το δημοσιεύσετε."
+
+msgid "%s are out of stock, so the bundle cannot be bought until they are back. You can still publish it."
+msgstr "Τα %s είναι εξαντλημένα, οπότε το σετ δεν μπορεί να αγοραστεί μέχρι να επιστρέψουν. Μπορείτε να το δημοσιεύσετε κανονικά."
+
+msgid "%s is out of stock. It is optional, so the bundle still sells without it."
+msgstr "Το %s είναι εξαντλημένο. Είναι προαιρετικό, οπότε το σετ πουλιέται κανονικά χωρίς αυτό."
+
+msgid "%s are out of stock. They are optional, so the bundle still sells without them."
+msgstr "Τα %s είναι εξαντλημένα. Είναι προαιρετικά, οπότε το σετ πουλιέται κανονικά χωρίς αυτά."
+
+msgid "The same %1$s%% everyone gets, so buying %2$s or more saves nothing extra."
+msgstr "Το ίδιο %1$s%% που παίρνουν όλοι, οπότε η αγορά %2$s ή περισσότερων δεν εξοικονομεί κάτι επιπλέον."
+
+msgid "A bulk discount counts whole bundles and comes off the items from that many up."
+msgstr "Η έκπτωση ποσότητας μετρά ολόκληρα σετ και αφαιρείται από τα προϊόντα από αυτόν τον αριθμό και πάνω."
+
+msgid "Items bought one by one"
+msgstr "Προϊόντα ένα ένα"
+
+msgid "Bundle price"
+msgstr "Τιμή σετ"
+
+msgid "Shoppers save"
+msgstr "Οι πελάτες κερδίζουν"
+
+msgid "%1$s (%2$s%%)"
+msgstr "%1$s (%2$s%%)"
+
+msgid "That is %s more than buying the items one by one, so shoppers see no saving."
+msgstr "Είναι %s περισσότερο από την αγορά των προϊόντων ένα ένα, οπότε οι πελάτες δεν βλέπουν όφελος."
+
+msgid "%1$s or more: %2$s each"
+msgstr "%1$s ή περισσότερα: %2$s το καθένα"
+
+msgid "%s is live"
+msgstr "%s: σε πώληση τώρα"
+
+msgid "%s is saved as a draft"
+msgstr "%s: αποθηκεύτηκε ως πρόχειρο"
+
+msgid "Shoppers can buy it now."
+msgstr "Οι πελάτες μπορούν να το αγοράσουν τώρα."
+
+msgid "Only you can see it until you publish it."
+msgstr "Μόνο εσείς το βλέπετε μέχρι να το δημοσιεύσετε."
+
+msgid "View it in your shop"
+msgstr "Δείτε το στο κατάστημά σας"
+
+msgid "Preview it in your shop"
+msgstr "Προεπισκόπηση στο κατάστημά σας"
+
+msgid "Listed in your shop and its search"
+msgstr "Εμφανίζεται στο κατάστημά σας και στην αναζήτησή του"
+
+msgid "Hidden from your shop listings and search"
+msgstr "Κρυφό από τις λίστες του καταστήματός σας και την αναζήτηση"
+
+msgid "Listed in your shop, hidden from search"
+msgstr "Εμφανίζεται στο κατάστημά σας, κρυφό από την αναζήτηση"
+
+msgid "Found by search, hidden from your shop listings"
+msgstr "Βρίσκεται με αναζήτηση, κρυφό από τις λίστες του καταστήματός σας"
+
+msgid "In %s"
+msgstr "Κατηγορίες: %s"
+
+msgid "Not in a category yet. Add one in the editor so it shows on your category pages."
+msgstr "Δεν ανήκει ακόμα σε κατηγορία. Προσθέστε μία στον επεξεργαστή για να εμφανίζεται στις σελίδες κατηγοριών σας."
+
+msgid "These are sold together at a discount. Add the products that go in it."
+msgstr "Πωλούνται μαζί με έκπτωση. Προσθέστε τα προϊόντα που το αποτελούν."
+
+msgid "These are sold together for one price. Add the products that go in it."
+msgstr "Πωλούνται μαζί σε μία τιμή. Προσθέστε τα προϊόντα που το αποτελούν."
+
+msgid "Add the product your offer runs on. You set \"buy how many, get how many\" next."
+msgstr "Προσθέστε το προϊόν στο οποίο τρέχει η προσφορά σας. Στη συνέχεια ορίζετε «πόσα αγοράζει, πόσα παίρνει»."
+
+msgid "Add the products customers choose from to build their kit."
+msgstr "Προσθέστε τα προϊόντα από τα οποία διαλέγουν οι πελάτες για να φτιάξουν το κιτ τους."
+
+msgid "Add the products that go in the gift set."
+msgstr "Προσθέστε τα προϊόντα που μπαίνουν στο σετ δώρου."
+
+msgid "Add the products customers can pick from to fill their box."
+msgstr "Προσθέστε τα προϊόντα από τα οποία μπορούν να διαλέξουν οι πελάτες για να γεμίσουν το πακέτο τους."
+
+msgid "or one fixed price"
+msgstr "ή μία σταθερή τιμή"
+
+msgid "or a percentage off"
+msgstr "ή ποσοστό έκπτωσης"
+
+msgid "Choose images"
+msgstr "Επιλογή εικόνων"
+
+msgid "Save changes"
+msgstr "Αποθήκευση αλλαγών"
+
+msgid "Customers choose one"
+msgstr "Οι πελάτες διαλέγουν ένα"
+
+msgid "Customers choose %d"
+msgstr "Οι πελάτες διαλέγουν %d"
+
+msgid "This choice can only be edited in the full editor."
+msgstr "Αυτή η επιλογή επεξεργάζεται μόνο στον πλήρη επεξεργαστή."
+
+msgid "Open the editor"
+msgstr "Άνοιγμα του επεξεργαστή"
+
+msgid "This item has a quantity range, set in the editor."
+msgstr "Αυτό το είδος έχει εύρος ποσότητας, ορισμένο στον επεξεργαστή."
+
+msgid "Choose one or more…"
+msgstr "Διαλέξτε ένα ή περισσότερα…"
+
+msgid "or more bundles,"
+msgstr "ή περισσότερα σετ,"
+
+msgid "% off each"
+msgstr "% έκπτωση το καθένα"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Open in the full editor"
+msgstr "Άνοιγμα στον πλήρη επεξεργαστή"
+
+msgid "Discounted set"
+msgstr "Σετ με έκπτωση"
+
+msgid "A few products sold together for a percentage off."
+msgstr "Λίγα προϊόντα που πωλούνται μαζί με ποσοστό έκπτωσης."
+
+msgctxt "bundle noun: a few products sold together"
+msgid "Set"
+msgstr "Σετ"
+
+msgid "Fixed-price kit"
+msgstr "Κιτ σταθερής τιμής"
+
+msgid "A set of products for one simple price."
+msgstr "Ένα σύνολο προϊόντων σε μία απλή τιμή."
+
+msgid "At this percentage the cheapest version of this bundle would cost nothing. Enter a smaller percentage."
+msgstr "Με αυτό το ποσοστό η φθηνότερη εκδοχή του σετ δεν θα κόστιζε τίποτα. Εισαγάγετε μικρότερο ποσοστό."
+
+msgid "%1$s off covers the whole price of this bundle (%2$s for its cheapest version), so it would sell for nothing. Enter a smaller amount."
+msgstr "Η έκπτωση %1$s καλύπτει ολόκληρη την τιμή αυτού του σετ (%2$s για τη φθηνότερη εκδοχή του), οπότε θα πουλιόταν δωρεάν. Εισαγάγετε μικρότερο ποσό."
+
+msgid "Your bundle"
+msgstr "Το σετ σας"
+
+msgid "That bundle could not be previewed."
+msgstr "Δεν ήταν δυνατή η προεπισκόπηση αυτού του σετ."
+
+msgid "Add a product first."
+msgstr "Προσθέστε πρώτα ένα προϊόν."
+
+msgid "This is a preview of how the bundle looks. Options and Add to cart work on the live product."
+msgstr "Αυτή είναι μια προεπισκόπηση της εμφάνισης του σετ. Οι επιλογές και η προσθήκη στο καλάθι λειτουργούν στο πραγματικό προϊόν."
+
+msgid "You save %s"
+msgstr "Κερδίζετε %s"
+
+msgid "Works on the live product."
+msgstr "Λειτουργεί στο πραγματικό προϊόν."
+
+msgid "Add to cart · %s"
+msgstr "Προσθήκη στο καλάθι · %s"
+
+msgid "Swaps to match the chosen colour"
+msgstr "Αλλάζει ώστε να ταιριάζει με το επιλεγμένο χρώμα"
+
+msgid "Preview of your unsaved changes. Nothing here is live yet."
+msgstr "Προεπισκόπηση των μη αποθηκευμένων αλλαγών σας. Τίποτα εδώ δεν είναι ακόμη δημοσιευμένο."
+
+msgid "That bundle could not be edited."
+msgstr "Δεν ήταν δυνατή η επεξεργασία αυτού του σετ."
+
+msgid "A bundle needs at least one product."
+msgstr "Ένα σετ χρειάζεται τουλάχιστον ένα προϊόν."
+
+msgid "You cannot publish products."
+msgstr "Δεν μπορείτε να δημοσιεύσετε προϊόντα."
+
+msgid "New bundle"
+msgstr "Νέο σετ"
+
+msgid "Could not create the product."
+msgstr "Δεν ήταν δυνατή η δημιουργία του προϊόντος."
+
+msgid "\"%s\" was updated."
+msgstr "Το «%s» ενημερώθηκε."
+
+msgid "Edit in wizard"
+msgstr "Επεξεργασία στον οδηγό"
+
+msgid "Customers fill a box of %s"
+msgstr "Οι πελάτες γεμίζουν ένα κουτί των %s"
+
+msgid "Customers choose %1$d to %2$d"
+msgstr "Οι πελάτες διαλέγουν %1$d έως %2$d"
+
+msgid "Customers choose up to %d"
+msgstr "Οι πελάτες διαλέγουν έως %d"
+
+msgid "Customers choose at least %d"
+msgstr "Οι πελάτες διαλέγουν τουλάχιστον %d"
+
+msgid "Customers choose any number"
+msgstr "Οι πελάτες διαλέγουν όσα θέλουν"
+
+msgid "You just made your first bundle with the new wizard. If anything felt confusing or missing, we would honestly like to hear it."
+msgstr "Μόλις φτιάξατε το πρώτο σας σετ με τον νέο οδηγό. Αν κάτι σας μπέρδεψε ή σας έλειψε, θα θέλαμε ειλικρινά να το ακούσουμε."
+
+msgid "Tell us directly."
+msgstr "Πείτε το μας απευθείας."
+
+msgid "Tell us in the support forum."
+msgstr "Πείτε το μας στο φόρουμ υποστήριξης."
+
+msgid "This bundle has no products configured yet."
+msgstr "Αυτό το σετ δεν έχει ακόμη προϊόντα."
+
+msgid "This bundle needs to be configured first. Please choose its contents on the product page."
+msgstr "Αυτό το σετ χρειάζεται πρώτα διαμόρφωση. Διαλέξτε το περιεχόμενό του στη σελίδα του προϊόντος."
+
+msgid "Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again."
+msgstr "Λυπούμαστε, ένα προϊόν σε κάποιο από τα σετ σας δεν είναι πλέον διαθέσιμο. Επεξεργαστείτε το καλάθι σας και δοκιμάστε ξανά."
+
+msgid "Sorry, \"%s\" in your bundle is out of stock. Please edit your cart and try again."
+msgstr "Λυπούμαστε, το \"%s\" του σετ σας είναι εξαντλημένο. Επεξεργαστείτε το καλάθι σας και δοκιμάστε ξανά."
+
+msgid "Sorry, we do not have enough \"%1$s\" in stock (%2$d available). Please reduce the quantity in your cart and try again."
+msgstr "Λυπούμαστε, δεν υπάρχει αρκετό απόθεμα για το \"%1$s\" (%2$d διαθέσιμα). Μειώστε την ποσότητα στο καλάθι σας και δοκιμάστε ξανά."
+
+msgid "Option surcharges"
+msgstr "Επιβαρύνσεις επιλογών"
+
+msgid "%s once"
+msgstr "%s μία φορά"
+
+msgid "You save"
+msgstr "Κερδίζετε"
+
+msgid "%s by buying together"
+msgstr "%s αγοράζοντάς τα μαζί"
+
+msgid "%1$s on %2$d %3$s"
+msgid_plural "%1$s on %2$d %3$s"
+msgstr[0] "%1$s σε %2$d %3$s"
+msgstr[1] "%1$s σε %2$d %3$s"
+
+msgid "%1$s per %2$s"
+msgstr "%1$s ανά %2$s"
+
+msgid "%1$s each × %2$d"
+msgstr "%1$s το τεμάχιο × %2$d"
+
+msgid "Configure to see price"
+msgstr "Κάντε τις επιλογές σας για να δείτε την τιμή"
+
+msgid "Read more"
+msgstr "Διαβάστε περισσότερα"
+
+msgid "Build your box"
+msgstr "Φτιάξτε το πακέτο σας"
+
+msgid "Build your bundle"
+msgstr "Φτιάξτε το σετ σας"
+
+msgid "%1$s for %2$s"
+msgstr "%1$s για %2$s"
+
+msgid "Downloads in your bundle"
+msgstr "Λήψεις στο σετ σας"
+
+msgid "Draft"
+msgstr "Πρόχειρο"
+
+msgid "Last saved"
+msgstr "Τελευταία αποθήκευση"
+
+msgid "Desktop"
+msgstr "Υπολογιστής"
+
+msgid "Phone"
+msgstr "Κινητό"
+
+msgid "Shows the bundle as the form is set right now, before you save."
+msgstr "Δείχνει το σετ όπως είναι ρυθμισμένη η φόρμα αυτή τη στιγμή, πριν την αποθήκευση."
+
+msgid "Open the product page"
+msgstr "Άνοιγμα της σελίδας του προϊόντος"
+
+msgid "Save the bundle once and its page previews here."
+msgstr "Αποθηκεύστε το σετ μία φορά και η σελίδα του θα προβάλλεται εδώ."
+
+msgid "Updating…"
+msgstr "Ενημέρωση…"
+
+msgid "Updated just now"
+msgstr "Ενημερώθηκε μόλις τώρα"
+
+msgid "Add an item to see the preview."
+msgstr "Προσθέστε ένα είδος για να δείτε την προεπισκόπηση."
+
+msgid "The %1$s layout is interactive, so this preview shows your items in the List view. Save and open the product page to see the real %2$s."
+msgstr "Η διάταξη %1$s είναι διαδραστική, οπότε αυτή η προεπισκόπηση δείχνει τα είδη σας στην προβολή Λίστα. Αποθηκεύστε και ανοίξτε τη σελίδα του προϊόντος για να δείτε το πραγματικό %2$s."
+
+msgid "A non-bundle product already uses this slug."
+msgstr "Ένα προϊόν που δεν είναι σετ χρησιμοποιεί ήδη αυτό το σύντομο όνομα (slug)."
+
+msgid "A size override was dropped: product \"%s\" was not found on this site."
+msgstr "Μια παράκαμψη μεγέθους απορρίφθηκε: το προϊόν «%s» δεν βρέθηκε σε αυτόν τον ιστότοπο."
+
+msgid "An expanded product was dropped: \"%s\" was not found on this site."
+msgstr "Ένα αναπτυγμένο προϊόν απορρίφθηκε: το «%s» δεν βρέθηκε σε αυτόν τον ιστότοπο."
+
+msgid "Some removed variations of \"%s\" no longer exist here, so they were not removed again."
+msgstr "Κάποιες αφαιρεμένες παραλλαγές του «%s» δεν υπάρχουν πια εδώ, οπότε δεν αφαιρέθηκαν ξανά."
+
+msgid "Slot image \"%s\" is not in this media library, so the slot has no image. Images are matched, never downloaded."
+msgstr "Η εικόνα θέσης «%s» δεν βρίσκεται σε αυτή τη βιβλιοθήκη πολυμέσων, οπότε η θέση έμεινε χωρίς εικόνα. Οι εικόνες αντιστοιχίζονται, δεν κατεβαίνουν ποτέ."
+
+msgid "Pool product \"%1$s\" not found on this site, so it was dropped from \"%2$s\"."
+msgstr "Το προϊόν «%1$s» δεν βρέθηκε σε αυτόν τον ιστότοπο, οπότε αφαιρέθηκε από το «%2$s»."
+
+msgid "Category \"%s\" could not be resolved for a choice slot."
+msgstr "Η κατηγορία «%s» δεν μπόρεσε να αντιστοιχιστεί για μια θέση επιλογής."
+
+msgid "Choice slot \"%s\" has no products to offer after import. Review it."
+msgstr "Η θέση επιλογής «%s» έμεινε χωρίς προϊόντα προς προσφορά μετά την εισαγωγή. Ελέγξτε την."
+
+msgid "Product \"%s\" not found on this site, so its bundle item was skipped."
+msgstr "Το προϊόν «%s» δεν βρέθηκε σε αυτόν τον ιστότοπο, οπότε το είδος του στο σετ παραλείφθηκε."
+
+msgid "A rule was dropped because one of its slots did not import."
+msgstr "Ένας κανόνας απορρίφθηκε γιατί μία από τις θέσεις του δεν εισήχθη."
+
+msgid "Rule removed: the tag or category \"%s\" does not exist on this site."
+msgstr "Ο κανόνας αφαιρέθηκε: η ετικέτα ή η κατηγορία «%s» δεν υπάρχει σε αυτόν τον ιστότοπο."
+
+msgid "Created missing term \"%s\"."
+msgstr "Δημιουργήθηκε ο όρος που έλειπε: «%s»."
+
+msgid "Main image \"%s\" is not in this media library, so it was not set. Images are matched, never downloaded."
+msgstr "Η κύρια εικόνα «%s» δεν βρίσκεται σε αυτή τη βιβλιοθήκη πολυμέσων, οπότε δεν ορίστηκε. Οι εικόνες αντιστοιχίζονται, δεν κατεβαίνουν ποτέ."
+
+msgid "%d gallery image is not in this media library and was skipped."
+msgid_plural "%d gallery images are not in this media library and were skipped."
+msgstr[0] "%d εικόνα συλλογής δεν βρίσκεται σε αυτή τη βιβλιοθήκη πολυμέσων και παραλείφθηκε."
+msgstr[1] "%d εικόνες συλλογής δεν βρίσκονται σε αυτή τη βιβλιοθήκη πολυμέσων και παραλείφθηκαν."
+
+msgid "This file is not a BundleBoss export."
+msgstr "Αυτό το αρχείο δεν είναι εξαγωγή του BundleBoss."
+
+msgid "This export was made by a newer BundleBoss version. Update the plugin first."
+msgstr "Αυτή η εξαγωγή έγινε από νεότερη έκδοση του BundleBoss. Ενημερώστε πρώτα το πρόσθετο."
+
+msgid "The export contains no bundles."
+msgstr "Η εξαγωγή δεν περιέχει σετ."
+
+msgid "Products to offer"
+msgstr "Προϊόντα προς πρόταση"
+
+msgid "Discount"
+msgstr "Έκπτωση"
+
+msgid "off the extras when added together"
+msgstr "έκπτωση στα επιπλέον όταν προστίθενται μαζί"
+
+msgid "Each opens in a new tab, so the page in progress is not lost."
+msgstr "Το καθένα ανοίγει σε νέα καρτέλα, ώστε να μη χαθεί η σελίδα που ετοιμάζετε."
+
+msgid "Two to four work best; extras start unticked."
+msgstr "Ιδανικά δύο έως τέσσερα· τα επιπλέον ξεκινούν χωρίς επιλογή."
+
+msgid "Frequently bought together"
+msgstr "Αγοράζονται συχνά μαζί"
+
+msgid "Offer products with this one"
+msgstr "Πρόταση προϊόντων μαζί με αυτό"
+
+msgid "Under Add to cart, and again in the cart."
+msgstr "Κάτω από το «Προσθήκη στο καλάθι», και ξανά στο καλάθι."
+
+msgid "In a box under Add to cart."
+msgstr "Σε πλαίσιο κάτω από το «Προσθήκη στο καλάθι»."
+
+msgctxt "bundle noun, singular"
+msgid "bundle"
+msgstr "σετ"
+
+msgid "A few products shoppers can tick to add with this %s, right above its Total."
+msgstr "Λίγα προϊόντα που ο πελάτης μπορεί να επιλέξει μαζί με αυτό το %s, ακριβώς πάνω από το Σύνολο."
+
+msgid "Bought together"
+msgstr "Αγοράζονται μαζί"
+
+msgid "Build your %s"
+msgstr "Φτιάξτε το %s σας"
+
+msgid "See the %s"
+msgstr "Δείτε το %s"
+
+msgid "Choose items"
+msgstr "Διαλέξτε προϊόντα"
+
+msgid "Rated %1$s out of 5 from %2$d review"
+msgid_plural "Rated %1$s out of 5 from %2$d reviews"
+msgstr[0] "Βαθμολογία %1$s από 5 από %2$d κριτική"
+msgstr[1] "Βαθμολογία %1$s από 5 από %2$d κριτικές"
+
+msgid "Save %s%% when you buy them together"
+msgstr "Εξοικονομήστε %s%% όταν τα αγοράζετε μαζί"
+
+msgid "This item:"
+msgstr "Αυτό το είδος:"
+
+msgid "In your cart"
+msgstr "Στο καλάθι σας"
+
+msgid "Choose options for “%s”"
+msgstr "Διαλέξτε επιλογές για “%s”"
+
+msgid "Options for %s"
+msgstr "Επιλογές για %s"
+
+msgid "Express pay returns when nothing is ticked."
+msgstr "Η γρήγορη πληρωμή επιστρέφει όταν δεν είναι επιλεγμένο τίποτα."
+
+msgid "The discount applies once this item is in your cart."
+msgstr "Η έκπτωση ισχύει μόλις αυτό το προϊόν μπει στο καλάθι σας."
+
+msgid "Add selected to cart"
+msgstr "Προσθήκη επιλεγμένων στο καλάθι"
+
+msgid "Choose items to buy together"
+msgstr "Επιλέξτε προϊόντα για να τα αγοράσετε μαζί"
+
+msgid "%d item added to your cart."
+msgid_plural "%d items added to your cart."
+msgstr[0] "Προστέθηκε %d είδος στο καλάθι σας."
+msgstr[1] "Προστέθηκαν %d είδη στο καλάθι σας."
+
+msgid "%1$d extra with your %2$s: +%3$s"
+msgid_plural "%1$d extras with your %2$s: +%3$s"
+msgstr[0] "%1$d επιπλέον είδος με το %2$s σας: +%3$s"
+msgstr[1] "%1$d επιπλέον είδη με το %2$s σας: +%3$s"
+
+msgid "Add %d item to cart"
+msgid_plural "Add %d items to cart"
+msgstr[0] "Προσθήκη %d είδους στο καλάθι"
+msgstr[1] "Προσθήκη %d ειδών στο καλάθι"
+
+msgid "Add both to cart"
+msgstr "Προσθήκη και των δύο στο καλάθι"
+
+msgid "Add all %d to cart"
+msgid_plural "Add all %d to cart"
+msgstr[0] "Προσθήκη και των %d στο καλάθι"
+msgstr[1] "Προσθήκη και των %d στο καλάθι"
+
+msgid "Bought together with %s"
+msgstr "Αγοράζεται μαζί με %s"
+
+msgid "%1$s isn't available in %2$s."
+msgstr "Το %1$s δεν διατίθεται σε %2$s."
+
+msgid "%s%% off"
+msgstr "έκπτωση %s%%"
+
+msgid "In a box under Add to cart on simple and variable pages, above the Total on bundle pages. Each product sets its own picks in its BundleBoss tab."
+msgstr "Σε πλαίσιο κάτω από το «Προσθήκη στο καλάθι» σε απλά και μεταβλητά προϊόντα, πάνω από το Σύνολο στα σετ. Κάθε προϊόν ορίζει τις δικές του προτάσεις στην καρτέλα BundleBoss."
+
+msgid "Most shown"
+msgstr "Μέγιστος αριθμός"
+
+msgid "Extras start"
+msgstr "Τα επιπλέον ξεκινούν"
+
+msgid "Unticked, always"
+msgstr "Χωρίς επιλογή, πάντα"
+
+msgid "You have unsaved changes"
+msgstr "Έχετε μη αποθηκευμένες αλλαγές"
+
+msgid "an option"
+msgstr "μια επιλογή"
+
+msgid "Also added: %s."
+msgstr "Προστέθηκαν επίσης: %s."
+
+msgid "Make your first bundle"
+msgstr "Φτιάξτε το πρώτο σας σετ"
+
+msgid "The guided set-up walks you through it: products, saving, done."
+msgstr "Ο καθοδηγούμενος οδηγός σάς βοηθά βήμα βήμα: προϊόντα, έκπτωση, τέλος."
+
+msgid "Create your first bundle"
+msgstr "Δημιουργήστε το πρώτο σας σετ"
+
+msgid "Place a test order"
+msgstr "Κάντε μια δοκιμαστική παραγγελία"
+
+msgid "Order it like a shopper would; any test payment will do."
+msgstr "Παραγγείλτε το όπως θα έκανε ένας πελάτης· αρκεί οποιαδήποτε δοκιμαστική πληρωμή."
+
+msgid "Order it yourself"
+msgstr "Παραγγείλτε το εσείς"
+
+msgid "Your first bundle"
+msgstr "Το πρώτο σας σετ"
+
+msgid "Dismiss this guide for good"
+msgstr "Οριστική απόκρυψη αυτού του οδηγού"
+
+msgid "All three done: your bundle is live and selling. Dismiss this guide whenever you like."
+msgstr "Ολοκληρώθηκαν και τα τρία: το σετ σας είναι διαθέσιμο και πουλάει. Κρύψτε αυτόν τον οδηγό όποτε θέλετε."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or as many as they like."
+msgstr "Οι πελάτες πληρώνουν %1$s είτε διαλέξουν %2$d είτε όσα θέλουν."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or %3$d items."
+msgstr "Οι πελάτες πληρώνουν %1$s είτε διαλέξουν %2$d είτε %3$d τεμάχια."
+
+msgid "Always %d items"
+msgstr "Πάντα %d τεμάχια"
+
+msgid "Price each item"
+msgstr "Τιμή ανά τεμάχιο"
+
+msgid "This is intended"
+msgstr "Είναι σκόπιμο"
+
+msgid "Same price for %d or more items"
+msgstr "Ίδια τιμή για %d ή περισσότερα τεμάχια"
+
+msgid "Same price for %1$d to %2$d items"
+msgstr "Ίδια τιμή για %1$d έως %2$d τεμάχια"
+
+msgid "%d bundle charges the same price however many items a shopper picks."
+msgid_plural "%d bundles charge the same price however many items a shopper picks."
+msgstr[0] "%d σετ χρεώνει την ίδια τιμή όσα τεμάχια κι αν διαλέξει ο πελάτης."
+msgstr[1] "%d σετ χρεώνουν την ίδια τιμή όσα τεμάχια κι αν διαλέξει ο πελάτης."
+
+msgid "Review the bundle"
+msgid_plural "Review the bundles"
+msgstr[0] "Έλεγχος του σετ"
+msgstr[1] "Έλεγχος των σετ"
+
+msgid "This combination is currently unavailable"
+msgstr "Αυτός ο συνδυασμός δεν είναι διαθέσιμος αυτή τη στιγμή"
+
+msgid "You save %s by buying together"
+msgstr "Κερδίζετε %s αγοράζοντάς τα μαζί"
+
+msgid "Bought separately: %s"
+msgstr "Αγορασμένα χωριστά: %s"
+
+msgid "Add %s to cart"
+msgstr "Προσθήκη %s στο καλάθι"
+
+msgid "Only 1 left"
+msgstr "Μόνο 1 διαθέσιμο"
+
+msgid "Only {n} left"
+msgstr "Μόνο {n} διαθέσιμα"
+
+msgid "Not enough stock for one or more of your selections."
+msgstr "Ανεπαρκές απόθεμα για μία ή περισσότερες από τις επιλογές σας."
+
+msgid "Choose your %s"
+msgstr "Διαλέξτε %s"
+
+msgid "Enter your %s"
+msgstr "Συμπληρώστε %s"
+
+msgid "Add a file"
+msgstr "Προσθέστε ένα αρχείο"
+
+msgid "Tick this box"
+msgstr "Επιλέξτε αυτό το πλαίσιο"
+
+msgid "Fill this in"
+msgstr "Συμπληρώστε αυτό το πεδίο"
+
+msgid "%s choice still needed."
+msgid_plural "%s choices still needed."
+msgstr[0] "Μένει ακόμη %s επιλογή."
+msgstr[1] "Μένουν ακόμη %s επιλογές."
+
+msgid "%s still to choose"
+msgid_plural "%s still to choose"
+msgstr[0] "Μένει %s ακόμη να διαλέξετε"
+msgstr[1] "Μένουν %s ακόμη να διαλέξετε"
+
+msgid "%s too many"
+msgstr "%s παραπάνω από το όριο"
+
+msgid "Finish this item to add your %s."
+msgstr "Ολοκληρώστε αυτό το είδος για να προσθέσετε το %s σας στο καλάθι."
+
+msgid "Add at least one item to your %s."
+msgstr "Προσθέστε τουλάχιστον ένα είδος στο %s σας."
+
+msgid "The bundle could not be added to the cart. Please try again."
+msgstr "Δεν ήταν δυνατή η προσθήκη του σετ στο καλάθι. Δοκιμάστε ξανά."
+
+msgid "We couldn't reach the shop. Check your connection and try again."
+msgstr "Δεν ήταν δυνατή η σύνδεση με το κατάστημα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+
+msgid "Something on the shop stopped the bundle being added. Please try again, or contact the shop."
+msgstr "Κάτι στο κατάστημα εμπόδισε την προσθήκη του σετ. Δοκιμάστε ξανά ή επικοινωνήστε με το κατάστημα."
+
+msgid "Could not update your cart."
+msgstr "Δεν ήταν δυνατή η ενημέρωση του καλαθιού σας."
+
+msgid "Bundle added to your cart."
+msgstr "Το σετ προστέθηκε στο καλάθι σας."
+
+msgid "Add %1$s more %2$s to unlock %3$s% off"
+msgstr "Προσθέστε ακόμη %1$s %2$s για να ξεκλειδώσετε έκπτωση %3$s%"
+
+msgid "Add %1$s more %2$s to reach %3$s% off"
+msgstr "Προσθέστε ακόμη %1$s %2$s για να φτάσετε σε έκπτωση %3$s%"
+
+msgid "%s added to your cart"
+msgstr "Προσθέσατε %s στο καλάθι σας"
+
+msgid "%s updated in your cart"
+msgstr "Ενημερώσατε %s στο καλάθι σας"
+
+msgid "Editing"
+msgstr "Επεξεργασία"
+
+msgid "Update"
+msgstr "Ενημέρωση"
+
+msgid "Update %s"
+msgstr "Ενημέρωση %s"
+
+msgid "Update %1$d %2$s"
+msgstr "Ενημέρωση %1$d %2$s"
+
+msgid "Cart · %1$s %2$s · %3$s"
+msgstr "Καλάθι · %1$s %2$s · %3$s"
+
+msgid "Checkout · %s"
+msgstr "Ταμείο · %s"
+
+msgid "%1$d %2$s · %3$s"
+msgid_plural "%1$d %2$s · %3$s"
+msgstr[0] "%1$d %2$s · %3$s"
+msgstr[1] "%1$d %2$s · %3$s"
+
+msgid "Checkout"
+msgstr "Ταμείο"
+
+msgid "%s item"
+msgstr "%s τεμάχιο"
+
+msgid "%s items"
+msgstr "%s τεμάχια"
+
+msgid "Reduce quantity of %s"
+msgstr "Μειώστε την ποσότητα του %s"
+
+msgid "Increase quantity of %s"
+msgstr "Αυξήστε την ποσότητα του %s"
+
+msgid "Add back"
+msgstr "Προσθήκη ξανά"
+
+msgid "Add back %s"
+msgstr "Προσθήκη ξανά: %s"
+
+msgid "Removed: %s"
+msgstr "Αφαιρέθηκε: %s"
+
+msgid "Added back: %s"
+msgstr "Προστέθηκε ξανά: %s"
+
+msgid "Your %s"
+msgstr "Τα %s σας"
+
+msgid "Decrease quantity"
+msgstr "Μείωση ποσότητας"
+
+msgid "Increase quantity"
+msgstr "Αύξηση ποσότητας"
+
+msgid "Link copied ✓"
+msgstr "Ο σύνδεσμος αντιγράφηκε ✓"
+
+msgid "Copy this link:"
+msgstr "Αντιγράψτε τον σύνδεσμο:"
+
+msgid "View the design larger"
+msgstr "Δείτε το σχέδιο μεγαλύτερο"
+
+msgid "The options did not load."
+msgstr "Οι επιλογές δεν φόρτωσαν."
+
+msgid "Try again"
+msgstr "Δοκιμάστε ξανά"
+
+msgid "Pages"
+msgstr "Σελίδες"
+
+msgid "Page %s"
+msgstr "Σελίδα %s"
+
+msgid "%1$s to %2$s of %3$s"
+msgstr "%1$s έως %2$s από %3$s"
+
+msgid "Showing %1$s to %2$s of %3$s"
+msgstr "Βλέπετε %1$s έως %2$s από %3$s"
+
+msgid "No options found."
+msgstr "Δεν βρέθηκαν επιλογές."
+
+msgid "Please choose again."
+msgstr "Παρακαλούμε επιλέξτε ξανά."
+
+msgid "Check compatibility"
+msgstr "Ελέγξτε τη συμβατότητα"
+
+msgid "Uploading…"
+msgstr "Γίνεται μεταφόρτωση…"
+
+msgid "Upload failed"
+msgstr "Η μεταφόρτωση απέτυχε"
+
+msgid "Please choose a photo: %s."
+msgstr "Παρακαλούμε επιλέξτε μια φωτογραφία: %s."
+
+msgid "Add your photo to continue"
+msgstr "Προσθέστε τη φωτογραφία σας για να συνεχίσετε"
+
+msgid "Still to choose: %s"
+msgstr "Απομένει να επιλέξετε: %s"
+
+msgctxt "a photo still to add, in the Still to choose list"
+msgid "photo"
+msgstr "φωτογραφία"
+
+msgctxt "joins the choices in the Still to choose list"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Please select at least %1$d item for %2$s."
+msgid_plural "Please select at least %1$d items for %2$s."
+msgstr[0] "Επιλέξτε τουλάχιστον %1$d τεμάχιο για %2$s."
+msgstr[1] "Επιλέξτε τουλάχιστον %1$d τεμάχια για %2$s."
+
+msgid "Please complete all selections for %s."
+msgstr "Ολοκληρώστε όλες τις επιλογές για %s."
+
+msgid "Invalid variation selected."
+msgstr "Επιλέχθηκε μη έγκυρη παραλλαγή."
+
+msgid "Sorry, \"%1$s (%2$s)\" is out of stock."
+msgstr "Λυπούμαστε, το \"%1$s (%2$s)\" είναι εξαντλημένο."
+
+msgid "An invalid option was selected."
+msgstr "Επιλέχθηκε μη έγκυρη επιλογή."
+
+msgid "Sorry, only %1$d of \"%2$s (%3$s)\" still available."
+msgstr "Λυπούμαστε, μόνο %1$d από το \"%2$s (%3$s)\" είναι ακόμη διαθέσιμα."
+
+msgid "Please choose at least %1$d item for %2$s."
+msgid_plural "Please choose at least %1$d items for %2$s."
+msgstr[0] "Διαλέξτε τουλάχιστον %1$d τεμάχιο για %2$s."
+msgstr[1] "Διαλέξτε τουλάχιστον %1$d τεμάχια για %2$s."
+
+msgid "Please choose at most %1$d item for %2$s."
+msgid_plural "Please choose at most %1$d items for %2$s."
+msgstr[0] "Διαλέξτε το πολύ %1$d τεμάχιο για %2$s."
+msgstr[1] "Διαλέξτε το πολύ %1$d τεμάχια για %2$s."
+
+msgid "Included on every item: %s"
+msgstr "Περιλαμβάνεται σε κάθε είδος: %s"
+
+msgid "View image"
+msgstr "Προβολή εικόνας"
+
+msgid "Hide image"
+msgstr "Απόκρυψη εικόνας"
+
+msgid "Also included: %s"
+msgstr "Περιλαμβάνεται επίσης: %s"
+
+msgid "Included on every item:"
+msgstr "Περιλαμβάνεται σε κάθε είδος:"
+
+msgid "Included once for the bundle: %1$s, %2$s"
+msgstr "Περιλαμβάνεται μία φορά για το σετ: %1$s, %2$s"
+
+msgid "Included once for the bundle: %s"
+msgstr "Περιλαμβάνεται μία φορά για το σετ: %s"
+
+msgid "Included: %s"
+msgstr "Περιλαμβάνεται: %s"
+
+msgid "Not on this item: %s"
+msgstr "Δεν ισχύει για αυτό το είδος: %s"
+
+msgid "Configure once and every unit follows. Switch off afterwards to adjust single units."
+msgstr "Διαμορφώστε μία φορά και όλα τα τεμάχια ακολουθούν. Απενεργοποιήστε το μετά για να ρυθμίσετε μεμονωμένα τεμάχια."
+
+msgid "All the same"
+msgstr "Όλα ίδια"
+
+msgctxt "bundle noun, singular"
+msgid "box"
+msgstr "πακέτο"
+
+msgctxt "bundle noun, plural"
+msgid "boxes"
+msgstr "πακέτα"
+
+msgctxt "bundle noun, plural"
+msgid "bundles"
+msgstr "σετ"
+
+msgid "No selections received."
+msgstr "Δεν ελήφθησαν επιλογές."
+
+msgid "Could not add bundle to cart."
+msgstr "Δεν ήταν δυνατή η προσθήκη του σετ στο καλάθι."
+
+msgid "\"%s\" has been added to your cart."
+msgstr "Το \"%s\" προστέθηκε στο καλάθι σας."
+
+msgid "Slim list"
+msgstr "Λεπτή λίστα"
+
+msgid "Photo row"
+msgstr "Σειρά φωτογραφιών"
+
+msgid "List"
+msgstr "Λίστα"
+
+msgid "Grid"
+msgstr "Πλέγμα"
+
+msgid "Buy 1, get the 2nd %s"
+msgstr "Αγοράστε 1, πάρτε το 2ο %s"
+
+msgid "half price"
+msgstr "στη μισή τιμή"
+
+msgid "at %s%% off"
+msgstr "με έκπτωση %s%%"
+
+msgid "Shown by the price, on the product’s card in the shop, in the cart and on the order."
+msgstr "Εμφανίζεται δίπλα στην τιμή, στην κάρτα του προϊόντος στο κατάστημα, στο καλάθι και στην παραγγελία."
+
+msgid "At what price"
+msgstr "Σε ποια τιμή"
+
+msgid "as saved"
+msgstr "όπως αποθηκεύτηκε"
+
+msgid "Percentage off"
+msgstr "Ποσοστό έκπτωσης"
+
+msgid "With every one bought"
+msgstr "Για κάθε ένα που αγοράζεται"
+
+msgid "up to"
+msgstr "έως"
+
+msgid "Most per order"
+msgstr "Μέγιστο ανά παραγγελία"
+
+msgid "per order"
+msgstr "ανά παραγγελία"
+
+msgid "A badge on the product’s card"
+msgstr "Σήμα στην κάρτα του προϊόντος"
+
+msgid "%1$s to %2$s"
+msgstr "%1$s έως %2$s"
+
+msgid "Add %1$d, save %2$s"
+msgstr "Προσθέστε %1$d, εξοικονομήστε %2$s"
+
+msgid "Add %1$d, one of them %2$s"
+msgstr "Προσθέστε %1$d, το ένα %2$s"
+
+msgid "Add %1$d, %2$d of them %3$s"
+msgstr "Προσθέστε %1$d, τα %2$d %3$s"
+
+msgid "Add %1$d: %2$s %3$s"
+msgstr "Προσθέστε %1$d: %2$s %3$s"
+
+msgid "%1$s %2$s, added to your cart automatically"
+msgstr "%1$s %2$s, προστίθεται αυτόματα στο καλάθι σας"
+
+msgid "Discount applied in your cart"
+msgstr "Η έκπτωση εφαρμόζεται στο καλάθι σας"
+
+msgid "Choose it in your cart"
+msgstr "Επιλέξτε το στο καλάθι σας"
+
+msgid "Choose it in your cart, then add it"
+msgstr "Επιλέξτε το στο καλάθι σας και προσθέστε το"
+
+msgid "The %s is out of stock."
+msgstr "Το %s έχει εξαντληθεί."
+
+msgid "If you return an item and the rest no longer qualify for the offer, the %s saving is deducted from your refund."
+msgstr "Αν επιστρέψετε ένα προϊόν και τα υπόλοιπα δεν καλύπτουν πια την προσφορά, η έκπτωση των %s αφαιρείται από την επιστροφή χρημάτων."
+
+msgid "Options charged per item"
+msgstr "Οι επιλογές χρεώνονται ανά τεμάχιο"
+
+msgid "See details"
+msgstr "Δείτε λεπτομέρειες"
+
+msgid "2nd half price"
+msgstr "2ο στη μισή τιμή"
+
+msgid "2nd %s%% off"
+msgstr "-%s%% στο 2ο"
+
+msgid "2nd %s"
+msgstr "2ο %s"
+
+msgid "Add %d more for free"
+msgid_plural "Add %d more for free"
+msgstr[0] "Προσθέστε άλλο %d δωρεάν"
+msgstr[1] "Προσθέστε άλλα %d δωρεάν"
+
+msgid "Add %1$d more, get it %2$s"
+msgid_plural "Add %1$d more, get them %2$s"
+msgstr[0] "Προσθέστε άλλο %1$d, πάρτε το %2$s"
+msgstr[1] "Προσθέστε άλλα %1$d, πάρτε τα %2$s"
+
+msgid "Add %1$d more, %2$d of them %3$s"
+msgstr "Προσθέστε άλλα %1$d, τα %2$d %3$s"
+
+msgid "Add %1$d more, one of them %2$s"
+msgstr "Προσθέστε άλλα %1$d, το ένα %2$s"
+
+msgid "Add %1$d for %2$s"
+msgid_plural "Add %1$d for %2$s"
+msgstr[0] "Προσθήκη %1$d για %2$s"
+msgstr[1] "Προσθήκη %1$d για %2$s"
+
+msgid "Add %d, free"
+msgid_plural "Add %d, free"
+msgstr[0] "Προσθήκη %d, δωρεάν"
+msgstr[1] "Προσθήκη %d, δωρεάν"
+
+msgid "Add %1$d, options %2$s"
+msgid_plural "Add %1$d, options %2$s"
+msgstr[0] "Προσθήκη %1$d, επιλογές %2$s"
+msgstr[1] "Προσθήκη %1$d, επιλογές %2$s"
+
+msgid "You’ve qualified for a free gift. Choose it in your cart."
+msgstr "Δικαιούστε δωρεάν δώρο. Επιλέξτε το στο καλάθι σας."
+
+msgid "You’ve qualified for a gift. Choose it in your cart."
+msgstr "Δικαιούστε ένα δώρο. Επιλέξτε το στο καλάθι σας."
+
+msgid "Offer applied: %1$d %2$s in your cart."
+msgid_plural "Offer applied: %1$d %2$s in your cart."
+msgstr[0] "Η προσφορά εφαρμόστηκε: %1$d %2$s στο καλάθι σας."
+msgstr[1] "Η προσφορά εφαρμόστηκε: %1$d %2$s στο καλάθι σας."
+
+msgid "Offer applied: %1$s %2$s in your cart."
+msgstr "Η προσφορά εφαρμόστηκε: %1$s %2$s στο καλάθι σας."
+
+msgid "%d in your cart."
+msgid_plural "%d in your cart."
+msgstr[0] "%d στο καλάθι σας."
+msgstr[1] "%d στο καλάθι σας."
+
+msgid "Add %1$d more, the most expensive is %2$s"
+msgid_plural "Add %1$d more, the most expensive is %2$s"
+msgstr[0] "Προσθέστε άλλο %1$d, το ακριβότερο είναι %2$s"
+msgstr[1] "Προσθέστε άλλα %1$d, το ακριβότερο είναι %2$s"
+
+msgid "Add %1$d more, the cheapest is %2$s"
+msgid_plural "Add %1$d more, the cheapest is %2$s"
+msgstr[0] "Προσθέστε άλλο %1$d, το φθηνότερο είναι %2$s"
+msgstr[1] "Προσθέστε άλλα %1$d, το φθηνότερο είναι %2$s"
+
+msgid "Shop all products in this offer"
+msgstr "Δείτε όλα τα προϊόντα της προσφοράς"
+
+msgid "Add %1$s, get %2$s %3$s"
+msgstr "Προσθέστε %1$s και πάρτε %2$s %3$s"
+
+msgid "your free gift"
+msgstr "το δωρεάν δώρο σας"
+
+msgid "your gift"
+msgstr "το δώρο σας"
+
+msgid "your free %s"
+msgstr "το δωρεάν %s σας"
+
+msgid "your %s from the offer"
+msgstr "το %s σας από την προσφορά"
+
+msgid "Not in your order yet: %s. Choose it in your cart."
+msgid_plural "Not in your order yet: %s. Choose them in your cart."
+msgstr[0] "Δεν είναι ακόμη στην παραγγελία σας: %s. Διαλέξτε το στο καλάθι σας."
+msgstr[1] "Δεν είναι ακόμη στην παραγγελία σας: %s. Διαλέξτε τα στο καλάθι σας."
+
+msgctxt "offer status"
+msgid "Archived"
+msgstr "Στο αρχείο"
+
+msgid "Running"
+msgstr "Σε εξέλιξη"
+
+msgid "Scheduled"
+msgstr "Προγραμματισμένο"
+
+msgid "Paused"
+msgstr "Σε παύση"
+
+msgid "Archived"
+msgstr "Στο αρχείο"
+
+msgid "%d offer archived."
+msgid_plural "%d offers archived."
+msgstr[0] "%d προσφορά αρχειοθετήθηκε."
+msgstr[1] "%d προσφορές αρχειοθετήθηκαν."
+
+msgid "%d offer restored, paused."
+msgid_plural "%d offers restored, paused."
+msgstr[0] "%d προσφορά επανήλθε, σε παύση."
+msgstr[1] "%d προσφορές επανήλθαν, σε παύση."
+
+msgid "%d offer paused."
+msgid_plural "%d offers paused."
+msgstr[0] "%d προσφορά σε παύση."
+msgstr[1] "%d προσφορές σε παύση."
+
+msgid "%d offer running."
+msgid_plural "%d offers running."
+msgstr[0] "%d προσφορά σε εξέλιξη."
+msgstr[1] "%d προσφορές σε εξέλιξη."
+
+msgid "%d offer deleted."
+msgid_plural "%d offers deleted."
+msgstr[0] "%d προσφορά διαγράφηκε."
+msgstr[1] "%d προσφορές διαγράφηκαν."
+
+msgid "Search offers by name, product, category, tag or brand"
+msgstr "Αναζήτηση προσφορών με όνομα, προϊόν, κατηγορία, ετικέτα ή μάρκα"
+
+msgid "Search offers"
+msgstr "Αναζήτηση προσφορών"
+
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "All types (%s)"
+msgstr "Όλοι οι τύποι (%s)"
+
+msgid "Offers by status"
+msgstr "Προσφορές ανά κατάσταση"
+
+msgid "Filtering this page. Press Enter to search all %s offers."
+msgstr "Φιλτράρισμα αυτής της σελίδας. Πατήστε Enter για αναζήτηση σε όλες τις %s προσφορές."
+
+msgid "Restore"
+msgstr "Επαναφορά"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Run"
+msgstr "Εκτέλεση"
+
+msgid "Archive"
+msgstr "Αρχειοθέτηση"
+
+msgid "Select every offer on this page"
+msgstr "Επιλογή όλων των προσφορών της σελίδας"
+
+msgid "Select"
+msgstr "Επιλογή"
+
+msgid "More for %s"
+msgstr "Περισσότερα για %s"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "On/off"
+msgstr "Ενεργή/παύση"
+
+msgid "Select %s"
+msgstr "Επιλογή %s"
+
+msgid "%s offer"
+msgid_plural "%s offers"
+msgstr[0] "%s προσφορά"
+msgstr[1] "%s προσφορές"
+
+msgid "Per page"
+msgstr "Ανά σελίδα"
+
+msgid "Inside bundles · %d"
+msgid_plural "Inside bundles · %d"
+msgstr[0] "Μέσα σε σετ · %d"
+msgstr[1] "Μέσα σε σετ · %d"
+
+msgid "A bundle's own Buy X, get Y is set in its Bundle Promotions tab."
+msgstr "Το «Αγοράζετε Χ, παίρνετε Υ» ενός σετ ορίζεται στην καρτέλα «Προωθήσεις σετ»."
+
+msgid "No offers on this page match. Press Enter to search them all."
+msgstr "Καμία προσφορά αυτής της σελίδας δεν ταιριάζει. Πατήστε Enter για αναζήτηση σε όλες."
+
+msgid "No offers match."
+msgstr "Καμία προσφορά δεν ταιριάζει."
+
+msgid "Clear the search to see them all."
+msgstr "Καθαρίστε την αναζήτηση για να τις δείτε όλες."
+
+msgid "Offers for one product are set on that product, in its BundleBoss tab, and listed here too: pause any of them here."
+msgstr "Οι προσφορές για ένα προϊόν ορίζονται στο ίδιο το προϊόν, στην καρτέλα BundleBoss, και εμφανίζονται και εδώ: μπορείτε να θέσετε οποιαδήποτε σε παύση από εδώ."
+
+msgid "Offers"
+msgstr "Προσφορές"
+
+msgid "Not running"
+msgstr "Ανενεργή"
+
+msgid "Set on the product"
+msgstr "Ορίζεται στο προϊόν"
+
+msgid "Set here"
+msgstr "Ορίζεται εδώ"
+
+msgid "That offer is gone. Reload the page."
+msgstr "Αυτή η προσφορά δεν υπάρχει πια. Φορτώστε ξανά τη σελίδα."
+
+msgid "Offer deleted."
+msgstr "Η προσφορά διαγράφηκε."
+
+msgid "Loading offers…"
+msgstr "Φόρτωση προσφορών…"
+
+msgid "Offer badge on shop pages"
+msgstr "Σήμα προσφοράς στις σελίδες του καταστήματος"
+
+msgid "Only on products in a running offer, naming the offer."
+msgstr "Μόνο σε προϊόντα με ενεργή προσφορά, με το όνομα της προσφοράς."
+
+msgid "No offers yet"
+msgstr "Δεν υπάρχουν ακόμα προσφορές"
+
+msgid "Set an offer on any product, in its BundleBoss tab."
+msgstr "Ορίστε μια προσφορά σε οποιοδήποτε προϊόν, στην καρτέλα BundleBoss του."
+
+msgid "%d selected"
+msgstr "%d επιλεγμένες"
+
+msgid "Press again to delete for good"
+msgstr "Πατήστε ξανά για οριστική διαγραφή"
+
+msgid "Delete %d offers for good?"
+msgstr "Οριστική διαγραφή %d προσφορών;"
+
+msgid "The offer has ended, so the free %s is not in this cart."
+msgstr "Η προσφορά έχει λήξει, οπότε το δωρεάν %s δεν είναι σε αυτό το καλάθι."
+
+msgid "Your free %s: choose its options"
+msgstr "Το δωρεάν %s σας: διαλέξτε τις επιλογές του"
+
+msgid "Your %s from the offer: choose its options"
+msgstr "Το %s της προσφοράς: διαλέξτε τις επιλογές του"
+
+msgid "%s is back at its original price."
+msgstr "Το %s επέστρεψε στην αρχική του τιμή."
+
+msgid "Rebuilt from order #%s at today's prices."
+msgstr "Δημιουργήθηκε ξανά από την παραγγελία #%s με τις σημερινές τιμές."
+
+msgid "Today's offer is applied again."
+msgstr "Η σημερινή προσφορά εφαρμόζεται ξανά."
+
+msgid "Includes the %d in your cart"
+msgid_plural "Includes the %d in your cart"
+msgstr[0] "Περιλαμβάνει %d τεμάχιο από το καλάθι σας"
+msgstr[1] "Περιλαμβάνει %d τεμάχια από το καλάθι σας"
+
+msgid "Add %1$d more %2$s, get it %3$s"
+msgid_plural "Add %1$d more %2$s, get them %3$s"
+msgstr[0] "Προσθέστε άλλο %1$d %2$s, πάρτε το %3$s"
+msgstr[1] "Προσθέστε άλλα %1$d %2$s, πάρτε τα %3$s"
+
+msgid "Add %1$d more %2$s, %3$d of them %4$s"
+msgstr "Προσθέστε άλλα %1$d %2$s, τα %3$d %4$s"
+
+msgid "Add %1$d more %2$s, one of them %3$s"
+msgstr "Προσθέστε άλλα %1$d %2$s, το ένα %3$s"
+
+msgid "save %s"
+msgstr "εξοικονομήστε %s"
+
+msgid "Buy %1$d, get %2$s %3$s"
+msgstr "Αγοράστε %1$d, πάρτε %2$s %3$s"
+
+msgid "Get %1$s %2$s"
+msgstr "Πάρτε %1$s %2$s"
+
+msgid "Up to %1$d %2$s per order"
+msgid_plural "Up to %1$d %2$s per order"
+msgstr[0] "Έως %1$d %2$s ανά παραγγελία"
+msgstr[1] "Έως %1$d %2$s ανά παραγγελία"
+
+msgid "No code needed"
+msgstr "Χωρίς κωδικό"
+
+msgid "The free %s was removed from your cart because the offer no longer applies."
+msgstr "Το δωρεάν %s αφαιρέθηκε από το καλάθι σας, επειδή η προσφορά δεν ισχύει πια."
+
+msgid "The %s was removed from your cart because its offer no longer applies."
+msgstr "Το %s αφαιρέθηκε από το καλάθι σας, επειδή η προσφορά του δεν ισχύει πια."
+
+msgid "Charged per item"
+msgstr "Χρεώνονται ανά τεμάχιο"
+
+msgid "Total savings:"
+msgstr "Συνολική εξοικονόμηση:"
+
+msgid "If one comes back and the rest no longer make the deal, take %s off its refund."
+msgstr "Αν επιστραφεί ένα και τα υπόλοιπα δεν καλύπτουν πια την προσφορά, αφαιρέστε %s από την επιστροφή χρημάτων του."
+
+msgid "If one item of the deal comes back, its share is %s; any other one, its full price."
+msgstr "Αν επιστραφεί ένα προϊόν της προσφοράς, το μερίδιό του είναι %s· οποιοδήποτε άλλο, ολόκληρη η τιμή του."
+
+msgid "If one item of the deal comes back, its share is %s."
+msgstr "Αν επιστραφεί ένα προϊόν της προσφοράς, το μερίδιό του είναι %s."
+
+msgid "If you return the %1$s and the rest no longer qualify for the offer, the %2$s saving is deducted from your refund."
+msgstr "Αν επιστρέψετε το %1$s και τα υπόλοιπα δεν καλύπτουν πια την προσφορά, η έκπτωση των %2$s αφαιρείται από την επιστροφή χρημάτων."
+
+msgid "Got it"
+msgstr "Εντάξει"
+
+msgid "Skip tour"
+msgstr "Παράλειψη ξενάγησης"
+
+msgid "Add a product"
+msgstr "Προσθήκη προϊόντος"
+
+msgid "BundleBoss is ready. Add a new product, pick the Bundle type, and this short tour will walk you through the rest."
+msgstr "Το BundleBoss είναι έτοιμο. Προσθέστε ένα νέο προϊόν, διαλέξτε τον τύπο Σετ, και αυτή η σύντομη ξενάγηση θα σας δείξει τα υπόλοιπα."
+
+msgid "Pick the Bundle type"
+msgstr "Διαλέξτε τον τύπο Σετ"
+
+msgid "Choose “Bundle” here. The product data tabs below switch to bundle mode the moment you do."
+msgstr "Επιλέξτε εδώ «Σετ». Οι καρτέλες δεδομένων προϊόντος από κάτω περνούν αμέσως σε λειτουργία σετ."
+
+msgid "Add your items"
+msgstr "Προσθέστε τα είδη σας"
+
+msgid "Bundle Items is where the bundle takes shape: search for products, set quantities, and mark items optional if shoppers may leave them out."
+msgstr "Στα Είδη σετ παίρνει μορφή το σετ: αναζητήστε προϊόντα, ορίστε ποσότητες και σημειώστε προαιρετικά τα είδη που ο πελάτης μπορεί να αφήσει έξω."
+
+msgid "Decide the price"
+msgstr "Αποφασίστε την τιμή"
+
+msgid "Bundle Pricing sets the cost: a percentage off the items added up, a set amount off, or one fixed price for the whole bundle."
+msgstr "Η Τιμολόγηση σετ ορίζει το κόστος: ποσοστό έκπτωσης στο άθροισμα των ειδών, σταθερό ποσό έκπτωσης, ή μία σταθερή τιμή για όλο το σετ."
+
+msgid "Publish it"
+msgstr "Δημοσιεύστε το"
+
+msgid "That’s it. Publish, and your product page shows the finished bundle automatically. Every screen here has “?” tips when you need detail."
+msgstr "Αυτό ήταν. Δημοσιεύστε, και η σελίδα του προϊόντος σας δείχνει αυτόματα το έτοιμο σετ. Κάθε οθόνη εδώ έχει συμβουλές «;» όταν χρειάζεστε λεπτομέρειες."
+
+msgid "Pack size"
+msgstr "Μέγεθος πακέτου"
+
+msgid "Selected items"
+msgstr "Επιλεγμένα είδη"
+
+msgid "Item"
+msgstr "Είδος"
+
+msgid "Bundle discount"
+msgstr "Έκπτωση σετ"
+
+msgid "Bundle contents: pick list"
+msgstr "Περιεχόμενα σετ: λίστα επιλογής"
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "download"
+msgstr "λήψη"
+
+msgid "Stock reduced for bundle contents:"
+msgstr "Το απόθεμα μειώθηκε για τα περιεχόμενα του σετ:"
+
+msgid "Stock restored for bundle contents:"
+msgstr "Το απόθεμα επαναφέρθηκε για τα περιεχόμενα του σετ:"
+
+msgid "Search products"
+msgstr "Αναζήτηση προϊόντων"
+
+msgid "Bundle Items"
+msgstr "Είδη σετ"
+
+msgid "Bundle Pricing"
+msgstr "Τιμολόγηση σετ"
+
+msgid "Bundle Promotions"
+msgstr "Προωθήσεις σετ"
+
+msgid "Bundle Display"
+msgstr "Εμφάνιση σετ"
+
+msgid "Help"
+msgstr "Βοήθεια"
+
+msgid "Bundle orders so far"
+msgstr "Παραγγελίες με σετ μέχρι τώρα"
+
+msgid "Your bundles are selling."
+msgstr "Τα σετ σας πουλάνε."
+
+msgid "If BundleBoss has been good for your shop, a short review on WordPress.org helps other shops find it. If something isn't right, tell us in the support forum and we'll fix it."
+msgstr "Αν το BundleBoss έχει βοηθήσει το κατάστημά σας, μια σύντομη αξιολόγηση στο WordPress.org βοηθά άλλα καταστήματα να το βρουν. Αν κάτι δεν πάει καλά, πείτε το μας στο φόρουμ υποστήριξης και θα το διορθώσουμε."
+
+msgid "Leave a review"
+msgstr "Αφήστε μια αξιολόγηση"
+
+msgid "Something isn't right"
+msgstr "Κάτι δεν πάει καλά"
+
+msgid "No thanks"
+msgstr "Όχι, ευχαριστώ"
+
+msgid "Swatch colour"
+msgstr "Χρώμα δείγματος"
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option."
+msgstr "Προαιρετικό. Όταν οριστεί, το BundleBoss δείχνει ένα δείγμα χρώματος αντί για ετικέτα κειμένου σε αυτή την επιλογή."
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option. Clear the field to go back to text."
+msgstr "Προαιρετικό. Όταν οριστεί, το BundleBoss δείχνει ένα δείγμα χρώματος αντί για ετικέτα κειμένου σε αυτή την επιλογή. Καθαρίστε το πεδίο για να επιστρέψετε στο κείμενο."
+
+msgid "Swatch"
+msgstr "Δείγμα"
+
+msgid "No file uploaded."
+msgstr "Δεν μεταφορτώθηκε αρχείο."
+
+msgid "The file is not valid JSON."
+msgstr "Το αρχείο δεν είναι έγκυρο JSON."
+
+msgid "The link you followed has expired."
+msgstr "Ο σύνδεσμος που ακολουθήσατε έχει λήξει."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "BundleBoss Tools"
+msgstr "Εργαλεία BundleBoss"
+
+msgid "Settings saved."
+msgstr "Οι ρυθμίσεις αποθηκεύτηκαν."
+
+msgid "Import failed."
+msgstr "Η εισαγωγή απέτυχε."
+
+msgid "Import finished: %1$s, %2$s."
+msgstr "Η εισαγωγή ολοκληρώθηκε: %1$s, %2$s."
+
+msgid "%d bundle created"
+msgid_plural "%d bundles created"
+msgstr[0] "δημιουργήθηκε %d σετ"
+msgstr[1] "δημιουργήθηκαν %d σετ"
+
+msgid "%d updated"
+msgid_plural "%d updated"
+msgstr[0] "%d ενημερώθηκε"
+msgstr[1] "%d ενημερώθηκαν"
+
+msgid "Back up and move your bundles, and control how they look on your storefront."
+msgstr "Κρατήστε αντίγραφα ασφαλείας των σετ σας, μεταφέρετέ τα, και ελέγξτε την εμφάνισή τους στο κατάστημα."
+
+msgid "Upgrade to BundleBoss Pro"
+msgstr "Αναβάθμιση σε BundleBoss Pro"
+
+msgid "You are on the free version. Pro adds the power features:"
+msgstr "Χρησιμοποιείτε τη δωρεάν έκδοση. Το Pro προσθέτει τις δυνατές λειτουργίες:"
+
+msgid "Step by step and Configurator layouts, and build a box"
+msgstr "Διατάξεις Βήμα βήμα και Διαμορφωτής, και «φτιάξτε το πακέτο σας»"
+
+msgid "Choice slots with compatibility rules"
+msgstr "Θέσεις επιλογής με κανόνες συμβατότητας"
+
+msgid "Per-item personalisation and file uploads"
+msgstr "Προσωποποίηση ανά είδος και μεταφόρτωση αρχείων"
+
+msgid "The variation quantity grid (order by size and colour)"
+msgstr "Το πλέγμα ποσοτήτων παραλλαγών (παραγγελία ανά μέγεθος και χρώμα)"
+
+msgid "Offers across products (3 for 2 on a category, a free gift) and gift mode"
+msgstr "Προσφορές σε πολλά προϊόντα (3 με 2 σε μια κατηγορία, ένα δώρο) και λειτουργία δώρου"
+
+msgid "See Pro plans"
+msgstr "Δείτε τα πλάνα Pro"
+
+msgid "Export"
+msgstr "Εξαγωγή"
+
+msgid "bundle on this store"
+msgid_plural "bundles on this store"
+msgstr[0] "σετ σε αυτό το κατάστημα"
+msgstr[1] "σετ σε αυτό το κατάστημα"
+
+msgid "Download them all as one portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site."
+msgstr "Κατεβάστε τα όλα σε ένα φορητό αρχείο JSON: είδη, δεξαμενές επιλογών, κανόνες, τιμές και προωθήσεις. Χρησιμοποιήστε το ως αντίγραφο ασφαλείας ή για να μεταφέρετε σετ σε άλλον ιστότοπο."
+
+msgid "Download export"
+msgstr "Λήψη εξαγωγής"
+
+msgid "Import"
+msgstr "Εισαγωγή"
+
+msgid "Upload a BundleBoss export. Existing bundles are updated, new ones are created as drafts."
+msgstr "Μεταφορτώστε μια εξαγωγή BundleBoss. Τα υπάρχοντα σετ ενημερώνονται και τα νέα δημιουργούνται ως προσχέδια."
+
+msgid "How matching works"
+msgstr "Πώς λειτουργεί η αντιστοίχιση"
+
+msgid "Bundles are matched by slug: existing ones are updated, new ones are created, and each keeps the status it was exported with (published, draft or private). Products are matched by SKU, then slug. Images are re-linked when the same file exists in this media library (always true when restoring on the same site); they are never downloaded. Anything that cannot be found on this site is reported after the import, never guessed."
+msgstr "Τα σετ αντιστοιχίζονται με το σύντομο όνομα (slug): τα υπάρχοντα ενημερώνονται, τα νέα δημιουργούνται και το καθένα κρατά την κατάσταση με την οποία εξήχθη (δημοσιευμένο, πρόχειρο ή ιδιωτικό). Τα προϊόντα αντιστοιχίζονται με SKU και μετά με slug. Οι εικόνες επανασυνδέονται όταν το ίδιο αρχείο υπάρχει σε αυτή τη βιβλιοθήκη πολυμέσων (πάντα ισχύει στην επαναφορά στον ίδιο ιστότοπο). Δεν κατεβαίνουν ποτέ. Ό,τι δεν βρεθεί σε αυτόν τον ιστότοπο αναφέρεται μετά την εισαγωγή, δεν εικάζεται ποτέ."
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgid "How your bundle pages look and speak on the storefront."
+msgstr "Πώς φαίνονται και πώς μιλούν οι σελίδες των σετ σας στο κατάστημα."
+
+msgid "The accent used across the builder: buttons, highlights and links. Leave it empty for the default, which is built to sit cleanly on any theme."
+msgstr "Ο τόνος που χρησιμοποιείται σε όλο τον διαμορφωτή: κουμπιά, επισημάνσεις και σύνδεσμοι. Αφήστε το κενό για την προεπιλογή, φτιαγμένη να ταιριάζει καθαρά σε κάθε θέμα."
+
+msgid "Bundle word"
+msgstr "Λέξη για το σετ"
+
+msgid "What your shoppers call one of these: \"box\", \"kit\", \"hamper\", \"case\". Leave empty for automatic: \"box\" for build-a-box bundles, \"bundle\" for everything else."
+msgstr "Πώς λένε οι πελάτες σας ένα από αυτά: «πακέτο», «κιτ», «καλάθι δώρου», «κασετίνα». Αφήστε το κενό για αυτόματο: «πακέτο» στα σετ «φτιάξτε το πακέτο σας» και «σετ» για όλα τα άλλα."
+
+msgid "Singular"
+msgstr "Ενικός"
+
+msgid "box"
+msgstr "πακέτο"
+
+msgid "Plural"
+msgstr "Πληθυντικός"
+
+msgid "boxes"
+msgstr "πακέτα"
+
+msgid "Your shoppers see"
+msgstr "Οι πελάτες σας βλέπουν"
+
+msgid "2+ %s: 10% off"
+msgstr "2+ %s: έκπτωση 10%"
+
+msgid "Bundle label"
+msgstr "Ετικέτα σετ"
+
+msgid "The small label that marks a bundle on your shop's product cards and above its title on its own page."
+msgstr "Η μικρή ετικέτα που δείχνει ένα σετ στις κάρτες προϊόντων του καταστήματός σας και πάνω από τον τίτλο του στη δική του σελίδα."
+
+msgid "Show it"
+msgstr "Εμφάνιση"
+
+msgid "Rounded"
+msgstr "Στρογγυλεμένο"
+
+msgid "Friendly, the default"
+msgstr "Φιλικό, η προεπιλογή"
+
+msgid "Soft"
+msgstr "Απαλό"
+
+msgid "Sits between the two"
+msgstr "Ανάμεσα στα δύο"
+
+msgid "Square"
+msgstr "Τετράγωνο"
+
+msgid "Sharp and technical"
+msgstr "Αιχμηρό και τεχνικό"
+
+msgid "Corner style"
+msgstr "Στυλ γωνιών"
+
+msgid "How round the builder's cards, buttons and chips are. Colour swatches stay round whatever you pick."
+msgstr "Πόσο στρογγυλεμένες είναι οι κάρτες, τα κουμπιά και τα πλακίδια του διαμορφωτή. Τα δείγματα χρωμάτων μένουν στρογγυλά ό,τι κι αν διαλέξετε."
+
+msgid "Colours from your swatch plugin"
+msgstr "Χρώματα από το πρόσθετο δειγμάτων σας"
+
+msgid "Show the colours you set in Qode or VillaTheme Variation Swatches as dots in your bundles, as on your product pages."
+msgstr "Εμφάνιση των χρωμάτων που ορίσατε στο Qode ή στο VillaTheme Variation Swatches ως κουκκίδες στα σετ σας, όπως στις σελίδες προϊόντων σας."
+
+msgid "Show them as dots"
+msgstr "Εμφάνιση ως κουκκίδες"
+
+msgid "Ready to add again"
+msgstr "Έτοιμο για νέα προσθήκη"
+
+msgid "Works like any product: a quantity box, the same button after adding, no reload. Item cards stay open."
+msgstr "Λειτουργεί όπως κάθε προϊόν: πεδίο ποσότητας, το ίδιο κουμπί μετά την προσθήκη, χωρίς επαναφόρτωση. Οι κάρτες των ειδών μένουν ανοιχτές."
+
+msgid "List the bundles in the cart"
+msgstr "Λίστα με τα σετ στο καλάθι"
+
+msgid "Shows the %1$s already in the cart and a %2$s button. Item cards fold."
+msgstr "Εμφανίζει τα %1$s που είναι ήδη στο καλάθι και ένα κουμπί «%2$s». Οι κάρτες των ειδών διπλώνουν."
+
+msgid "Build a new %s"
+msgstr "Φτιάξτε νέο %s"
+
+msgid "After adding to the cart"
+msgstr "Μετά την προσθήκη στο καλάθι"
+
+msgid "What the bundle page does once a bundle is in the cart."
+msgstr "Τι κάνει η σελίδα του σετ όταν ένα σετ μπει στο καλάθι."
+
+msgid "Optional items"
+msgstr "Προαιρετικά είδη"
+
+msgid "Items a shopper can leave out of a bundle. Turn this off to start them left out, so shoppers add the ones they want."
+msgstr "Είδη που ο πελάτης μπορεί να αφήσει έξω από ένα σετ. Απενεργοποιήστε το για να ξεκινούν εκτός, ώστε οι πελάτες να προσθέτουν όσα θέλουν."
+
+msgid "Start them included"
+msgstr "Να ξεκινούν μέσα στο σετ"
+
+msgid "Data"
+msgstr "Δεδομένα"
+
+msgid "Delete all BundleBoss data when the plugin is uninstalled"
+msgstr "Διαγραφή όλων των δεδομένων του BundleBoss κατά την απεγκατάσταση του πρόσθετου"
+
+msgid "Off by default. Deactivating or uninstalling normally keeps every bundle safe. Turn this on only if you want uninstalling to permanently remove all bundle products, their configuration and plugin settings."
+msgstr "Ανενεργό από προεπιλογή. Η απενεργοποίηση ή η απεγκατάσταση κανονικά κρατά κάθε σετ ασφαλές. Ενεργοποιήστε το μόνο αν θέλετε η απεγκατάσταση να αφαιρέσει οριστικά όλα τα προϊόντα σετ, τη διαμόρφωσή τους και τις ρυθμίσεις του πρόσθετου."
+
+msgid "Uninstalling will permanently delete your %d bundle and every setting. Download an export first."
+msgid_plural "Uninstalling will permanently delete all %d bundles and every setting. Download an export first."
+msgstr[0] "Η απεγκατάσταση θα διαγράψει οριστικά το %d σετ σας και κάθε ρύθμιση. Κατεβάστε πρώτα μια εξαγωγή."
+msgstr[1] "Η απεγκατάσταση θα διαγράψει οριστικά και τα %d σετ και κάθε ρύθμιση. Κατεβάστε πρώτα μια εξαγωγή."
+
+msgid "%s (included)"
+msgstr "%s (περιλαμβάνεται)"
+
+msgid "Dismiss"
+msgstr "Απόρριψη"
+
+msgid "What's new"
+msgstr "Τι νέο υπάρχει"
+
+msgid "Add to cart like any product"
+msgstr "Προσθήκη στο καλάθι όπως κάθε προϊόν"
+
+msgid "A quantity box, and the same button after adding. Choose it in Tools > Appearance."
+msgstr "Πεδίο ποσότητας και το ίδιο κουμπί μετά την προσθήκη. Επιλέξτε το στα Εργαλεία > Εμφάνιση."
+
+msgid "Free gifts by spend now show at the top of the cart."
+msgstr "Τα δωρεάν δώρα για αγορές από ένα ποσό εμφανίζονται τώρα στην κορυφή του καλαθιού."
+
+msgid "This bundle is currently unavailable."
+msgstr "Αυτό το σετ δεν είναι διαθέσιμο αυτή τη στιγμή."
+
+msgid "Sale Ending in"
+msgstr "Η προσφορά λήγει σε"
+
+msgid "Days"
+msgstr "Ημέρες"
+
+msgid "Hrs"
+msgstr "Ώρες"
+
+msgid "Min"
+msgstr "Λεπ."
+
+msgid "Sec"
+msgstr "Δευτ."
+
+msgid "1 %1$s: %2$s%% off"
+msgstr "1 %1$s: έκπτωση %2$s%%"
+
+msgid "%s off"
+msgstr "έκπτωση %s"
+
+msgid "%1$d+ %2$s: %3$s%% off"
+msgstr "%1$d+ %2$s: έκπτωση %3$s%%"
+
+msgid "In this bundle"
+msgstr "Σε αυτό το σετ"
+
+msgid "Choose a size · %s"
+msgstr "Διαλέξτε μέγεθος · %s"
+
+msgid "Choose a size · %1$s to %2$s"
+msgstr "Διαλέξτε μέγεθος · %1$s έως %2$s"
+
+msgid "Add %1$d to %2$d"
+msgstr "Προσθέστε %1$d έως %2$d"
+
+msgid "Add %d"
+msgstr "Προσθέστε %d"
+
+msgid "Add at least %d"
+msgstr "Προσθέστε τουλάχιστον %d"
+
+msgid "Add up to %d"
+msgstr "Προσθέστε έως %d"
+
+msgid "Choose 1 option · quantity %d or more"
+msgstr "Διαλέξτε 1 · ποσότητα %d ή περισσότερα"
+
+msgid "Choose 1 option · quantity %1$d to %2$d"
+msgstr "Διαλέξτε 1 · ποσότητα %1$d έως %2$d"
+
+msgid "Choose 1 option · quantity %d"
+msgstr "Διαλέξτε 1 · ποσότητα %d"
+
+msgid "Choose 1 option"
+msgstr "Διαλέξτε 1"
+
+msgid "Choose %d or more"
+msgstr "Διαλέξτε %d ή περισσότερα"
+
+msgid "Include %s"
+msgstr "Προσθήκη %s"
+
+msgid "Editing %1$d identical %2$s"
+msgstr "Επεξεργασία %1$d ίδιων %2$s"
+
+msgid "In your %s"
+msgstr "Στο %s σας"
+
+msgid "What's inside"
+msgstr "Τι περιέχει"
 
 msgid "Total"
 msgstr "Σύνολο"
 
-msgid "Update Bundle"
-msgstr "Ενημέρωση σετ"
+msgid "How many?"
+msgstr "Πόσα;"
 
-msgid "Add Bundle to Cart"
-msgstr "Προσθήκη στο καλάθι"
+msgid "Bundle quantity"
+msgstr "Ποσότητα σετ"
+
+msgid "Start another %s"
+msgstr "Ξεκινήστε νέο %s"
+
+msgid "Picks cleared"
+msgstr "Οι επιλογές καθαρίστηκαν"
 
 msgid "The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help."
 msgstr "Ο διαμορφωτής του σετ δεν φόρτωσε. Ανανεώστε τη σελίδα και αν συνεχιστεί, επικοινωνήστε μαζί μας για να βοηθήσουμε."
@@ -144,261 +3137,135 @@ msgstr "Μπορεί επίσης να σας αρέσει"
 msgid "Previous"
 msgstr "Προηγούμενο"
 
-msgid "Next"
-msgstr "Επόμενο"
-
 msgid "Configure →"
 msgstr "Διαμόρφωση →"
 
-# ── Price display (product class) ─────────────────────────────────
+msgid "Gift message"
+msgstr "Μήνυμα δώρου"
 
-msgid "Configure to see price"
-msgstr "Διαμορφώστε για να δείτε την τιμή"
+msgid "Choose an option"
+msgstr "Κάντε μία επιλογή"
 
-msgid "From"
-msgstr "Από"
+msgid "Add gift wrap"
+msgstr "Προσθήκη συσκευασίας δώρου"
 
-# ── Frontend (product page engine) ────────────────────────────────
+msgid "Personalisation"
+msgstr "Προσωποποίηση"
 
-msgid "This combination is currently unavailable"
-msgstr "Αυτός ο συνδυασμός δεν είναι διαθέσιμος αυτή τη στιγμή"
+msgid "Invalid choice slot."
+msgstr "Μη έγκυρη θέση επιλογής."
 
-msgid "You save"
-msgstr "Κερδίζετε"
+msgid "%d%% off"
+msgstr "έκπτωση %d%%"
 
-msgid "Only 1 left"
-msgstr "Μόνο 1 διαθέσιμο"
+msgid "Sale"
+msgstr "Προσφορά"
 
-msgid "Only {n} left"
-msgstr "Μόνο {n} διαθέσιμα"
+msgid "Popular"
+msgstr "Δημοφιλές"
 
-msgid "Not enough stock for one or more of your selections."
-msgstr "Ανεπαρκές απόθεμα για μία ή περισσότερες από τις επιλογές σας."
+msgid "Limited to %1$d by your %2$s choice"
+msgstr "Περιορίζεται σε %1$d από την επιλογή σας στο %2$s"
 
-msgid "Bundle added to your cart."
-msgstr "Το σετ προστέθηκε στο καλάθι σας."
+msgid "This product is not available for this slot."
+msgstr "Αυτό το προϊόν δεν είναι διαθέσιμο για αυτή τη θέση."
 
-msgid "View cart"
-msgstr "Προβολή καλαθιού"
+msgid "%d more item"
+msgid_plural "%d more items"
+msgstr[0] "%d τεμάχιο ακόμη"
+msgstr[1] "%d τεμάχια ακόμη"
 
-msgid "Link copied ✓"
-msgstr "Ο σύνδεσμος αντιγράφηκε ✓"
+msgid "Upgrade for %s"
+msgstr "Αναβάθμιση για %s"
 
-msgid "Copy this link:"
-msgstr "Αντιγράψτε τον σύνδεσμο:"
+msgid "Upgrade"
+msgstr "Αναβάθμιση"
 
-msgid "A bundle product could not be found."
-msgstr "Ένα προϊόν του σετ δεν βρέθηκε."
+msgid "%1$s · %2$s each"
+msgstr "%1$s · %2$s το τεμάχιο"
 
-#, php-format
-msgid "Please select at least %1$d item for %2$s."
-msgid_plural "Please select at least %1$d items for %2$s."
-msgstr[0] "Επιλέξτε τουλάχιστον %1$d τεμάχιο για %2$s."
-msgstr[1] "Επιλέξτε τουλάχιστον %1$d τεμάχια για %2$s."
+msgid "Your box is full. %s less per item, and your picks stay."
+msgstr "Το κουτί σας γέμισε. %s λιγότερο ανά τεμάχιο, και οι επιλογές σας μένουν."
 
-#, php-format
-msgid "Please complete all selections for %s."
-msgstr "Ολοκληρώστε όλες τις επιλογές για %s."
+msgid "%1$s · %2$d more items"
+msgstr "%1$s · %2$d τεμάχια ακόμη"
 
-msgid "Invalid variation selected."
-msgstr "Επιλέχθηκε μη έγκυρη παραλλαγή."
+msgid "Your box is full. Your picks stay."
+msgstr "Το κουτί σας γέμισε. Οι επιλογές σας μένουν."
 
-#, php-format
-msgid "Sorry, \"%1$s (%2$s)\" is out of stock."
-msgstr "Λυπούμαστε, το \"%1$s (%2$s)\" είναι εξαντλημένο."
+msgid "%1$s chosen. Pick %2$d more."
+msgstr "Τώρα: %1$s. Διαλέξτε %2$d ακόμη."
 
-msgid "An invalid option was selected."
-msgstr "Επιλέχθηκε μη έγκυρη επιλογή."
+msgid "Buy one, get one free"
+msgstr "1+1 δώρο"
 
-#, php-format
-msgid "Sorry, only %1$d of \"%2$s (%3$s)\" still available."
-msgstr "Λυπούμαστε, μόνο %1$d από το \"%2$s (%3$s)\" είναι ακόμη διαθέσιμα."
+msgid "Buy %1$d, get %2$d free"
+msgstr "Αγοράζοντας %1$d, παίρνετε %2$d δώρο"
 
-#, php-format
-msgid "Please choose at least %1$d item for %2$s."
-msgid_plural "Please choose at least %1$d items for %2$s."
-msgstr[0] "Επιλέξτε τουλάχιστον %1$d τεμάχιο για %2$s."
-msgstr[1] "Επιλέξτε τουλάχιστον %1$d τεμάχια για %2$s."
-
-#, php-format
-msgid "Please choose at most %1$d item for %2$s."
-msgid_plural "Please choose at most %1$d items for %2$s."
-msgstr[0] "Επιλέξτε έως %1$d τεμάχιο για %2$s."
-msgstr[1] "Επιλέξτε έως %1$d τεμάχια για %2$s."
-
-msgid "Quantity"
-msgstr "Ποσότητα"
-
-msgid "Decrease quantity"
-msgstr "Μείωση ποσότητας"
-
-msgid "Increase quantity"
-msgstr "Αύξηση ποσότητας"
-
-msgid "Configure once and every unit follows. Switch off afterwards to adjust single units."
-msgstr "Διαμορφώστε μία φορά και όλα τα τεμάχια ακολουθούν. Απενεργοποιήστε το μετά για να ρυθμίσετε μεμονωμένα τεμάχια."
-
-msgid "All the same"
-msgstr "Όλα ίδια"
-
-msgid "Preview"
-msgstr "Προεπισκόπηση"
-
-msgid "Price"
-msgstr "Τιμή"
-
-msgid "No selections received."
-msgstr "Δεν ελήφθησαν επιλογές."
-
-msgid "Could not add bundle to cart."
-msgstr "Δεν ήταν δυνατή η προσθήκη του σετ στο καλάθι."
-
-#, php-format
-msgid "\"%s\" has been added to your cart."
-msgstr "Το \"%s\" προστέθηκε στο καλάθι σας."
-
-#, php-format
-msgid "Sorry, \"%s\" is out of stock."
-msgstr "Λυπούμαστε, το \"%s\" είναι εξαντλημένο."
-
-#, php-format
-msgid "Sorry, only %1$d of \"%2$s\" still available."
-msgstr "Λυπούμαστε, μόνο %1$d από το \"%2$s\" είναι ακόμη διαθέσιμα."
-
-msgid "Bundle"
-msgstr "Σετ"
-
-msgid "Choose…"
-msgstr "Επιλέξτε…"
-
-#, php-format
-msgid "Item %d"
-msgstr "Τεμάχιο %d"
-
-msgid "Invalid bundle."
-msgstr "Μη έγκυρο σετ."
-
-# ── Cart ──────────────────────────────────────────────────────────
-
-#, php-format
-msgid "Add %1$d more %2$s to unlock %3$s%% off."
-msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
-msgstr[0] "Προσθέστε άλλο %1$d %2$s για έκπτωση %3$s%%."
-msgstr[1] "Προσθέστε άλλα %1$d %2$s για έκπτωση %3$s%%."
-
-msgid "+ Add another like this"
-msgstr "+ Προσθέστε άλλο ένα ίδιο"
-
-msgid "or configure a different one"
-msgstr "ή διαμορφώστε ένα διαφορετικό"
-
-msgid "This bundle needs to be configured first. Please choose its contents on the product page."
-msgstr "Αυτό το σετ χρειάζεται πρώτα διαμόρφωση. Επιλέξτε το περιεχόμενό του στη σελίδα του προϊόντος."
-
-msgid "Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again."
-msgstr "Λυπούμαστε, ένα προϊόν σε κάποιο από τα σετ σας δεν είναι πλέον διαθέσιμο. Επεξεργαστείτε το καλάθι σας και δοκιμάστε ξανά."
-
-#, php-format
-msgid "Sorry, \"%s\" in your bundle is out of stock. Please edit your cart and try again."
-msgstr "Λυπούμαστε, το \"%s\" του σετ σας είναι εξαντλημένο. Επεξεργαστείτε το καλάθι σας και δοκιμάστε ξανά."
-
-#, php-format
-msgid "Sorry, we do not have enough \"%1$s\" in stock (%2$d available). Please reduce the quantity in your cart and try again."
-msgstr "Λυπούμαστε, δεν υπάρχει αρκετό απόθεμα για το \"%1$s\" (%2$d διαθέσιμα). Μειώστε την ποσότητα στο καλάθι σας και δοκιμάστε ξανά."
-
-#, php-format
-msgid "%1$s each × %2$d"
-msgstr "%1$s το τεμάχιο × %2$d"
-
-msgid "Edit"
-msgstr "Επεξεργασία"
-
-msgid "Complete your order"
-msgstr "Ολοκληρώστε την παραγγελία σας"
-
-# ── Orders (customer-visible rows) ────────────────────────────────
-
-msgid "Bundle discount"
-msgstr "Έκπτωση σετ"
-
-# ── Build-a-box (the pack builder) ────────────────────────────────
+msgid "Buy %1$d, get %2$d at %3$d%% off"
+msgstr "Αγοράζοντας %1$d, παίρνετε %2$d με έκπτωση %3$d%%"
 
 msgid "your box"
 msgstr "το πακέτο σας"
 
-#, php-format
 msgid "Please choose a size for \"%s\"."
-msgstr "Επιλέξτε μέγεθος για \"%s\"."
+msgstr "Διαλέξτε μέγεθος για \"%s\"."
 
-#, php-format
 msgid "Please add items to \"%s\"."
 msgstr "Προσθέστε προϊόντα στο \"%s\"."
 
-#, php-format
 msgid "Please add at least %1$d item to \"%2$s\"."
 msgid_plural "Please add at least %1$d items to \"%2$s\"."
-msgstr[0] "Προσθέστε τουλάχιστον %1$d τεμάχιο στο \"%2$s\"."
-msgstr[1] "Προσθέστε τουλάχιστον %1$d τεμάχια στο \"%2$s\"."
+msgstr[0] "Προσθέστε τουλάχιστον %1$d είδος στο \"%2$s\"."
+msgstr[1] "Προσθέστε τουλάχιστον %1$d είδη στο \"%2$s\"."
 
-#, php-format
 msgid "You can add at most %1$d to \"%2$s\"."
 msgstr "Μπορείτε να προσθέσετε έως %1$d στο \"%2$s\"."
 
-#, php-format
 msgid "Please choose at most %1$d different item for \"%2$s\"."
 msgid_plural "Please choose at most %1$d different items for \"%2$s\"."
-msgstr[0] "Επιλέξτε έως %1$d διαφορετικό είδος για \"%2$s\"."
-msgstr[1] "Επιλέξτε έως %1$d διαφορετικά είδη για \"%2$s\"."
+msgstr[0] "Διαλέξτε το πολύ %1$d διαφορετικό είδος για το \"%2$s\"."
+msgstr[1] "Διαλέξτε το πολύ %1$d διαφορετικά είδη για το \"%2$s\"."
 
-#, php-format
 msgid "An item chosen for \"%s\" is not available."
 msgstr "Ένα είδος που επιλέχθηκε για \"%s\" δεν είναι διαθέσιμο."
 
-#, php-format
 msgid "You can add at most %1$d of each item to \"%2$s\"."
 msgstr "Μπορείτε να προσθέσετε έως %1$d από κάθε είδος στο \"%2$s\"."
 
-msgid "A product inside the box could not be found."
-msgstr "Ένα προϊόν του πακέτου δεν βρέθηκε."
+msgid "An item in this box is no longer available. Please refresh the page."
+msgstr "Ένα είδος αυτού του πακέτου δεν είναι πλέον διαθέσιμο. Ανανεώστε τη σελίδα."
 
-#, php-format
 msgid "Please choose options for \"%s\"."
 msgstr "Ορίστε επιλογές για \"%s\"."
 
-#, php-format
-msgid "An invalid option was selected for \"%s\"."
-msgstr "Επιλέχθηκε μη έγκυρη επιλογή για \"%s\"."
-
+msgctxt "the size of a build-your-own box (small, medium, large), on its cart line"
 msgid "Size"
 msgstr "Μέγεθος"
 
 msgid "Choose a size to start"
-msgstr "Επιλέξτε μέγεθος για να ξεκινήσετε"
+msgstr "Διαλέξτε μέγεθος για να ξεκινήσετε"
 
-#, php-format
-msgid "%s% off"
-msgstr "έκπτωση %s%"
-
-#, php-format
-msgid "add %1$s more for %2$s% off"
-msgstr "προσθέστε άλλα %1$s για έκπτωση %2$s%"
-
-#, php-format
 msgid "%1$s of %2$s kinds"
 msgstr "%1$s από %2$s είδη"
 
-msgid "Choose a size"
-msgstr "Επιλέξτε μέγεθος"
+msgid "add %1$s more for %2$s% off"
+msgstr "προσθέστε άλλα %1$s για έκπτωση %2$s%"
 
-msgid "best value"
-msgstr "πιο συμφέρον"
+msgid "biggest saving"
+msgstr "το μεγαλύτερο όφελος"
+
+msgid "%1$s+ items: %2$s%% off"
+msgstr "%1$s+ τεμάχια: έκπτωση %2$s%%"
+
+msgid "%s%%"
+msgstr "%s%%"
+
+msgid "Choose a size"
+msgstr "Διαλέξτε μέγεθος"
 
 msgid "Now fill it"
 msgstr "Τώρα γεμίστε το"
-
-#, php-format
-msgid "%1$d+ items: %2$s%% off"
-msgstr "%1$d+ τεμάχια: έκπτωση %2$s%%"
 
 msgid "Search items…"
 msgstr "Αναζήτηση ειδών…"
@@ -406,57 +3273,637 @@ msgstr "Αναζήτηση ειδών…"
 msgid "Search items"
 msgstr "Αναζήτηση ειδών"
 
-msgid "Filter by category"
-msgstr "Φίλτρο κατηγορίας"
+msgid "View %s larger"
+msgstr "Προβολή του %s σε μεγέθυνση"
 
-msgid "All"
-msgstr "Όλα"
+msgid "Select options for %s"
+msgstr "Ορίστε επιλογές για %s"
 
-#, php-format
+msgid "%s chosen"
+msgid_plural "%s chosen"
+msgstr[0] "%s επιλεγμένο"
+msgstr[1] "%s επιλεγμένα"
+
+msgid "You’ve picked %1$d of %2$d. Remove one to add another."
+msgstr "Επιλέξατε %1$d από %2$d. Αφαιρέστε ένα για να προσθέσετε άλλο."
+
 msgid "Choose options for %s"
 msgstr "Ορίστε επιλογές για %s"
 
-msgid "Choose an option"
-msgstr "Κάντε μία επιλογή"
-
-#, php-format
 msgid "Remove one %s"
 msgstr "Αφαίρεση ενός %s"
 
-#, php-format
 msgid "Quantity of %s"
 msgstr "Ποσότητα του %s"
 
-#, php-format
 msgid "Add one %s"
 msgstr "Προσθήκη ενός %s"
-
-msgid "Sold out"
-msgstr "Εξαντλήθηκε"
 
 msgid "No items match your search."
 msgstr "Κανένα είδος δεν ταιριάζει με την αναζήτησή σας."
 
-#, php-format
 msgid "Choose %d"
-msgstr "Επιλέξτε %d"
+msgstr "Διαλέξτε %d"
 
-#, php-format
 msgid "Choose up to %d"
-msgstr "Επιλέξτε έως %d"
+msgstr "Διαλέξτε έως %d"
 
-#, php-format
 msgid "Choose at least %d"
-msgstr "Επιλέξτε τουλάχιστον %d"
+msgstr "Διαλέξτε τουλάχιστον %d"
 
-msgid "Fill your box"
-msgstr "Γεμίστε το πακέτο σας"
+msgid "The choice you picked for \"%s\" is no longer available. Please refresh the page to see the current choices."
+msgstr "Η επιλογή που κάνατε για το \"%s\" δεν είναι πλέον διαθέσιμη. Ανανεώστε τη σελίδα για να δείτε τις τρέχουσες επιλογές."
 
-# ── Personalisation (customer side) ───────────────────────────────
+msgid "An invalid option was selected for \"%s\"."
+msgstr "Επιλέχθηκε μη έγκυρη επιλογή για \"%s\"."
 
-#, php-format
+msgid "Your box"
+msgstr "Το πακέτο σας"
+
+msgid "option"
+msgstr "επιλογή"
+
+msgid "%s added to your cart."
+msgstr "Προστέθηκε στο καλάθι σας: %s."
+
+msgid "Choose %s"
+msgstr "Επιλέξτε %s"
+
+msgid "You may also like"
+msgstr "Μπορεί επίσης να σας αρέσει"
+
+msgid "Choose"
+msgstr "Επιλέξτε"
+
+msgctxt "a list of file types"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgctxt "the last of a list of file types"
+msgid "%1$s or %2$s"
+msgstr "%1$s ή %2$s"
+
+msgid "%1$s, up to %2$s MB"
+msgstr "%1$s, έως %2$s MB"
+
+msgid "Required"
+msgstr "Απαιτείται"
+
+msgid "Width"
+msgstr "Πλάτος"
+
+msgid "Height"
+msgstr "Ύψος"
+
+msgid "Choose a photo"
+msgstr "Επιλογή φωτογραφίας"
+
+msgid "Choose file"
+msgstr "Επιλογή αρχείου"
+
+msgid "or drag it here"
+msgstr "ή σύρετέ το εδώ"
+
+msgid "Download template"
+msgstr "Λήψη προτύπου"
+
+msgid "per character"
+msgstr "ανά χαρακτήρα"
+
+msgid "per square %s"
+msgstr "ανά τετραγωνικό %s"
+
+msgid "per unit entered"
+msgstr "ανά δηλωμένη μονάδα"
+
+msgid "Your build"
+msgstr "Η σύνθεσή σας"
+
+msgid "Start choosing"
+msgstr "Ξεκινήστε να διαλέγετε"
+
+msgid "item in your build"
+msgstr "είδος στη σύνθεσή σας"
+
+msgid "items in your build"
+msgstr "είδη στη σύνθεσή σας"
+
+msgid "Lowest price"
+msgstr "Χαμηλότερη τιμή"
+
+msgctxt "shopper price line, as in Save £5"
+msgid "Save"
+msgstr "Κερδίζετε"
+
+msgid "Selected"
+msgstr "Επιλεγμένο"
+
+msgid "Bundle steps"
+msgstr "Βήματα σετ"
+
+msgid "Share this build"
+msgstr "Μοιραστείτε αυτή τη σύνθεση"
+
+msgid "Please choose a product for \"%s\"."
+msgstr "Διαλέξτε προϊόν για το \"%s\"."
+
+msgid "The selected product is not available for \"%s\"."
+msgstr "Το επιλεγμένο προϊόν δεν είναι διαθέσιμο για το \"%s\"."
+
+msgid "Gift"
+msgstr "Δώρο"
+
+msgid "Gift recipient"
+msgstr "Παραλήπτης δώρου"
+
+msgid "Gift wrap"
+msgstr "Συσκευασία δώρου"
+
+msgid "Gift receipt"
+msgstr "Απόδειξη δώρου"
+
+msgid "Requested"
+msgstr "Ζητήθηκε"
+
+msgid "This is a gift"
+msgstr "Είναι δώρο"
+
+msgid "Add the recipient's name and a message, and we include them with the order."
+msgstr "Προσθέστε το όνομα του παραλήπτη και ένα μήνυμα, και τα συμπεριλαμβάνουμε στην παραγγελία."
+
+msgid "Recipient name"
+msgstr "Όνομα παραλήπτη"
+
+msgid "Include a gift receipt (no prices for the recipient)"
+msgstr "Να συμπεριληφθεί απόδειξη δώρου (χωρίς τιμές για τον παραλήπτη)"
+
+msgid "Add a run of %s across every colour"
+msgstr "Προσθήκη ενός %s σε κάθε χρώμα"
+
+msgid "Subtotal"
+msgstr "Υποσύνολο"
+
+msgid "chosen"
+msgstr "επιλεγμένα"
+
+msgid "%s sold out"
+msgstr "%s: εξαντλήθηκε"
+
+msgid "Choose a total of %d"
+msgstr "Διαλέξτε συνολικά %d"
+
+msgid "Choose %1$d to %2$d in total"
+msgstr "Διαλέξτε συνολικά %1$d έως %2$d"
+
+msgid "Choose up to %d in total"
+msgstr "Διαλέξτε συνολικά έως %d"
+
+msgid "Choose at least %d in total"
+msgstr "Διαλέξτε συνολικά τουλάχιστον %d"
+
+msgid "Choose your quantities"
+msgstr "Διαλέξτε τις ποσότητές σας"
+
+msgid "Another product"
+msgstr "Άλλο προϊόν"
+
+msgid "Mix and match"
+msgstr "Συνδυάστε όπως θέλετε"
+
+msgid "Buy A + B, get C"
+msgstr "Αγοράστε Α + Β, πάρτε Γ"
+
+msgid "Choose a gift"
+msgstr "Επιλέξτε δώρο"
+
+msgid "and"
+msgstr "και"
+
+msgid "Free. Options you add are charged as usual."
+msgstr "Δωρεάν. Οι επιλογές που προσθέτετε χρεώνονται κανονικά."
+
+msgid "Free with %s"
+msgstr "Δωρεάν με %s"
+
+msgid "On offer with %s"
+msgstr "Σε προσφορά με %s"
+
+msgid "Add gift"
+msgstr "Προσθήκη δώρου"
+
+msgid "Choose this"
+msgstr "Επιλέξτε αυτό"
+
+msgid "Added: %s"
+msgstr "Προστέθηκε: %s"
+
+msgid "Your free %1$s could not be added: %2$s Choose it in your cart."
+msgstr "Το δωρεάν %1$s σας δεν προστέθηκε: %2$s Επιλέξτε το στο καλάθι σας."
+
+msgid "Choose your free gift"
+msgstr "Επιλέξτε το δωρεάν δώρο σας"
+
+msgid "Choose your gift"
+msgstr "Επιλέξτε το δώρο σας"
+
+msgid "%1$d for %2$d, most expensive product free"
+msgstr "%1$d στην τιμή των %2$d, το ακριβότερο προϊόν δωρεάν"
+
+msgid "%1$d for %2$d, cheapest product free"
+msgstr "%1$d στην τιμή των %2$d, το φθηνότερο προϊόν δωρεάν"
+
+msgid "Buy %1$d, get the most expensive %2$s"
+msgstr "Αγοράστε %1$d, πάρτε το ακριβότερο %2$s"
+
+msgid "Buy %1$d, get the cheapest %2$s"
+msgstr "Αγοράστε %1$d, πάρτε το φθηνότερο %2$s"
+
+msgid "Buy %1$d, get the %2$d most expensive %3$s"
+msgstr "Αγοράστε %1$d, πάρτε τα %2$d ακριβότερα %3$s"
+
+msgid "Buy %1$d, get the %2$d cheapest %3$s"
+msgstr "Αγοράστε %1$d, πάρτε τα %2$d φθηνότερα %3$s"
+
+msgid "Buy %1$s, get %2$s %3$s"
+msgstr "Αγοράστε %1$s, πάρτε %2$s %3$s"
+
+msgid "Buy %d, choose a free gift"
+msgid_plural "Buy %d, choose a free gift"
+msgstr[0] "Αγοράστε %d, επιλέξτε δωρεάν δώρο"
+msgstr[1] "Αγοράστε %d, επιλέξτε δωρεάν δώρο"
+
+msgid "Buy %1$d, choose a gift %2$s"
+msgstr "Αγοράστε %1$d, επιλέξτε δώρο %2$s"
+
+msgid "On selected %s"
+msgstr "Σε επιλεγμένα %s"
+
+msgid "Your free gift"
+msgstr "Το δωρεάν δώρο σας"
+
+msgid "Your gift"
+msgstr "Το δώρο σας"
+
+msgid "If you return items from the %s offer and the rest no longer qualify, the saving is deducted from your refund."
+msgstr "Αν επιστρέψετε προϊόντα της προσφοράς %s και τα υπόλοιπα δεν την καλύπτουν πια, η έκπτωση αφαιρείται από την επιστροφή χρημάτων."
+
+msgid "If you return the qualifying items, return the %s too."
+msgstr "Αν επιστρέψετε τα προϊόντα της προσφοράς, επιστρέψτε και το %s."
+
+msgid "You keep the %s even if you return the qualifying items."
+msgstr "Κρατάτε το %s ακόμη κι αν επιστρέψετε τα προϊόντα της προσφοράς."
+
+msgid "If you return the qualifying items, return the %1$s too, or keep it and %2$s is deducted from your refund."
+msgstr "Αν επιστρέψετε τα προϊόντα της προσφοράς, επιστρέψτε και το %1$s ή κρατήστε το και αφαιρούνται %2$s από την επιστροφή χρημάτων."
+
+msgid "Discount codes can’t be used with %s."
+msgstr "Οι εκπτωτικοί κωδικοί δεν ισχύουν μαζί με %s."
+
+msgid "%s saves more than this code, so the code was not applied."
+msgstr "Το %s εξοικονομεί περισσότερα από αυτόν τον κωδικό, οπότε ο κωδικός δεν εφαρμόστηκε."
+
+msgid "Code %s saves more, so this offer was not applied."
+msgstr "Ο κωδικός %s εξοικονομεί περισσότερα, οπότε αυτή η προσφορά δεν εφαρμόστηκε."
+
+msgid "Free gift with %s spend"
+msgstr "Δωρεάν δώρο για αγορές από %s"
+
+msgid "You’ve qualified for %s."
+msgstr "Δικαιούστε %s."
+
+msgid "Choose your gifts"
+msgstr "Επιλέξτε τα δώρα σας"
+
+msgctxt "an amount still to spend"
+msgid "%s more"
+msgstr "ακόμη %s"
+
+msgid "%1$s of %2$s towards your next free gift"
+msgstr "%1$s από %2$s για το επόμενο δωρεάν δώρο σας"
+
+msgid "You’ve qualified for every free gift."
+msgstr "Δικαιούστε όλα τα δωρεάν δώρα."
+
+msgid "get your %s gift back"
+msgid_plural "get your %s gifts back"
+msgstr[0] "πάρετε πίσω το δώρο των %s"
+msgstr[1] "πάρετε πίσω τα δώρα των %s"
+
+msgid "choose your next %s"
+msgstr "επιλέξετε %s ακόμη"
+
+msgid "choose %s"
+msgstr "επιλέξετε %s"
+
+msgid "%1$s of %2$s towards a free gift"
+msgstr "%1$s από %2$s για ένα δωρεάν δώρο"
+
+msgid "Free gift removed: %1$s. Your cart is under %2$s."
+msgid_plural "Free gifts removed: %1$s. Your cart is under %2$s."
+msgstr[0] "Το δωρεάν δώρο αφαιρέθηκε: %1$s. Το καλάθι σας είναι κάτω από %2$s."
+msgstr[1] "Τα δωρεάν δώρα αφαιρέθηκαν: %1$s. Το καλάθι σας είναι κάτω από %2$s."
+
+msgid "Free gifts removed: %s."
+msgstr "Τα δωρεάν δώρα αφαιρέθηκαν: %s."
+
+msgid "Free gift removed: %s."
+msgstr "Το δωρεάν δώρο αφαιρέθηκε: %s."
+
+msgid "Free gifts added back: %s."
+msgstr "Τα δωρεάν δώρα προστέθηκαν ξανά: %s."
+
+msgid "Free gift added back: %s."
+msgstr "Το δωρεάν δώρο προστέθηκε ξανά: %s."
+
+msgid "Not added back: %1$s. Your %2$s gift is already chosen."
+msgid_plural "Not added back: %1$s. Your %2$s gifts are already chosen."
+msgstr[0] "Δεν προστέθηκε ξανά: %1$s. Έχετε ήδη επιλέξει το δώρο για αγορές από %2$s."
+msgstr[1] "Δεν προστέθηκαν ξανά: %1$s. Έχετε ήδη επιλέξει τα δώρα για αγορές από %2$s."
+
+msgid "Update gift"
+msgstr "Ενημέρωση δώρου"
+
+msgid "You’ve qualified for a free gift: %1$schoose your gift%2$s."
+msgstr "Δικαιούστε δωρεάν δώρο: %1$sεπιλέξτε το δώρο σας%2$s."
+
+msgid "You keep the %s even if you return items."
+msgid_plural "You keep the %s even if you return items."
+msgstr[0] "Κρατάτε το %s ακόμη κι αν επιστρέψετε προϊόντα."
+msgstr[1] "Κρατάτε τα %s ακόμη κι αν επιστρέψετε προϊόντα."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too:"
+msgstr "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από το ποσό ενός δώρου, επιστρέψτε και αυτό το δώρο:"
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund:"
+msgstr "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από το ποσό ενός δώρου, επιστρέψτε και αυτό το δώρο ή κρατήστε το και η αξία του αφαιρείται από την επιστροφή χρημάτων:"
+
+msgid "%1$s spend: %2$s"
+msgstr "Αγορές από %1$s: %2$s"
+
+msgid "%1$s spend: %2$s (%3$s)"
+msgstr "Αγορές από %1$s: %2$s (%3$s)"
+
+msgid "If a return takes your order below %1$s, return the %2$s too."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too."
+msgstr[0] "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από %1$s, επιστρέψτε και το %2$s."
+msgstr[1] "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από %1$s, επιστρέψτε και τα %2$s."
+
+msgid "If a return takes your order below %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too, or keep them and %3$s is deducted from your refund."
+msgstr[0] "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από %1$s, επιστρέψτε και το %2$s ή κρατήστε το και αφαιρούνται %3$s από την επιστροφή χρημάτων."
+msgstr[1] "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από %1$s, επιστρέψτε και τα %2$s ή κρατήστε τα και αφαιρούνται %3$s από την επιστροφή χρημάτων."
+
+msgid "You keep your free gift even if you return items."
+msgid_plural "You keep your free gifts even if you return items."
+msgstr[0] "Κρατάτε το δωρεάν δώρο σας ακόμη κι αν επιστρέψετε προϊόντα."
+msgstr[1] "Κρατάτε τα δωρεάν δώρα σας ακόμη κι αν επιστρέψετε προϊόντα."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too."
+msgstr "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από το ποσό ενός δώρου, επιστρέψτε και αυτό το δώρο."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund."
+msgstr "Αν με μια επιστροφή η παραγγελία σας πέσει κάτω από το ποσό ενός δώρου, επιστρέψτε και αυτό το δώρο ή κρατήστε το και η αξία του αφαιρείται από την επιστροφή χρημάτων."
+
+msgid "Free gifts with %1$s or %2$s spend"
+msgstr "Δωρεάν δώρα για αγορές από %1$s ή %2$s"
+
+msgid " or "
+msgstr " ή "
+
+msgid "a free gift"
+msgstr "ένα δωρεάν δώρο"
+
+msgid "%d free gift"
+msgid_plural "%d free gifts"
+msgstr[0] "%d δωρεάν δώρο"
+msgstr[1] "%d δωρεάν δώρα"
+
+msgid "Spend %1$s to %2$s"
+msgstr "Προσθέστε %1$s για να %2$s"
+
+msgid "Spend %1$s more to %2$s"
+msgstr "Προσθέστε ακόμη %1$s για να %2$s"
+
+msgid "free gift"
+msgstr "ένα δωρεάν δώρο"
+
+msgid "Choose %d free gift"
+msgid_plural "Choose %d free gifts"
+msgstr[0] "Επιλέξτε %d δωρεάν δώρο"
+msgstr[1] "Επιλέξτε %d δωρεάν δώρα"
+
+msgid "Counted after discounts, before delivery. Free gifts and gift cards don’t count."
+msgstr "Υπολογίζεται μετά τις εκπτώσεις, πριν από τα έξοδα αποστολής. Τα δωρεάν δώρα και οι δωροκάρτες δεν μετράνε."
+
+msgid "Counted after discounts, before delivery. Free gifts aren’t counted towards the spend."
+msgstr "Υπολογίζεται μετά τις εκπτώσεις, πριν από τα έξοδα αποστολής. Τα δωρεάν δώρα δεν υπολογίζονται στο ποσό των αγορών."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts and gift cards don’t count."
+msgstr "Υπολογίζεται μετά τις εκπτώσεις, πριν από τα έξοδα αποστολής και τον ΦΠΑ. Τα δωρεάν δώρα και οι δωροκάρτες δεν μετράνε."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts aren’t counted towards the spend."
+msgstr "Υπολογίζεται μετά τις εκπτώσεις, πριν από τα έξοδα αποστολής και τον ΦΠΑ. Τα δωρεάν δώρα δεν υπολογίζονται στο ποσό των αγορών."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts and gift cards don’t count."
+msgstr "Υπολογίζεται μετά τις εκπτώσεις, πριν από τα έξοδα αποστολής και τον φόρο. Τα δωρεάν δώρα και οι δωροκάρτες δεν μετράνε."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts aren’t counted towards the spend."
+msgstr "Υπολογίζεται μετά τις εκπτώσεις, πριν από τα έξοδα αποστολής και τον φόρο. Τα δωρεάν δώρα δεν υπολογίζονται στο ποσό των αγορών."
+
+msgid "Choose %d more free gift."
+msgid_plural "Choose %d more free gifts."
+msgstr[0] "Επιλέξτε ακόμη %d δωρεάν δώρο."
+msgstr[1] "Επιλέξτε ακόμη %d δωρεάν δώρα."
+
+msgid "Keep your %s gifts, or change them below."
+msgstr "Κρατήστε τα δώρα σας για αγορές από %s ή αλλάξτε τα παρακάτω."
+
+msgid "Keep your %s gift, or change it below."
+msgstr "Κρατήστε το δώρο σας για αγορές από %s ή αλλάξτε το παρακάτω."
+
+msgid "Added: %s. Remove"
+msgstr "Προστέθηκε: %s. Αφαίρεση"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Free with %s spend"
+msgstr "Δωρεάν για αγορές από %s"
+
+msgid "Change your free gift: %s"
+msgstr "Αλλαγή δωρεάν δώρου: %s"
+
+msgid "Ready to choose"
+msgstr "Μπορείτε να επιλέξετε"
+
+msgid "With %s spend"
+msgstr "Για αγορές από %s"
+
+msgid "%1$d of %2$d added"
+msgstr "%1$d από %2$d προστέθηκαν"
+
+msgctxt "the price an offer item sells at"
+msgid "for %s"
+msgstr "για %s"
+
+msgid "Free %s"
+msgstr "Δωρεάν %s"
+
+msgid "%1$s with %2$s"
+msgstr "%1$s με %2$s"
+
+msgid "Free %s removed."
+msgstr "Το δωρεάν %s αφαιρέθηκε."
+
+msgid "Add it back, free"
+msgstr "Προσθήκη ξανά, δωρεάν"
+
+msgid "Add it back"
+msgstr "Προσθήκη ξανά"
+
+msgid "Choose its options"
+msgstr "Διαλέξτε τις επιλογές του"
+
+msgid "Choose your free %s"
+msgstr "Επιλέξτε το δωρεάν %s σας"
+
+msgid "Choose your %s from the offer"
+msgstr "Επιλέξτε το %s της προσφοράς"
+
+msgid "Choose its options and add it to your cart. It’s free. Options are charged as usual."
+msgstr "Διαλέξτε τις επιλογές του και προσθέστε το στο καλάθι σας. Είναι δωρεάν. Οι επιλογές χρεώνονται κανονικά."
+
+msgid "Choose its options and add it to your cart. It’s at the offer price. Options are charged as usual."
+msgstr "Διαλέξτε τις επιλογές του και προσθέστε το στο καλάθι σας. Είναι στην τιμή της προσφοράς. Οι επιλογές χρεώνονται κανονικά."
+
+msgid "“%s” has already been used with this email. Remove its free item to continue."
+msgstr "Το «%s» έχει ήδη χρησιμοποιηθεί με αυτό το email. Αφαιρέστε το δωρεάν προϊόν του για να συνεχίσετε."
+
+msgid "If you return the %1$s, return the %2$s too."
+msgstr "Αν επιστρέψετε το %1$s, επιστρέψτε και το %2$s."
+
+msgid "You keep the %2$s even if you return the %1$s."
+msgstr "Κρατάτε το %2$s ακόμη κι αν επιστρέψετε το %1$s."
+
+msgid "If you return the %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgstr "Αν επιστρέψετε το %1$s, επιστρέψτε και το %2$s ή κρατήστε το και αφαιρούνται %3$s από την επιστροφή χρημάτων."
+
+msgid "Please choose %1$s for %2$s."
+msgstr "Επιλέξτε %1$s για: %2$s."
+
+msgid "Please choose %s."
+msgstr "Επιλέξτε %s."
+
+msgid "%1$s does not come with the %2$s you chose. Please choose another."
+msgstr "Το προϊόν %1$s δεν διατίθεται με την επιλογή που κάνατε για το «%2$s». Επιλέξτε άλλη."
+
+msgid "Pick at least one"
+msgstr "Επιλέξτε τουλάχιστον ένα"
+
+msgid "%s included. Add more if you like."
+msgstr "Περιλαμβάνεται: %s. Προσθέστε κι άλλα αν θέλετε."
+
+msgid "+%s once"
+msgstr "+%s μία φορά"
+
+msgid "+%s each"
+msgstr "+%s ανά τεμάχιο"
+
+msgid "Up to +%s each"
+msgstr "Μέχρι +%s ανά τεμάχιο"
+
+msgid "+%1$s to +%2$s each"
+msgstr "+%1$s έως +%2$s ανά τεμάχιο"
+
+msgid "bundle"
+msgstr "σετ"
+
+msgid "Tick any that apply, for the whole %s."
+msgstr "Επιλέξτε όσα θέλετε, για όλο το %s."
+
+msgid "Tick any that apply, for every %1$s in this %2$s."
+msgstr "Επιλέξτε όσα θέλετε, για κάθε %1$s σε αυτό το %2$s."
+
+msgid "Tick any that apply, for every item in this %s."
+msgstr "Επιλέξτε όσα θέλετε, για κάθε είδος σε αυτό το %s."
+
+msgid "One choice for the whole %s."
+msgstr "Μία επιλογή για όλο το %s."
+
+msgid "One choice for every %1$s in this %2$s."
+msgstr "Μία επιλογή για κάθε %1$s σε αυτό το %2$s."
+
+msgid "One choice for every item in this %s."
+msgstr "Μία επιλογή για κάθε είδος σε αυτό το %s."
+
+msgid "Tick at least one to add your %s."
+msgstr "Επιλέξτε τουλάχιστον ένα για να προσθέσετε το %s σας στο καλάθι."
+
+msgid "Some items in your %s do not come with this choice."
+msgstr "Ορισμένα είδη στο %s σας δεν διατίθενται με αυτή την επιλογή."
+
+msgid "%s in total"
+msgstr "%s συνολικά"
+
+msgid "Tick any that go together, for every item you pick here."
+msgstr "Επιλέξτε όσα συνδυάζονται μεταξύ τους, για κάθε είδος που διαλέγετε εδώ."
+
+msgid "Tick any that go together."
+msgstr "Επιλέξτε όσα συνδυάζονται μεταξύ τους."
+
+msgid "Tick any that apply, for every item you pick here."
+msgstr "Επιλέξτε όσα θέλετε, για κάθε είδος που διαλέγετε εδώ."
+
+msgid "Tick any that apply."
+msgstr "Επιλέξτε όσα θέλετε."
+
+msgid "One choice for every item you pick here."
+msgstr "Μία επιλογή για κάθε είδος που διαλέγετε εδώ."
+
+msgid "Some items here do not come with this choice."
+msgstr "Ορισμένα από αυτά τα είδη δεν διατίθενται με αυτή την επιλογή."
+
+msgid "Tick at least one for this item."
+msgstr "Επιλέξτε τουλάχιστον ένα για αυτό το είδος."
+
+msgid "Choose one for this item."
+msgstr "Κάντε μία επιλογή για αυτό το είδος."
+
+msgid "Add your branding (applies to every item)"
+msgstr "Προσθέστε το λογότυπό σας (ισχύει για κάθε είδος)"
+
+msgid "Applies to every item"
+msgstr "Ισχύει για όλα τα είδη"
+
 msgid "Please complete \"%s\"."
 msgstr "Συμπληρώστε το \"%s\"."
+
+msgid "That is a lot of files at once. Please wait a moment and try again."
+msgstr "Είναι πολλά αρχεία μαζί. Περιμένετε λίγο και δοκιμάστε ξανά."
+
+msgid "No file received."
+msgstr "Δεν ελήφθη αρχείο."
+
+msgid "This upload field is not available."
+msgstr "Αυτό το πεδίο μεταφόρτωσης δεν είναι διαθέσιμο."
+
+msgid "Upload failed, please try again."
+msgstr "Η μεταφόρτωση απέτυχε, δοκιμάστε ξανά."
+
+msgid "That file is too large (max %s)."
+msgstr "Το αρχείο είναι πολύ μεγάλο (έως %s)."
+
+msgid "Sorry, that file type is not allowed."
+msgstr "Λυπούμαστε, αυτός ο τύπος αρχείου δεν επιτρέπεται."
+
+msgid "Could not save the file."
+msgstr "Δεν ήταν δυνατή η αποθήκευση του αρχείου."
+
+msgid "BundleBoss personalisation"
+msgstr "Προσωποποίηση BundleBoss"
+
+msgid "applies to all of them"
+msgstr "ισχύει για όλα"
 
 msgid "Personalise this item"
 msgstr "Προσωποποιήστε αυτό το είδος"
@@ -464,34 +3911,72 @@ msgstr "Προσωποποιήστε αυτό το είδος"
 msgid "Personalise all"
 msgstr "Προσωποποίηση όλων"
 
-msgid "Choose file"
-msgstr "Επιλογή αρχείου"
+msgid "for each"
+msgstr "ανά τεμάχιο"
 
-msgid "Remove file"
-msgstr "Αφαίρεση αρχείου"
+msgid "once"
+msgstr "μία φορά"
 
-msgid "per character"
-msgstr "ανά χαρακτήρα"
+msgid "per letter"
+msgstr "ανά γράμμα"
 
-msgid "Personalisation"
-msgstr "Προσωποποίηση"
+msgid "Added"
+msgstr "Προστέθηκε"
 
-msgid "Gift message"
-msgstr "Μήνυμα δώρου"
+msgid "%d added"
+msgstr "Προστέθηκαν %d"
 
-msgid "Yes"
-msgstr "Ναι"
+msgid "%1$d of %2$d"
+msgstr "%1$d από %2$d"
 
-# ── Compatibility rules (customer-facing warnings) ────────────────
+msgid "You can add up to %d."
+msgstr "Μπορείτε να προσθέσετε έως %d."
 
-#, php-format
+msgid "your extras"
+msgstr "τα πρόσθετά σας"
+
+msgid "Please pick at least %1$d product for \"%2$s\"."
+msgid_plural "Please pick at least %1$d products for \"%2$s\"."
+msgstr[0] "Διαλέξτε τουλάχιστον %1$d προϊόν για το \"%2$s\"."
+msgstr[1] "Διαλέξτε τουλάχιστον %1$d προϊόντα για το \"%2$s\"."
+
+msgid "You can pick up to %1$d item for \"%2$s\"."
+msgid_plural "You can pick up to %1$d items for \"%2$s\"."
+msgstr[0] "Μπορείτε να διαλέξετε έως %1$d είδος για το \"%2$s\"."
+msgstr[1] "Μπορείτε να διαλέξετε έως %1$d είδη για το \"%2$s\"."
+
+msgid "\"%s\" is out of stock."
+msgstr "Το \"%s\" είναι εξαντλημένο."
+
+msgid "Quantity grid (order by colour and size)"
+msgstr "Πλέγμα ποσοτήτων (παραγγελία ανά χρώμα και μέγεθος)"
+
+msgid "biggest saving unlocked"
+msgstr "ξεκλειδώσατε το μεγαλύτερο όφελος"
+
+msgid "%1$s+ pieces: %2$s%% off"
+msgstr "%1$s+ τεμάχια: έκπτωση %2$s%%"
+
+msgid "must have"
+msgstr "πρέπει να έχει"
+
+msgid "must not have"
+msgstr "δεν πρέπει να έχει"
+
+msgid "can have at most"
+msgstr "μπορεί να έχει έως"
+
+msgid "is shown"
+msgstr "εμφανίζεται"
+
+msgid "is hidden"
+msgstr "κρύβεται"
+
 msgid "May not be compatible with your %s choice"
 msgstr "Ίσως δεν είναι συμβατό με την επιλογή σας στο %s"
 
-#, php-format
+msgid "\"%1$s\" (%2$s) %3$s."
+msgstr "«%1$s» (%2$s) %3$s."
+
 msgid "%1$s: maximum %2$d with your %3$s choice."
 msgstr "%1$s: έως %2$d με την επιλογή σας στο %3$s."
-
-#, php-format
-msgid "Slot %d"
-msgstr "Θέση %d"

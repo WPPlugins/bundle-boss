@@ -42,9 +42,15 @@ function bundle_boss_uninstall_cleanup() {
 
 	// ---- Always: plugin-level options and transients ------------------
 	delete_option( 'bundle_boss_component_index' );
+	delete_option( 'bundle_boss_index_has_wizard_bundles' );
 	delete_option( 'bundle_boss_delete_on_uninstall' );
 	delete_option( 'bundle_boss_onboarding' );
+	delete_option( 'bundle_boss_firstrun' );
+	delete_option( 'bundle_boss_firstrun_seen' );
+	delete_option( 'bundle_boss_firstrun_ordered' );
 	delete_option( 'bundle_boss_swatch_meta_migrated' );
+	delete_option( 'bundle_boss_hide_bundle_label' );
+	delete_option( 'bundle_boss_optional_start' );
 
 	global $wpdb;
 	$like         = $wpdb->esc_like( '_transient_bundle_boss_' ) . '%';

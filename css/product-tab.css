@@ -1,0 +1,109 @@
+/* BundleBoss: the product's BundleBoss tab (and the bundle Promotions
+   bought-together editor), in the offer editor's look. Scoped under the
+   product data box, so WooCommerce's floated labels and half-width inputs in
+   .woocommerce_options_panel never reach these controls. */
+#woocommerce-product-data .bb-fbt-panel { position: relative; }
+#woocommerce-product-data .bb-pt-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 6px 16px; margin: 0 12px; padding: 10px 0; border-top: 1px solid #f0f0f1; }
+#woocommerce-product-data .bb-fbt-fields > .bb-pt-row:first-child { border-top: 0; }
+#woocommerce-product-data .bb-pt-row.is-top { align-items: start; }
+#woocommerce-product-data .bb-pt-row.is-top > .bb-pt-lab { padding-top: 8px; }
+#woocommerce-product-data .bb-pt-row[hidden] { display: none; }
+#woocommerce-product-data .bb-pt-lab { float: none; width: auto; margin: 0; padding: 0; font-size: 13px; color: #3c434a; }
+#woocommerce-product-data .bb-pt-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+#woocommerce-product-data .bb-pt-ctl.is-col { display: grid; justify-items: start; gap: 8px; }
+#woocommerce-product-data .bb-pt-ctl label { float: none; width: auto; margin: 0; padding: 0; }
+#woocommerce-product-data .bb-pt-unit { font-size: 13px; color: #5f646b; }
+#woocommerce-product-data .bb-pt-nowrap { display: inline-flex; align-items: center; gap: 8px; }
+#woocommerce-product-data .bb-pt-nowrap[hidden] { display: none; }
+#woocommerce-product-data .bb-pt-hint { margin: 0 12px; padding: 0 0 12px 166px; font-size: 12px; color: #646970; }
+#woocommerce-product-data .bb-pt-ctl .bb-pt-hint { margin: 0; padding: 0; }
+
+/* Chips */
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-chips { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: min(520px, 100%); }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-chips:empty { display: none; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-chip { display: grid; grid-template-columns: auto 38px minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 0; padding: 6px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; min-width: 0; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-chip:not([draggable]) { grid-template-columns: 38px minmax(0, 1fr) auto; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-chip[draggable] { cursor: grab; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-chip.is-dragging { opacity: .45; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-chip:focus-visible { outline: 2px solid #1d2327; outline-offset: 2px; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-grip { width: 8px; height: 14px; margin-left: 2px; background: radial-gradient(circle, #a7aaad 1.2px, transparent 1.4px) 0 0 / 4px 4px; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-cimg { width: 38px; height: 38px; border-radius: 7px; background: #f3f3f1; overflow: hidden; display: grid; place-items: center; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-cimg img { width: 100%; height: 100%; object-fit: cover; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-ctxt { min-width: 0; display: grid; line-height: 1.35; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-ctxt b { font-weight: 600; font-size: 13px; color: #1d2327; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-ctxt small { color: #5f646b; font-size: 12px; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-cx { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8c8f94; cursor: pointer; display: grid; place-items: center; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-cx svg { width: 14px; height: 14px; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-cx:hover { background: #f6f7f7; color: #1d2327; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-qbtn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; color: #1d2327; font: inherit; font-weight: 500; font-size: 13px; line-height: 1; cursor: pointer; white-space: nowrap; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-qbtn:hover { border-color: #8c8f94; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-qbtn svg { width: 14px; height: 14px; }
+:is(#woocommerce-product-data, .bb-rules) .bb-pt-qbtn:focus-visible, :is(#woocommerce-product-data, .bb-rules) .bb-pt-cx:focus-visible, :is(#woocommerce-product-data, .bb-rules) .bb-pt-step button:focus-visible { outline: 2px solid #1d2327; outline-offset: 2px; box-shadow: none; }
+
+/* The chip menu */
+.bb-pt-menu { position: absolute; z-index: 40; width: 340px; max-width: calc(100vw - 32px); max-height: 320px; overflow: auto; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .14); padding: 4px; }
+.bb-pt-menu[hidden] { display: none; }
+.bb-pt-msearch { display: flex; align-items: center; gap: 8px; margin: 2px 2px 4px; padding: 0 10px; height: 34px; border: 1px solid #8c8f94; border-radius: 6px; color: #8c8f94; }
+.bb-pt-msearch:focus-within { border-color: #1d2327; box-shadow: 0 0 0 1px #1d2327; }
+.bb-pt-msearch svg { width: 14px; height: 14px; flex: none; }
+#woocommerce-product-data .bb-pt-msearch input, .bb-pt-msearch input { flex: 1; float: none; width: auto; min-width: 0; min-height: 0; height: 30px; margin: 0; border: 0; outline: 0; padding: 0; box-shadow: none; font: inherit; font-size: 13px; color: #1d2327; background: transparent; }
+.bb-pt-mlist button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; padding: 5px 6px; border: 0; background: transparent; border-radius: 6px; text-align: left; cursor: pointer; font: inherit; font-size: 13px; color: #1d2327; }
+.bb-pt-mlist button:hover, .bb-pt-mlist button:focus-visible { background: #f6f7f7; outline: 0; }
+.bb-pt-mlist .bb-pt-cimg { width: 30px; height: 30px; border-radius: 6px; overflow: hidden; background: #f3f3f1; }
+.bb-pt-mlist .bb-pt-cimg img { width: 100%; height: 100%; object-fit: cover; }
+.bb-pt-mlist span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-pt-mlist small { color: #5f646b; }
+.bb-pt-mnone { margin: 6px 8px 8px; font-size: 12.5px; color: #5f646b; }
+
+/* Steppers, inputs, segments, switches */
+#woocommerce-product-data .bb-pt-step { display: inline-flex; align-items: center; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; overflow: hidden; }
+#woocommerce-product-data .bb-pt-step button { width: 32px; height: 32px; padding: 0; border: 0; background: #fff; cursor: pointer; display: grid; place-items: center; color: #3c434a; }
+#woocommerce-product-data .bb-pt-step button:hover { background: #f6f7f7; }
+#woocommerce-product-data .bb-pt-step button svg { width: 14px; height: 14px; }
+#woocommerce-product-data .bb-pt-step input[type="number"] { float: none; width: 38px; min-height: 0; height: 32px; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; color: #1d2327; -moz-appearance: textfield; appearance: textfield; }
+#woocommerce-product-data .bb-pt-step input::-webkit-inner-spin-button, #woocommerce-product-data .bb-pt-step input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+#woocommerce-product-data .bb-pt-step input:focus { box-shadow: inset 0 0 0 1px #1d2327; outline: 0; }
+#woocommerce-product-data .bb-pt-inp { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 10px; border: 1px solid #8c8f94; border-radius: 6px; background: #fff; color: #5f646b; }
+#woocommerce-product-data .bb-pt-inp[hidden] { display: none; }
+#woocommerce-product-data .bb-pt-inp input[type] { float: none; width: 56px; min-height: 0; height: 30px; margin: 0; border: 0; outline: 0; padding: 0; box-shadow: none; font: inherit; color: #1d2327; background: transparent; }
+#woocommerce-product-data .bb-pt-inp.is-wide input[type] { width: 80px; }
+#woocommerce-product-data .bb-pt-inp.is-date input[type] { width: 132px; }
+#woocommerce-product-data .bb-pt-inp:focus-within { border-color: #1d2327; box-shadow: 0 0 0 1px #1d2327; }
+#woocommerce-product-data .bb-pt-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid #dcdcde; border-radius: 8px; background: #f6f7f7; }
+#woocommerce-product-data .bb-pt-seg label { position: relative; float: none; width: auto; margin: 0; padding: 0; }
+#woocommerce-product-data .bb-pt-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+#woocommerce-product-data .bb-pt-seg span { display: block; padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 12.5px; line-height: 1.5; color: #3c434a; cursor: pointer; }
+#woocommerce-product-data .bb-pt-seg span:hover { color: #1d2327; }
+#woocommerce-product-data .bb-pt-seg input:checked + span { background: #1d2327; color: #fff; }
+#woocommerce-product-data .bb-pt-seg input:disabled + span { opacity: .6; cursor: default; }
+#woocommerce-product-data .bb-pt-seg input:focus-visible + span { outline: 2px solid #1d2327; outline-offset: 2px; }
+#woocommerce-product-data .bb-pt-swl { display: inline-flex; align-items: center; gap: 10px; float: none; width: auto; margin: 0; padding: 0; font-size: 13px; color: #1d2327; cursor: pointer; }
+#woocommerce-product-data input.bb-pt-sw { appearance: none; -webkit-appearance: none; float: none; width: 34px; height: 18px; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #c3c4c7; position: relative; cursor: pointer; flex: none; box-shadow: none; transition: background .15s; }
+#woocommerce-product-data input.bb-pt-sw::before { content: none; }
+#woocommerce-product-data input.bb-pt-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
+#woocommerce-product-data input.bb-pt-sw:checked { background: #00a32a; }
+#woocommerce-product-data input.bb-pt-sw:checked::after { left: 18px; }
+#woocommerce-product-data input.bb-pt-sw:focus-visible { outline: 2px solid #1d2327; outline-offset: 2px; }
+
+/* More options, like the editor's Advanced */
+#woocommerce-product-data .bb-pt-adv { margin: 4px 12px 14px; border: 1px solid #dcdcde; border-radius: 10px; background: #fff; }
+#woocommerce-product-data .bb-pt-adv > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 14px; cursor: pointer; font-weight: 600; font-size: 13px; color: #1d2327; }
+#woocommerce-product-data .bb-pt-adv > summary::-webkit-details-marker { display: none; }
+#woocommerce-product-data .bb-pt-adv > summary:focus-visible { outline: 2px solid #1d2327; outline-offset: -2px; border-radius: 10px; }
+#woocommerce-product-data .bb-pt-chev { width: 8px; height: 8px; border: solid #3c434a; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+#woocommerce-product-data .bb-pt-adv[open] .bb-pt-chev { transform: rotate(45deg); }
+#woocommerce-product-data .bb-pt-advm { font-weight: 400; color: #5f646b; font-size: 12.5px; }
+#woocommerce-product-data .bb-pt-adv[open] .bb-pt-advm { display: none; }
+#woocommerce-product-data .bb-pt-advbody { padding: 2px 2px 6px; border-top: 1px solid #f0f0f1; }
+
+@media (max-width: 782px) {
+	#woocommerce-product-data .bb-pt-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+	#woocommerce-product-data .bb-pt-row.is-top > .bb-pt-lab { padding-top: 0; }
+	#woocommerce-product-data .bb-pt-hint { padding-left: 0; }
+	#woocommerce-product-data .bb-pt-seg.is-long { display: grid; width: 100%; }
+	#woocommerce-product-data .bb-pt-seg.is-long span { text-align: left; padding: 7px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#woocommerce-product-data .bb-pt-chev, #woocommerce-product-data input.bb-pt-sw, #woocommerce-product-data input.bb-pt-sw::after { transition: none; }
+}
+#woocommerce-product-data .bb-pt-row:first-child { border-top: 0; }

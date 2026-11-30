@@ -37,4 +37,35 @@
 			window.setTimeout( check, 2000 );
 		} );
 	}
+
+	// A form can also arrive long after that one check: quick-view modals and
+	// AJAX filters inject one whenever the customer asks for it. Without this,
+	// the very case the guard exists for — a dead button and no explanation —
+	// is the one case it never covers. Same 2s grace, counted from arrival.
+	if ( 'MutationObserver' in window ) {
+		var pending = null;
+		var schedule = function () {
+			window.clearTimeout( pending );
+			pending = window.setTimeout( check, 2000 );
+		};
+		var watch = function () {
+			if ( ! document.body ) { return; }
+			new MutationObserver( function ( records ) {
+				for ( var i = 0; i < records.length; i++ ) {
+					var added = records[ i ].addedNodes;
+					for ( var j = 0; j < added.length; j++ ) {
+						var el = added[ j ];
+						if ( 1 !== el.nodeType ) { continue; }
+						if ( ( el.classList && el.classList.contains( 'bundle-boss-form' ) ) ||
+							( el.querySelector && el.querySelector( '.bundle-boss-form' ) ) ) {
+							schedule();
+							return;
+						}
+					}
+				}
+			} ).observe( document.body, { childList: true, subtree: true } );
+		};
+		if ( 'loading' !== document.readyState ) { watch(); }
+		else { document.addEventListener( 'DOMContentLoaded', watch ); }
+	}
 } )();

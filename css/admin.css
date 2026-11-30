@@ -71,6 +71,17 @@
     min-width: 160px;
 }
 
+/* A Pro item kept on a site without Pro: it takes the search box's room and says what it is. */
+.bb-row-kept-text {
+    flex: 1 1 220px;
+    min-width: 160px;
+    color: #50575e;
+}
+.bb-row-kept-text strong {
+    color: #1d2327;
+    margin-right: 4px;
+}
+
 .bundle-boss-select-wrap .select2-container {
     width: 100% !important;
 }
@@ -266,200 +277,56 @@
     align-items: center;
 }
 
-/* ── Per-attribute dropdown trigger ──────────────────────────── */
+/* ── Options offered: one quiet line per attribute, a checklist on
+      demand (the approved mockup pattern; no floating dropdowns). ── */
 
-.bundle-boss-attr-picker-wrap {
-    position: relative;
-}
+.bb-attr-wrap { margin: 4px 0 8px; width: 100%; }
+.bb-attr-line { display: flex; align-items: center; gap: 10px; }
+.bb-attr-name { font-weight: 600; min-width: 56px; color: #1d2327; }
+.bb-attr-sum { color: #646970; font-size: 12.5px; }
+.bb-attr-sum.is-limited { color: #135e96; font-weight: 600; }
+.bb-attr-change.button-link { color: #2271b1; text-decoration: none; }
 
-.bundle-boss-picker-trigger {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 8px 5px 11px;
+.bb-attr-panel {
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
     background: #fff;
-    border: 1.5px solid #8c8f94 !important;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 12px;
-    line-height: 1.4;
-    white-space: nowrap;
-    transition: border-color 0.12s, box-shadow 0.12s;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    padding: 10px 12px;
+    margin: 6px 0 4px;
+    max-width: 640px;
 }
-
-.bundle-boss-picker-trigger:hover {
-    border-color: #2271b1 !important;
-    box-shadow: 0 0 0 1px #2271b1;
-}
-
-.bundle-boss-picker-trigger.is-open {
-    border-color: #2271b1 !important;
-    box-shadow: 0 0 0 1px #2271b1;
-}
-
-.bundle-boss-picker-attr-name {
-    font-weight: 700;
-    color: #1d4480;
-}
-
-.bundle-boss-picker-status {
-    font-size: 11px;
-    color: #646970;
-    background: #f0f0f0;
-    padding: 1px 7px 2px;
-    border-radius: 10px;
-}
-
-.bundle-boss-picker-status.has-selection {
-    background: #d0e6ff;
-    color: #1d4480;
-    font-weight: 600;
-}
-
-/* Down-arrow via border trick */
-.bundle-boss-picker-arrow {
-    display: inline-block;
-    width: 0;
-    height: 0;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 5px solid #888;
-    margin-left: 2px;
-    transition: transform 0.15s;
-}
-
-.bundle-boss-picker-trigger.is-open .bundle-boss-picker-arrow {
-    transform: rotate(180deg);
-}
-
-/* ── Floating dropdown panel ──────────────────────────────────── */
-
-.bundle-boss-picker-dropdown {
-    position: fixed; /* overridden per-instance by JS; fixed escapes overflow:hidden panels */
-    z-index: 999999;
-    background: #fff;
-    border: 1px solid #c3c4c7;
-    border-radius: 4px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.13);
-    min-width: 180px;
-    max-width: 300px;
-}
-
-.bundle-boss-picker-search-wrap {
-    padding: 8px 8px 6px;
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.bundle-boss-picker-search {
-    width: 100% !important;
+.bb-attr-tools { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.bb-attr-tools .button-link { color: #2271b1; font-size: 12px; text-decoration: none; }
+.bb-attr-search {
     padding: 4px 8px !important;
-    border: 1px solid #c3c4c7 !important;
+    border: 1px solid #8c8f94 !important;
     border-radius: 3px !important;
+    width: 160px !important;
     font-size: 12px !important;
     line-height: 1.4 !important;
     box-shadow: none !important;
 }
-
-/* ── Option list inside dropdown ──────────────────────────────── */
-
-.bundle-boss-attr-options {
-    display: flex !important;
-    flex-direction: column;
-    /* WooCommerce's options-panel CSS shrink-wraps this flex column to its
-       content width (≈8px) once a search box sits above it, hiding the option
-       labels in an invisible sliver. Hold it to the dropdown's full width. */
-    width: 100% !important;
-    box-sizing: border-box !important;
-    max-height: 220px;
-    overflow-y: auto;
-    padding: 4px 0;
+.bb-checkgrid {
+    display: grid !important;
+    grid-template-columns: repeat( auto-fill, minmax( 128px, 1fr ) );
+    gap: 4px 14px;
+    max-height: 148px;
+    overflow: auto;
+    width: 100%;
+    box-sizing: border-box;
 }
-
-/* WC admin forces display:block, float, width on all labels */
-.bundle-boss-option {
+.bb-checkgrid label {
     display: flex !important;
+    gap: 6px !important;
     align-items: center !important;
-    gap: 9px !important;
-    padding: 7px 14px !important;
-    cursor: pointer !important;
-    font-size: 13px !important;
-    font-weight: 400 !important;
-    color: #3c434a !important;
-    line-height: 1.4 !important;
-    transition: background 0.08s;
-    width: 100% !important;
+    font-size: 12.5px !important;
+    color: #1d2327 !important;
     float: none !important;
+    width: auto !important;
     margin: 0 !important;
-    box-sizing: border-box !important;
-    background: transparent;
-    user-select: none;
+    cursor: pointer;
 }
-
-.bundle-boss-option:hover {
-    background: #f0f6ff !important;
-    color: #135e96 !important;
-}
-
-.bundle-boss-option.is-checked {
-    background: #f5f9ff !important;
-}
-
-.bundle-boss-option.is-checked .bundle-boss-option-label {
-    color: #1d4480;
-    font-weight: 500;
-}
-
-/* Hide native checkbox */
-.bundle-boss-option input[type="checkbox"] {
-    position: absolute !important;
-    opacity: 0 !important;
-    width: 0 !important;
-    height: 0 !important;
-    margin: 0 !important;
-    pointer-events: none;
-}
-
-/* Custom checkbox box */
-.bundle-boss-option-check {
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid #8c8f94;
-    border-radius: 3px;
-    background: #fff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.1s, border-color 0.1s;
-    pointer-events: none;
-}
-
-.bundle-boss-option:hover .bundle-boss-option-check {
-    border-color: #2271b1;
-}
-
-.bundle-boss-option.is-checked .bundle-boss-option-check {
-    background: #2271b1;
-    border-color: #2271b1;
-}
-
-/* Checkmark */
-.bundle-boss-option.is-checked .bundle-boss-option-check::after {
-    content: '';
-    display: block;
-    width: 4px;
-    height: 7px;
-    border: 2px solid #fff;
-    border-top: none;
-    border-left: none;
-    transform: rotate(42deg) translate(0, -1px);
-}
-
-.bundle-boss-option-label {
-    flex: 1;
-    pointer-events: none;
-}
+.bb-checkgrid input[type="checkbox"] { margin: 0 !important; }
 
 /* ── Panel header (description + layout selector) ────────────── */
 
@@ -690,11 +557,27 @@
 }
 #woocommerce-product-data ul.wc-tabs li.bundle_pricing_tab a::before {
     font-family: Dashicons;
-    content: '\f531';
+    content: '\f323'; /* price tag */
 }
 #woocommerce-product-data ul.wc-tabs li.bundle_promotions_tab a::before {
     font-family: Dashicons;
-    content: '\f511';
+    content: '\f488'; /* megaphone */
+}
+#woocommerce-product-data ul.wc-tabs li.bundle_display_tab a::before {
+    font-family: Dashicons;
+    content: '\f472'; /* desktop screen */
+}
+
+/* The BundleBoss tab on a simple or variable product: our logo, the same
+   file as the WordPress menu's (bundle_boss_menu_icon), like AddOnBoss's on
+   its Product options tab. A background image, so content is emptied. */
+#woocommerce-product-data ul.wc-tabs li.bundle_boss_fbt_options a::before {
+    content: '';
+    background: center / 16px 16px no-repeat url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC00IDI2MCAyNjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5CdW5kbGVCb3NzIGljb248L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5TdGFja2VkIGNyb3duLWJ1bmRsZSBpY29uLjwvZGVzYz4KCiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJiLWNvcmFsIiB4MT0iNDgiIHkxPSI0MCIgeDI9IjIyMCIgeTI9IjE2NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRjczNUYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRkY0QjQ4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0YzM0UzNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmItcGx1bSIgeDE9IjM1IiB5MT0iMTIxIiB4Mj0iMjIwIiB5Mj0iMjMwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0MxMjI3QyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM4QjE2NkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNEExMTY3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYi1wbHVtLXNpZGUiIHgxPSIxMjMiIHkxPSIxNjUiIHgyPSIyMzYiIHkyPSIyMTciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNkYxNDZEIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNBMEE1QiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmItY29yYWwtc2lkZSIgeDE9IjEzOSIgeTE9Ijc4IiB4Mj0iMjM1IiB5Mj0iMTIyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y5NEQ0MyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNEOTM1MzEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8cGF0aCBjbGFzcz0iYmItaWNvbi1ib3R0b20iIGZpbGw9InVybCgjYmItcGx1bSkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTM4IDEzMiBRNDggMTIyIDYyIDEyMiBMMTA0IDE0NiBMMTI4IDE2MCBMMTUyIDE0NiBMMTk0IDEyMiBRMjA4IDEyMiAyMTggMTMyIEwyMzcgMTUxIFEyNDggMTYxIDIzNyAxNzEgTDEzOSAyMjcgUTEyOCAyMzQgMTE3IDIyNyBMMTkgMTcxIFE4IDE2MSAxOSAxNTEgWiBNNjEgMTUxIEwxMjggMTkwIEwxOTUgMTUxIEwyMTIgMTYxIEwxMjggMjEwIEw0NCAxNjEgWiIvPgogIDxwYXRoIGNsYXNzPSJiYi1pY29uLWJvdHRvbS1zaGFkZSIgZmlsbD0idXJsKCNiYi1wbHVtLXNpZGUpIiBvcGFjaXR5PSIwLjU1IiBkPSJNMTI4IDE5MCBMMjEyIDE2MSBMMjM3IDE1MSBRMjQ4IDE2MSAyMzcgMTcxIEwxMzkgMjI3IFExMzMgMjMxIDEyOCAyMzIgWiIvPgogIDxwYXRoIGNsYXNzPSJiYi1pY29uLXRvcCIgZmlsbD0idXJsKCNiYi1jb3JhbCkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEyOCAxOCBMMTYwIDM2IEwxNjAgNjIgTDIwMiA2MiBRMjExIDYyIDIxOCA2OSBMMjQwIDkxIFEyNTAgMTAxIDI0MCAxMTEgTDEzOSAxNjkgUTEyOCAxNzUgMTE3IDE2OSBMMTYgMTExIFE2IDEwMSAxNiA5MSBMMzggNjkgUTQ1IDYyIDU0IDYyIEw5NiA2MiBMOTYgMzYgWiBNNjAgOTIgTDEyOCAxMzEgTDE5NiA5MiBMMjE0IDEwMiBMMTI4IDE1MSBMNDIgMTAyIFoiLz4KICA8cGF0aCBjbGFzcz0iYmItaWNvbi10b3Atc2hhZGUiIGZpbGw9InVybCgjYmItY29yYWwtc2lkZSkiIG9wYWNpdHk9IjAuNDUiIGQ9Ik0xMjggMTMxIEwxOTYgOTIgTDIxNCAxMDIgTDEzOSAxNjkgUTEzMiAxNzMgMTI4IDE3NCBaIi8+Cgo8L3N2Zz4=");
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    vertical-align: -3px;
 }
 
 /* ── Sale Period datetime field (flatpickr) ───────────────────── */
@@ -798,6 +681,8 @@
 }
 .bundle-boss-choice-row.bb-collapsed .bundle-boss-choice-config,
 .bundle-boss-choice-row.bb-collapsed .bb-personalisation-admin,
+.bundle-boss-choice-row.bb-collapsed .bb-qrow,
+.bundle-boss-choice-row.bb-collapsed .bb-qedit,
 .bundle-boss-choice-row.bb-collapsed .bb-row-extra {
     display: none !important;
 }
@@ -881,8 +766,45 @@
     gap: 2px;
 }
 
-.bundle-boss-select-mode {
+/* The slot's mode sits in a row of 30px controls — the name box, the Qty and
+   Max boxes — so it is 30px too. It was 34px, the only tall thing in the row,
+   because the panel-wide min-height further down singled it out and beat this
+   height. The words are centred ON THE BOX, and the box is wide enough that
+   the longest mode name still clears the chevron; the width is fixed so
+   nothing shifts when the merchant changes mode.
+
+   The selector is deliberately deep. A bare .bundle-boss-select-mode loses to
+   WordPress's own wp-admin select rules, which is how the left-heavy padding
+   survived being set here at all; and AddOnBoss ships a copy of this panel's
+   CSS carrying OUR selectors, enqueued after ours, so an equal-specificity
+   rule of ours loses whenever both plugins are active. Going through the
+   wrapper — which is our markup — wins in both directions. */
+#bundle_items_data .bundle-boss-select-mode-wrap .bundle-boss-select-mode {
     height: 30px;
+    min-height: 30px;
+    /* The box is sized to its words, not to a round number. Two earlier goes
+       at this centred the text inside a 124px then 132px box, which held 69px
+       of ink and a 16px chevron — nearly 50px of dead space. In a box that
+       wide no centring rule looks right: centre on the box and the words jam
+       against the chevron with a bare left half; centre on the space left of
+       the chevron and the chevron floats in white. Both were measured at
+       0.0px against their own definition and both read as off centre.
+
+       So the arrow gets its own lane on the right, and the words are centred
+       in what is left. The gaps then land within a few pixels of each other
+       for every mode name: "Build a box" sits 10px from the left edge and
+       10px clear of the chevron ink, "Pick one" 18px and 18px, "Pick many"
+       13px and 14px.
+
+       width is auto with a floor rather than fixed: a select sizes itself to
+       its widest option, so the row never shifts when the mode changes, and a
+       translated name longer than the English grows the box instead of being
+       clipped. */
+    width: auto;
+    min-width: 112px;
+    padding: 0 30px 0 8px;
+    text-align: center;
+    text-align-last: center;
 }
 
 /* Box-only fields hide unless the slot is in build-a-box mode. The :not()
@@ -896,6 +818,12 @@
 
 .bundle-boss-choice-row.bb-mode-box .bb-box-only {
     display: inline-flex;
+}
+
+/* The other way round: Photos sets the Pick one and Pick many cards, which
+   a box row does not draw, so a box row does not offer it. */
+.bundle-boss-choice-row.bb-mode-box .bb-not-box {
+    display: none !important;
 }
 
 /* A box reads as a box: tint the accent green so it's distinct from pick-one. */
@@ -961,6 +889,23 @@
     margin-top: 2px;
 }
 
+/* The same breaks on a plain product row. Only the quantity grid prices by
+   them, so the control shows while the bundle uses the grid (the panel wears
+   .bb-unit-grid) and the row's product has options to draw a grid from. */
+.bb-grid-breaks {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+#bundle_items_data.bb-unit-grid .bundle-boss-item-row:has( .bundle-boss-allowed-variations-wrap:not( .is-empty ) ) .bb-grid-breaks {
+    display: flex;
+}
+.bb-grid-breaks .bb-rex-h {
+    margin-bottom: 1px;
+}
+
 /* Size / pack options repeater (build-a-box): a label + flat price + item
    count per row. Mirrors the quantity-break rows. */
 .bundle-boss-choice-row.bb-mode-box .bb-box-sizes-admin {
@@ -1017,6 +962,15 @@
     color: #d63638;
 }
 
+.bb-box-size-free {
+    color: #996800;
+    font-style: italic;
+}
+
+.bb-box-size-free[hidden] {
+    display: none;
+}
+
 .bundle-boss-add-box-size {
     align-self: flex-start;
     margin-top: 2px;
@@ -1047,10 +1001,9 @@
 }
 
 .bundle-boss-choice-extra {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 28px;
-    align-items: center;
+    /* Stacked full-width sections, the mockup's rhythm. Two columns turned
+       into swiss cheese whenever box-only sections hid on a pick-one slot. */
+    display: block;
     font-size: 12px;
     color: #50575e;
 }
@@ -1130,21 +1083,23 @@
 .bb-choice-advanced[open] > summary::before {
     transform: rotate(45deg);
 }
+/* The slot config flows as stacked full-width sections, the mockup's own
+   rhythm. Columns turned into swiss cheese the moment box-only sections
+   hid on a pick-one slot (his full-width screenshot, 2026-07-18). */
+.bundle-boss-choice-extra > * { margin: 0 0 16px; }
+.bundle-boss-choice-extra > *:last-child { margin-bottom: 0; }
 .bb-choice-advanced-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 40px;
+    display: block;
     margin: 12px 0 0;
     padding-left: 2px;
 }
-/* Each field hugs its content so the control sits right beside its label
-   (proximity). The two limit fields share a row; anything else takes its own. */
+.bb-choice-advanced-grid > * { margin: 0 0 16px; }
+.bb-choice-advanced-grid > *:last-child { margin-bottom: 0; }
+/* A label field keeps its control beside its words. */
 .bb-choice-advanced-grid > label {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin: 0;
 }
 .bb-choice-advanced-grid > label:not(.bb-box-only) {
     flex-basis: 100%;
@@ -1162,43 +1117,79 @@
     border-top: 1px solid #e5e5e5;
 }
 
+/* A saved rule rests as its sentence; the open one is an aligned grid on
+   a fixed keyword rail. One rule open at a time, like the Promotions fold. */
 .bundle-boss-rule-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 12px 14px;
-    margin: 0 12px 10px;
-    background: #faf7ff;
-    border: 1px solid #ddd0fb;
-    border-radius: 6px;
+    padding: 0;
+    margin: 0 12px 8px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
     font-size: 13px;
+    overflow: hidden;
 }
 
-.bb-rule-main {
-    flex: 1;
+.bb-rule-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+.bb-rule-toggle {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    color: #787c82;
+    line-height: 1;
+}
+.bundle-boss-rule-row:not(.bb-rule-collapsed) .bb-rule-toggle .dashicons {
+    transform: rotate(180deg);
+}
+.bb-rule-sentence {
+    font-size: 13.5px;
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.bb-rule-modeword {
+    color: #646970;
+    font-size: 12.5px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.bundle-boss-rule-row.bb-rule-collapsed .bb-rule-main { display: none; }
+
+.bb-rule-main {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
+    padding: 12px 14px 14px;
+    border-top: 1px solid #f0f0f1;
 }
 
 .bb-rule-line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
+/* The rail: a fixed-width keyword column aligns every line's controls. */
 .bb-rule-kw {
     flex-shrink: 0;
-    width: 36px;
+    width: 92px;
     text-align: right;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: #6d28d9;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
+.bb-rule-kw-quiet { color: #646970; }
 
 .bb-rule-conn {
     color: #50575e;
@@ -1206,23 +1197,17 @@
 
 .bundle-boss-rule-slot,
 .bundle-boss-rule-action {
-    max-width: 170px;
+    max-width: 190px;
 }
 
 .bb-rule-qty input[type="number"] {
     width: 64px;
 }
 
-.bb-rule-side {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.bundle-boss-rule-mode {
-    font-weight: 600;
-    max-width: 170px;
+.bb-rule-hint {
+    margin: -4px 0 0 102px;
+    color: #646970;
+    font-size: 12px;
 }
 
 #bundle-boss-compat > p:last-of-type,
@@ -1440,21 +1425,56 @@
     margin: 0 !important;
 }
 
-/* Each field as a calm card rather than a cramped row. */
+/* Each field as a calm card that rests as one line (the ACF pattern):
+   type pill, name, a live summary, caret and a faint trash. Opening it
+   reveals the editor beneath the same line. */
 .bb-addon-row {
-	display: flex;
-	align-items: flex-start;
-	gap: 8px;
-	padding: 10px 12px;
 	background: #fff;
 	border: 1px solid #dcdcde;
-	border-left: 3px solid #7c3aed;
-	border-radius: 6px;
+	border-radius: 8px;
+	margin-bottom: 6px;
+	overflow: hidden;
 }
-.bb-addon-handle { color: #c3c4c7; cursor: grab; padding-top: 4px; }
+.bb-addon-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	cursor: pointer;
+}
+.bb-addon-typepill {
+	background: #f0f0f1;
+	border: 1px solid #dcdcde;
+	color: #646970;
+	font-size: 11px;
+	border-radius: 9px;
+	padding: 1px 8px;
+	flex-shrink: 0;
+}
+.bb-addon-headlabel { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-addon-sum { color: #646970; font-size: 12.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-addon-toggle { border: 0; background: none; padding: 0; cursor: pointer; color: #787c82; line-height: 1; margin-left: auto; }
+.bb-addon-row:not(.bb-addon-collapsed) .bb-addon-toggle .dashicons { transform: rotate(180deg); }
+.bb-addon-collapsed .bb-addon-main { display: none; }
+.bb-addon-handle { color: #c3c4c7; cursor: grab; }
 .bb-addon-handle:active { cursor: grabbing; }
-.bb-addon-row-placeholder { border: 2px dashed #c3a0ff; background: #faf7ff; border-radius: 6px; visibility: visible !important; }
-.bb-addon-main { flex: 1 1 auto; display: grid; gap: 8px; min-width: 0; }
+.bb-addon-row-placeholder { border: 2px dashed #c3a0ff; background: #faf7ff; border-radius: 8px; visibility: visible !important; }
+.bb-addon-main { display: grid; gap: 12px; min-width: 0; padding: 12px; border-top: 1px solid #f0f0f1; }
+.bb-addon-settings { display: grid; gap: 12px; }
+.bb-fee-join { display: inline-flex; align-items: center; border: 1px solid #c3c4c7; border-radius: 6px; overflow: hidden; background: #fff; }
+.bb-fee-join .bb-fee-sym { padding: 4px 9px; background: #f6f7f7; color: #646970; border-right: 1px solid #dcdcde; }
+.bb-fee-join input.bb-addon-fee-input { border: 0 !important; border-radius: 0 !important; width: 70px; text-align: right; box-shadow: none !important; min-height: 28px !important; }
+.bb-fee-join select.bb-addon-fee-mode { border: 0 !important; border-left: 1px solid #dcdcde !important; border-radius: 0 !important; min-height: 28px !important; box-shadow: none !important; }
+.bb-addon-opthead {
+	display: grid;
+	grid-template-columns: 1fr 96px 24px;
+	gap: 8px;
+	font-size: 10.5px;
+	letter-spacing: 0.3px;
+	text-transform: uppercase;
+	color: #646970;
+	padding: 0 2px 2px;
+}
 .bb-addon-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .bb-addon-flabel { flex: 1 1 220px; min-width: 140px; }
 .bb-addon-ftype { flex: 0 0 auto; min-width: 120px; }
@@ -1485,8 +1505,51 @@
 .bb-addon-option-add { font-size: 12px; }
 
 .bb-addon-add-wrap { display: inline-block; margin-top: 4px; }
-.bb-addon-add { max-width: 220px; }
-.bb-addon-row .bb-addon-remove { flex: 0 0 auto; }
+/* The add control reads as the A family's tinted ghost; picking a preset
+   from it is the click that adds the field. It stays a select, so the
+   native chevron keeps its room on the right. */
+.bb-addon-add {
+	max-width: 220px;
+	border: none !important;
+	border-radius: 7px !important;
+	background-color: rgba(34, 113, 177, 0.08);
+	color: #135e96 !important;
+	font-weight: 600;
+	padding: 4px 24px 4px 12px !important;
+}
+.bb-addon-add:hover { background-color: rgba(34, 113, 177, 0.14); }
+.bb-addon-row .bb-addon-remove { flex: 0 0 auto; border: 0; background: none; color: #a7aaad; cursor: pointer; }
+.bb-addon-row .bb-addon-remove:hover { color: #d63638; }
+/* The Required tick as the same pill switch the rest of the editor speaks. */
+.bb-addon-req-wrap input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 34px;
+	height: 18px;
+	border-radius: 999px;
+	background: #c3c4c7;
+	border: 0 !important;
+	position: relative;
+	margin: 0 !important;
+	cursor: pointer;
+	transition: background 0.15s ease;
+	flex: none;
+	box-shadow: none !important;
+}
+.bb-addon-req-wrap input[type="checkbox"]::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	transition: left 0.15s ease;
+}
+.bb-addon-req-wrap input[type="checkbox"]:checked { background: #00a32a; }
+.bb-addon-req-wrap input[type="checkbox"]:checked::after { left: 18px; }
+.bb-addon-req-wrap input[type="checkbox"]:checked::before { content: none; }
 
 /* ── Help tab: links to the online guides ─────────────────────── */
 #woocommerce-product-data ul.wc-tabs li.bundle_help_tab a::before {
@@ -1573,8 +1636,7 @@
 }
 
 /* ── Build-a-box: default size rule, per-product overrides, hide-price toggle ── */
-.bundle-boss-choice-row.bb-mode-box .bb-box-sizerule,
-.bundle-boss-choice-row.bb-mode-box .bb-box-hideprices {
+.bundle-boss-choice-row.bb-mode-box .bb-box-sizerule {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1637,3 +1699,2216 @@
 .bb-choice-allowed .bb-box-field-label {
     flex-basis: 100%;
 }
+
+/* =================================================================
+   Slot options — the Option sets page + the product Options tab.
+   The first screens wearing the BundleBoss admin design language:
+   coral (#fd4730) for IDENTITY only; actions stay native WP buttons.
+   ================================================================= */
+
+.bb-optsets { max-width: 1320px; }
+.bb-optsets .bb-lede { color: #646970; max-width: 78ch; margin: 0 0 16px; }
+
+.bb-optsets-head { display: flex; align-items: center; gap: 12px; padding: 18px 0 14px; }
+.bb-brandmark { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: #1c1530; letter-spacing: -0.2px; }
+.bb-brand-mark { width: 16px; height: 16px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
+.bb-brandmark .bb-brand-mark { width: 18px; height: 18px; border-radius: 5px; }
+.bb-crumb { color: #646970; font-size: 14px; }
+.bb-head-spacer { flex: 1; }
+
+/* --- set cards --- */
+.bb-setgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.bb-setcard { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; padding: 16px 16px 12px; transition: box-shadow 0.15s ease; }
+.bb-setcard:hover { box-shadow: 0 3px 14px rgba(28, 21, 48, 0.09); }
+.bb-setcard h3 { margin: 0 0 2px; font-size: 15px; }
+.bb-setcard h3 a { text-decoration: none; color: #1d2327; }
+.bb-setmeta { color: #646970; font-size: 12.5px; margin-bottom: 12px; }
+.bb-chiprow { display: flex; flex-wrap: wrap; gap: 7px; }
+.bb-opt-chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #d9dce1; border-radius: 16px; padding: 3px 11px; background: #fff; font-size: 12.5px; line-height: 1.4; }
+.bb-opt-chip b { font-weight: 600; }
+.bb-opt-chip .amount { font-size: inherit; }
+.bb-opt-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); flex-shrink: 0; }
+.bb-opt-more { border-style: dashed; color: #646970; }
+/* The "+N" chip is a button now: it expands the row to show every option. */
+button.bb-opt-more { cursor: pointer; font-family: inherit; }
+button.bb-opt-more:hover,
+button.bb-opt-more:focus { border-color: #fd4730; color: #d4381f; outline: none; }
+.bb-chiprow .bb-chip-overflow { display: none; }
+.bb-chiprow.is-expanded .bb-chip-overflow { display: inline-flex; }
+.bb-setfoot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f2f4; font-size: 12.5px; }
+.bb-setacts { display: flex; gap: 12px; margin-left: auto; }
+.bb-setacts a { text-decoration: none; color: #646970; }
+.bb-setacts a:hover { color: #1d2327; }
+.bb-setacts .bb-del:hover { color: #a02222; }
+
+/* Coral primary button so the money action (Attach, Add) carries the brand,
+   not WP blue. A DEEP coral (white text hits ~4.8:1, readable) with rounded
+   corners and no WP button chrome (text-shadow/box-shadow), so it reads as a
+   clean pill, not a sharp grey-boned rectangle. */
+.bb-optsets .button.bb-cta,
+.bb-optsets .button.bb-cta:visited {
+	background: #d8321f;
+	border: 1px solid #b8291a;
+	color: #fff;
+	font-weight: 600;
+	border-radius: 8px;
+	padding: 0 16px;
+	text-shadow: none;
+	box-shadow: none;
+}
+.bb-optsets .button.bb-cta:hover,
+.bb-optsets .button.bb-cta:focus {
+	background: #b8291a;
+	border-color: #9e2216;
+	color: #fff;
+	box-shadow: none;
+}
+
+/* --- first-run empty state --- */
+.bb-optsets-empty { border: 1px dashed #d5d8dd; border-radius: 12px; padding: 26px 22px 22px; margin-bottom: 6px; background: linear-gradient(180deg, #fff5f3, #fff 72%); }
+.bb-optsets-empty h2 { margin: 0 0 4px; font-size: 18px; }
+.bb-optsets-empty p { margin: 0; color: #646970; max-width: 62ch; }
+
+/* --- starter shelf --- */
+.bb-shelf { margin-top: 26px; }
+.bb-shelf h2 { font-size: 15px; margin: 0 0 4px; }
+.bb-shelfrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.bb-starter { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(180deg, #fff, #fbfbfc); border: 1px solid #e2e4e8; border-radius: 10px; padding: 13px 14px; }
+.bb-starter h4 { margin: 0; font-size: 13.5px; }
+.bb-starter-purpose { font-size: 11.5px; color: #646970; margin-top: -4px; }
+.bb-mini { display: flex; gap: 4px; flex-wrap: wrap; min-height: 16px; }
+.bb-mini-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+.bb-mini-txt { font-size: 11px; color: #646970; border: 1px solid #dfe2e6; border-radius: 9px; padding: 1px 7px; }
+.bb-starter-act { margin-top: auto; display: flex; align-items: center; gap: 10px; }
+.bb-added { display: inline-flex; align-items: center; gap: 6px; color: #1a7f37; font-weight: 600; }
+.bb-added::before { content: "\2713"; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #edfaef; border: 1px solid #b6e7c2; font-size: 10px; }
+.bb-added-edit { color: #646970; text-decoration: none; }
+.bb-added-edit:hover { color: #1d2327; }
+.bb-shelf-scratch { margin: 14px 0 0; color: #646970; font-size: 13px; }
+.bb-shelf-scratch a { color: #d4381f; font-weight: 600; text-decoration: none; }
+.bb-shelf-scratch a:hover { text-decoration: underline; }
+
+/* Once the shop has its own sets, the shelf steps back into a disclosure. */
+.bb-shelf-disc { border: 1px solid #dcdcde; border-radius: 10px; background: #fff; }
+.bb-shelf-sum { cursor: pointer; padding: 12px 15px; font-weight: 600; font-size: 13.5px; list-style: none; }
+.bb-shelf-sum::-webkit-details-marker { display: none; }
+.bb-shelf-sum::before { content: "\25B8"; color: #646970; margin-right: 8px; display: inline-block; transition: transform 0.15s ease; }
+.bb-shelf-disc[open] .bb-shelf-sum::before { transform: rotate(90deg); }
+.bb-shelf-body { padding: 0 15px 16px; }
+
+/* Migration tools: a quiet footer, not a section shouting as loud as onboarding. */
+.bb-sets-io { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; padding-top: 16px; border-top: 1px solid #f1f2f4; color: #646970; font-size: 12.5px; }
+.bb-sets-io-lead { font-weight: 600; }
+.bb-sets-import-form { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Visible keyboard focus on the landing controls. */
+.bb-optsets a:focus-visible, .bb-optsets button:focus-visible, .bb-optsets summary:focus-visible { outline: 2px solid #fd4730; outline-offset: 2px; }
+
+/* --- the editor --- */
+.bb-editor { background: #fff; border: 1px solid #dcdcde; border-radius: 12px; overflow: hidden; max-width: 960px; }
+.bb-edhead { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #dcdcde; background: #fcfcfd; }
+.bb-edname { font-weight: 650; font-size: 15px; border: none; background: none; width: 260px; border-bottom: 2px solid transparent; box-shadow: none; }
+.bb-edname:focus { outline: none; border-bottom-color: #fd4730; box-shadow: none; }
+.bb-edlive { margin-left: auto; color: #646970; font-size: 12.5px; }
+.bb-edrows { padding: 8px 18px; }
+.bb-edrow { display: grid; grid-template-columns: 22px 66px 1fr 150px auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+.bb-opt-grip { color: #b6bac0; cursor: grab; font-size: 15px; text-align: center; }
+.bb-swpair { display: flex; align-items: center; gap: 5px; }
+/* flex:none so the two bubbles never shrink to fit and turn oval; the row column
+   above is sized to hold them at full width. */
+.bb-swbub { position: relative; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #d5d8dd; cursor: pointer; overflow: hidden; }
+.bb-swbub.is-none { background: repeating-conic-gradient(#eceef0 0 25%, #fff 0 50%) 0 0/8px 8px; }
+.bb-swbub .bb-swpick,
+.bb-swbub .bb-swpick2 { position: absolute; inset: -6px; opacity: 0; cursor: pointer; }
+/* The optional second colour reads as a smaller, secondary bubble; a tiny
+   clear control appears only once it holds a colour. */
+.bb-swbub2 { width: 19px; height: 19px; overflow: visible; }
+.bb-swbub2.is-none { opacity: .6; }
+.bb-sw2-clear { display: none; position: absolute; top: -7px; right: -7px; z-index: 2; width: 15px; height: 15px; padding: 0; border: 1px solid #d5d8dd; border-radius: 50%; background: #fff; color: #6b7280; font-size: 12px; line-height: 1; cursor: pointer; align-items: center; justify-content: center; }
+.bb-swbub2:not(.is-none) .bb-sw2-clear { display: flex; }
+/* The optional per-option note: a quiet full-width line under the row. */
+.bb-ednote { grid-column: 1 / -1; width: 100%; font-size: 12.5px; color: #4b5563; }
+.bb-ednote::placeholder { color: #a3a9b3; font-style: italic; }
+.bb-edrow input[type="text"] { border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; box-shadow: none; }
+.bb-edrow input[type="text"]:hover { border-color: #dcdcde; }
+.bb-edrow input[type="text"]:focus { border-color: #fd4730; box-shadow: none; outline: none; }
+/* The bump column reads as a COLUMN: always-boxed quiet inputs, not
+   floating placeholder text (twelve borderless rows looked scattered). */
+.bb-edrow .bb-edbump { text-align: right; width: 100%; border: 1px solid #dcdcde; background: #fbfbfc; border-radius: 6px; }
+.bb-edrow .bb-edbump:hover { border-color: #c6c9ce; }
+.bb-edrow .bb-edbump:focus { border-color: #fd4730; background: #fff; }
+.bb-edrow .bb-edbump::placeholder { color: #a7aaad; font-size: 12px; }
+.bb-edrow .bb-opt-remove { color: #a02222; text-decoration: none; }
+.bb-edadd { padding: 12px 18px 14px; display: flex; gap: 12px; align-items: center; }
+.bb-edhint { color: #646970; font-size: 12.5px; }
+.bb-edfoot { padding: 12px 18px; border-top: 1px solid #dcdcde; background: #fcfcfd; display: flex; align-items: center; gap: 14px; }
+
+/* --- the product data tab ---
+   No dashicon here: the tab icon is the real BundleBoss mark, painted as a
+   background with an emptied content in bundle_boss_options_tab_icon_css()
+   (a glyph plus a background = two icons stacked). */
+.bb-product-options .bb-panelhead { display: flex; align-items: center; gap: 9px; padding: 12px 12px 0; }
+.bb-product-options .bb-panelhead b { font-size: 13.5px; }
+.bb-by-badge { color: #646970; font-size: 11.5px; border: 1px solid #dcdcde; border-radius: 10px; padding: 1px 8px; }
+.bb-panel-sub { color: #646970; padding: 0 12px; margin: 6px 0 12px; }
+.bb-po-noprice { margin: 0 12px 12px; padding: 9px 12px; background: #fcf3d8; border: 1px solid #f0d493; border-left: 3px solid #dba617; border-radius: 7px; font-size: 12.5px; color: #674e05; }
+.bb-po-noprice[hidden] { display: none; }
+.bb-chiprow-mini { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0; }
+
+/* Attachment CARDS (the approved mockup shape): header row with name,
+   chips, Required, Remove; the overrides grid full-width beneath. The
+   old 4-column table collided with itself at twelve options. */
+.bb-attach-list { margin: 0 12px 12px; }
+.bb-attach { border: 1px solid #dcdcde; border-radius: 10px; background: #fff; padding: 12px 14px; margin-bottom: 10px; }
+.bb-attach-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bb-attach-top b { font-size: 13.5px; white-space: nowrap; }
+.bb-attach-top .bb-chiprow-mini { margin: 6px 0 0; flex-basis: 100%; order: 5; }
+/* Woo's options-panel CSS floats every label 150px left; neutralise it. */
+.woocommerce_options_panel label.bb-attach-req,
+.bb-attach-req { float: none !important; width: auto !important; margin: 0 0 0 auto !important; display: inline-flex; align-items: center; gap: 6px; color: #646970; font-size: 12.5px; white-space: nowrap; }
+.bb-attach .bb-po-remove { color: #a02222; }
+.bb-attach-note { color: #646970; font-size: 12.5px; font-style: italic; }
+.bb-attach-ovr-label { color: #646970; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; margin: 12px 0 6px; }
+.bb-attach .bb-ovr-grid { max-width: none; }
+.bb-chiprow-mini .bb-opt-chip { padding: 1px 8px; font-size: 11.5px; }
+.bb-product-options table.widefat { border-radius: 8px; overflow: hidden; }
+.bb-product-options table.widefat th { color: #646970; font-weight: 500; }
+
+/* Overrides as a disciplined grid: name above a small right-aligned box.
+   Inline spans wrapped raggedly the moment a set had twelve options. */
+.bb-ovr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px 10px; max-width: 720px; }
+/* Each cell is a <label>: Woo's options-panel CSS floats every panel label
+   at a fixed 150px, which slid the whole grid out of its card on both
+   sides. Neutralise it, exactly like .bb-attach-req above. */
+.woocommerce_options_panel label.bb-ovr-cell,
+.bb-ovr-cell { float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bb-ovr-cell .bb-ovr-name { font-size: 11px; color: #646970; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-ovr-cell input { width: 100%; text-align: right; border: 1px solid #dcdcde; background: #fbfbfc; border-radius: 5px; padding: 3px 7px; }
+.bb-ovr-cell input:focus { border-color: #fd4730; background: #fff; box-shadow: none; }
+.bb-ovr-cell input::placeholder { color: #a7aaad; }
+.bb-ovr-cell.is-overridden .bb-ovr-name { color: #d4381f; font-weight: 600; }
+.bb-ovr-cell.is-overridden input { border-color: #f1c6c0; background: #fff; }
+.bb-ovr-fields { position: relative; display: flex; align-items: stretch; gap: 6px; min-width: 0; }
+.bb-ovr-fields input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.bb-ovr-img { flex: 0 0 44px; width: 44px; min-height: 34px; padding: 0; border: 1px dashed #c3c4c7; border-radius: 7px; background-color: #fff; background-size: cover; background-position: center; cursor: pointer; color: #8c8f94; }
+.bb-ovr-img:hover { border-color: #fd4730; color: #d4381f; }
+.bb-ovr-img.has-img { border-style: solid; border-color: #dcdcde; }
+.bb-ovr-imgico { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.bb-ovr-imgico svg { width: 15px; height: 15px; }
+.bb-ovr-imgico em { font-style: normal; font-size: 8.5px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; }
+.bb-ovr-imgclear { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; padding: 0; border: 0; border-radius: 4px; background: rgba(29, 35, 39, 0.75); color: #fff; font-size: 8px; line-height: 14px; text-align: center; cursor: pointer; }
+.bb-ovr-imgclear:hover { background: #d4381f; }
+.bb-po-bodytop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bb-po-bodytop .bb-po-ovlab { margin: 0; }
+.bb-po-suggest { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border: 1px solid #fd4730; border-radius: 7px; background: #fff; color: #d4381f; font-size: 12px; font-weight: 600; cursor: pointer; }
+.bb-po-suggest svg { width: 13px; height: 13px; }
+.bb-po-suggest:hover { background: #fff0ee; }
+.bb-po-suggest:disabled { opacity: 0.55; cursor: default; }
+.bb-sg { margin-top: 10px; border: 1px solid #dcdcde; border-radius: 7px; overflow: hidden; background: #fff; }
+.bb-sg-intro { margin: 0; padding: 9px 12px; background: #f6f7f7; border-bottom: 1px solid #dcdcde; font-size: 12px; color: #646970; }
+.bb-sg-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #eef0f1; }
+.bb-sg-row:last-of-type { border-bottom: 0; }
+.bb-sg-dot { flex: 0 0 14px; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); }
+.bb-sg-name { width: 90px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-sg-thumb { flex: 0 0 38px; width: 38px; height: 38px; border: 1px solid #dcdcde; border-radius: 6px; overflow: hidden; background: #fafafa; }
+.bb-sg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bb-sg-thumb.is-none { display: flex; align-items: center; justify-content: center; border-style: dashed; color: #a7aaad; font-size: 10px; }
+.bb-sg-why { flex: 1; min-width: 0; font-size: 12px; color: #646970; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-sg-change { flex: 0 0 auto; }
+.bb-sg-foot { display: flex; gap: 8px; padding: 9px 12px; background: #f6f7f7; border-top: 1px solid #dcdcde; }
+/* The house buttons, not WP blue: coral primary, quiet bordered secondary,
+   both on the panel radius. */
+#bundle_boss_options_panel .bb-sg-foot .button.bb-sg-use { background: #fd4730; border-color: #fd4730; color: #fff; border-radius: 7px; font-weight: 600; }
+#bundle_boss_options_panel .bb-sg-foot .button.bb-sg-use:hover { background: #d4381f; border-color: #d4381f; }
+#bundle_boss_options_panel .bb-sg-foot .button.bb-sg-cancel { background: #fff; border-color: #dcdcde; color: #1d2327; border-radius: 7px; }
+#bundle_boss_options_panel .bb-sg-foot .button.bb-sg-cancel:hover { border-color: #c3c4c7; }
+.bb-po-when { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 10px; padding: 6px 10px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 7px; font-size: 12px; color: #646970; }
+.bb-po-when select { border: 1px solid #dcdcde; border-radius: 6px; padding: 2px 6px; font-size: 12px; background: #fff; }
+.bb-po-upload { margin: 14px 12px 4px; padding: 12px 14px; border: 1px solid #dcdcde; border-radius: 7px; background: #fff; }
+.bb-po-upload .bb-po-ovlab { margin-bottom: 8px; }
+.bb-po-uprow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bb-po-uprow input[type="text"], .bb-po-uprow input[type="url"] { flex: 1 1 180px; min-width: 0; border: 1px solid #dcdcde; border-radius: 7px; padding: 4px 9px; font-size: 12.5px; background: #fbfbfc; }
+.bb-po-uprow input:focus { border-color: #fd4730; background: #fff; box-shadow: none; }
+.bb-edkind { margin: 10px 0 12px; font-size: 13px; }
+.bb-kind-desc { margin: 6px 0 0; font-size: 12.5px; color: #646970; max-width: 66ch; }
+.bb-kind-desc:empty { display: none; }
+/* --- measured-size editor (redesign): titled sections, an aligned dimension
+   grid with real headers, a live worked-example price, and the mode toggles
+   folded into Advanced. --- */
+.bb-measure { margin-top: 12px; }
+.bb-msec { border-top: 1px solid #f1f2f4; padding: 14px 0 4px; }
+.bb-msec:first-child { border-top: 0; padding-top: 2px; }
+.bb-msec-h { margin: 0 0 3px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #646970; }
+.bb-msec-hint { margin: 0 0 10px; font-size: 12.5px; color: #646970; max-width: 66ch; }
+.bb-mdimgrid { display: flex; flex-direction: column; gap: 6px; max-width: 600px; }
+.bb-mdimhead, .bb-mdimrow { display: grid; grid-template-columns: minmax(110px, 1fr) 82px 76px 76px 76px; gap: 8px; align-items: center; margin: 0; }
+.bb-mdimhead { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; color: #8a8f98; padding: 0 2px; }
+.bb-mdimrow input, .bb-mdimrow select { width: 100%; border: 1px solid #dcdcde; border-radius: 7px; padding: 4px 8px; font-size: 12.5px; background: #fff; }
+.bb-mdimrow input:focus, .bb-mdimrow select:focus { border-color: #fd4730; box-shadow: none; }
+.bb-mraterow { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #1d2327; }
+.bb-mraterow label { display: inline-flex; align-items: center; gap: 6px; }
+.bb-mraterow input { width: 92px; border: 1px solid #dcdcde; border-radius: 7px; padding: 4px 8px; font-size: 12.5px; background: #fff; }
+.bb-mrate-unit { font-weight: 600; }
+/* A small info bubble with a hover/focus tooltip, for a nuance that does not
+   deserve a permanent line of text (here, the price-unit rule incl. kg/litre). */
+.bb-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border: 1px solid #b0b4bb; border-radius: 50%; color: #646970; font: italic 700 10px/1 Georgia, "Times New Roman", serif; cursor: help; vertical-align: middle; flex: 0 0 auto; }
+.bb-info:hover, .bb-info:focus-visible { border-color: #fd4730; color: #d4381f; outline: none; }
+.bb-info[data-tip]:hover::after, .bb-info[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; left: -4px; bottom: calc(100% + 9px); width: 250px; background: #1d2327; color: #fff; font: 400 12px/1.45 -apple-system, "Segoe UI", sans-serif; text-transform: none; letter-spacing: 0; padding: 9px 11px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); z-index: 30; white-space: normal; }
+.bb-info[data-tip]:hover::before, .bb-info[data-tip]:focus-visible::before { content: ""; position: absolute; left: 3px; bottom: calc(100% + 4px); border: 5px solid transparent; border-top-color: #1d2327; z-index: 30; }
+.bb-mlive { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 14px; background: linear-gradient(180deg, #fff1ee, #fff 90%); border: 1px solid #fd4730; border-left-width: 3px; border-radius: 9px; }
+.bb-mlive-lab { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #d4381f; font-weight: 700; white-space: nowrap; }
+.bb-mlive-body { font-size: 14px; color: #1d2327; font-variant-numeric: tabular-nums; }
+.bb-madv { margin-top: 14px; border: 1px solid #dcdcde; border-radius: 9px; background: #fff; overflow: hidden; }
+.bb-madv > summary { cursor: pointer; padding: 11px 14px; font-weight: 600; font-size: 13px; list-style: none; background: #f6f7f8; color: #1d2327; }
+.bb-madv > summary:hover { background: #eef0f2; }
+.bb-madv > summary::-webkit-details-marker { display: none; }
+.bb-madv > summary::before { content: "\25B8"; color: #646970; margin-right: 8px; display: inline-block; transition: transform 0.15s ease; }
+.bb-madv[open] > summary::before { transform: rotate(90deg); }
+.bb-madv-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 9px; }
+.bb-mcustom { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #1d2327; }
+.bb-mcustom input[type="checkbox"] { margin: 3px 0 0; }
+.bb-edrow .bb-edlabel { flex: 1 1 140px; min-width: 120px; }
+.bb-eddim { display: none; width: 64px; text-align: right; border: 1px solid #dcdcde; border-radius: 7px; padding: 5px 7px; font-size: 12.5px; background: #fbfbfc; }
+.bb-eddim:focus { border-color: #fd4730; background: #fff; box-shadow: none; }
+.bb-kind-measured .bb-eddim-0 { display: inline-block; }
+.bb-kind-measured.bb-dims-2 .bb-eddim-1, .bb-kind-measured.bb-dims-3 .bb-eddim-1 { display: inline-block; }
+.bb-kind-measured.bb-dims-3 .bb-eddim-2 { display: inline-block; }
+.bb-kind-measured .bb-swpair { display: none; }
+/* Measured mode: a row is a preset (Name | its dimensions | Price). The swatch
+   is gone, so the row needs an explicit grid per dimension count, or the name
+   collapses into the old 34px swatch cell and the controls overflow into
+   columns the default grid never declared (the audit's broken-row finding). */
+.bb-kind-measured.bb-dims-1 .bb-edrow { grid-template-columns: 22px minmax(120px, 1fr) 78px 130px auto auto; }
+.bb-kind-measured.bb-dims-2 .bb-edrow { grid-template-columns: 22px minmax(120px, 1fr) 78px 78px 130px auto auto; }
+.bb-kind-measured.bb-dims-3 .bb-edrow { grid-template-columns: 22px minmax(120px, 1fr) 78px 78px 78px 130px auto auto; }
+.bb-kind-measured .bb-eddim { width: 100%; text-align: left; }
+/* The preset table header (measured only). Its grid mirrors the row exactly,
+   including the trailing controls, which stay invisible only to keep the auto
+   columns in step so Name / Width / Height / Price sit over their inputs. */
+.bb-pshead { display: none; }
+.bb-kind-measured .bb-pshead {
+	display: grid;
+	gap: 12px;
+	align-items: center;
+	padding: 4px 0 3px;
+	font-size: 10.5px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: #8a8f98;
+}
+.bb-kind-measured.bb-dims-1 .bb-pshead { grid-template-columns: 22px minmax(120px, 1fr) 78px 130px auto auto; }
+.bb-kind-measured.bb-dims-2 .bb-pshead { grid-template-columns: 22px minmax(120px, 1fr) 78px 78px 130px auto auto; }
+.bb-kind-measured.bb-dims-3 .bb-pshead { grid-template-columns: 22px minmax(120px, 1fr) 78px 78px 78px 130px auto auto; }
+.bb-ps-dim { display: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-kind-measured .bb-ps-dim-0 { display: block; }
+.bb-kind-measured.bb-dims-2 .bb-ps-dim-1, .bb-kind-measured.bb-dims-3 .bb-ps-dim-1 { display: block; }
+.bb-kind-measured.bb-dims-3 .bb-ps-dim-2 { display: block; }
+.bb-ps-ghost { visibility: hidden; }
+
+/* --- editor accessibility --- */
+/* Move up/down buttons: the keyboard path for reordering (the grip is mouse). */
+.bb-edmoves { display: inline-flex; gap: 2px; }
+.bb-edmove { color: #646970 !important; font-size: 14px; line-height: 1; padding: 2px 5px; text-decoration: none; cursor: pointer; }
+.bb-edmove:hover { color: #1d2327 !important; }
+/* Visible keyboard focus wherever it was suppressed. :focus-visible keeps a
+   mouse click quiet; the ! wins over the scattered outline:none rules. */
+.bb-editor input:focus-visible,
+.bb-editor select:focus-visible,
+.bb-editor button:focus-visible,
+.bb-editor a:focus-visible,
+.bb-opt-more:focus-visible,
+.bb-editor .bb-swbub:focus-within {
+	outline: 2px solid #fd4730 !important;
+	outline-offset: 2px;
+	border-radius: 5px;
+}
+/* Narrow screens: the fixed five-column row overflowed. Let it wrap onto two
+   lines, label leading, the controls flowing below. */
+@media ( max-width: 782px ) {
+	.bb-edrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+	.bb-opt-grip { order: 0; }
+	.bb-swpair { order: 1; }
+	.bb-edrow .bb-edlabel { flex: 1 1 140px; min-width: 120px; order: 2; }
+	.bb-edrow .bb-edbump { flex: 0 0 120px; order: 3; }
+	.bb-eddim { order: 3; }
+	.bb-edmoves { order: 4; }
+	.bb-opt-remove { order: 5; }
+	.bb-ednote { flex: 1 1 100%; order: 6; }
+	.bb-editor { max-width: 100%; }
+}
+/* The Attach toggle is now a coral .bb-cta button; its old quiet-link colour
+   (a #d4381f !important) painted coral text on the coral button — unreadable. */
+.bb-bulkrow { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 8px; padding: 7px 10px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 7px; font-size: 12px; color: #646970; }
+.bb-bulkrow select { max-width: 220px; }
+.bb-bulkrow[hidden] { display: none; }
+/* The item-row note for a simple product whose choices come from option sets. */
+.bb-optioned-note { margin: 4px 0 0; color: #646970; font-size: 12px; font-style: italic; }
+/* Per-row option restrictions (offer only some options, or a set off). */
+.bb-optrx { margin: 10px 0 2px; }
+/* On a choice slot the card sits in the Advanced grid: span it fully. */
+.bb-choice-advanced-grid > .bb-optrx { grid-column: 1 / -1; }
+/* The rethink pulled these out of the Advanced fold; they read best full width. */
+.bb-choice-advanced-grid > .bb-lookpick,
+.bb-choice-advanced-grid > .bb-choice-allowed { grid-column: 1 / -1; }
+/* The header stacks ABOVE the cards, never squeezed beside them. */
+.bb-choice-advanced-grid > .bb-lookpick { display: block !important; }
+.bb-lookpick .bb-lookpick-label { display: block !important; width: auto !important; float: none !important; margin: 0 0 7px !important; }
+.bb-optrx-head { font-size: 11px; font-weight: 700; color: #1d4480; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.bb-optrx-set { padding: 8px 0; border-top: 1px solid #e6edf6; }
+.bb-optrx-set:first-of-type { border-top: 0; }
+.bb-optrx-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.bb-optrx-opts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0 22px; }
+.bb-optrx-set.is-off .bb-optrx-opts { opacity: 0.4; pointer-events: none; }
+.bb-optrx-opt { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: #3c434a; }
+.bb-optrx-opt .bb-opt-dot { width: 12px; height: 12px; }
+.bb-optrx-note { margin: 8px 0 0; color: #646970; font-size: 11.5px; font-style: italic; }
+/* The questions card: every question beyond the two each item is asked on
+   its slot, set once for the bundle. One quiet line per question, a panel on
+   demand (js/questions-card__premium_only.js draws it). WooCommerce floats
+   and pads every p, label and select in this panel, so each is reset here. */
+.bb-qcard { container-type: inline-size; margin: 14px 12px 6px; padding: 12px 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.bb-qcard:empty { display: none; }
+.bb-qcard p, .bb-qcard label { float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+.bb-qcard select { float: none !important; width: auto !important; min-width: 250px; max-width: 100%; margin: 0 !important; }
+.bb-qcard-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.bb-qcard-h { display: flex !important; align-items: center; gap: 6px; font-size: 11px !important; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #646970; }
+.bb-qcard-new { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #e7f3ec; color: #1a7f37; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.bb-qcard-sum { color: #50575e; font-size: 12.5px !important; }
+.bb-qcard-sum b { color: #996800; font-weight: 600; }
+.bb-qcard-top > .bb-qlink { margin-left: auto; }
+.bb-qcard .bb-qcard-sub { margin: 10px 0 4px !important; color: #646970; font-size: 12.5px !important; }
+.bb-qlink { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: #2271b1; cursor: pointer; }
+.bb-qlink:hover { color: #135e96; text-decoration: underline; }
+.bb-qlink:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; border-radius: 2px; }
+.bb-ql + .bb-ql { border-top: 1px solid #f0f0f1; }
+.bb-ql-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 8px 0; }
+.bb-ql-name { font-weight: 600; color: #1d2327; }
+.bb-ql-req { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #50575e; border: 1px solid #dcdcde; border-radius: 3px; padding: 0 5px; }
+.bb-ql-sev { color: #135e96; border-color: #8fb3d9; background: #f0f6fc; } /* customers tick several on this one */
+.bb-ql-sum { color: #646970; font-size: 12.5px; }
+.bb-ql-sum.is-lim { color: #135e96; font-weight: 600; }
+.bb-ql-sum.is-warn { color: #996800; font-weight: 600; }
+.bb-ql-sum.is-off { color: #a7aaad; }
+/* A question shown only once another is answered a certain way sits under it. */
+.bb-ql--under { border-top: 0 !important; }
+.bb-ql--under .bb-ql-line { padding-top: 0; padding-left: 18px; }
+.bb-ql--under .bb-ql-line::before { content: "\2514"; margin-left: -14px; margin-right: 2px; color: #a7aaad; }
+.bb-ql--under .bb-qp { margin-left: 18px; }
+.bb-ql-when { flex-basis: 100%; margin-top: -4px; color: #646970; font-size: 12px; }
+.bb-qp { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 12px 18px; align-items: start; margin: 2px 0 12px; padding: 14px 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+.bb-qp-l { display: flex; align-items: center; gap: 6px; padding-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #646970; }
+.bb-qp-c { display: grid; gap: 8px; min-width: 0; justify-items: start; }
+.bb-qcard .bb-qp-note { color: #50575e; font-size: 12.5px !important; max-width: 62ch; }
+.bb-qp-ex { justify-self: stretch; display: grid; gap: 6px; padding: 10px 12px; border: 1px solid #f0c33c; border-radius: 6px; background: #fcf9e8; }
+.bb-qcard .bb-qp-ex p { font-size: 12.5px !important; color: #1d2327; }
+.bb-qcard .bb-qp-ex label { display: flex !important; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: #50575e; }
+.bb-qp-sw { justify-self: stretch; display: grid; gap: 8px; }
+.bb-qcard .bb-qp-sw .bb-sw-line { margin: 0 !important; }
+.bb-qp-sw small { margin-left: 6px; color: #646970; font-size: 12px; }
+.bb-qcard .bb-qp-see { grid-column: 1 / -1; display: flex; gap: 12px; align-items: baseline; margin: 2px 0 0 !important; padding: 9px 12px !important; background: #f6f7f7; border-radius: 6px; font-size: 12.5px !important; color: #1d2327; }
+.bb-qp-see span { flex: 0 0 auto; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #646970; }
+.bb-qseg { flex-wrap: wrap; }
+.bb-qseg button { padding: 6px 13px; font-size: 12.5px; }
+.bb-qseg button:hover:not(:disabled):not(.is-on) { background: #f6f7f7; color: #1d2327; }
+.bb-qseg button:disabled { color: #a7aaad; background: #f6f7f7; cursor: not-allowed; }
+.bb-qseg button:focus-visible { outline: 2px solid #2271b1; outline-offset: -3px; }
+/* One list, each choice says what it is (BB #160): a table per question (or
+   per section), every row one segmented control. Included is the solid one,
+   so what is in the price stands out; the other two are quiet outlines. */
+.bb-q2-tri { display: grid; gap: 10px; }
+.bb-tri-wrap { justify-self: stretch; overflow-x: auto; border: 1px solid #dcdcde; border-radius: 6px; background: #fff; }
+.bb-tri-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.bb-tri-table th, .bb-tri-table td { padding: 8px 12px; border-top: 1px solid #f0f0f1; text-align: left; vertical-align: middle; }
+.bb-tri-table thead th { border-top: 0; background: #f6f7f7; font-size: 12px; font-weight: 600; color: #646970; }
+.bb-tri-table .bb-tri-price { text-align: right; white-space: nowrap; color: #646970; font-variant-numeric: tabular-nums; }
+.bb-tri-table tr.bb-tri-all td { background: #f6f7f7; }
+.bb-tri-table tr.bb-tri-all strong { display: block; font-weight: 600; color: #1d2327; }
+.bb-tri-table tr.bb-tri-all small { display: block; font-size: 11.5px; color: #646970; }
+.bb-tri-table tr.is-i td:first-child { font-weight: 600; color: #1d2327; }
+.bb-tri-table tr.is-o td:first-child { color: #646970; }
+.bb-tri { display: inline-flex; border: 1px solid #dcdcde; border-radius: 6px; overflow: hidden; background: #fff; }
+.bb-qcard .bb-tri button { margin: 0; padding: 5px 12px; border: 0; border-radius: 0; background: none; color: #1d2327; font-size: 12.5px; line-height: 1.4; white-space: nowrap; cursor: pointer; box-shadow: none; }
+.bb-qcard .bb-tri button + button { border-left: 1px solid #dcdcde; }
+/* Hover only on a choice not yet made: on the chosen one it outranked the
+   solid Included and left white words on grey. */
+.bb-qcard .bb-tri button:hover:not(:disabled):not([aria-checked="true"]) { background: #f6f7f7; }
+.bb-qcard .bb-tri button:disabled { opacity: 0.4; cursor: not-allowed; }
+.bb-qcard .bb-tri button:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; }
+.bb-qcard .bb-tri .bb-tri-i[aria-checked="true"] { background: #2271b1; color: #fff; font-weight: 600; }
+.bb-qcard .bb-tri .bb-tri-a[aria-checked="true"] { background: #edfaef; color: #00691c; font-weight: 700; box-shadow: inset 0 0 0 1.5px #00a32a; }
+.bb-qcard .bb-tri .bb-tri-o[aria-checked="true"] { background: #f6f7f7; color: #1d2327; font-weight: 700; box-shadow: inset 0 0 0 1.5px #8c8f94; }
+.bb-tri-sect { margin: 6px 0 -4px !important; font-weight: 600; color: #1d2327; }
+.bb-tri-sect small { font-weight: 400; color: #646970; }
+.bb-tri-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.bb-tri-where { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+/* Asked on each slot: one row per slot, its offered options as chips to tick. */
+.bb-qp-offer { justify-self: stretch; border: 1px solid #dcdcde; border-radius: 6px; background: #fff; }
+.bb-qp-offer-row { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 6px 14px; align-items: center; padding: 9px 12px; }
+.bb-qp-offer-row + .bb-qp-offer-row { border-top: 1px solid #f0f0f1; }
+.bb-qp-offer-name { font-weight: 600; color: #1d2327; font-size: 13px; overflow-wrap: anywhere; }
+.bb-qp-offer-name small { display: block; font-weight: 400; color: #646970; font-size: 12px; }
+.bb-qp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bb-qcard .bb-qp-chip { display: inline-flex !important; align-items: center; gap: 6px; padding: 4px 10px 4px 7px !important; border: 1px solid #c3c4c7; border-radius: 999px; background: #fff; color: #50575e; font-size: 12.5px; line-height: 1.4 !important; cursor: pointer; }
+.bb-qcard .bb-qp-chip input { margin: 0 !important; }
+.bb-qcard .bb-qp-chip.is-on { border-color: #2271b1; background: #f0f6fc; color: #1d2327; }
+.bb-qcard .bb-qp-chip.is-on span { font-weight: 600; }
+.bb-qp-chip small { color: #646970; font-size: 12px; }
+.bb-qcard .bb-qp-chip:has( input:disabled ) { cursor: default; }
+.bb-qcard .bb-qp-chip:has( input:focus-visible ) { outline: 2px solid #2271b1; outline-offset: 1px; }
+/* Use the same options: a product without the options the others in its slot
+   have, as a notice, a closed line, or opened with each option's choice. */
+.bb-uses { display: grid; gap: 8px; margin: 8px 0 10px; }
+.bb-use { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid #dcdcde; border-radius: 8px; background: #f6f7f7; }
+.bb-use.is-new { border-color: #f0c33c; background: #fcf9e8; }
+.bb-use-img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: #f0f0f1; border: 1px solid #dcdcde; }
+.bb-qcard .bb-use-say { flex: 1 1 auto; min-width: 0; font-size: 13px !important; color: #50575e; }
+.bb-use-say b { color: #1d2327; font-weight: 600; }
+.bb-use-say small { display: block; color: #646970; font-size: 12px; }
+.bb-use-go { flex: 0 0 auto; border: 1px solid #b8291a; border-radius: 8px; background: #d8321f; color: #fff; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bb-use-go:hover, .bb-use-go:focus { background: #b8291a; border-color: #9e2216; }
+.bb-use-go:focus-visible, .bb-use .bb-qlink:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.bb-use-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #f0f6fc; border-bottom: 1px solid #c5d9ed; }
+.bb-qcard .bb-use-head p { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 13px !important; }
+.bb-use-head b { color: #1d2327; font-weight: 600; }
+.bb-use-head span { color: #50575e; font-size: 12.5px; }
+.bb-use-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 14px; border-top: 1px solid #f0f0f1; color: #646970; font-size: 12.5px; }
+.bb-use-foot .bb-qlink { margin-left: auto; }
+/* The card read at a glance: one note for the products to set up, the options
+   grouped by which products have them, each a line to click, and what
+   customers get underneath. */
+.bb-q2-hsub { color: #646970; font-size: 12.5px; }
+.bb-q2-dirty { margin-left: auto; color: #996800; font-size: 12.5px; font-weight: 600; }
+.bb-qcard-top > .bb-q2-dirty ~ .bb-qlink { margin-left: 0; }
+.bb-q2-setup { flex: 0 0 auto; border: 1px solid #b8291a; border-radius: 6px; background: #fff; color: #b8291a; padding: 3px 12px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.bb-q2-setup:hover, .bb-q2-setup:focus { background: #fcf0f1; color: #9e2216; }
+.bb-q2-setup:focus-visible, .bb-q2-btn:focus-visible, .bb-q2-add:focus-visible, .bb-q2-x:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.bb-q2-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; padding: 9px 12px; border: 1px solid; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.bb-q2-bar > span:first-child { flex: 1 1 220px; }
+.bb-q2-bar-go { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.bb-q2-bar.is-warn { background: #fcf9e8; border-color: #e9d27a; color: #614a00; }
+.bb-q2-bar.is-bad { background: #fcf0f1; border-color: #f0b8b8; color: #8a2424; }
+.bb-q2-bar.is-ok { background: #edf6ef; border-color: #b8dcc2; color: #1a5c2a; }
+.bb-q2-bar .bb-qlink { font-size: 12.5px; font-weight: 400; }
+/* Each group is a box of its own: the products on top, their options inside. */
+.bb-q2-group { margin-top: 14px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; overflow: hidden; }
+.bb-q2-ghead { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f6f7f7; border-bottom: 1px solid #dcdcde; }
+.bb-qcard .bb-q2-gh { margin: 0 !important; font-size: 13px !important; font-weight: 600; color: #1d2327; }
+.bb-q2-gimgs { display: inline-flex; flex: 0 0 auto; }
+.bb-q2-gimgs img, .bb-q2-gmore { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #f6f7f7; background: #fff; object-fit: cover; }
+.bb-q2-gimgs > * + * { margin-left: -8px; }
+.bb-q2-gmore { display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #50575e; background: #e0e0e0; }
+/* From three products the heading is a count that opens their names, each with its photo. */
+.bb-q2-who { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 0; margin: 0; font: inherit; color: #1d2327; cursor: pointer; text-align: left; }
+.bb-q2-who:hover { color: #2271b1; }
+.bb-q2-who:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; border-radius: 3px; }
+.bb-q2-chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.bb-q2-who[aria-expanded="true"] .bb-q2-chev { transform: translateY(1px) rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .bb-q2-chev { transition: none; } }
+.bb-q2-whol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; background: #fbfbfc; border-bottom: 1px solid #dcdcde; }
+.bb-q2-whoh { font-size: 12px; font-weight: 600; color: #50575e; margin-right: 2px; }
+.bb-q2-whoc { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 10px 3px 3px; border: 1px solid #dcdcde; border-radius: 999px; background: #fff; font-size: 12.5px; line-height: 1.3; color: #1d2327; overflow-wrap: anywhere; }
+.bb-q2-whoc img { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.bb-q2-whoc.is-not { color: #50575e; }
+.bb-q2-whoc.is-not img { filter: grayscale(1); opacity: .7; }
+.bb-q2-gbody { padding: 0 12px 4px; }
+.bb-q2-gbody > .bb-q2-row:last-child, .bb-q2-gbody > .bb-q2-subs:last-child .bb-q2-row:last-child { border-bottom: 0; }
+.bb-q2-gbody .bb-q2-adds { margin-bottom: 8px !important; }
+.bb-q2-row { padding: 7px 0; border-bottom: 1px solid #f0f0f1; }
+.bb-q2-btn { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; border: 0; background: none; padding: 2px 0; font: inherit; font-size: 13px; color: #1d2327; text-align: left; cursor: pointer; }
+.bb-q2-btn:hover .bb-q2-nm { color: #2271b1; }
+/* The name and its tags share 190px; the tags never break, so without wrap a
+   tagged name is squeezed to a column of single letters. Wrap: the tags drop
+   under the name instead. */
+.bb-q2-nm { flex: 0 0 190px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-weight: 600; overflow-wrap: anywhere; }
+.bb-q2-nm .bb-ql-req { flex: 0 0 auto; white-space: nowrap; overflow-wrap: normal; } /* a long name wraps, its tag stays whole */
+.bb-q2-sum { flex: 1 1 260px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; min-width: 0; }
+.bb-q2-pen { color: #2271b1; font-size: 15px; }
+.bb-q2-row.is-open .bb-q2-pen { visibility: hidden; }
+.bb-q2-tag { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 4px; background: #e7f3ec; color: #1a5c2a; }
+.bb-q2-tag.is-ask { background: #e5f0fa; color: #0a4b78; }
+.bb-q2-tag.is-warn { background: #fcf9e8; color: #614a00; }
+.bb-q2-tag.is-muted { background: #f0f0f1; color: #646970; }
+.bb-q2-chip { display: inline-flex; align-items: center; padding: 2px 9px; border: 1px solid #c3c4c7; border-radius: 999px; background: #f6f7f7; font-size: 12.5px; white-space: nowrap; }
+.bb-q2-unit { color: #1d2327; font-size: 11.5px; font-weight: 600; background: #f0f0f1; border-radius: 4px; padding: 0 6px; }
+.bb-q2-unit.is-warn { background: #fcf9e8; color: #614a00; }
+.bb-q2-price { color: #50575e; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.bb-q2-subs { margin-top: 8px; padding-left: 14px; border-left: 3px solid #dcdcde; }
+.bb-qcard .bb-q2-cap { color: #646970; font-size: 12px !important; }
+.bb-qcard .bb-q2-adds { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0 0 !important; }
+.bb-q2-addsh { color: #646970; font-size: 12.5px; }
+.bb-q2-add { border: 1px dashed #8c8f94; border-radius: 999px; background: #fff; color: #2271b1; padding: 2px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.bb-q2-add:hover { border-style: solid; border-color: #2271b1; }
+/* A row opened: the switch, then only what that choice needs, in one column. */
+.bb-qp.bb-q2-panel { position: relative; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: start; margin: 8px 0 4px; padding: 12px 44px 12px 12px; background: #fbfbfc; border-color: #c3c4c7; box-shadow: none; }
+.bb-q2-panel > * { max-width: 100%; }
+.bb-q2-panel .bb-qp-l { padding-top: 0; }
+.bb-q2-panel .bb-qp-c, .bb-q2-panel .bb-qp-offer, .bb-q2-pick { justify-self: stretch; }
+.bb-q2-x { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: #646970; font-size: 20px; line-height: 1; cursor: pointer; }
+.bb-q2-x:hover { background: #f0f0f1; color: #1d2327; }
+.bb-qcard .bb-q2-how { min-width: 0; }
+/* The product's options in a pop-up, over the editor. */
+.bb-qmodal { position: fixed; inset: 0; z-index: 160000; display: flex; align-items: center; justify-content: center; padding: 32px 24px; background: rgba(0, 0, 0, 0.55); }
+.bb-qmodal[hidden] { display: none; }
+body.bb-qmodal-on { overflow: hidden; }
+.bb-qcard.bb-qmodal-box { position: relative; display: flex; flex-direction: column; width: min(980px, 100%); max-height: 100%; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 10px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3); }
+.bb-qmodal-box:focus { outline: none; }
+.bb-qmodal-box .bb-use-head { flex: 0 0 auto; flex-wrap: nowrap; align-items: flex-start; }
+.bb-qmodal-box #bb-qmodal-h { font-size: 15px; }
+.bb-qmodal-x { flex: 0 0 auto; width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #50575e; font-size: 22px; line-height: 1; cursor: pointer; }
+.bb-qmodal-x:hover { background: #dcdcde; color: #1d2327; }
+.bb-qbtn { flex: 0 0 auto; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; color: #1d2327; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bb-qbtn:hover { border-color: #8c8f94; background: #f6f7f7; }
+.bb-qmodal-x:focus-visible, .bb-qbtn:focus-visible, .bb-qmodal-box .bb-use-go:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.bb-qmodal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.bb-qmodal-box .bb-use-foot { flex: 0 0 auto; padding: 12px 16px; background: #fff; border-top: 1px solid #dcdcde; }
+.bb-qmodal-box .bb-use-foot .bb-qlink { margin-left: 0; }
+.bb-qmodal-state { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.bb-qmodal-btns { display: flex; gap: 8px; margin-left: auto; }
+.bb-qmodal-ask { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; background: rgba(255, 255, 255, 0.95); text-align: center; }
+.bb-qcard .bb-qmodal-ask-h { font-size: 15px !important; font-weight: 600; color: #1d2327; }
+.bb-qcard .bb-qmodal-ask p:not(.bb-qmodal-ask-h) { max-width: 420px; color: #50575e; font-size: 13px !important; }
+.bb-qmodal-ask .bb-qmodal-btns { margin: 10px 0 0; }
+/* The pop-up as rows: per option, what the others get, then a row for each
+   product without it; its own options open as ticks under its row only. */
+.bb-rows .bb-qmodal-body { display: grid; gap: 18px; align-content: start; padding: 14px 16px; }
+.bb-rows-sec { display: grid; gap: 10px; }
+.bb-qcard .bb-rows-h { font-size: 13px !important; font-weight: 600; color: #1d2327; }
+.bb-rows-base { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 8px; background: #f6f7f7; font-size: 13px; color: #1d2327; }
+.bb-rows-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 10px; border: 1px solid #b8dcc2; border-radius: 999px; background: #edf6ef; color: #1a5c2a; font-weight: 600; }
+.bb-rows-chip small { color: #3d6b48; font-weight: 400; font-variant-numeric: tabular-nums; }
+.bb-rows-faces { display: inline-flex; flex: 0 0 auto; }
+.bb-rows-faces .bb-use-img { width: 30px; height: 30px; border: 2px solid #fff; }
+.bb-rows-faces .bb-use-img + .bb-use-img { margin-left: -8px; }
+.bb-rows-more { font-size: 12px; font-weight: 600; color: #50575e; }
+.bb-rows-list { display: grid; gap: 8px; }
+.bb-rows-row { border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
+.bb-rows-row.is-open { border-color: #dba617; background: #fffbf1; }
+.bb-rows-top { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto minmax(150px, 1fr); align-items: center; gap: 12px; padding: 9px 12px; }
+.bb-rows-n { font-size: 13px; font-weight: 600; color: #1d2327; overflow-wrap: anywhere; }
+/* .bb-seg comes later in this file: two classes so these win. */
+.bb-seg.bb-rows-sg button { padding: 5px 11px; font-size: 12.5px; }
+.bb-seg.bb-rows-sg button:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; }
+.bb-rows-res { font-size: 12.5px; color: #1d2327; text-align: right; overflow-wrap: anywhere; }
+.bb-rows-need { color: #b32d2e; font-weight: 600; }
+.bb-rows-own { display: grid; gap: 10px; padding: 8px 12px 12px 54px; border-top: 1px dashed #dcdcde; }
+.bb-qcard .bb-rows-hint { color: #50575e; font-size: 12.5px !important; }
+.bb-rows-q { display: grid; gap: 6px; }
+.bb-rows-q > b { font-size: 12.5px; font-weight: 600; color: #1d2327; }
+.bb-rows-ticks { display: flex; flex-wrap: wrap; gap: 6px; }
+.bb-qcard .bb-rows-tick { display: inline-flex !important; align-items: center; gap: 6px; padding: 4px 10px 4px 7px !important; border: 1px solid #c3c4c7; border-radius: 999px; background: #fff; color: #50575e; font-size: 12.5px; line-height: 1.4 !important; cursor: pointer; }
+.bb-qcard .bb-rows-tick input { margin: 0 !important; }
+.bb-qcard .bb-rows-tick.is-on { border-color: #2271b1; background: #f0f6fc; color: #1d2327; font-weight: 600; }
+.bb-rows-tick small { color: #646970; font-weight: 400; font-variant-numeric: tabular-nums; }
+.bb-qcard .bb-rows-tick:has( input:focus-visible ) { outline: 2px solid #2271b1; outline-offset: 1px; }
+.bb-rows-inst { display: block; color: #1d2327; font-size: 12.5px; font-weight: 600; }
+.bb-rows-rest { display: grid; gap: 6px; padding: 7px 12px 9px 54px; border-top: 1px dashed #dcdcde; font-size: 12.5px; color: #1d2327; }
+.bb-qcard .bb-rows-resth { margin: 0 !important; color: #646970; font-size: 12px !important; }
+.bb-rows-restq { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.bb-rows-restq > span { min-width: 150px; font-weight: 600; }
+.bb-seg.bb-rows-sg [data-a="rowrest"] { padding: 3px 10px; font-size: 12px; }
+@container (max-width: 640px) { .bb-rows-rest { padding-left: 12px; } }
+.bb-qcard .bb-rows-once { color: #646970; font-size: 12.5px !important; padding-top: 10px !important; border-top: 1px dashed #dcdcde; }
+.bb-qcard .bb-rows-once:first-child { padding-top: 0 !important; border-top: 0; }
+.bb-rows .bb-use-go:disabled { opacity: .45; cursor: not-allowed; }
+@container (max-width: 640px) {
+	.bb-rows-top { grid-template-columns: auto minmax(0, 1fr); }
+	.bb-rows-top .bb-rows-sg, .bb-rows-top .bb-rows-res { grid-column: 1 / -1; text-align: left; }
+	.bb-seg.bb-rows-sg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+	.bb-rows-own { padding-left: 12px; }
+}
+@media (max-width: 600px) {
+	.bb-qmodal { padding: 0; }
+	.bb-qcard.bb-qmodal-box { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+	.bb-qmodal-box .bb-use-foot { flex-wrap: wrap; }
+	.bb-qmodal-box .bb-use-foot > .bb-qmodal-btns { width: 100%; }
+	.bb-qmodal-btns > * { flex: 1 1 0; }
+}
+@container (max-width: 480px) {
+	.bb-use-head, .bb-use { flex-wrap: wrap; }
+}
+@container (max-width: 620px) {
+	.bb-qp { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px; }
+	.bb-qcard .bb-qp-see { flex-direction: column; gap: 2px; }
+	.bb-qseg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+	.bb-qseg button { padding: 6px; }
+	.bb-qcard select { min-width: 0; width: 100% !important; }
+	.bb-qp-offer-row { grid-template-columns: minmax(0, 1fr); }
+	.bb-q2-btn { position: relative; }
+	.bb-q2-nm { flex-basis: 100%; padding-right: 24px; }
+	.bb-q2-sum { flex-basis: auto; }
+	.bb-q2-pen { position: absolute; top: 0; right: 0; }
+	.bb-qp.bb-q2-panel { padding: 10px; }
+	.bb-q2-panel > .bb-q2-how { justify-self: stretch; }
+	/* All across, never stacked, one equal column per button (three modes, or
+	   two under an item): .bb-seg comes later in this file, so say grid here.
+	   Only this row makes room for the close button. */
+	.bb-q2-panel .bb-qseg.bb-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; justify-self: stretch; width: calc(100% - 34px); }
+	.bb-q2-x { top: 10px; right: 6px; }
+	/* The answers' table runs the full width from the top, so the close
+	   button gets a line of its own above it ("Price×" otherwise). */
+	.bb-qp.bb-q2-panel.bb-q2-tri { padding-top: 42px; }
+	.bb-q2-panel .bb-qseg button { padding: 6px 4px; line-height: 1.25; }
+}
+/* Export / import the whole sets library between stores. */
+.bb-sets-io-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.bb-sets-import-form { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding-left: 16px; border-left: 1px solid #dcdcde; }
+
+/* ---- Order Builder: "How shoppers pick" visual card-picker ---- */
+.bb-lookpick { display: block; }
+.bb-lookpick-label { display: block; font-weight: 600; margin-bottom: 6px; }
+.bb-lookpick-opts { display: grid; grid-template-columns: repeat( auto-fit, minmax( 132px, 1fr ) ); gap: 8px; max-width: 640px; }
+.bb-look { position: relative; display: flex; flex-direction: column; gap: 5px; border: 1.5px solid #c3c4c7; border-radius: 6px; padding: 8px; background: #fff; cursor: pointer; }
+.bb-look:hover { border-color: #2271b1; }
+.bb-look:has( input:checked ) { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.bb-look input[type="radio"] { position: absolute; top: 9px; right: 9px; margin: 0; }
+.bb-look-wf { display: block; height: 54px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; padding: 6px; }
+.bb-look-wf svg { display: block; width: 100%; height: 100%; }
+.bb-look-wf .wfr { fill: #c3c4c7; }
+.bb-look-wf .wfb { fill: #2271b1; }
+.bb-look-name { font-weight: 600; font-size: 13px; }
+.bb-look-hint { font-size: 11.5px; color: #646970; line-height: 1.35; }
+.bb-look-wf .wfp { stroke: #8c8f94; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+/* "New" and "Recommended" on a layout card, and "New" on the Bundle Display tab */
+.bb-look-badge, .bb-tab-new { display: inline-block; vertical-align: 1px; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1.5; background: #e7f0f9; color: #135e96; }
+.bb-tab-new { margin-left: 6px; }
+.bb-layout-note { margin: 8px 0 0; padding: 7px 10px; border-radius: 4px; background: #f6f7f7; color: #50575e; font-size: 12.5px; }
+.bb-layout-note[hidden] { display: none; }
+
+/* ---- Nav summaries (admin rethink): the bundle tabs say what's inside ---- */
+#woocommerce-product-data ul.wc-tabs li.bundle_items_options a,
+#woocommerce-product-data ul.wc-tabs li.bundle_pricing_options a,
+#woocommerce-product-data ul.wc-tabs li.bundle_promotions_options a {
+	line-height: 1.3;
+	padding-top: 7px;
+	padding-bottom: 7px;
+}
+.bb-tab-sum {
+	display: block;
+	font-size: 11px;
+	font-weight: 400;
+	color: #646970;
+	margin-top: 1px;
+	max-width: 150px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.bb-tab-sum:empty { display: none; }
+/* Group labels in the rail: BUNDLE over ours, PRODUCT over WooCommerce's. */
+#woocommerce-product-data ul.wc-tabs li.bb-tab-group {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #8c8f94;
+	padding: 10px 12px 3px;
+	margin: 0;
+	pointer-events: none;
+	background: none;
+	border: 0;
+}
+/* A switched-off feature's editor: fields stay put but read as parked. */
+.bb-qedit.is-off { opacity: 0.55; }
+
+/* Card-pickers driving their select: the mockup's .pick anatomy (a tick
+   dot, a wireframe, the name, a one-line hint), the driven select tucked
+   away once the cards are wired. */
+.bb-selcards { display: grid; grid-template-columns: repeat( auto-fill, minmax( 136px, 1fr ) ); gap: 9px; max-width: 640px; margin: 6px 0 4px; grid-column: 1 / -1; }
+/* The card as a button (the label variant above already has the base). */
+button.bb-selcard { font: inherit; text-align: left; }
+.bb-look.is-on { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.bb-look-tick {
+	position: absolute;
+	top: 7px;
+	right: 7px;
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	border: 1.5px solid #8c8f94;
+	background: #fff;
+}
+.bb-look.is-on .bb-look-tick { border-color: #2271b1; background: #2271b1; box-shadow: inset 0 0 0 3px #fff; }
+select.bb-select-carded,
+select.bb-seg-carried { display: none !important; }
+
+/* The switch: a real checkbox dressed as the mockup's pill (inside a quiet
+   row's actions or a .bb-sw-line label), plus the headless button variant
+   admin.js drives for features whose on-ness is their data. */
+.bb-sw-shell input[type="checkbox"],
+.bb-sw-line input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 34px;
+	height: 18px;
+	border-radius: 999px;
+	background: #c3c4c7;
+	border: 0 !important;
+	position: relative;
+	margin: 0 !important;
+	cursor: pointer;
+	transition: background 0.15s ease;
+	flex: none;
+	box-shadow: none !important;
+	vertical-align: middle;
+}
+.bb-sw-shell input[type="checkbox"]::after,
+.bb-sw-line input[type="checkbox"]::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	transition: left 0.15s ease;
+}
+.bb-sw-shell input[type="checkbox"]:checked,
+.bb-sw-line input[type="checkbox"]:checked { background: #00a32a; }
+.bb-sw-shell input[type="checkbox"]:checked::after,
+.bb-sw-line input[type="checkbox"]:checked::after { left: 18px; }
+.bb-sw-shell input[type="checkbox"]:checked::before { content: none; }
+button.bb-sw {
+	width: 34px;
+	height: 18px;
+	border-radius: 999px;
+	background: #c3c4c7;
+	border: 0;
+	position: relative;
+	transition: background 0.15s ease;
+	flex: none;
+	cursor: pointer;
+	padding: 0;
+}
+button.bb-sw::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	transition: left 0.15s ease;
+}
+button.bb-sw.is-on { background: #00a32a; }
+button.bb-sw.is-on::after { left: 18px; }
+.bb-sw-lab { font-size: 12px; color: #646970; min-width: 20px; }
+.bb-swatch-plugins-row { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+/* A switch with its sentence: "Shopper can skip this item" and friends. */
+.woocommerce_options_panel .bb-sw-line,
+.bb-sw-line {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	float: none !important;
+	width: auto !important;
+	margin: 7px 0 !important;
+	font-size: 13px;
+	color: #1d2327;
+	cursor: pointer;
+}
+
+/* Segmented controls driving a hidden select (Show the options as …). */
+.bb-seg { display: inline-flex; border: 1px solid #c3c4c7; border-radius: 8px; overflow: hidden; background: #fff; vertical-align: middle; }
+.bb-seg button { border: 0; background: #fff; padding: 5px 13px; color: #50575e; font: inherit; font-weight: 600; cursor: pointer; }
+.bb-seg button + button { border-left: 1px solid #dcdcde; }
+.bb-seg button.is-on { background: #2271b1; color: #fff; }
+
+/* The pricing-mode hint: one grey line under the pills, teaching the chosen
+   mode with a worked example. Spans toggle per mode from applyPricingMode. */
+#bundle_pricing_data p.form-field.bb-pm-hint-row { margin-top: -4px; padding-top: 0; padding-bottom: 2px; }
+.bb-pm-hint { color: #646970; font-size: 12.5px; }
+/* A fixed price over a count the shopper chooses (includes/fixed-range.php):
+   the house warning band under the price, its way out in coral. */
+#bundle_pricing_data .bb-range-wrap { padding: 0 20px 2px 162px; }
+.bb-range-warn { max-width: 560px; margin: 0 0 10px; padding: 10px 12px; background: #fcf9e8; border: 1px solid #e9d27a; border-radius: 8px; color: #614a00; }
+.bb-range-warn[hidden] { display: none; }
+#bundle_pricing_data .bb-range-warn p { margin: 0; padding: 0; font-size: 13px; line-height: 1.5; }
+#bundle_pricing_data .bb-range-warn .bb-range-do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.bb-range-btn { height: 30px; padding: 0 12px; border: 1px solid #c3c4c7; border-radius: 8px; background: #fff; color: #1d2327; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+.bb-range-btn:hover { border-color: #8c8f94; }
+.bb-range-btn.bb-range-require { background: #d8321f; border-color: #b8291a; color: #fff; }
+.bb-range-btn.bb-range-require:hover { background: #b8291a; }
+.bb-range-btn[hidden] { display: none; }
+.bb-range-quiet { border: 0; background: none; padding: 0 4px; color: #614a00; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+.bb-range-btn:focus-visible,
+.bb-range-quiet:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+@media ( max-width: 782px ) { #bundle_pricing_data .bb-range-wrap { padding-left: 12px; } }
+/* A pricing choice reads on one line, as the buttons beside it do: a label
+   broken over two lines made one row twice the height of the rest. Where the
+   panel is too narrow for the whole row, the buttons wrap inside the same
+   frame, divided as before, so none is cut off. */
+#bundle_pricing_data .bb-seg { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; gap: 1px; background: #dcdcde; }
+#bundle_pricing_data .bb-seg button { white-space: nowrap; flex: 1 1 auto; }
+#bundle_pricing_data .bb-seg button + button { border-left: 0; }
+
+/* The per-row fold grid: uppercase section headers, two columns, full-width
+   rows for the option and personalisation blocks. */
+.bb-rex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; width: 100%; }
+.bb-rex-full { grid-column: 1 / -1; }
+@media (max-width: 782px) { .bb-rex-grid { grid-template-columns: 1fr; } }
+.bb-rex-h {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #646970;
+	margin: 0 0 7px;
+}
+.bb-rex-note { margin: 6px 0 0; color: #646970; font-size: 12px; max-width: 640px; }
+.bb-rex-line { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; flex-wrap: wrap; }
+.woocommerce_options_panel .bb-rex-line label,
+.bb-rex-line label { float: none !important; width: auto !important; margin: 0 !important; font-weight: 400; color: #1d2327; }
+.bb-rex-line input[type="number"] { width: 64px; }
+
+/* Expand all / Collapse all: a quiet bordered control, not a bare link. */
+.bundle-boss-collapse-all {
+	border: 1px solid #dcdcde !important;
+	border-radius: 999px;
+	background: #fff;
+	color: #50575e !important;
+	padding: 2px 12px !important;
+	font-size: 12px;
+	text-decoration: none !important;
+	cursor: pointer;
+	box-shadow: none !important;
+}
+.bundle-boss-collapse-all:hover { border-color: #2271b1 !important; color: #2271b1 !important; }
+
+/* Every repeater's add button reads as an action: the tinted ghost family
+   (A: no border, a soft blue wash, rounded to match the rows). */
+#bundle-boss-add-tier.button,
+#bundle-boss-add-rule.button,
+.bundle-boss-add-box-size.button,
+.bundle-boss-add-box-break.button,
+.bundle-boss-add-box-override.button,
+.bundle-boss-slot-image-set.button,
+.bb-edadd .button {
+	color: #135e96;
+	border: none;
+	background: rgba(34, 113, 177, 0.08);
+	border-radius: 7px;
+	font-weight: 600;
+}
+#bundle-boss-add-tier.button:hover,
+#bundle-boss-add-rule.button:hover,
+.bundle-boss-add-box-size.button:hover,
+.bundle-boss-add-box-break.button:hover,
+.bundle-boss-add-box-override.button:hover,
+.bundle-boss-slot-image-set.button:hover,
+.bb-edadd .button:hover {
+	color: #135e96;
+	background: rgba(34, 113, 177, 0.14);
+}
+
+/* Slot image: the thumb box always exists, so choosing an image fills
+   reserved space instead of reflowing the toggles below. */
+.bundle-boss-slot-image-preview {
+	display: inline-flex !important;
+	width: 44px;
+	height: 44px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 5px;
+	align-items: center;
+	justify-content: center;
+	vertical-align: middle;
+	margin-right: 8px;
+	background: #fff;
+	position: relative;
+	overflow: visible;
+}
+.bundle-boss-slot-image-preview.has-image { border-style: solid; }
+.bundle-boss-slot-image-preview img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; display: block; }
+.bundle-boss-slot-image-preview:not(.has-image) .bundle-boss-slot-image-remove { display: none; }
+.bundle-boss-slot-image .bb-sw-line { margin-top: 8px !important; }
+/* The toggles hold their ground; nothing floats right or reflows. */
+.bundle-boss-slot-image .bundle-boss-slot-hero { margin-left: 0 !important; }
+
+/* On the page: one header over the box-grid toggles; their own labels
+   step down to plain lines. The pick-one signpost hides in box mode. */
+.bb-onpage { display: block; }
+.bb-onpage .bb-rex-h { display: block; width: 100%; margin-bottom: 7px; }
+.bb-onpage .bb-box-field { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; margin: 0 28px 0 0; }
+.bb-onpage .bb-box-field-label {
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: 400 !important;
+	font-size: 13px !important;
+	color: #1d2327 !important;
+}
+.bb-mode-box .bb-pickone-note { display: none; }
+
+/* The category filter only bites in box mode; pick-one shows it disabled
+   with a tag instead of hiding it (a hidden control reads as missing). */
+/* Pick one only: the keep-open switch has no meaning in a box or a Pick many list. */
+.bundle-boss-choice-row.bb-mode-box .bb-one-only,
+.bundle-boss-choice-row.bb-mode-many .bb-one-only { display: none; }
+.bb-onpage .bb-catnote { margin: 4px 0 10px; }
+/* The category buttons serve Pick one and Pick many lists too, so the switch
+   is live in every mode. AddOnBoss ships an older copy of this stylesheet,
+   loaded after ours, that still greys it out outside a box: one more class
+   outranks that copy whichever file loads last. */
+.bundle-boss-choice-row:not(.bb-mode-box) .bb-onpage .bb-box-hidecats .bb-toggle { opacity: 1; pointer-events: auto; }
+.bb-modetag { font-size: 10.5px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.3px; color: #646970; border: 1px solid #dcdcde; border-radius: 9px; padding: 1px 7px; margin-left: 2px; }
+.bb-mode-box .bb-modetag { display: none; }
+
+/* The add row: A's pair — a soft solid primary and a tinted ghost. */
+#bundle-boss-add-item.button {
+	background: #2271b1;
+	border: none;
+	border-radius: 8px;
+	padding: 0 16px;
+	color: #fff;
+	font-weight: 600;
+}
+#bundle-boss-add-item.button:hover,
+#bundle-boss-add-item.button:focus {
+	background: #135e96;
+	color: #fff;
+}
+#bundle-boss-add-choice-slot.button {
+	color: #135e96;
+	border: none;
+	border-radius: 8px;
+	padding: 0 16px;
+	background: rgba(34, 113, 177, 0.08);
+	font-weight: 600;
+}
+#bundle-boss-add-choice-slot.button:hover,
+#bundle-boss-add-choice-slot.button:focus {
+	color: #135e96;
+	background: rgba(34, 113, 177, 0.14);
+}
+
+/* Every control in the items panel speaks the rounded card language:
+   the slot header's mode select and name input, the quantity boxes,
+   the personalisation card internals, all one family. */
+#bundle_items_data .bundle-boss-select-mode,
+#bundle_items_data .bundle-boss-slot-label,
+#bundle_items_data input[type="text"],
+#bundle_items_data input[type="number"],
+#bundle_items_data select,
+#bundle_display_data input[type="text"],
+#bundle_display_data select,
+#bundle_pricing_data input[type="text"],
+#bundle_pricing_data input[type="number"],
+#bundle_pricing_data select:not(.bb-seg-carried),
+#bundle_boss_options_panel input[type="text"],
+#bundle_boss_options_panel select,
+#bundle_promotions_data .bb-qedit input[type="text"],
+#bundle_promotions_data .bb-qedit input[type="number"],
+#bundle_promotions_data .bb-qedit select {
+	border-radius: 7px;
+	border-color: #8c8f94;
+	min-height: 30px;
+}
+/* Money and percent boxes are figures, not sentences: compact, like the
+   mockups, instead of WooCommerce's half-panel "short". */
+#bundle_pricing_data input[type="number"] { width: 120px; }
+#bundle_boss_fbt_data input[type="number"] { width: 120px; border-radius: 7px; border-color: #8c8f94; min-height: 30px; }
+
+/* ── The Product options panel: attached sets as folding family rows ── */
+.bb-po-list { margin: 0 12px; }
+.bb-po-row { border: 1px solid #dcdcde; border-radius: 8px; background: #fff; margin-bottom: 8px; }
+.bb-po-line { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; }
+.bb-po-line > b { font-size: 13.5px; white-space: nowrap; }
+.bb-po-line .bb-chiprow { flex: 1; min-width: 0; }
+.bb-po-caret { color: #646970; flex-shrink: 0; }
+.bb-po-note { color: #646970; font-size: 12.5px; flex: 1; }
+.bb-po-remove { border: 0; background: none; color: #8a94a6; font-size: 15px; line-height: 1; cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
+.bb-po-remove:hover { color: #d63638; }
+/* Drag to arrange the unified list (sets + fields reorder together). */
+#bb-product-option-rows .bb-po-line { cursor: grab; }
+#bb-product-option-rows .bb-po-line:active { cursor: grabbing; }
+.bb-po-row.ui-sortable-helper { box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+.bb-po-placeholder { border: 1.5px dashed #2271b1; background: #eaf2fb; border-radius: 8px; margin-bottom: 8px; }
+/* A group is a real container: a header line, then an indented drop-zone list
+   holding the group's children. */
+.bb-po-grouprow { background: #f0f6fc; border-color: #c5d9ec; }
+.bb-po-grouppill { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #d7e7f7; color: #1c4d7c; padding: 2px 7px; border-radius: 5px; }
+.bb-po-grip { cursor: grab; color: #7a8aa0; }
+.bb-po-grouplabel { flex: 1; min-width: 0; font-weight: 600; border: 1px solid #c5d9ec; border-radius: 6px; padding: 4px 8px; background: #fff; }
+.bb-po-groupcoll { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #50575e; white-space: nowrap; }
+.bb-po-grouplist { margin: 0 10px 10px 30px; min-height: 46px; border: 1.5px dashed #c5d9ec; border-radius: 8px; padding: 6px; background: rgba(255, 255, 255, .55); }
+.bb-po-grouplist > .bb-po-row { margin-bottom: 6px; }
+.bb-po-grouplist > .bb-po-row:last-child { margin-bottom: 0; }
+.bb-po-grouplist:empty { display: flex; align-items: center; justify-content: center; }
+.bb-po-grouplist:empty::before { content: attr(data-empty); color: #8a94a6; font-size: 12px; font-style: italic; }
+/* Drag feedback: the group you would drop INTO lights up, its drop-zone accents. */
+.bb-po-grouprow.bb-po-groupactive { background: #e3eefb; }
+.bb-po-grouprow.bb-po-groupactive .bb-po-grouplist { border-color: #2271b1; border-style: solid; background: #f2f8fd; }
+/* Group delete dialog: a group with items asks before it takes the work with it. */
+.bb-po-modal-ov { position: fixed; inset: 0; background: rgba(20, 22, 30, .45); display: flex; align-items: center; justify-content: center; z-index: 100001; }
+.bb-po-modal { background: #fff; border-radius: 12px; padding: 22px 22px 20px; width: 380px; max-width: calc(100vw - 32px); box-shadow: 0 24px 64px rgba(0, 0, 0, .32); }
+.bb-po-modal-msg { font-size: 17px; font-weight: 700; margin: 0 0 4px; color: #1d2327; }
+.bb-po-modal-sub { color: #50575e; margin: 0 0 18px; font-size: 13.5px; }
+.bb-po-modal-acts { display: flex; flex-direction: column; gap: 8px; }
+.bb-po-modal-acts .button { justify-content: center; height: 40px; display: inline-flex; align-items: center; border-radius: 8px; font-weight: 600; box-shadow: none; text-shadow: none; }
+.bb-po-modal-acts .bb-po-modal-keep { background: #d8321f; border: 1px solid #b8291a; color: #fff; }
+.bb-po-modal-acts .bb-po-modal-keep:hover, .bb-po-modal-acts .bb-po-modal-keep:focus { background: #b8291a; border-color: #9e2216; color: #fff; box-shadow: none; }
+.bb-po-modal-acts .bb-po-modal-del { border: 1px solid #d9a2a2; background: #fff; color: #b32d2e; }
+.bb-po-modal-acts .bb-po-modal-del:hover, .bb-po-modal-acts .bb-po-modal-del:focus { background: #b32d2e; border-color: #b32d2e; color: #fff; box-shadow: none; outline: none; }
+.bb-po-modal-acts .bb-po-modal-cancel { border: 1px solid #cdd5e0; background: #fff; color: #50575e; }
+.bb-po-modal-acts .bb-po-modal-cancel:hover, .bb-po-modal-acts .bb-po-modal-cancel:focus { border-color: #8c8f94; box-shadow: none; }
+/* One row of "add" controls: attach a set (searchable), add a field, add a
+   group. Fully-rounded pills with a coral chevron and a coral accent on hover
+   and focus (identity only, never a coral fill). */
+.bb-po-addbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 2px; }
+.bb-po-addbar select.bb-po-addctl,
+button.bb-po-add-group.bb-po-addctl,
+.bb-po-addbar .select2-container--default .select2-selection--single {
+	/* !important beats WooCommerce's own select2 override (a 2px grey box),
+	   scoped to the bar so no other admin select2 is affected. */
+	height: 40px !important;
+	border: 1.5px solid #e3e5ea !important;
+	border-radius: 20px !important;
+	background: #fff !important;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: .1px;
+	color: #1d2327;
+	box-shadow: 0 1px 2px rgba(28, 21, 48, .06);
+	transition: border-color .14s ease, box-shadow .14s ease, color .14s ease, transform .14s ease;
+}
+.bb-po-addbar select.bb-po-addctl {
+	padding: 0 40px 0 18px;
+	cursor: pointer;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%23646970' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+	background-repeat: no-repeat;
+	background-position: right 16px center;
+}
+button.bb-po-add-group.bb-po-addctl { padding: 0 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+button.bb-po-add-group.bb-po-addctl::before { content: "+"; color: #50575e; font-weight: 800; font-size: 16px; line-height: 0; }
+.bb-po-addbar select.bb-po-addctl:hover,
+button.bb-po-add-group.bb-po-addctl:hover,
+.bb-po-addbar .select2-container--default .select2-selection--single:hover {
+	border-color: #8c8f94;
+}
+.bb-po-addbar select.bb-po-addctl:focus,
+button.bb-po-add-group.bb-po-addctl:focus-visible,
+.bb-po-addbar .select2-container--default.select2-container--open .select2-selection--single {
+	border-color: #2271b1 !important;
+	outline: none;
+	box-shadow: 0 0 0 1px #2271b1 !important;
+}
+.bb-po-addbar .select2-container { min-width: 150px; }
+.bb-po-addbar .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 37px; color: #1d2327; font-weight: 600; padding-left: 18px; padding-right: 36px; }
+.bb-po-addbar .select2-container--default .select2-selection--single .select2-selection__placeholder { color: #3c434a; }
+.bb-po-addbar .select2-container--default .select2-selection--single .select2-selection__arrow { height: 38px; right: 14px; width: 14px; }
+.bb-po-addbar .select2-container--default .select2-selection--single .select2-selection__arrow b { border: 0; width: 12px; height: 8px; margin: -4px 0 0 -6px; background: center/12px 8px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%23646970' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+/* The dropdown panel, scoped via dropdownCssClass so other admin select2s are
+   untouched. Kills WP's heavy focus-ring box-shadow so it reads as a clean
+   floating panel with native-blue highlights, not a boxy blue rectangle. */
+.bb-po-dropdown.select2-dropdown,
+.select2-container--open .bb-po-dropdown.select2-dropdown--below,
+.select2-container--open .bb-po-dropdown.select2-dropdown--above {
+	border: 1.5px solid #e3e5ea !important;
+	border-radius: 12px !important;
+	box-shadow: 0 14px 34px rgba(28, 21, 48, .18) !important;
+	overflow: hidden;
+	padding: 5px;
+	margin-top: 6px;
+}
+.select2-container--open .bb-po-dropdown.select2-dropdown--above { margin-top: 0; margin-bottom: 6px; }
+.bb-po-dropdown .select2-search--dropdown { padding: 4px 4px 6px; }
+.bb-po-dropdown .select2-search__field {
+	border: 1.5px solid #e3e5ea !important;
+	border-radius: 8px !important;
+	padding: 8px 11px;
+	outline: none !important;
+	box-shadow: none !important;
+	font-size: 13px;
+}
+.bb-po-dropdown .select2-search__field:focus { border-color: #2271b1 !important; box-shadow: 0 0 0 1px #2271b1 !important; }
+.bb-po-dropdown .select2-results__option { padding: 9px 13px; margin: 1px 0; font-size: 13px; border-radius: 8px; color: #1d2327; }
+.bb-po-dropdown .select2-results__option--highlighted,
+.bb-po-dropdown .select2-results__option--highlighted[aria-selected] { background-color: #2271b1 !important; color: #fff !important; }
+.bb-po-dropdown .select2-results__option[aria-selected="true"] { background-color: #f0f0f1; color: #1d2327; }
+.bb-po-addhint { margin: 4px 0 8px; color: #646970; }
+.bb-po-body { border-top: 1px solid #ececed; padding: 12px 14px; }
+.bb-po-ovlab { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: #646970; margin-bottom: 8px; }
+.bb-po-hint { color: #646970; font-size: 12.5px; margin: 8px 0 0; }
+p.form-field.bb-po-hint-row { margin-top: -4px; padding-top: 0; padding-bottom: 2px; }
+.bb-po-foot { margin: 4px 12px 12px; }
+.bb-po-attachrow { margin: 4px 12px 0; padding: 0; }
+select.bb-po-attach { background-color: rgba(34, 113, 177, .08); border: none; color: #135e96; border-radius: 7px; padding: 6px 28px 6px 12px; font-weight: 600; min-height: 32px; cursor: pointer; }
+select.bb-po-attach:hover { background-color: rgba(34, 113, 177, .14); }
+.bb-po-line select.bb-seg-carried { display: none !important; }
+.bb-ovr-cell input { border-radius: 7px; }
+
+/* ── The FBT panel: the switch row + dimmable fields ── */
+.bb-fbt-toggle { display: flex; align-items: center; gap: 12px; border: 1px solid #dcdcde; border-radius: 8px; padding: 10px 14px; margin: 0 12px 12px; }
+.bb-fbt-toggle-copy b { display: block; font-size: 13px; }
+.bb-fbt-toggle-copy small { display: block; color: #646970; }
+.bb-fbt-sw { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.bb-fbt-fields { transition: opacity .15s ease; }
+.bb-fbt-fields.is-off { opacity: .45; pointer-events: none; }
+.bb-fbt-panel .bb-panelhead { display: flex; align-items: center; gap: 9px; padding: 12px 12px 0; }
+.bb-fbt-panel .bb-panelhead b { font-size: 13.5px; }
+/* On a phone the picker takes the row's full width, so its names stay whole. */
+@media (max-width: 782px) {
+	#bundle_boss_fbt_data .select2-container,
+	#bundle_promotions_data .bb-qedit .select2-container { width: 100% !important; }
+	#bundle_boss_fbt_data .select2-selection__choice,
+	#bundle_promotions_data .bb-qedit .select2-selection__choice { max-width: 100%; box-sizing: border-box; white-space: normal; }
+}
+#bundle_items_data .bundle-boss-slot-label { min-height: 34px; }
+/* The field-card internals hold one visual line each, nothing wandering. */
+.bb-addon-line select,
+.bb-addon-line input[type="text"],
+.bb-addon-line input[type="number"] { min-height: 30px; border-radius: 4px; }
+.bb-addon-settings {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	align-items: center;
+	font-size: 12.5px;
+}
+.bb-addon-settings > * { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.bb-addon-options-block { width: 100%; box-sizing: border-box; }
+
+/* The product searches speak the card language too. */
+#bundle_items_data .select2-container--default .select2-selection--single {
+	height: 34px;
+	border: 1px solid #8c8f94;
+	border-radius: 5px;
+}
+#bundle_items_data .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 32px; }
+#bundle_items_data .select2-container--default .select2-selection--single .select2-selection__arrow { height: 32px; }
+#bundle_items_data .select2-container--default .select2-selection--multiple {
+	border: 1px solid #8c8f94;
+	border-radius: 5px;
+}
+#bundle_items_data .select2-container--default .select2-selection--multiple .select2-selection__choice {
+	border-radius: 999px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	padding: 1px 8px;
+}
+
+/* Per-row module fields (personalisation) always take the full row width,
+   whatever container the row uses. */
+.bundle-boss-item-row > .bb-row-fields {
+	flex: 1 1 100%;
+	min-width: 100%;
+	order: 99;
+}
+/* The collapsed slot hides them along with the rest of its body. */
+.bundle-boss-choice-row.bb-collapsed .bb-row-fields { display: none !important; }
+
+/* The collapsed row's quantity chip: signage for the fold's real inputs. */
+.bb-row-qtychip {
+	background: #f0f0f1;
+	border: 1px solid #dcdcde;
+	border-radius: 999px;
+	padding: 1px 10px;
+	font-size: 11.5px;
+	color: #3c434a;
+	white-space: nowrap;
+	flex: none;
+}
+
+/* Display options: block sections instead of the old inline header spans. */
+.bb-display-body { padding: 4px 12px 14px; }
+.bb-disp-block { margin: 0 0 18px; }
+.bb-disp-block:last-child { margin-bottom: 4px; }
+/* "Show repeated items as" beside a box. A Gallery, Accordion or Order pad
+   box opens each product to the table or the quantity grid this sets. A box
+   with the Simple look has no rows to open: with nothing else reading it, it
+   shows as idle. Every choice stays on offer. */
+.bb-disp-units-note { display: none; margin: 8px 0 0; font-size: 12px; color: #646970; }
+.bb-disp-units.is-idle .bb-disp-units-note { display: block; }
+.bb-disp-units.is-idle .bb-selcards { opacity: .5; pointer-events: none; filter: grayscale(.35); }
+.bb-field-line { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+.bb-field-line label { font-weight: 600; margin: 0 !important; float: none !important; width: auto !important; }
+
+/* The product thumb on an item row. */
+.bb-row-thumb { flex: none; }
+.bb-row-thumb img { width: 34px; height: 34px; border-radius: 5px; object-fit: cover; display: block; background: #e9edf3; }
+
+/* Quiet feature rows: every whole-bundle feature always visible.
+   Off is one calm line; on carries the green edge and its summary; the
+   actions read Edit, then the switch, then On/Off. */
+.bb-promos-lede { color: #646970; max-width: 72ch; margin: 12px 12px 14px !important; padding: 0 !important; }
+.bb-qrow { display: flex; align-items: center; gap: 12px; border: 1px solid #dcdcde; border-radius: 6px; background: #fff; padding: 10px 14px; margin: 0 12px 8px; max-width: 720px; cursor: pointer; }
+.bb-qrow.is-pointer { cursor: default; }
+.bb-qrow-icon { font-size: 17px; width: 24px; text-align: center; flex: none; }
+.bb-qrow-body { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.bb-qrow-name { font-weight: 600; color: #1d2327; display: flex; align-items: center; gap: 7px; }
+.bb-qrow-desc { color: #646970; font-size: 12px; }
+.bb-qrow-sum { color: #1a7f37; font-size: 12px; display: none; }
+.bb-qrow-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.bb-qrow-actions .bb-qrow-edit,
+.bb-qrow-actions .bb-qrow-open { color: #2271b1; text-decoration: none; }
+.bb-qrow.is-on { border-left: 3px solid #00a32a; padding-left: 12px; }
+.bb-qrow.is-on .bb-qrow-sum { display: block; }
+.bb-qrow.is-on .bb-qrow-desc { display: none; }
+.bb-qrow:not(.is-on) .bb-qrow-icon,
+.bb-qrow:not(.is-on) .bb-qrow-name { opacity: 0.75; }
+.bb-where-tag { font-size: 10.5px; color: #646970; border: 1px solid #dcdcde; border-radius: 3px; padding: 0 5px; vertical-align: 1px; font-weight: 400; }
+/* Woo floats every panel label; the toggle label is just a checkbox home. */
+.woocommerce_options_panel label.bb-qrow-toggle,
+.bb-qrow-toggle { float: none !important; width: auto !important; margin: 0 !important; display: inline-flex; }
+.bb-qedit { border: 1px solid #dcdcde; border-radius: 6px; background: #f6f7f7; padding: 12px 14px; margin: -4px 12px 10px; max-width: 720px; }
+.bb-qedit .form-field { margin: 8px 0 !important; padding: 0 !important; }
+
+/* Help rows: the guides as quiet rows. */
+.bb-help-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; }
+.bb-help-links a { text-decoration: none; }
+
+/* The slot fold's group labels read as the same uppercase headers the
+   mockup gives every section (Pack sizes, Bulk discounts, How shoppers
+   pick, Slot image), so the whole editor speaks one language. */
+.bundle-boss-box-sizes-label,
+.bundle-boss-box-breaks-label,
+.bb-lookpick-label,
+.bundle-boss-slot-image-label,
+.bb-box-field-label,
+.bundle-boss-box-expand-label,
+.bundle-boss-allowed-label {
+	display: block;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #646970 !important;
+	margin: 0 0 7px;
+}
+.bundle-boss-allowed-hint { text-transform: none; letter-spacing: 0; font-weight: 400 !important; }
+
+/* ---- Tools page: the settings home, carded like Option sets ---- */
+.bb-tools { max-width: 1060px; }
+.bb-tools .bb-lede { color: #646970; max-width: 78ch; margin: 0 0 18px; }
+.bb-ver-pill { color: #646970; font-size: 11.5px; border: 1px solid #dcdcde; border-radius: 10px; padding: 1px 8px; background: #fff; }
+
+.bb-toolcard { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; margin: 0 0 14px; transition: box-shadow 0.15s ease; overflow: hidden; }
+.bb-toolcard:hover { box-shadow: 0 3px 14px rgba(28, 21, 48, 0.09); }
+.bb-toolcard-body { padding: 16px 18px; }
+/* Core styles .wrap h2 with its own padding; the card owns its rhythm. */
+.bb-tools .bb-toolcard h2,
+.bb-toolcard h2 { margin: 0 0 4px; padding: 0; font-size: 15px; font-weight: 600; color: #1d2327; }
+.bb-toolcard .bb-sub { color: #646970; margin: 0 0 12px; max-width: 72ch; }
+.bb-toolcard-foot { padding: 11px 18px; border-top: 1px solid #dcdcde; background: #fcfcfd; display: flex; align-items: center; gap: 14px; }
+.bb-toolcard-foot .bb-quiet { color: #646970; font-size: 12.5px; }
+/* Appearance and Data are one form with ONE Save bar (it had a Save per card,
+   solid on one and outlined on the other). The bar is sticky inside the form,
+   so it rides the foot of the window while either card is on screen and
+   settles under the last one. Export and Import keep their own buttons:
+   they are actions, not settings. */
+.bb-tools-settings { margin: 0 0 14px; }
+.bb-tools-settings .bb-savebar { position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 12px 18px; background: #fff; border: 1px solid #dcdcde; border-radius: 10px 10px 0 0; box-shadow: 0 -6px 18px rgba(28, 21, 48, 0.06); }
+.bb-tools-settings .bb-savebar .button.bb-cta { height: 38px; display: inline-flex; align-items: center; }
+.bb-tools-settings .bb-savebar-note { font-size: 13px; color: #646970; }
+.bb-tools-settings .bb-savebar.is-dirty .bb-savebar-note { color: #1d2327; font-weight: 600; }
+
+/* "Your first bundle" checklist (includes/first-run.php, GitHub #95). The same
+   shape as AddOnBoss's first-product checklist so the two plugins greet a new
+   shop alike. Ticks fill green as the store really progresses. */
+.bb-firstrun { padding: 4px 20px 10px; }
+.bb-firstrun-head { display: flex; align-items: center; gap: 12px; padding: 14px 0 4px; }
+.bb-tools .bb-firstrun-head h2 { margin: 0; }
+.bb-firstrun-count { font-size: 12px; color: #646970; font-weight: 600; }
+.bb-firstrun-x { margin-left: auto; text-decoration: none; color: #8a8f98; font-size: 13px; line-height: 1; padding: 6px; border-radius: 7px; }
+.bb-firstrun-x:hover, .bb-firstrun-x:focus { color: #d4381f; background: #fff1ee; }
+.bb-firstrun-steps { list-style: none; margin: 0; padding: 0; counter-reset: bb-frstep; }
+.bb-frstep { display: flex; align-items: center; gap: 12px; margin: 0; padding: 11px 2px; border-bottom: 1px solid #f0f0f1; }
+.bb-frstep:last-child { border-bottom: 0; }
+.bb-frtick { counter-increment: bb-frstep; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #dcdcde; border-radius: 50%; font-size: 13px; font-weight: 700; color: #8a8f98; }
+.bb-frstep:not(.is-done) .bb-frtick::before { content: counter(bb-frstep); }
+.bb-frstep.is-done .bb-frtick { border-color: #1a8a4e; background: #eaf7ef; color: #1a8a4e; }
+.bb-frcopy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.bb-frtitle { font-weight: 600; font-size: 13.5px; color: #1d2327; }
+.bb-frstep.is-done .bb-frtitle { color: #646970; font-weight: 500; text-decoration: line-through; text-decoration-color: rgba(26, 138, 78, 0.45); }
+.bb-frsub { font-size: 12px; color: #646970; }
+.bb-frnext { margin-left: auto; flex: none; }
+.bb-tools .button.bb-cta,
+.bb-tools .button.bb-cta:visited { background: #d8321f; border: 1px solid #b8291a; color: #fff; font-weight: 600; border-radius: 8px; padding: 0 16px; text-shadow: none; box-shadow: none; }
+.bb-tools .button.bb-cta:hover,
+.bb-tools .button.bb-cta:focus { background: #b8291a; border-color: #9e2216; color: #fff; box-shadow: none; }
+.bb-firstrun-donenote { margin: 6px 2px 8px; font-size: 12.5px; color: #1a8a4e; font-weight: 600; }
+
+/* The review ask (includes/review-prompt.php): a card in the notice slot,
+   shown once a week has passed since the shop's first paid bundle order. */
+.notice.bundle-boss-review-notice { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #dcdcde; border-radius: 12px; padding: 16px 44px 16px 18px; box-shadow: none; }
+.bb-review-mark { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff5f3; color: #d8321f; font-size: 18px; line-height: 1; }
+.bb-review-body { min-width: 0; }
+.bundle-boss-review-notice .bb-review-body p { margin: 0 0 10px; padding: 0; max-width: 72ch; font-size: 13.5px; }
+.bb-review-fact { display: inline-flex; gap: 6px; align-items: baseline; background: #f6f7f7; border-radius: 6px; padding: 2px 8px; margin: 0 0 8px; font-size: 12.5px; color: #3c434a; }
+.bb-review-fact b { font-size: 13px; color: #1d2327; }
+.bundle-boss-review-notice .bb-review-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
+.bundle-boss-review-notice .bb-review-btn,
+.bundle-boss-review-notice .bb-review-btn:visited { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 8px; border: 1px solid #c3c4c7; background: #fff; color: #1d2327; font-weight: 600; font-size: 13px; text-decoration: none; }
+.bundle-boss-review-notice .bb-review-btn:hover,
+.bundle-boss-review-notice .bb-review-btn:focus { border-color: #8c8f94; color: #1d2327; }
+.bundle-boss-review-notice .bb-review-btn.is-cta,
+.bundle-boss-review-notice .bb-review-btn.is-cta:visited { background: #d8321f; border-color: #b8291a; color: #fff; }
+.bundle-boss-review-notice .bb-review-btn.is-cta:hover,
+.bundle-boss-review-notice .bb-review-btn.is-cta:focus { background: #b8291a; border-color: #9e2216; color: #fff; }
+.bundle-boss-review-notice .bb-review-btn:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.bundle-boss-review-notice .bb-review-quiet { color: #646970; font-size: 13px; text-decoration: none; }
+.bundle-boss-review-notice .bb-review-quiet:hover,
+.bundle-boss-review-notice .bb-review-quiet:focus { color: #1d2327; text-decoration: underline; }
+/* A phone gives the step text the full row and drops the button under it,
+   so the sentence never squeezes into a narrow column beside the button. */
+@media (max-width: 600px) {
+	.bb-frstep { display: grid; grid-template-columns: auto 1fr; align-items: start; row-gap: 10px; }
+	.bb-frnext { grid-column: 2; justify-self: start; margin-left: 0; }
+}
+
+/* Export + Import as a pair; their foots align whatever the body height. */
+.bb-tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; margin: 0 0 14px; }
+.bb-tools-row .bb-toolcard { margin: 0; display: flex; flex-direction: column; }
+.bb-tools-row .bb-toolcard > form { display: flex; flex-direction: column; flex: 1; }
+.bb-tools-row .bb-toolcard-body { flex: 1; }
+@media (max-width: 1100px) { .bb-tools-row { grid-template-columns: 1fr; } }
+
+.bb-stat { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 8px; }
+.bb-stat b { font-size: 26px; font-weight: 700; color: #1c1530; letter-spacing: -0.5px; }
+.bb-stat span { color: #646970; }
+
+.bb-filerow { display: flex; align-items: center; gap: 10px; border: 1.5px dashed #cfd3d8; border-radius: 8px; padding: 12px 14px; background: linear-gradient(180deg, #fff, #fbfbfc); margin: 4px 0 10px; }
+
+.bb-fold { margin: 6px 0 0; }
+.bb-fold > summary { cursor: pointer; color: #646970; font-size: 12.5px; user-select: none; list-style: none; display: inline-flex; align-items: center; gap: 5px; }
+.bb-fold > summary::-webkit-details-marker { display: none; }
+.bb-fold > summary::before { content: ""; border: 4px solid transparent; border-left-color: #8c8f94; transition: transform 0.12s ease; }
+.bb-fold[open] > summary::before { transform: rotate(90deg); }
+.bb-fold p { color: #646970; font-size: 12.5px; margin: 8px 0 0; max-width: 68ch; }
+
+/* Appearance: label column beside its control, stacking on narrow screens. */
+.bb-fgroup { padding: 14px 0; border-top: 1px solid #f1f2f4; display: grid; grid-template-columns: 250px 1fr; gap: 6px 26px; }
+.bb-fgroup:first-of-type { border-top: 0; padding-top: 4px; }
+.bb-flabel > label,
+.bb-flabel-title { display: block; font-size: 13.5px; font-weight: 600; margin: 0 0 3px; }
+.bb-flabel .bb-fdesc,
+.bb-fdesc { color: #646970; font-size: 12.5px; line-height: 1.5; margin: 0; }
+.bb-flabel .bb-fdesc { max-width: 34ch; }
+@media (max-width: 960px) { .bb-fgroup { grid-template-columns: 1fr; } }
+
+.bb-wordrow { display: flex; gap: 10px; }
+.bb-wordrow label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #646970; text-transform: uppercase; letter-spacing: 0.3px; }
+.bb-wordrow input { width: 130px; }
+.bb-example { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.bb-exlabel { color: #646970; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; margin-right: 2px; }
+.bb-expill { border: 1.5px solid #d9dce1; border-radius: 16px; padding: 3px 11px; background: #fff; font-size: 12.5px; color: #1d2327; }
+
+/* Corner style: the card-picker; each card previews its real radius. */
+.bb-cornerpick { display: grid; grid-template-columns: repeat(3, minmax(132px, 172px)); gap: 8px; }
+@media (max-width: 960px) { .bb-cornerpick { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); } }
+.bb-corner { position: relative; display: flex; flex-direction: column; gap: 5px; border: 1.5px solid #c3c4c7; border-radius: 6px; padding: 8px; background: #fff; cursor: pointer; }
+.bb-corner:hover { border-color: #fd4730; }
+.bb-corner:has( input:checked ) { border-color: #fd4730; box-shadow: 0 0 0 1px #fd4730; }
+.bb-corner:has( input:focus-visible ) { outline: 2px solid #fd4730; outline-offset: 1px; }
+.bb-corner input[type="radio"] { position: absolute; top: 9px; right: 9px; margin: 0; accent-color: #fd4730; }
+.bb-corner-wf { height: 58px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.bb-wfcard { background: #fff; border: 1.5px solid #b8bcc2; padding: 6px 8px; display: flex; gap: 5px; align-items: center; }
+.bb-wfchip { border: 1.5px solid #b8bcc2; padding: 2px 9px; font-size: 9px; color: #646970; }
+.bb-wfbtn { width: 26px; height: 13px; }
+.bb-wfdot { width: 12px; height: 12px; border-radius: 50%; background: #c0392b; border: 1px solid rgba(0, 0, 0, 0.15); }
+.bb-corner--rounded .bb-wfcard { border-radius: 12px; }
+.bb-corner--rounded .bb-wfchip { border-radius: 16px; }
+.bb-corner--rounded .bb-wfbtn { border-radius: 7px; }
+.bb-corner--soft .bb-wfcard { border-radius: 6px; }
+.bb-corner--soft .bb-wfchip { border-radius: 6px; }
+.bb-corner--soft .bb-wfbtn { border-radius: 4px; }
+.bb-corner--square .bb-wfcard { border-radius: 2px; }
+.bb-corner--square .bb-wfchip { border-radius: 2px; }
+.bb-corner--square .bb-wfbtn { border-radius: 2px; }
+.bb-corner-name { font-weight: 600; font-size: 13px; }
+.bb-corner-hint { font-size: 11.5px; color: #646970; line-height: 1.35; }
+/* After adding to the cart: two picture cards, each a small drawing of the
+   shopper's view right after an add (a tick line, then the controls). */
+.bb-afterpick { grid-template-columns: repeat(2, minmax(180px, 248px)); }
+@media (max-width: 960px) { .bb-afterpick { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+/* One height for both drawings, as the corner cards have, so the two titles
+   share a line: sized to content, the list's drawing stood 24px taller. The
+   white cards fill it, the shorter one's lines centred. */
+.bb-after-wf { box-sizing: border-box; height: 122px; padding: 10px 12px; align-items: stretch; }
+.bb-awf { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 100%; max-width: 168px; padding: 9px 10px; background: #fff; border: 1.5px solid #b8bcc2; border-radius: 8px; }
+.bb-awf b, .bb-awf i { display: block; }
+.bb-awf-ok { display: flex; align-items: center; gap: 5px; }
+.bb-awf-ok i { width: 9px; height: 9px; border-radius: 50%; background: #1d7a50; }
+.bb-awf-ok b { width: 70%; height: 5px; border-radius: 3px; background: #50575e; }
+.bb-awf-qty { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.bb-awf-qty > b { width: 34%; height: 4px; border-radius: 2px; background: #a7aaad; }
+.bb-awf-step { display: flex; border: 1px solid #b8bcc2; border-radius: 4px; overflow: hidden; }
+.bb-awf-step i { width: 11px; height: 10px; border-left: 1px solid #dcdcde; }
+.bb-awf-step i:first-child { border-left: 0; }
+.bb-awf-btn { height: 12px; border-radius: 4px; }
+.bb-awf-links { display: flex; justify-content: center; gap: 8px; }
+.bb-awf-links b { width: 22%; height: 4px; border-radius: 2px; background: #a7aaad; }
+.bb-awf-row { display: flex; align-items: center; gap: 5px; padding: 3px 0; border-top: 1px solid #dcdcde; }
+.bb-awf-row i { width: 12px; height: 12px; border-radius: 3px; background: #dcdcde; }
+.bb-awf-row b { height: 4px; border-radius: 2px; background: #a7aaad; flex: 1; }
+.bb-awf-row b:last-child { flex: 0 0 18%; }
+.bb-awf-btn--new { margin-top: 2px; }
+
+/* Data: the destructive toggle states its consequence while it is on. */
+.bb-datarow { display: flex; align-items: flex-start; gap: 9px; }
+.bb-datarow input[type="checkbox"] { margin-top: 2px; }
+.bb-datarow label { font-size: 13px; }
+.bb-datawarn { display: none; margin: 10px 0 0 25px; padding: 8px 12px; border-left: 3px solid #a02222; background: #fcf0f1; color: #a02222; font-size: 12.5px; border-radius: 0 6px 6px 0; max-width: 62ch; }
+.bb-datawarn.is-on { display: block; }
+
+/* The free build's upgrade card, restyled to the card family. */
+.bb-procard { border-left: 4px solid #fd4730; }
+.bb-procard ul { list-style: disc; padding-left: 18px; margin: 0 0 14px; color: #3c434a; }
+.bb-procard li { margin: 2px 0; }
+
+/* ---- Option-set organise: search, groups, drag (Pro) ---- */
+.bb-optsets-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 8px; }
+.bb-setsearch { flex: 1; min-width: 220px; height: 38px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #cdd5e0; border-radius: 8px; padding: 0 12px; }
+.bb-setsearch input { border: 0; outline: none; font: inherit; font-size: 14px; width: 100%; background: none; color: #1d2327; }
+.bb-setsearch-ico { opacity: 0.5; font-size: 14px; }
+/* New set + New group sit together at the toolbar's right, rounded to match the
+   search field: New set is the coral primary, New group a neutral secondary. */
+.bb-optsets-toolbar .button { white-space: nowrap; height: 38px; display: inline-flex; align-items: center; border-radius: 8px; font-weight: 500; padding: 0 15px; box-shadow: none; }
+.bb-newgroup { border: 1px solid #cdd5e0; background: #fff; color: #1d2327; }
+.bb-newgroup:hover, .bb-newgroup:focus { border-color: #fd4730; color: #d4381f; background: #fff; box-shadow: none; outline: none; }
+.bb-optsets .bb-optsets-toolbar .button.bb-cta { height: 38px; padding: 0 16px; }
+.bb-drag-hint { color: #646970; font-size: 12.5px; margin: 0 0 14px; }
+.bb-optgroup { border: 1px solid #e2e7ee; border-radius: 12px; margin-bottom: 12px; overflow: hidden; background: #fff; transition: box-shadow 0.12s ease, border-color 0.12s ease; }
+.bb-optgroup-h { display: flex; align-items: center; gap: 9px; padding: 9px 13px; background: #f6f7f9; }
+.bb-grp-caret { border: 0; background: none; cursor: pointer; color: #646970; font-size: 13px; padding: 2px 4px; line-height: 1; transition: transform 0.15s ease; }
+.bb-optgroup.is-collapsed .bb-grp-caret { transform: rotate(-90deg); }
+.bb-optgroup.is-collapsed .bb-setgrid { display: none; }
+.bb-grp-name { font-weight: 700; font-size: 14px; color: #1d2327; }
+.bb-grp-nameedit { font: inherit; font-weight: 700; font-size: 14px; border: 1px solid #2271b1; border-radius: 6px; padding: 2px 8px; width: 180px; }
+.bb-grp-count { color: #646970; font-size: 12px; font-weight: 600; background: #eef1f5; border-radius: 99px; padding: 1px 9px; min-width: 22px; text-align: center; }
+.bb-grp-del { margin-left: auto; border: 0; background: none; color: #8a94a6; cursor: pointer; font-size: 14px; padding: 4px 7px; border-radius: 6px; transition: color 0.15s ease, background 0.15s ease; }
+.bb-grp-del:hover { background: #fff; color: #b32d0f; }
+.bb-optgroup .bb-setgrid { padding: 13px; margin: 0; }
+.bb-optgroup.bb-drop-hi { border-color: #2271b1; box-shadow: 0 0 0 2px rgba(34,113,177,0.14); }
+.bb-optgroup.bb-drop-hi .bb-optgroup-h { background: #eaf1f8; }
+.bb-setcard[draggable="true"] { cursor: grab; }
+.bb-setcard.is-dragging { opacity: 0.4; outline: 2px dashed #2271b1; }
+.bb-grp-empty { display: none; color: #646970; font-size: 12.5px; text-align: center; padding: 16px; border: 1.5px dashed #cdd5e0; border-radius: 9px; margin: 0; }
+.bb-optgroup.is-empty .bb-grp-empty { display: block; }
+.bb-optgroup.is-empty .bb-setgrid { grid-template-columns: 1fr; }
+.bb-setnomatch { color: #646970; padding: 8px 2px; }
+/* ---- Product Fields: field rows in the product-options list ---- */
+.bb-po-fieldrow .bb-po-line { align-items: center; }
+.bb-po-fieldpill { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #fdeeec; color: #c23015; padding: 2px 7px; border-radius: 5px; margin-right: 2px; }
+.bb-pf-headlabel { font-weight: 600; }
+/* Push the summary (and the remove x after it) to the right, so the x sits at
+   the far end like the option-set rows. */
+.bb-po-fieldrow .bb-pf-sum { color: #646970; font-size: 12px; font-weight: 400; margin-left: auto; }
+.bb-po-fieldrow .bb-po-remove { margin-left: 10px; }
+.bb-pf-editor { padding: 10px 4px 6px; }
+.bb-pf-line { display: flex; gap: 8px; margin-bottom: 12px; }
+.bb-pf-line .bb-pf-label { flex: 1 1 auto; }
+.bb-pf-line .bb-pf-type { flex: 0 0 160px; }
+.bb-pf-settings { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+.bb-pf-ctl { display: flex; flex-direction: column; gap: 4px; }
+.bb-pf-ctl > span { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #646970; }
+.bb-pf-charge { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bb-pf-charge > span:first-child { flex-basis: 100%; }
+.bb-pf-feebox { display: inline-flex; align-items: center; gap: 1px; border: 1px solid #8c8f94; border-radius: 4px; padding: 0 6px; background: #fff; }
+.bb-pf-feebox .bb-pf-fee { border: 0; box-shadow: none; width: 56px; padding: 4px 2px; }
+/* A percentage is a couple of digits, so the box tightens up and the % sits
+   against the number the way the currency symbol does on a flat charge. */
+.bb-pf-feebox:has( .bb-pf-feepct:not( [hidden] ) ) .bb-pf-fee { width: 34px; text-align: right; }
+.bb-pf-feepct { color: #50575e; }
+/* "per square [m]" sits beside the rate as plain running text, not as another
+   uppercase control label, so a size charge reads "£12 per square m". */
+#bundle_boss_options_panel .bb-pf-ctl > span.bb-pf-perunit {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	color: #50575e;
+}
+#bundle_boss_options_panel .bb-pf-ctl > span.bb-pf-perunit[hidden] { display: none; }
+
+/* ---- on-photo preview: place the shopper's text on the product image ---- */
+.bb-pf-preview { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e6e6ec; }
+.bb-pf-preview[hidden] { display: none; }
+.bb-pfp-toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.bb-pfp-editor { margin-top: 12px; }
+.bb-pfp-editor[hidden] { display: none; }
+.bb-pfp-hint { margin: 0 0 10px; font-size: 12.5px; color: #646970; }
+.bb-pfp-stage {
+	position: relative;
+	display: inline-block;
+	max-width: 340px;
+	border: 1px solid #dcdce4;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #f6f7f7;
+	user-select: none;
+}
+.bb-pfp-stage img { display: block; width: 100%; height: auto; pointer-events: none; }
+.bb-pfp-zone {
+	position: absolute;
+	box-sizing: border-box;
+	border: 2px dashed rgba(255, 255, 255, .95);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(0, 0, 0, .35);
+	background: rgba(0, 0, 0, .12);
+	cursor: move;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+.bb-pfp-sample {
+	font-size: 15px;
+	line-height: 1.1;
+	width: 100%;
+	text-align: center;
+	padding: 0 4px;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+	pointer-events: none;
+	white-space: nowrap;
+}
+.bb-pfp-grip {
+	position: absolute;
+	right: -6px;
+	bottom: -6px;
+	width: 13px;
+	height: 13px;
+	border-radius: 3px;
+	background: #fff;
+	border: 1px solid #50575e;
+	cursor: nwse-resize;
+}
+.bb-pfp-controls { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; }
+.bb-pfp-ctl { display: flex; flex-direction: column; gap: 6px; }
+.bb-pfp-lab { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #646970; }
+.bb-pfp-fonts { display: flex; flex-wrap: wrap; gap: 10px; }
+.bb-pfp-font { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; cursor: pointer; }
+.bb-pfp-cols { display: flex; gap: 6px; }
+.bb-pfp-col { width: 84px; }
+/* WooCommerce's product metabox floats every label and fixes its width, which
+   would drop the toggle and the typeface pickers out of the layout entirely.
+   The same reset the other controls in this panel already carry. */
+#bundle_boss_options_panel .bb-pfp-toggle,
+#bundle_boss_options_panel .bb-pfp-font {
+	float: none;
+	width: auto;
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	line-height: 1.4;
+}
+#bundle_boss_options_panel .bb-pfp-toggle input,
+#bundle_boss_options_panel .bb-pfp-font input { float: none; width: auto; margin: 0; }
+#bundle_boss_options_panel .bb-pfp-fonts { display: flex; flex-wrap: wrap; gap: 12px; float: none; width: auto; }
+#bundle_boss_options_panel .bb-pfp-cols { float: none; width: auto; }
+#bundle_boss_options_panel .bb-pfp-lab { float: none; width: auto; margin: 0; }
+/* The side picker sits with the other compact controls rather than stretching
+   the width of the panel, which read as a different kind of control entirely. */
+#bundle_boss_options_panel .bb-pfp-sidectl { margin-bottom: 10px; }
+#bundle_boss_options_panel .bb-pfp-sidectl select.bb-pfp-view { width: auto; min-width: 160px; max-width: 260px; }
+
+/* ---- the condition builder ---- */
+#bundle_boss_options_panel .bb-when-builder { display: block; }
+#bundle_boss_options_panel .bb-when-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+#bundle_boss_options_panel .bb-when-lead { float: none; width: auto; margin: 0; font-size: 13px; color: #50575e; }
+#bundle_boss_options_panel .bb-when-matchsel { width: auto; min-width: 170px; }
+#bundle_boss_options_panel .bb-when-rows { display: flex; flex-direction: column; gap: 6px; }
+#bundle_boss_options_panel .bb-when-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#bundle_boss_options_panel .bb-when-row select { width: auto; min-width: 120px; max-width: 220px; float: none; margin: 0; }
+#bundle_boss_options_panel .bb-when-drop {
+	border: 0; background: transparent; cursor: pointer; color: #b32d2e;
+	font-size: 14px; line-height: 1; padding: 4px 6px; border-radius: 4px;
+}
+#bundle_boss_options_panel .bb-when-drop:hover { background: #fce9e9; }
+#bundle_boss_options_panel .bb-when-add { margin-top: 8px; display: inline-block; }
+#bundle_boss_options_panel .bb-when-add[hidden] { display: none; }
+
+/* ---- which variations ---- */
+#bundle_boss_options_panel .bb-pf-vars { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e6e6ec; }
+#bundle_boss_options_panel .bb-pf-vars[hidden] { display: none; }
+#bundle_boss_options_panel .bb-pf-varall,
+#bundle_boss_options_panel .bb-pf-var {
+	float: none; width: auto; margin: 0; display: inline-flex; align-items: center; gap: 6px; line-height: 1.4;
+}
+#bundle_boss_options_panel .bb-pf-varall { margin: 6px 0 0; font-weight: 600; font-size: 13px; }
+#bundle_boss_options_panel .bb-pf-varall input,
+#bundle_boss_options_panel .bb-pf-var input { float: none; width: auto; margin: 0; }
+#bundle_boss_options_panel .bb-pf-varlist {
+	display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px;
+	max-height: 190px; overflow-y: auto; padding: 8px 10px;
+	border: 1px solid #e6e6ec; border-radius: 8px; background: #fbfbfc;
+}
+#bundle_boss_options_panel .bb-pf-varlist[hidden] { display: none; }
+#bundle_boss_options_panel .bb-pf-maxfiles select { width: auto; min-width: 120px; }
+.bb-pf-max input, .bb-pf-maxsize input { width: 82px; }
+.bb-pf-attachrow { display: flex; align-items: center; gap: 10px; }
+.bb-pf-attachrow .bb-po-hint { margin: 0; }
+/* Product Fields editor: beat WooCommerce .woocommerce_options_panel label { float:left; width:150px } */
+#bundle_boss_options_panel .bb-pf-settings { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+#bundle_boss_options_panel .bb-pf-ctl { float: none; width: auto; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+#bundle_boss_options_panel .bb-pf-ctl > span { float: none; width: auto; margin: 0; }
+#bundle_boss_options_panel .bb-pf-charge { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
+#bundle_boss_options_panel .bb-pf-charge > span:first-child { flex-basis: 100%; }
+#bundle_boss_options_panel .bb-pf-line { display: flex; gap: 8px; }
+#bundle_boss_options_panel .bb-pf-line label { float: none; width: auto; }
+/* Respect the hidden attribute on type-specific field controls (the flex rule above out-specificities [hidden]) */
+#bundle_boss_options_panel .bb-pf-ctl[hidden],
+#bundle_boss_options_panel .bb-pf-settings[hidden] { display: none; }
+/* ---- The product's Sides manager ------------------------------------------
+   Each side is a photo plus the name the merchant gives it. Lives inside a
+   WooCommerce options panel, so every rule is scoped to the panel and resets
+   Woo's label floats, which otherwise drop the inputs out of the row. */
+#bundle_boss_options_panel .bb-po-views { margin: 14px 12px 4px; padding: 12px 14px; background: #f6f7f7; border: 1px solid #e0e0e0; border-radius: 8px; }
+#bundle_boss_options_panel .bb-po-views[hidden] { display: none; }
+#bundle_boss_options_panel .bb-po-views-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+#bundle_boss_options_panel .bb-po-views-head b { display: block; color: #1d2327; }
+#bundle_boss_options_panel .bb-po-views-sub { font-size: 12px; color: #646970; }
+#bundle_boss_options_panel .bb-view-removeall { flex: none; }
+#bundle_boss_options_panel .bb-views-list { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+#bundle_boss_options_panel .bb-view-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; float: none; padding: 0; margin: 0; }
+#bundle_boss_options_panel .bb-view-photo { position: relative; flex: none; }
+#bundle_boss_options_panel .bb-view-thumb { width: 46px; height: 46px; padding: 0; border: 1.5px dashed #b8bcc4; border-radius: 8px; background: #fff center / cover no-repeat; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #8a94a6; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
+#bundle_boss_options_panel .bb-view-thumb.has-img { border-style: solid; border-color: #c9c9cf; }
+#bundle_boss_options_panel .bb-view-thumb:hover { border-color: #2271b1; color: #2271b1; }
+#bundle_boss_options_panel .bb-view-thumb-hint { pointer-events: none; }
+#bundle_boss_options_panel .bb-view-clear { position: absolute; top: -7px; right: -7px; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 1px solid #dcdcde; color: #b32d2e; cursor: pointer; font-size: 11px; line-height: 17px; padding: 0; text-align: center; box-shadow: 0 1px 3px rgba( 0, 0, 0, .2 ); }
+#bundle_boss_options_panel .bb-view-clear[hidden] { display: none; }
+#bundle_boss_options_panel .bb-view-clear:hover { background: #b32d2e; color: #fff; border-color: #b32d2e; }
+#bundle_boss_options_panel .bb-view-label { flex: 0 1 240px; min-width: 140px; max-width: 280px; float: none; margin: 0; }
+#bundle_boss_options_panel .bb-view-add { margin-top: 6px; }
+/* The per-field side picker and its stage ship in the DOM and are revealed as
+   sides appear, so both must honour the hidden attribute. */
+#bundle_boss_options_panel .bb-pfp-sidectl[hidden],
+#bundle_boss_options_panel .bb-pfp-stage[hidden],
+#bundle_boss_options_panel .bb-pfp-draghint[hidden] { display: none; }
+/* ---- The Positions library screen ----------------------------------------
+   A reusable set of named areas, each drawn on a real product photo so the
+   merchant never types a coordinate. */
+.bb-positions .bb-pos-intro { max-width: 70ch; color: #50575e; font-size: 13.5px; }
+.bb-positions .bb-pos-group { font-size: 14px; margin: 22px 0 8px; color: #1d2327; }
+.bb-positions .bb-pos-grid { display: grid; grid-template-columns: repeat( auto-fill, minmax( 260px, 1fr ) ); gap: 12px; }
+.bb-positions .bb-pos-card { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 14px 15px; }
+.bb-positions .bb-pos-card-t { font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.bb-positions .bb-pos-card-n { font-size: 11.5px; font-weight: 700; color: #2271b1; }
+/* How many products use this set. The point of a library is that it is ONE
+   thing on many products, and a count is the only way that reads at a glance. */
+.bb-positions .bb-pos-card-u { font-weight: 600; color: #50575e; }
+.bb-positions .bb-pos-card-u::before { content: "\00b7"; margin: 0 5px; color: #c3c4c7; }
+.bb-positions .bb-pos-card-u.is-idle { font-weight: 400; color: #8c8f94; font-style: italic; }
+.bb-positions .bb-pos-card-l { font-size: 12px; color: #646970; line-height: 1.5; }
+.bb-positions .bb-pos-card-a { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 12.5px; }
+.bb-positions .bb-pos-card-a form { display: inline; }
+.bb-positions .bb-pos-del { color: #b32d2e; }
+.bb-positions .bb-pos-empty { max-width: 60ch; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 26px 28px; margin-top: 18px; }
+.bb-positions .bb-pos-empty h2 { margin-top: 0; }
+
+.bb-pos-editor .bb-pos-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; display: flex; gap: 22px; flex-wrap: wrap; }
+.bb-pos-editor .bb-pos-against { display: block; }
+.bb-pos-editor .bb-pos-field { display: flex; flex-direction: column; gap: 5px; flex: 1 1 260px; }
+.bb-pos-editor .bb-pos-field-s { flex: 0 1 190px; }
+.bb-pos-editor .bb-pos-field > span { font-weight: 700; font-size: 13px; color: #1d2327; }
+.bb-pos-editor .bb-pos-field em { font-style: normal; font-size: 11.5px; color: #8c8f94; line-height: 1.5; }
+.bb-pos-editor .bb-pos-field input[type="text"],
+.bb-pos-editor .bb-pos-field input[type="number"],
+.bb-pos-editor .bb-pos-field select { border: 1px solid #dcdcde; border-radius: 5px; padding: 6px 9px; font-size: 13px; }
+.bb-pos-editor .bb-pos-hint { font-size: 11.5px; color: #8c8f94; line-height: 1.5; margin: 6px 0 0; }
+.bb-pos-editor .bb-pos-hint[hidden] { display: none; }
+
+.bb-pos-editor .bb-pos-row { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; margin: 0 0 12px; overflow: hidden; }
+.bb-pos-editor .bb-pos-row-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: #f6f7f7; border-bottom: 1px solid #dcdcde; }
+.bb-pos-editor .bb-pos-row-t { font-weight: 700; font-size: 13.5px; }
+.bb-pos-editor .bb-pos-row-del { color: #b32d2e; }
+.bb-pos-editor .bb-pos-row-b { display: flex; gap: 22px; padding: 16px 14px; flex-wrap: wrap; }
+.bb-pos-editor .bb-pos-row-l { flex: 1 1 320px; display: flex; flex-direction: column; gap: 13px; }
+.bb-pos-editor .bb-pos-row-r { flex: 0 0 260px; display: flex; flex-direction: column; gap: 6px; }
+.bb-pos-editor .bb-pos-canvaslab { font-weight: 700; font-size: 13px; color: #1d2327; }
+.bb-pos-editor .bb-pos-money { display: flex; gap: 16px; flex-wrap: wrap; }
+.bb-pos-editor .bb-pos-fee-in { display: inline-flex; align-items: center; border: 1px solid #dcdcde; border-radius: 5px; overflow: hidden; background: #fff; }
+.bb-pos-editor .bb-pos-sym { padding: 0 7px; color: #646970; font-size: 12.5px; background: #f6f7f7; align-self: stretch; display: flex; align-items: center; }
+.bb-pos-editor .bb-pos-fee-in input { border: 0 !important; border-radius: 0 !important; width: 78px; padding: 6px 8px !important; }
+.bb-pos-editor .bb-pos-accepts { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.bb-pos-editor .bb-pos-accepts legend { font-weight: 700; font-size: 13px; color: #1d2327; padding: 0 0 4px; }
+.bb-pos-editor .bb-pos-maxlen[hidden] { display: none; }
+.bb-pos-editor .bb-pos-sidewrap[hidden] { display: none; }
+.bb-pos-editor .bb-pos-mlab { font-weight: 700; font-size: 13px; color: #1d2327; }
+/* Choosing a picture OF the area, as the alternative to marking it on the product. */
+.bb-pos-editor .bb-pos-pic { margin: 4px 0 2px; }
+.bb-pos-editor .bb-pos-pic-row { display: flex; align-items: flex-start; gap: 12px; margin-top: 7px; }
+.bb-pos-editor .bb-pos-pic-thumb { flex: 0 0 auto; width: 74px; height: 74px; padding: 0; border: 1.5px dashed #c3c4c7; border-radius: 7px; background: #f6f7f7; cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.bb-pos-editor .bb-pos-pic-thumb:hover { border-color: #2271b1; }
+.bb-pos-editor .bb-pos-pic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bb-pos-editor .bb-pos-pic.has-pic .bb-pos-pic-thumb { border-style: solid; border-color: #2271b1; background: #fff; }
+.bb-pos-editor .bb-pos-pic-empty { font-size: 22px; line-height: 1; color: #8c8f94; }
+.bb-pos-editor .bb-pos-pic-say { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.bb-pos-editor .bb-pos-pic-clear[hidden] { display: none; }
+.bb-pos-editor .bb-pos-pic-note { font-size: 11.5px; color: #646970; font-style: normal; line-height: 1.45; margin-top: 3px; }
+.bb-pos-editor .bb-pos-pic-mark { display: block; margin-top: 9px; font-size: 12.5px; font-weight: 600; color: #1d2327; }
+.bb-pos-editor .bb-pos-pic-mark[hidden] { display: none; }
+.bb-pos-editor .bb-pos-pic-mark em { display: block; margin: 3px 0 0 24px; font-size: 11.5px; font-weight: 400; font-style: normal; color: #646970; line-height: 1.45; }
+.bb-pos-editor .bb-pos-row-r[hidden] { display: none; }
+.bb-pos-editor .bb-pos-mlist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.bb-pos-editor .bb-pos-mrow { display: flex; align-items: center; gap: 7px; }
+.bb-pos-editor .bb-pos-mrow > input[type="text"] { border: 1px solid #dcdcde; border-radius: 5px; padding: 6px 9px; font-size: 13px; flex: 1 1 auto; min-width: 0; }
+.bb-pos-editor .bb-pos-mdel { color: #b32d2e; flex: none; }
+
+/* The canvas: the merchant's own photo with the area drawn on it. Fractions,
+   never pixels, so the same area is right at any size. */
+.bb-pos-editor .bb-pos-stage { position: relative; width: 100%; background: #f0f0f1; border: 1px solid #c9c9cf; border-radius: 6px; overflow: hidden; user-select: none; }
+.bb-pos-editor .bb-pos-stage[hidden] { display: none; }
+.bb-pos-editor .bb-pos-stage img { display: block; width: 100%; height: auto; }
+.bb-pos-editor .bb-pos-box { position: absolute; box-sizing: border-box; border: 1px dashed #2271b1; background: rgba( 34, 113, 177, .1 ); cursor: move; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.bb-pos-editor .bb-pos-boxlab { font-size: 10px; font-weight: 700; color: #2271b1; pointer-events: none; letter-spacing: .04em; }
+.bb-pos-editor .bb-pos-grip { position: absolute; right: -4px; bottom: -4px; width: 11px; height: 11px; background: #2271b1; border: 2px solid #fff; border-radius: 50%; cursor: nwse-resize; }
+.bb-pos-editor .bb-pos-add-wrap { margin: 4px 0 18px; }/* .bb-pos-field carries flex:1 1 260px so it shares a ROW in the panels above.
+   The row's left side is a COLUMN, where that same grow makes every field
+   stretch to the height of the photo beside it and leaves canyons between the
+   labels. Children of a column never grow. */
+.bb-pos-editor .bb-pos-row-l > * { flex: 0 0 auto; }
+.bb-pos-editor .bb-pos-row-b { align-items: flex-start; }
+/* ---- Positions on a product: attach a set, take what applies, price it here --
+   Inside a WooCommerce options panel, so every label float is reset or the
+   inputs drop out of their rows. */
+#bundle_boss_options_panel .bb-posc { margin: 14px 12px 4px; padding: 12px 14px; background: #f6f7f7; border: 1px solid #e0e0e0; border-radius: 8px; }
+#bundle_boss_options_panel .bb-posc-head { margin-bottom: 10px; }
+#bundle_boss_options_panel .bb-posc-head b { display: block; color: #1d2327; }
+#bundle_boss_options_panel .bb-posc-sub { font-size: 12px; color: #646970; }
+#bundle_boss_options_panel .bb-posc-none { font-size: 12.5px; color: #646970; margin: 0; }
+#bundle_boss_options_panel .bb-posc-sets { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+#bundle_boss_options_panel .bb-posc-set { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; overflow: hidden; }
+#bundle_boss_options_panel .bb-posc-set.is-gone { border-color: #f0b849; background: #fcf9e8; }
+#bundle_boss_options_panel .bb-posc-set-h { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #f6f7f7; border-bottom: 1px solid #dcdcde; }
+#bundle_boss_options_panel .bb-posc-set.is-gone .bb-posc-set-h { background: transparent; border-bottom: 0; }
+#bundle_boss_options_panel .bb-posc-set-h b { font-size: 13px; color: #1d2327; }
+#bundle_boss_options_panel .bb-posc-edit { font-size: 11.5px; }
+#bundle_boss_options_panel .bb-posc-gone { font-size: 11.5px; color: #8a6d0b; flex: 1; }
+#bundle_boss_options_panel .bb-posc-drop { margin-left: auto; flex: none; }
+#bundle_boss_options_panel .bb-posc-rows { display: flex; flex-direction: column; }
+#bundle_boss_options_panel .bb-posc-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 9px 12px; border-top: 1px solid #f0f0f1; float: none; }
+#bundle_boss_options_panel .bb-posc-rows > .bb-posc-row:first-child { border-top: 0; }
+#bundle_boss_options_panel .bb-posc-row.is-unavailable { background: #fbfbfc; }
+#bundle_boss_options_panel label.bb-posc-on { float: none !important; width: auto !important; margin: 0 !important; display: inline-flex; align-items: center; gap: 7px; flex: 0 1 190px; min-width: 150px; }
+#bundle_boss_options_panel label.bb-posc-on input { float: none !important; width: auto !important; margin: 0 !important; }
+#bundle_boss_options_panel .bb-posc-name { font-weight: 600; font-size: 13px; color: #1d2327; }
+#bundle_boss_options_panel .bb-posc-row.is-unavailable .bb-posc-name { color: #8c8f94; }
+#bundle_boss_options_panel .bb-posc-side { font-size: 11.5px; color: #8c8f94; flex: 0 0 auto; }
+#bundle_boss_options_panel .bb-posc-why { font-size: 11.5px; color: #8a6d0b; flex: 1 1 240px; line-height: 1.5; }
+#bundle_boss_options_panel .bb-posc-why code { font-size: 11px; background: #f0f0f1; padding: 1px 5px; border-radius: 3px; }
+#bundle_boss_options_panel .bb-posc-price { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+#bundle_boss_options_panel .bb-posc-price select { float: none !important; width: auto !important; margin: 0 !important; border: 1px solid #dcdcde; border-radius: 5px; padding: 4px 7px; font-size: 12px; }
+#bundle_boss_options_panel .bb-posc-from { font-size: 11px; color: #2271b1; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+#bundle_boss_options_panel .bb-posc-from[hidden] { display: none; }
+#bundle_boss_options_panel .bb-posc-resetfee,
+#bundle_boss_options_panel .bb-posc-resetzone { font-size: 11px; }
+#bundle_boss_options_panel .bb-posc-resetzone[hidden] { display: none; }
+#bundle_boss_options_panel .bb-posc-move { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+#bundle_boss_options_panel .bb-posc-nophoto { font-size: 11.5px; color: #8c8f94; flex-basis: 100%; }
+#bundle_boss_options_panel .bb-posc-nophoto[hidden] { display: none; }
+#bundle_boss_options_panel .bb-posc-stage { position: relative; flex-basis: 100%; max-width: 240px; margin: 6px 0 2px; background: #f0f0f1; border: 1px solid #c9c9cf; border-radius: 6px; overflow: hidden; user-select: none; }
+#bundle_boss_options_panel .bb-posc-stage[hidden] { display: none; }
+#bundle_boss_options_panel .bb-posc-stage img { display: block; width: 100%; height: auto; }
+#bundle_boss_options_panel .bb-posc-add { display: flex; align-items: center; gap: 12px; }
+#bundle_boss_options_panel .bb-posc-manage { font-size: 11.5px; }/* The seller's artwork rules, inside a position row. */
+.bb-pos-editor .bb-pos-art { display: flex; flex-direction: column; gap: 11px; padding-top: 11px; border-top: 1px solid #f0f0f1; }
+.bb-pos-editor .bb-pos-art[hidden] { display: none; }
+.bb-pos-editor .bb-pos-helpwrap { display: flex; flex-direction: column; gap: 10px; padding-left: 12px; border-left: 2px solid #dcdcde; }
+.bb-pos-editor .bb-pos-helpwrap[hidden] { display: none; }
+.bb-pos-editor .bb-pos-mm-in { display: inline-flex; align-items: center; border: 1px solid #dcdcde; border-radius: 5px; overflow: hidden; background: #fff; width: max-content; }
+.bb-pos-editor .bb-pos-mm-in input { border: 0 !important; border-radius: 0 !important; width: 72px; padding: 6px 8px !important; }
+.bb-pos-editor .bb-pos-artbox { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+/* ── Buildable-from-stock note (Bundle items panel) ────── */
+
+/* The merchant's version of the storefront notice: it names the component
+   that runs out, because they are the one who can reorder it. */
+.bb-buildable-note {
+    margin: 0 0 12px !important;
+    padding: 9px 12px;
+    border-left: 3px solid #dba617;
+    border-radius: 3px;
+    background: #fcf9e8;
+    color: #3c434a;
+    font-style: normal;
+    line-height: 1.5;
+}
+
+.bb-buildable-note.bb-buildable-none {
+    border-left-color: #d63638;
+    background: #fcf0f1;
+}
+
+/* ---- Expand-and-prune: variable pool products in a box ---- */
+/* Its own full-width section, like Pack sizes: the box-only reveal is
+   inline-flex, and at that specificity this block sat inline after Slot
+   discount (seen live), so the reveal is matched selector-for-selector.
+   One quiet line per variable product: name, the Shows-as segment, the
+   offered count; the chips fold behind the chevron. */
+.bundle-boss-choice-row.bb-mode-box .bb-box-only.bb-expand-list { display: block; flex-basis: 100%; width: 100%; margin-top: 14px; }
+.bb-expand-rows { display: block; }
+.bb-expand-row { display: block; border: 1px solid #e5e5e5; background: #fafafa; border-radius: 8px; padding: 6px 12px; margin: 6px 0; }
+.bb-expand-row.is-on { border-color: #f3d9cf; background: #fdf3ef; }
+.bb-expand-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bb-expand-pname { font-weight: 600; font-size: 13px; }
+.bb-expand-axesnote { color: #646970; font-size: 12px; }
+.bb-expand-shows { color: #646970; font-size: 12px; margin-left: auto; }
+.bb-expand-count { color: #7a5a4e; font-size: 12px; }
+.bb-expand-row:not(.is-on) .bb-expand-count { visibility: hidden; }
+
+/* The Shows-as segment, the same two-button shape as "Show the options as". */
+.bb-xseg { display: inline-flex; border: 1px solid #c3c4c7; border-radius: 6px; overflow: hidden; }
+.bb-xseg button { border: 0; background: #fff; padding: 4px 12px; font-size: 12px; cursor: pointer; line-height: 1.6; color: #50575e; }
+.bb-xseg button + button { border-left: 1px solid #c3c4c7; }
+.bb-xseg button.is-on { background: #d9705b; color: #fff; font-weight: 600; }
+.bb-xseg button:focus-visible { outline: 2px solid #d9705b; outline-offset: -2px; }
+
+/* Fold: chips show only while the row is split AND open. */
+.bb-expand-openclose { background: none; border: 0; padding: 2px 4px; cursor: pointer; line-height: 1; }
+.bb-expand-row:not(.is-on) .bb-expand-openclose { visibility: hidden; }
+.bb-expand-chev { display: inline-block; width: 7px; height: 7px; border: solid #d9705b; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s ease; }
+.bb-expand-row.is-open .bb-expand-chev { transform: rotate(45deg); }
+@media ( prefers-reduced-motion: reduce ) { .bb-expand-chev { transition: none; } }
+.bb-expand-openclose:focus-visible { outline: 2px solid #d9705b; outline-offset: 1px; }
+.bb-expand-body { display: none; }
+.bb-expand-row.is-on.is-open .bb-expand-body { display: block; margin-top: 8px; }
+
+.bb-expand-chips, .bb-expand-axis { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+.bb-expand-axis-name { font-size: 12px; font-weight: 600; min-width: 56px; }
+.bb-expand-chip { border: 1px solid #f3d9cf; background: #fff; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.6; }
+.bb-expand-chip:hover { border-color: #d9705b; }
+.bb-expand-chip:focus-visible { outline: 2px solid #d9705b; outline-offset: 1px; }
+.bb-expand-chip.is-off { opacity: .55; text-decoration: line-through; font-weight: 400; }
+
+/* Card names: the pencil, its named pill, and the inline editor. Nothing here
+ * exists at rest beyond a faint pencil beside things already on the screen.
+ * A chip's pencil hugs its chip (no gap, tucked against the pill edge) and
+ * the groups sit wider apart than a pencil sits from its chip, so which
+ * pencil belongs to which pill never needs working out; hovering anywhere on
+ * the pair lights the pencil for the same reason. */
+.bb-expand-chips { gap: 12px 14px; }
+.bb-chip-wrap { display: inline-flex; align-items: center; gap: 0; }
+.bb-pen { border: none; background: none; padding: 2px 5px; font-size: 12px; line-height: 1.4; cursor: pointer; opacity: .38; color: inherit; }
+.bb-chip-wrap .bb-pen { margin-left: -1px; padding: 2px 3px; }
+.bb-pen:hover, .bb-pen:focus-visible, .bb-chip-wrap:hover .bb-pen { opacity: 1; color: #d9705b; }
+.bb-pen.bb-named { opacity: 1; color: #d9705b; }
+.bb-pen:focus-visible { outline: 2px solid #d9705b; outline-offset: 1px; border-radius: 4px; }
+.bb-pen.bb-cardname-pill { opacity: 1; border: 1px solid #d9705b; color: #d9705b; background: #fff; border-radius: 999px; padding: 2px 10px; font-weight: 600; margin-left: 4px; }
+.bb-cardname-edit { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+.bb-cardname-edit .bb-cardname-input { font-size: 12px; padding: 2px 8px; width: 18ch; min-height: 0; border: 1px solid #d9705b; border-radius: 4px; line-height: 1.6; }
+.bb-cardname-edit button { border: none; border-radius: 4px; font-size: 12px; line-height: 1; padding: 5px 8px; cursor: pointer; }
+.bb-cardname-edit .bb-cardname-ok { background: #d9705b; color: #fff; }
+.bb-cardname-edit .bb-cardname-cancel { background: none; color: #757575; }
+.bb-cardname-edit .bb-cardname-cancel:hover { color: #d9705b; }
+.bb-expand-help { display: block; margin: 6px 0 2px; font-size: 12px; color: #757575; }
+.bb-expand-stale { display: block; margin: 6px 0 2px; padding: 6px 10px; border-radius: 6px; background: #fcf9e8; color: #614a00; font-size: 12px; line-height: 1.5; }
+.bb-expand-stale a { color: inherit; font-weight: 600; }
+.bb-cardnames-link { border: none; background: none; padding: 2px 0; margin-top: 6px; font-size: 12px; color: #757575; text-decoration: underline; cursor: pointer; }
+.bb-cardnames-link:hover, .bb-cardnames-link:focus-visible { color: #d9705b; }
+.bb-cardnames-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.bb-cardnames-item { display: flex; align-items: center; gap: 6px; }
+
+/* Cross-off chips: the category pool, minus the merchant's exceptions.
+   At rest one facts line + Review; the drawer holds finder + chips. */
+.bb-pool-prune { margin: 4px 0; }
+.bundle-boss-pool-prune-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+/* The whole facts line is the fold's summary: the Advanced fold's own
+   language (chevron, hover wash), so one caret rules the panel. */
+.bb-prune-fold > summary.bb-prune-line { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; list-style: none; width: fit-content; padding: 4px 8px 4px 6px; border-radius: 4px; transition: background 0.12s ease; }
+.bb-prune-fold > summary.bb-prune-line:hover { background: #f0f6ff; }
+.bb-prune-fold > summary.bb-prune-line::-webkit-details-marker { display: none; }
+.bb-prune-fold > summary.bb-prune-line::before { content: ""; width: 6px; height: 6px; border-right: 2px solid #2271b1; border-bottom: 2px solid #2271b1; transform: rotate(-45deg); transition: transform 0.15s ease; flex: none; }
+.bb-prune-fold[open] > summary.bb-prune-line::before { transform: rotate(45deg); }
+.bb-prune-offn { color: #d9705b; font-weight: 600; }
+.bb-prune-drawer { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; border-top: 1px dashed #dcdcde; margin-top: 8px; padding-top: 8px; }
+.bb-prune-find { border-radius: 4px; padding: 3px 10px; font-size: 12px; width: 220px; }
+.bb-prune-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-height: 220px; overflow-y: auto; }
+.bb-prune-item { display: inline-flex; }
+.bb-prune-chip { border: 1px solid #f3d9cf; background: #fff; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.6; }
+.bb-prune-chip:hover { border-color: #d9705b; }
+.bb-prune-chip:focus-visible { outline: 2px solid #d9705b; outline-offset: 1px; }
+.bb-prune-chip.is-off { opacity: .55; text-decoration: line-through; font-weight: 400; }
+.bb-prune-chip.hid { display: none; }
+.bb-prune-more { background: none; border: none; color: #d9705b; font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 2px; }
+.bb-prune-more:hover { text-decoration: underline; }
+.bb-expand-row.is-on .bb-expand-main { cursor: pointer; }
+.bb-expand-row.is-on .bb-expand-main .bb-xseg { cursor: default; }
+
+/* A personalisation field left on a build-your-own box slot: it cannot apply,
+   so it is shown greyed with the reason, never silently sitting there looking
+   active. */
+.bb-addon-box-note { margin: 0 0 8px; padding: 8px 10px; border-left: 3px solid #d6a77a; background: #fdf6f0; color: #5a4636; font-size: 12px; line-height: 1.5; border-radius: 0 4px 4px 0; }
+.bb-personalisation-admin:has(.bb-addon-box-note) .bb-addon-defs { opacity: .72; }
+
+/* -----------------------------------------------------------------
+   The BundleBoss page's tabs, and the rows and rules on its tabs.
+   ----------------------------------------------------------------- */
+/* The rule under the tabs is a background, not a border, and the current
+   tab's underline is a background too, so nothing hangs past the bar's box.
+   A tab that overlapped a border by one pixel (margin-bottom: -1px) made the
+   bar one pixel taller than itself; overflow-x: auto forces overflow-y to
+   auto, so Windows drew a scrollbar with arrows at the bar's right end. And a
+   focus ring drawn outside the tab was clipped top and bottom by that same
+   scrolling box, leaving two stray vertical lines beside a clicked tab. The
+   ring now sits inside the tab and shows for the keyboard only. Each tab has
+   6px of side padding for it, which the bar's -6px margins give back, so the
+   first word still lines up with the page. */
+.bb-pagetabs { display: flex; gap: 14px; margin: 2px -6px 18px; overflow-x: auto; overflow-y: hidden; background: linear-gradient( #dcdcde, #dcdcde ) no-repeat left 6px bottom / calc( 100% - 12px ) 1px; }
+.bb-pagetab { padding: 10px 6px 11px; font-size: 14px; color: #50575e; text-decoration: none; white-space: nowrap; }
+.bb-pagetab:hover { color: #1d2327; }
+.bb-pagetab:focus { box-shadow: none; outline: none; }
+.bb-pagetab:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; border-radius: 4px; }
+.bb-pagetab.is-current { color: #1d2327; font-weight: 600; background: linear-gradient( #1d2327, #1d2327 ) no-repeat left 6px bottom / calc( 100% - 12px ) 2px; }
+/* A tab new in this release: a small green New, a state, never an action. */
+.bb-tab-new { display: inline-block; vertical-align: 1px; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: #e7f6ec; color: #1a7f37; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.6; }
+.bb-qrow.bb-qrow--page { margin: 0 0 12px; max-width: none; cursor: default; padding: 14px 16px; border-radius: 10px; }
+.bb-qrow.bb-qrow--page.is-on { padding-left: 14px; }
+.bb-qrow--page .bb-qrow-name { cursor: pointer; font-size: 14px; }
+.bb-qrow--page.is-on .bb-qrow-desc { display: block; color: #008a20; }
+.bb-qrow--page .bb-qrow-desc { font-size: 13px; }
+.bb-qrow.bb-qrow--more { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.bb-qmore { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 14px; padding: 10px 16px 12px 52px; border: 1px solid #dcdcde; border-top: 0; border-radius: 0 0 10px 10px; background: #fafafa; }
+.bb-qmore label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #3c434a; }
+.bb-qmore .bb-fdesc { margin: 0; }
+.bb-fixed { display: inline-block; padding: 6px 10px; border-radius: 6px; background: #f0f0f1; color: #3c434a; font-size: 13px; }
+.bb-rules { display: grid; gap: 10px; margin: 14px 0 10px; }
+.bb-rules:empty { margin: 6px 0; }
+.bb-rule { display: grid; grid-template-columns: minmax(180px, 1fr) auto minmax(220px, 2fr) auto; align-items: start; gap: 10px; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
+.bb-rule select { max-width: 100%; }
+.bb-rule-picks { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.bb-rule-picks .bb-pt-chips { width: 100%; }
+.bb-rule-arrow { color: #646970; font-size: 13px; line-height: 32px; }
+.bb-rule-x { color: #b32d2e !important; font-size: 20px; line-height: 32px; padding: 0 4px !important; text-decoration: none; }
+.bb-rule-add { color: #2271b1; font-weight: 600; text-decoration: none; }
+@media (max-width: 782px) {
+	.bb-pagetabs { gap: 8px; }
+	.bb-qmore { padding-left: 16px; }
+	.bb-rule { grid-template-columns: 1fr auto; }
+	.bb-rule-arrow { display: none; }
+	.bb-rule .bb-rule-ids, .bb-rule .select2-container { grid-column: 1 / 2; }
+}
+
+/* Buy this, get one free (the product's BundleBoss tab). The deal reads as a
+   sentence: "Buy [1] get [1] [free]". */
+.bb-offer-panel { border-top: 1px solid #eee; }
+.bb-offer-sentence { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+#woocommerce-product-data .woocommerce_options_panel .bb-offer-sentence input.bb-offer-n { width: 68px !important; min-width: 0; float: none; margin: 0; }
+#woocommerce-product-data .woocommerce_options_panel .bb-offer-sentence input[type="date"] { width: auto !important; float: none; margin: 0; }
+#woocommerce-product-data .woocommerce_options_panel .bb-offer-sentence select,
+#woocommerce-product-data .woocommerce_options_panel .bb-offer-more select { width: auto !important; min-width: 96px; max-width: 100%; float: none; margin: 0; padding-right: 30px; }
+.bb-offer-check { display: inline-flex !important; align-items: center; gap: 6px; float: none !important; width: auto !important; margin: 0 !important; padding-top: 4px; }
+.bb-offer-check input { margin: 0 !important; }
+.bb-offer-more { margin: 4px 12px 12px; border: 1px solid #dcdcde; border-radius: 8px; }
+.bb-offer-more > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; color: #2271b1; }
+.bb-offer-more[open] > summary { border-bottom: 1px solid #f0f0f1; }
+.bb-offer-refund-note { margin: 6px 0 0; color: #646970; font-size: 12px; }
+@media (max-width: 782px) {
+	#woocommerce-product-data .woocommerce_options_panel .bb-offer-sentence input.bb-offer-n { width: 72px !important; }
+}
+
+/* The Offers tab: every offer in one list, each with its own switch. */
+.bb-offers-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 14px; }
+.bb-offers-head .bb-lede { margin: 0; max-width: 62ch; color: #646970; }
+.bb-offers-empty { display: grid; gap: 4px; padding: 22px 20px; margin: 0 0 14px; background: #fff; border: 1px dashed #c3c4c7; border-radius: 10px; color: #50575e; }
+.bb-offers-empty b { color: #1d2327; font-size: 14px; }
+.bb-offers-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 0 14px; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; overflow: hidden; }
+.bb-offers-table th { text-align: left; font-size: 12px; font-weight: 600; color: #50575e; padding: 10px 14px; background: #f6f7f7; border-bottom: 1px solid #dcdcde; }
+.bb-offers-table td { padding: 12px 14px; border-bottom: 1px solid #f0f0f1; vertical-align: middle; font-size: 13px; color: #1d2327; }
+.bb-offers-table tr:last-child td { border-bottom: 0; }
+.bb-offers-table td small { display: block; color: #646970; font-size: 12px; margin-top: 2px; }
+.bb-offers-table td.bb-offers-type { white-space: nowrap; } /* "Buy one, get / one" wrapped at 1280 */
+.bb-offers-what a { font-weight: 600; text-decoration: none; }
+.bb-offers-sw { width: 1%; white-space: nowrap; text-align: right; }
+.bb-offer-st { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; line-height: 20px; }
+.bb-offer-st.is-active { background: #edfaef; color: #00701a; }
+.bb-offer-st.is-paused, .bb-offer-st.is-ended { background: #f0f0f1; color: #50575e; }
+.bb-offer-st.is-starts { background: #fcf9e8; color: #6b5000; }
+.bb-offer-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 4px; border: 0; background: none; cursor: pointer; color: #50575e; font: inherit; font-size: 12.5px; }
+.bb-offer-switch-track { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #c3c4c7; transition: background .15s; }
+.bb-offer-switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+.bb-offer-switch[aria-checked="true"] .bb-offer-switch-track { background: #00a32a; }
+.bb-offer-switch[aria-checked="true"] .bb-offer-switch-track::after { left: 18px; }
+.bb-offer-switch:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; border-radius: 6px; }
+.bb-offer-switch[disabled] { opacity: .6; cursor: progress; }
+.bb-offers-live { margin: 0; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .bb-offer-switch-track, .bb-offer-switch-track::after { transition: none; } }
+@media (max-width: 782px) {
+  .bb-offers-table thead { display: none; }
+  .bb-offers-table, .bb-offers-table tbody, .bb-offers-table tr, .bb-offers-table td { display: block; width: 100%; box-sizing: border-box; }
+  .bb-offers-table tr { position: relative; padding: 10px 12px; border-bottom: 1px solid #f0f0f1; }
+  .bb-offers-table td { border: 0; padding: 2px 0; }
+  .bb-offers-table td.bb-offers-what { padding-right: 124px; font-size: 14px; }
+  .bb-offers-sw { position: absolute; top: 8px; right: 8px; width: auto; }
+  .bb-offer-switch { min-height: 44px; }
+}
+
+/* The offer editor (Pro) has its own sheet: offers-editor__premium_only.css. */
+/* The cart (shop side) lives in offers.css. */
+
+/* Product BundleBoss tab: each section reads like the approved mockup. A plain
+   heading, the switch on the right of a card (a green edge when on), short
+   rows, a segmented "This product / Another product", and More options as a
+   quiet link until it is opened. */
+.bb-fbt-panel .bb-ptab-h { margin: 0; padding: 16px 12px 4px; font-size: 14px; font-weight: 600; line-height: 1.4; color: #1d2327; }
+.bb-fbt-panel .bb-fbt-toggle { justify-content: space-between; gap: 16px; margin: 8px 12px 12px; padding: 12px 14px; border-radius: 6px; background: #fff; box-shadow: inset 3px 0 0 transparent; transition: box-shadow .15s; }
+.bb-fbt-panel .bb-fbt-toggle:has(input:checked) { box-shadow: inset 3px 0 0 #00a32a; }
+.bb-fbt-panel .bb-fbt-toggle-copy b { font-size: 13px; font-weight: 600; color: #1d2327; }
+.bb-fbt-panel .bb-fbt-toggle-copy small { font-size: 12.5px; line-height: 1.45; }
+.bb-fbt-panel .bb-fbt-toggle:has(input:checked) .bb-fbt-toggle-copy small { color: #007017; }
+.bb-fbt-panel .bb-po-hint { color: #646970; font-size: 12px; }
+.bb-offer-panel { border-top: 1px solid #f0f0f1; }
+.bb-offer-what .bb-offer-sentence { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid #dcdcde; border-radius: 8px; background: #f6f7f7; }
+.bb-offer-what .bb-offer-check { position: relative; padding: 4px 10px !important; border-radius: 6px; font-weight: 600; font-size: 12.5px; line-height: 1.5; color: #3c434a; cursor: pointer; }
+.bb-offer-what .bb-offer-check input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.bb-offer-what .bb-offer-check:has(input:checked) { background: #1d2327; color: #fff; }
+.bb-offer-what .bb-offer-check:has(input:focus-visible) { outline: 2px solid #1d2327; outline-offset: 2px; }
+.woocommerce_options_panel .bb-offer-badge-sw { display: inline-flex !important; align-items: center; gap: 10px; float: none !important; width: auto !important; margin: 0 !important; padding-top: 4px; font-size: 13px; }
+.bb-offer-more { margin: 0 12px 12px; border: 1px solid transparent; border-radius: 8px; }
+.bb-offer-more > summary { list-style: none; display: inline-block; padding: 6px 0; font-weight: 400; color: #2271b1; }
+.bb-offer-more > summary::-webkit-details-marker { display: none; }
+.bb-offer-more > summary:hover { text-decoration: underline; }
+.bb-offer-more[open] { border-color: #dcdcde; }
+.bb-offer-more[open] > summary { display: block; padding: 10px 14px; font-weight: 600; color: #1d2327; }
+
+/* Bought together tab: settings as plain rows, like the mockup. */
+.bb-fbt-rows .bb-toolcard-body { padding-top: 6px; padding-bottom: 6px; }
+.bb-setrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #f0f0f1; font-size: 13px; color: #3c434a; }
+.bb-setrow:first-child { border-top: 0; }
+.bb-setrow-v { color: #1d2327; }
+.bb-qrow-edit { font-size: 13px; text-decoration: none; margin-right: 6px; }
+.bb-qrow-edit:hover { text-decoration: underline; }
+.bb-rules-card h2 { font-size: 15px; }
+.bb-rule-add { text-decoration: none !important; font-size: 13px; }
+.bb-rule-add:hover { text-decoration: underline !important; }
+.bb-qmore[hidden] { display: none; }
+
+/* Offers list, like the mockup: "Offers" with New offer beside it, the note
+   under the table, links in their plain weight, bundles folded away. */
+.bb-offers-head { align-items: center; margin: 4px 0 12px; }
+.bb-offers-h { margin: 0; padding: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: #1d2327; }
+.bb-offers-what a { font-weight: 400; color: #2271b1; }
+.bb-offers-what a:hover { text-decoration: underline; }
+.bb-offers-table th.bb-offers-swh { width: 1%; white-space: nowrap; }
+.bb-offers-note { margin: -6px 0 14px; color: #646970; font-size: 12.5px; }
+.bb-offers-bundles { margin: 0 0 14px; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; }
+.bb-offers-bundles > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; cursor: pointer; font-weight: 600; font-size: 13px; color: #1d2327; }
+.bb-offers-bundles > summary::-webkit-details-marker { display: none; }
+.bb-offers-bundles > summary::before { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid #3c434a; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; align-self: center; }
+.bb-offers-bundles[open] > summary::before { transform: rotate(45deg); }
+.bb-offers-bundles > summary span { font-weight: 400; color: #646970; font-size: 12.5px; }
+.bb-offers-bundles > summary:focus-visible { outline: 2px solid #1d2327; outline-offset: -2px; border-radius: 10px; }
+.bb-offers-table.is-bundles { margin: 0; border: 0; border-top: 1px solid #f0f0f1; border-radius: 0 0 10px 10px; }
+
+/* Offers list: search, status chips, type filter, bulk bar, row menu, pages
+   (AddOnBoss's Option sets toolbar, in BundleBoss's own names). */
+#bb-offers-pane { display: grid; gap: 10px; transition: opacity .15s; }
+#bb-offers-pane.is-busy { opacity: .55; }
+.bb-offers-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0; }
+.bb-offers-search { box-sizing: border-box; flex: 1; min-width: 220px; height: 38px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #cdd5e0; border-radius: 8px; padding: 0 12px; }
+.bb-offers-search:focus-within { border-color: #1d2327; box-shadow: 0 0 0 1px #1d2327; }
+.bb-offers-search svg { width: 16px; height: 16px; color: #8c8f94; flex: none; }
+.bb-offers-search input { border: 0 !important; outline: none; box-shadow: none !important; font: inherit; font-size: 14px; width: 100%; background: none; color: #1d2327; padding: 0; min-height: 0; }
+.bb-offers-typef select { height: 38px; border: 1px solid #cdd5e0; border-radius: 8px; padding: 0 30px 0 12px; font-size: 13px; color: #1d2327; background-color: #fff; }
+.bb-offers-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bb-offers-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid #dcdcde; border-radius: 999px; background: #fff; color: #1d2327; font-size: 13px; font-weight: 500; text-decoration: none; }
+.bb-offers-chip span { color: #646970; font-variant-numeric: tabular-nums; }
+.bb-offers-chip:hover { border-color: #8c8f94; color: #1d2327; }
+.bb-offers-chip.is-on { background: #1d2327; border-color: #1d2327; color: #fff; }
+.bb-offers-chip.is-on span { color: #c3c4c7; }
+.bb-offers-chip:focus-visible, .bb-offers-ppsegs a:focus-visible, .bb-offers-more:focus-visible, .bb-offers-pop button:focus-visible { outline: 2px solid #1d2327; outline-offset: 2px; }
+.bb-offers-hint, .bb-offers-none { margin: 0; color: #646970; font-size: 13px; }
+.bb-offers-none { padding: 18px 16px; background: #fff; border: 1px dashed #c3c4c7; border-radius: 10px; }
+.bb-offers-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 36px; }
+.bb-offers-all { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #50575e; cursor: pointer; }
+.bb-offers-acts, .bb-offers-sure { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.bb-offers-acts[hidden], .bb-offers-sure[hidden] { display: none; }
+.bb-offers-bulk .button { border-radius: 8px; min-height: 32px; }
+.bb-offers-bulk .button.is-danger, .bb-offers-pop .is-danger { color: #b32d2e; }
+.bb-offers-bulk .button.is-danger:hover { border-color: #b32d2e; color: #b32d2e; }
+.bb-offers-cb { width: 1%; padding-right: 0 !important; }
+.bb-offers-table tr[hidden] { display: none; }
+.bb-offer-st.is-archived { background: #f6f7f7; color: #8c8f94; }
+.bb-offers-menu { position: relative; display: inline-block; vertical-align: middle; margin-left: 4px; }
+.bb-offers-more { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: #50575e; cursor: pointer; }
+.bb-offers-more:hover, .bb-offers-more[aria-expanded="true"] { background: #f0f0f1; color: #1d2327; }
+.bb-offers-more svg { width: 18px; height: 18px; fill: currentColor; }
+.bb-offers-pop { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; min-width: 190px; padding: 4px; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+.bb-offers-pop[hidden] { display: none; }
+.bb-offers-pop button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; text-align: left; font: inherit; font-size: 13px; color: #1d2327; cursor: pointer; white-space: nowrap; }
+.bb-offers-pop button:hover { background: #f6f7f7; }
+.bb-offers-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 13px; color: #50575e; }
+.bb-offers-count { font-variant-numeric: tabular-nums; }
+.bb-offers-pp { display: inline-flex; align-items: center; gap: 8px; }
+.bb-offers-ppsegs { display: inline-flex; padding: 2px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
+.bb-offers-ppsegs a { min-width: 34px; padding: 3px 8px; border-radius: 6px; text-align: center; text-decoration: none; color: #50575e; font-variant-numeric: tabular-nums; }
+.bb-offers-ppsegs a.is-on { background: #1d2327; color: #fff; }
+.bb-offers-pages { display: inline-flex; gap: 4px; margin-left: auto; }
+.bb-offers-pages .page-numbers { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; text-decoration: none; color: #1d2327; }
+.bb-offers-pages .page-numbers.current { background: #1d2327; border-color: #1d2327; color: #fff; }
+.bb-offers-pages .page-numbers.dots { border: 0; background: none; }
+@media (max-width: 782px) {
+	.bb-offers-search { min-width: 100%; }
+	.bb-offers-typef, .bb-offers-typef select { width: 100%; }
+	.bb-offers-pages { margin-left: 0; }
+	.bb-offers-more { width: 44px; height: 44px; }
+	.bb-offers-chip { min-height: 36px; }
+}
+@media (max-width: 782px) {
+	.bb-offers-table tr[data-offer-row] { padding-left: 44px; }
+	.bb-offers-table td.bb-offers-cb { position: absolute; left: 12px; top: 12px; width: auto; padding: 0; }
+	.bb-offers-table td.bb-offers-cb input { margin: 0; width: 20px; height: 20px; }
+}
+
+/* The "What's new" card under the BundleBoss page's tabs: the release's news,
+   two video pictures that open their videos, the guides and a way to reach us. */
+.bb-wn { position: relative; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 22px; margin: 16px 0 18px; padding: 20px 22px; background: #fff; border: 1px solid #dcdcde; border-radius: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+.bb-wn-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #787c82; font-size: 22px; line-height: 1; text-decoration: none; }
+.bb-wn-x:hover, .bb-wn-x:focus { background: #f0f0f1; color: #1d2327; }
+.bb-wn-x:focus-visible { outline: 2px solid #2271b1; outline-offset: 1px; box-shadow: none; }
+.bb-wn-text { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bb-wn-eye { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #008a20; }
+.bb-wn h2 { margin: -10px 0 0; padding: 0; font-size: 19px; line-height: 1.3; font-weight: 600; color: #1d2327; text-wrap: balance; }
+.bb-wn-where, .bb-wn-help { margin: 0; color: #50575e; font-size: 13px; }
+.bb-wn-help a { color: #2271b1; }
+.bb-wn-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.bb-wn-btn { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 15px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; color: #1d2327; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.bb-wn-btn:hover, .bb-wn-btn:focus { border-color: #a7aaad; color: #1d2327; }
+.bb-wn-btn.is-cta { background: #d8321f; border-color: #b8291a; color: #fff; }
+.bb-wn-btn.is-cta:hover, .bb-wn-btn.is-cta:focus { background: #b8291a; border-color: #9e2216; color: #fff; }
+.bb-wn-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.bb-wn-btn:focus-visible, .bb-wn-video:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; box-shadow: none; }
+.bb-wn-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-right: 34px; align-content: start; }
+.bb-wn-video { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #0b0a1f; box-shadow: 0 2px 10px rgba(11, 10, 31, .18); }
+.bb-wn-video img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.bb-wn-video:hover img { transform: scale(1.03); }
+.bb-wn-play { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(255, 255, 255, .94); color: #1d2327; font-size: 12px; font-weight: 600; }
+.bb-wn-play svg { width: 12px; height: 12px; fill: #d8321f; }
+@media (max-width: 1100px) { .bb-wn { grid-template-columns: 1fr; } .bb-wn-videos { padding-right: 0; max-width: 640px; } }
+@media (max-width: 600px) { .bb-wn-videos { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .bb-wn-video img { transition: none; } .bb-wn-video:hover img { transform: none; } }
+/* A notice in the card's style: words and two buttons, no videos. */
+.bb-wn--note { grid-template-columns: minmax(0, 1fr); }
+.bb-wn--note .bb-wn-text { max-width: 760px; }
+.bb-wn--note .bb-wn-where { font-size: 14px; }
+.bb-wn-where + .bb-wn-where { margin-top: -8px; }
+@media (max-width: 782px) { .bb-wn--note .bb-wn-btn { height: 44px; padding: 0 18px; } }
+/* What "Not now" leaves behind, once: one quiet line where the card was. */
+.bb-wn-later { margin: 0 0 18px; padding: 10px 14px; border: 1px solid #e2e4e7; border-radius: 10px; background: #fff; color: #50575e; font-size: 13px; }
+/* "Try it" lands on its setting: the row flashes once and holds the keyboard. */
+#bb-after-add { scroll-margin-top: 80px; border-radius: 8px; }
+#bb-after-add:focus { outline: none; }
+#bb-after-add.is-flash { animation: bb-row-flash 2s ease-out; }
+@keyframes bb-row-flash { 0%, 35% { background: #fcf3cf; box-shadow: 0 0 0 6px #fcf3cf; } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { #bb-after-add.is-flash { animation: none; background: #fcf3cf; box-shadow: 0 0 0 6px #fcf3cf; } }
+
+/* A bundle item's "Note for shoppers": the box, a count, and a preview drawn
+   the way the bundle's page draws it. */
+.bb-note-field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; max-width: 440px; }
+.bb-note-field > label { font-weight: 600; color: #1d2327; }
+.bb-note-field .bb-note-opt { font-weight: 400; color: #646970; }
+.bb-note-field textarea { width: 100%; border: 1px solid #c3c4c7; border-radius: 8px; padding: 8px 10px; font-size: 14px; line-height: 1.4; resize: vertical; }
+.bb-note-help { display: flex; justify-content: space-between; gap: 12px; color: #646970; font-size: 12.5px; }
+.bb-note-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bb-note-count.is-long { color: #b26200; }
+.bb-note-preview { margin-top: 4px; }
+.bb-note-preview-h { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #646970; }
+.bb-note-preview .bb-item-note { display: flex; gap: 9px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 8px; background: rgba(29, 35, 39, .05); color: #1d2327; font-size: 13.5px; line-height: 1.4; }
+.bb-note-preview .bb-item-note svg { flex: none; margin-top: 1px; color: #50575e; }

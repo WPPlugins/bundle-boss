@@ -63,3 +63,38 @@
 .bb-cart-perso-label::after {
 	content: ":";
 }
+
+/* A bundle that asks questions (Pro): each item's answers under it, one to a
+   line with what each adds, then what one item comes to. The dots between
+   the parts are text for the carts these styles never reach (the block cart
+   prints the parts on one line); here each part has its own line instead. */
+.bb-cart-asks {
+	display: block;
+	margin: 4px 0 2px;
+	padding-left: 10px;
+	border-left: 2px solid rgba( 128, 128, 128, 0.35 );
+}
+.bb-cart-ask {
+	display: block;
+	font-size: 0.92em;
+	line-height: 1.45;
+}
+.bb-cart-ask-q {
+	font-weight: 600;
+}
+.bb-cart-each {
+	display: block;
+	font-weight: 600;
+}
+.bb-cart-each .woocommerce-Price-amount {
+	font-weight: inherit;
+}
+.bb-cart-asks .bb-cart-sep,
+.bb-cart-each .bb-cart-sep {
+	display: none;
+}
+
+/* This file, whole: see the same line at the foot of offers.css. */
+.bb-sheet-cart {
+	--bb-sheet: 1;
+}

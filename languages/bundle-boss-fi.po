@@ -1,0 +1,3982 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BundleBoss 5.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bundle-boss\n"
+"PO-Revision-Date: 2026-08-31 12:00+0000\n"
+"Last-Translator: BossMage <support@bossmage.com>\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: BundleBoss dev tools\n"
+
+msgid "BundleBoss - Product Bundles, Mix and Match & Build a Box for WooCommerce"
+msgstr "BundleBoss - Tuotepaketit, Yhdistele vapaasti ja Kokoa oma laatikko WooCommerceen"
+
+msgid "https://bossmage.com/bundleboss/"
+msgstr "https://bossmage.com/bundleboss/"
+
+msgid "Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently."
+msgstr "Joustavat WooCommerce-tuotepaketit. Ylläpitäjä määrittää tuotteet ja määrät, ja asiakkaat muokkaavat jokaisen kappaleen erikseen."
+
+msgid "Stefanos Konstantinou"
+msgstr "Stefanos Konstantinou"
+
+msgid "Two copies of BundleBoss are active (the free version and BundleBoss Premium). Please keep only one active: deactivate the free version on the Plugins screen. Your bundles are safe."
+msgstr "Kaksi BundleBossin kopiota on käytössä (ilmainen versio ja BundleBoss Premium). Pidä vain yksi käytössä: poista ilmainen versio käytöstä Lisäosat-sivulla. Pakettisi ovat tallessa."
+
+msgid "Activate WooCommerce"
+msgstr "Ota WooCommerce käyttöön"
+
+msgid "Install WooCommerce"
+msgstr "Asenna WooCommerce"
+
+msgid "BundleBoss works inside WooCommerce, so it needs WooCommerce installed and active."
+msgstr "BundleBoss toimii WooCommercen sisällä, joten WooCommerce on oltava asennettuna ja käytössä."
+
+msgid "BundleBoss"
+msgstr "BundleBoss"
+
+msgid "Bundles"
+msgstr "Pakettituotteet"
+
+msgid "Stacked"
+msgstr "Allekkain"
+
+msgid "Compact cards"
+msgstr "Tiiviit kortit"
+
+msgid "Table"
+msgstr "Taulukko"
+
+msgid "One tidy row per item."
+msgstr "Yksi siisti rivi tuotetta kohden."
+
+msgid "New"
+msgstr "Uusi"
+
+msgid "Recommended"
+msgstr "Suositeltu"
+
+msgid "Photos joined by plus signs."
+msgstr "Kuvat yhdistettyinä plusmerkein."
+
+msgid "Rows, top to bottom."
+msgstr "Rivit ylhäältä alas."
+
+msgid "Photo forward, side by side."
+msgstr "Kuvapainotteinen, rinnakkain."
+
+msgid "One decision at a time."
+msgstr "Yksi päätös kerrallaan."
+
+msgid "Options left, order rail right."
+msgstr "Valinnat vasemmalla, tilauspalkki oikealla."
+
+msgid "Pick one"
+msgstr "Valitse yksi"
+
+msgid "Pick many"
+msgstr "Valitse useita"
+
+msgid "Build a box"
+msgstr "Kokoa oma laatikko"
+
+msgid "%1$s · needs BundleBoss Pro. Kept as it is; shoppers do not see it until Pro is active."
+msgstr "%1$s · vaatii BundleBoss Pron. Säilyy ennallaan; asiakkaat näkevät sen vasta, kun Pro on käytössä."
+
+msgid "Remove product"
+msgstr "Poista tuote"
+
+msgid "Add products to this bundle. For variable products, customers configure each unit independently."
+msgstr "Lisää tuotteita tähän pakettiin. Muunnelmatuotteissa asiakkaat muokkaavat jokaisen kappaleen erikseen."
+
+msgid "Prefer a guided setup? Use the bundle wizard."
+msgstr "Haluatko opastetun aloituksen? Käytä paketin ohjattua toimintoa."
+
+msgid "+ Add product"
+msgstr "+ Lisää tuote"
+
+msgid "A product that is always part of the bundle. Customers pick its size/colour, not the product itself."
+msgstr "Tuote, joka kuuluu aina pakettiin. Asiakas valitsee sen koon/värin, ei itse tuotetta."
+
+msgid "Layout"
+msgstr "Asettelu"
+
+msgid "How the items are arranged on the product page."
+msgstr "Miten tuotteet asettuvat tuotesivulle."
+
+msgid "This bundle has things to choose, so shoppers see it as Slim list."
+msgstr "Tässä paketissa on valittavaa, joten asiakkaat näkevät sen kapeana listana."
+
+msgid "Show repeated items as"
+msgstr "Toistuvien tuotteiden näyttötapa"
+
+msgid "for products with choices, in a range or a box"
+msgstr "tuotteille, joissa on valintoja, määrävälillä tai laatikossa"
+
+msgid "How a customer sets the options for each unit when buying several of the same product."
+msgstr "Miten asiakas valitsee vaihtoehdot kullekin kappaleelle, kun hän ostaa samaa tuotetta useamman kappaleen."
+
+msgid "In a box with the Gallery, Accordion or Order pad look, Table opens each product to the table and the other choices open the quantity grid."
+msgstr "Laatikossa, jonka ulkoasu on Galleria, Haitari tai Tilauslomake, Taulukko avaa jokaisen tuotteen taulukkoon ja muut vaihtoehdot avaavat määräruudukon."
+
+msgid "A picker per unit, stacked."
+msgstr "Oma valitsin kullekin kappaleelle, allekkain."
+
+msgid "Tight cards, side by side."
+msgstr "Tiiviit kortit rinnakkain."
+
+msgid "Everything in rows."
+msgstr "Kaikki riveinä."
+
+msgid "Colour by size, a qty in each cell."
+msgstr "Väri koon mukaan, määrä jokaisessa solussa."
+
+msgid "Not used by a box with the Simple look."
+msgstr "Ei käytössä laatikossa, jonka ulkoasu on Yksinkertainen."
+
+msgid "On the bundle page"
+msgstr "Paketin sivulla"
+
+msgid "Link items to their product pages"
+msgstr "Linkitä tuotteet omille tuotesivuilleen"
+
+msgid "Each item's page opens in a new tab, so the bundle in progress is not lost."
+msgstr "Jokaisen tuotteen sivu avautuu uuteen välilehteen, joten kesken oleva paketti ei katoa."
+
+msgid "Show the regular price of items on sale"
+msgstr "Näytä alennettujen tuotteiden normaali hinta"
+
+msgid "An item with a sale price shows its regular price crossed out beside it, as on its own page."
+msgstr "Alennetun tuotteen vieressä näkyy sen normaali hinta yliviivattuna, kuten sen omalla sivulla."
+
+msgid "Show each item's SKU"
+msgstr "Näytä tuotteiden tuotetunnukset"
+
+msgid "Each item shows its SKU under its name. An item with variations shows the SKU of the one chosen."
+msgstr "Jokaisen tuotteen nimen alla näkyy sen tuotetunnus. Muunnelmatuotteessa näkyy valitun muunnelman tuotetunnus."
+
+msgid "Let shoppers change quantities and remove items in the summary"
+msgstr "Anna asiakkaiden muuttaa määriä ja poistaa tuotteita yhteenvedossa"
+
+msgid "Each line under What's inside gets − and + for its quantity, and an optional item gets × to take it out."
+msgstr "Jokainen rivi kohdassa Sisältö saa määrälle − ja + -painikkeet, ja valinnainen tuote saa ×-painikkeen poistoa varten."
+
+msgid "Show a short line under each item"
+msgstr "Näytä lyhyt rivi jokaisen tuotteen alla"
+
+msgid "Slim list and Photo row"
+msgstr "Kapea lista ja Kuvarivi"
+
+msgid "The first words of each item's short description, on one line under its name. An item without one shows its name alone."
+msgstr "Jokaisen tuotteen lyhyen kuvauksen ensimmäiset sanat yhdellä rivillä nimen alla. Tuote, jolla ei ole lyhyttä kuvausta, näyttää vain nimensä."
+
+msgid "Line under the button"
+msgstr "Rivi painikkeen alla"
+
+msgid "Gift wrapped in one box"
+msgstr "Lahjapakattu yhteen laatikkoon"
+
+msgid "A short line under the add button, in your own words. Leave it empty to show nothing."
+msgstr "Lyhyt rivi painikkeen alla, omin sanoin. Jätä tyhjäksi, jos et halua näyttää mitään."
+
+msgid "Main product photo"
+msgstr "Tuotteen pääkuva"
+
+msgid "Show"
+msgstr "Näytä"
+
+msgid "Hide"
+msgstr "Piilota"
+
+msgid "Hide suits bundles where the items below show their own photos."
+msgstr "Piilota sopii paketteihin, joissa alla olevat tuotteet näyttävät omat kuvansa."
+
+msgid "Where items appear"
+msgstr "Tuotteiden sijainti"
+
+msgid "With the product details"
+msgstr "Tuotetietojen vieressä"
+
+msgid "Below, across the full page"
+msgstr "Alla, koko sivun levyisenä"
+
+msgid "WooCommerce shows the items in the column next to the product details, which is about a third of the page. A bundle with a lot to choose from can take the full width below instead. The photo, title, price and description stay where they are."
+msgstr "WooCommerce näyttää tuotteet tuotetietojen vieressä olevassa sarakkeessa, joka on noin kolmannes sivusta. Paketti, jossa on paljon valittavaa, voi sen sijaan käyttää koko leveyttä alempana. Kuva, otsikko, hinta ja kuvaus pysyvät paikoillaan."
+
+msgid "Shop button"
+msgstr "Kauppasivun painike"
+
+msgid "Select options"
+msgstr "Valitse vaihtoehdoista"
+
+msgid "On shop and category listings, the button opens the bundle's page when there is something to choose, and adds it to the cart when there is nothing to choose. Leave blank for an automatic label."
+msgstr "Kauppa- ja osastosivuilla painike avaa paketin sivun, kun valittavaa on, ja lisää paketin ostoskoriin, kun valittavaa ei ole. Jätä tyhjäksi, niin teksti valitaan automaattisesti."
+
+msgid "Pro adds choice slots, build-a-box, per-item personalisation, the Step by step and Configurator layouts, and offers across products, such as 3 for 2 on a category."
+msgstr "Pro tuo valintapaikat, Kokoa oma laatikko -toiminnon, tuotekohtaisen personoinnin, asettelut Vaihe vaiheelta ja Konfiguraattori sekä tuotteiden väliset tarjoukset, kuten 3 kahden hinnalla kategoriassa."
+
+msgid "See BundleBoss Pro"
+msgstr "Katso BundleBoss Pro"
+
+msgid "in the trash"
+msgstr "roskakorissa"
+
+msgid "not published"
+msgstr "ei julkaistu"
+
+msgid "This product no longer exists (#%d)"
+msgstr "Tätä tuotetta ei enää ole (#%d)"
+
+msgid "Qty %d"
+msgstr "Määrä %d"
+
+msgid "%1$d to %2$d"
+msgstr "%1$d - %2$d"
+
+msgid "%d or more"
+msgstr "%d tai enemmän"
+
+msgctxt "a chip on a bundle item that has a note for shoppers"
+msgid "Note"
+msgstr "Huomautus"
+
+msgid "More options"
+msgstr "Lisäasetukset"
+
+msgid "Quantity"
+msgstr "Määrä"
+
+msgid "Qty"
+msgstr "Määrä"
+
+msgid "Up to"
+msgstr "Enintään"
+
+msgid "Set Up to above Qty to let the customer choose how many; leave it blank for no limit."
+msgstr "Aseta Enintään suuremmaksi kuin Määrä, niin asiakas voi valita määrän itse. Jätä tyhjäksi, jos rajaa ei ole."
+
+msgid "Shopper can skip this item"
+msgstr "Asiakas voi ohittaa tämän tuotteen"
+
+msgid "Note for shoppers"
+msgstr "Huomautus asiakkaille"
+
+msgid "(optional)"
+msgstr "(valinnainen)"
+
+msgid "e.g. One kit per door opening. Openings over 3 m need two."
+msgstr "esim. Yksi setti oviaukkoa kohden. Yli 3 m:n aukkoihin tarvitaan kaksi."
+
+msgid "Shown above the quantity. Tell shoppers how many they need."
+msgstr "Näytetään määrän yläpuolella. Kerro asiakkaille, montako he tarvitsevat."
+
+msgid "Shoppers see"
+msgstr "Asiakkaat näkevät"
+
+msgid "On the page"
+msgstr "Sivulla"
+
+msgid "Hide this item's photo"
+msgstr "Piilota tämän tuotteen kuva"
+
+msgid "Hide this item's price (the bundle total still shows)"
+msgstr "Piilota tämän tuotteen hinta (paketin kokonaishinta näkyy silti)"
+
+msgid "Show the options as"
+msgstr "Vaihtoehtojen näyttötapa"
+
+msgid "Buttons"
+msgstr "Painikkeet"
+
+msgid "Dropdown"
+msgstr "Pudotusvalikko"
+
+msgid "Options customers can pick"
+msgstr "Vaihtoehdot, joista asiakas voi valita"
+
+msgid "(leave all unselected to allow everything)"
+msgstr "(jätä kaikki valitsematta, niin kaikki ovat sallittuja)"
+
+msgid "%1$d of %2$d offered"
+msgstr "Tarjolla %1$d/%2$d"
+
+msgid "All %d offered"
+msgstr "Kaikki %d tarjolla"
+
+msgid "Change"
+msgstr "Vaihda"
+
+msgid "Filter…"
+msgstr "Suodata…"
+
+msgid "Offer all"
+msgstr "Tarjoa kaikki"
+
+msgid "Clear"
+msgstr "Tyhjennä"
+
+msgid "How to price it"
+msgstr "Hinnoittelutapa"
+
+msgid "A percentage off"
+msgstr "Alennus prosentteina"
+
+msgid "An amount off"
+msgstr "Alennus summana"
+
+msgid "One fixed price"
+msgstr "Yksi kiinteä hinta"
+
+msgid "The chosen items added up, minus a percentage."
+msgstr "Valittujen tuotteiden yhteishinta prosenttiosuudella vähennettynä."
+
+msgid "Items at %1$s50 with 10%% off sell for %1$s45."
+msgstr "Kun tuotteiden yhteishinta on 50 %1$s ja alennus 10 %%, hinta on 45 %1$s."
+
+msgid "The chosen items added up, minus a set amount."
+msgstr "Valittujen tuotteiden yhteishinta kiinteällä summalla vähennettynä."
+
+msgid "Items at %1$s50 with %1$s5 off sell for %1$s45."
+msgstr "Kun tuotteiden yhteishinta on 50 %1$s ja alennus 5 %1$s, hinta on 45 %1$s."
+
+msgid "The same price whatever the customer picks."
+msgstr "Sama hinta riippumatta siitä, mitä asiakas valitsee."
+
+msgid "Items at %1$s50 can sell as one %1$s39.99 pack."
+msgstr "Tuotteet, joiden yhteishinta on 50 %1$s, voi myydä yhtenä pakettina hintaan 39,99 %1$s."
+
+msgid "Bundle discount (%)"
+msgstr "Paketin alennus (%)"
+
+msgid "The price is the chosen items added up, minus this. 0 means no discount."
+msgstr "Hinta on valittujen tuotteiden yhteishinta tällä vähennettynä. 0 tarkoittaa, ettei alennusta ole."
+
+msgid "Bundle price (%s)"
+msgstr "Paketin hinta (%s)"
+
+msgid "The bundle always sells for this price, regardless of which options the customer chooses."
+msgstr "Paketti myydään aina tähän hintaan riippumatta siitä, mitä vaihtoehtoja asiakas valitsee."
+
+msgid "Amount off (%s)"
+msgstr "Alennuksen summa (%s)"
+
+msgid "The price is the chosen items added up, minus this fixed amount. 0 means no discount."
+msgstr "Hinta on valittujen tuotteiden yhteishinta tällä kiinteällä summalla vähennettynä. 0 tarkoittaa, ettei alennusta ole."
+
+msgid "Running a sale? The sale price and its dates live on the Sale countdown timer row in Bundle Promotions."
+msgstr "Onko alennus käynnissä? Alennettu hinta ja sen päivämäärät löytyvät osion Paketin kampanjat riviltä Alennuksen lähtölaskenta."
+
+msgid "Bulk discounts"
+msgstr "Määräalennukset"
+
+msgid "Reward buying several bundles at once. With a percentage off, a bulk discount replaces it from that many bundles up; with one fixed price, it comes off that price. An amount off takes no bulk discount."
+msgstr "Palkitse useamman paketin ostosta kerralla. Prosenttialennuksella määräalennus korvaa sen siitä pakettimäärästä alkaen; kiinteällä hinnalla se vähennetään siitä hinnasta. Euromääräiseen alennukseen ei tule määräalennusta."
+
+msgid "From"
+msgstr "Alkaen"
+
+msgid "bundles,"
+msgstr "pakettia,"
+
+msgid "% off"
+msgstr "% alennus"
+
+msgid "Remove this bulk discount"
+msgstr "Poista tämä määräalennus"
+
+msgid "+ Add a bulk discount"
+msgstr "+ Lisää määräalennus"
+
+msgid "Tax status"
+msgstr "Veron tila"
+
+msgid "Whether the bundle is taxed. Choose \"None\" to make it tax-exempt."
+msgstr "Verotetaanko pakettia. Valitse \"Ei mitään\", jos paketti on verovapaa."
+
+msgid "Taxable"
+msgstr "Verotettava"
+
+msgid "Shipping only"
+msgstr "Vain toimitus"
+
+msgctxt "Tax status"
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Tax class"
+msgstr "Veroluokka"
+
+msgid "Pick a reduced or zero-rate class for goods taxed below the standard rate."
+msgstr "Valitse alennettu tai nollaverokanta tuotteille, joiden vero on yleistä verokantaa pienempi."
+
+msgid "Itemise on the order"
+msgstr "Erittele tilaukseen"
+
+msgid "Record each component as its own priced and taxed order line, instead of one bundle line, so stock control and any ERP or POS integration can read native product lines. The shopper still buys and pays for the bundle as one; only the order record is itemised."
+msgstr "Kirjaa jokainen osa omaksi tilausrivikseen hintoineen ja veroineen yhden pakettirivin sijaan, jotta varastonhallinta ja ERP- tai kassajärjestelmäintegraatiot voivat lukea tavallisia tuoterivejä. Asiakas ostaa ja maksaa paketin edelleen yhtenä kokonaisuutena; vain tilaustiedot eritellään."
+
+msgid "Exclude from coupons"
+msgstr "Rajaa kuponkien ulkopuolelle"
+
+msgid "Coupons will not discount this bundle. Percentage and fixed product coupons skip it, and a fixed cart discount comes off the other items in the cart instead. Useful when the bundle price is already discounted, so codes cannot stack on top."
+msgstr "Kupongit eivät alenna tätä pakettia. Prosentti- ja kiinteät tuotekupongit ohittavat sen, ja kiinteä ostoskorialennus vähennetään sen sijaan ostoskorin muista tuotteista. Hyödyllinen, kun paketin hinta on jo alennettu, jotta koodeja ei voi lisätä sen päälle."
+
+msgid "Everything this bundle can offer on top of the products, always all on screen. A feature that is off is one calm line, so you always know what exists without anything shouting."
+msgstr "Kaikki, mitä tämä paketti voi tarjota tuotteiden lisäksi, aina kokonaan näkyvillä. Käytöstä poistettu toiminto näkyy yhtenä hillittynä rivinä, joten näet aina, mitä on tarjolla, ilman että mikään vie huomiota."
+
+msgid "Runs until %s."
+msgstr "Voimassa %s asti."
+
+msgid "Running."
+msgstr "Käynnissä."
+
+msgid "Sale starts"
+msgstr "Alennus alkaa"
+
+msgid "Select date & time…"
+msgstr "Valitse päivä ja aika…"
+
+msgid "Leave blank to start immediately."
+msgstr "Jätä tyhjäksi, jos haluat aloittaa heti."
+
+msgid "Sale ends"
+msgstr "Alennus päättyy"
+
+msgid "Countdown runs to this moment."
+msgstr "Lähtölaskenta päättyy tähän hetkeen."
+
+msgid "Sale price (%s)"
+msgstr "Alennettu hinta (%s)"
+
+msgid "Charged instead of the fixed price while the countdown runs, and shown struck through against it. Fixed-price bundles only; leave blank for a countdown with no price change."
+msgstr "Veloitetaan kiinteän hinnan sijaan lähtölaskennan aikana, ja kiinteä hinta näytetään yliviivattuna. Vain kiinteähintaisille paketeille; jätä tyhjäksi, jos haluat lähtölaskennan ilman hinnanmuutosta."
+
+msgid "Sale badge"
+msgstr "Ale-merkki"
+
+msgid "Hide the shop's Sale flash on this bundle while the promotion runs. The countdown and the struck-through price stay."
+msgstr "Piilota kaupan Ale!-merkki tästä paketista kampanjan ajaksi. Lähtölaskenta ja yliviivattu hinta jäävät."
+
+msgid "Sale countdown timer"
+msgstr "Alennuksen lähtölaskenta"
+
+msgid "A live countdown bar on the product page while the sale is active."
+msgstr "Reaaliaikainen lähtölaskentapalkki tuotesivulla, kun alennus on voimassa."
+
+msgid "Bought separately"
+msgstr "Erikseen ostettuna"
+
+msgid "Under a fixed price, once every choice is made: what the items cost bought one by one, and what the shopper saves."
+msgstr "Kiinteän hinnan alla, kun kaikki valinnat on tehty: mitä tuotteet maksaisivat yksitellen ostettuina ja paljonko asiakas säästää."
+
+msgid "Shown under the price."
+msgstr "Näytetään hinnan alla."
+
+msgid "Related bundles"
+msgstr "Liittyvät paketit"
+
+msgid "Search for a bundle…"
+msgstr "Etsi pakettia…"
+
+msgid "You might also like"
+msgstr "Saattaisit myös tykätä"
+
+msgid "Hand picked bundles shown in a carousel below this one."
+msgstr "Käsin valitut paketit, jotka näytetään karusellissa tämän alla."
+
+msgid "%d bundle suggested."
+msgid_plural "%d bundles suggested."
+msgstr[0] "%d paketti ehdotettu."
+msgstr[1] "%d pakettia ehdotettu."
+
+msgid "Docs"
+msgstr "Ohjeet"
+
+msgid "Build your first bundle"
+msgstr "Luo ensimmäinen pakettisi"
+
+msgid "Bundle items & quantities"
+msgstr "Paketin tuotteet ja määrät"
+
+msgid "Pricing & discounts"
+msgstr "Hinnoittelu ja alennukset"
+
+msgid "Layouts: which one to use"
+msgstr "Asettelut: mikä sopii mihinkin"
+
+msgid "Colour swatches"
+msgstr "Värinäytteet"
+
+msgid "Colours & branding"
+msgstr "Värit ja brändäys"
+
+msgid "Right where it is today. Guides, the wizard for a fresh start, and a line to us."
+msgstr "Siellä, missä ennenkin. Oppaat, ohjattu toiminto uuteen alkuun ja yhteys meihin."
+
+msgid "Wizard"
+msgstr "Ohjattu toiminto"
+
+msgid "Start a bundle with the wizard"
+msgstr "Aloita paketti ohjatulla toiminnolla"
+
+msgid "A guided setup that builds a new bundle, the same bundle you would build here."
+msgstr "Opastettu toiminto, joka luo uuden paketin aivan kuten loisit sen täällä."
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Documentation"
+msgstr "Ohjeet"
+
+msgid "Every feature, with pictures. Opens in a new tab."
+msgstr "Kaikki toiminnot kuvineen. Avautuu uuteen välilehteen."
+
+msgid "Guides"
+msgstr "Oppaat"
+
+msgid "Guides & how-tos"
+msgstr "Oppaat ja ohjeet"
+
+msgid "Step-by-step help for every feature. Each link opens in a new tab."
+msgstr "Vaiheittaiset ohjeet jokaiseen toimintoon. Jokainen linkki avautuu uuteen välilehteen."
+
+msgid "Limit total bundles available"
+msgstr "Rajoita myytävien pakettien kokonaismäärää"
+
+msgid "Sets a stock count for the bundle itself so it cannot oversell."
+msgstr "Asettaa varastomäärän itse paketille, jotta sitä ei voi myydä enempää kuin on saatavilla."
+
+msgid "Sold individually"
+msgstr "Myydään yksittäin"
+
+msgid "Limit purchases to one of this bundle per order."
+msgstr "Rajoita ostot yhteen tällaiseen pakettiin tilausta kohden."
+
+msgid "Stock quantity"
+msgstr "Varaston määrä"
+
+msgid "Total number of this bundle that can be sold."
+msgstr "Tämän paketin myytävissä oleva kokonaismäärä."
+
+msgid "Low stock threshold"
+msgstr "Varasto vähissä -raja-arvo"
+
+msgid "Send a low stock notification when stock reaches this level. Leave blank to use the store default."
+msgstr "Lähetä ilmoitus vähissä olevasta varastosta, kun varasto saavuttaa tämän tason. Jätä tyhjäksi, jos haluat käyttää kaupan oletusta."
+
+msgid "Virtual bundle"
+msgstr "Virtuaalinen paketti"
+
+msgid "A digital or service bundle with nothing to ship. Skips shipping and delivery."
+msgstr "Digitaalinen tai palvelupaketti, jossa ei ole mitään toimitettavaa. Ohittaa toimituksen."
+
+msgid "Bundle weight"
+msgstr "Paketin paino"
+
+msgid "Automatic: sum of chosen products"
+msgstr "Automaattinen: valittujen tuotteiden summa"
+
+msgid "Manual: use the weight set above"
+msgstr "Manuaalinen: käytä yllä asetettua painoa"
+
+msgid "Search for a product…"
+msgstr "Etsi tuotetta…"
+
+msgid "all"
+msgstr "kaikki"
+
+msgid "Remove this item from the bundle?"
+msgstr "Poistetaanko tämä tuote paketista?"
+
+msgid "Give the bundle a name before publishing. WordPress will not save a product with no name and no description, and everything set up below would be lost."
+msgstr "Anna paketille nimi ennen julkaisua. WordPress ei tallenna tuotetta, jolla ei ole nimeä eikä kuvausta, ja kaikki alla määritetty menetettäisiin."
+
+msgid "Customer picks"
+msgstr "Asiakas valitsee"
+
+msgid "Always %s"
+msgstr "Aina %s"
+
+msgid "%s: default"
+msgstr "%s: oletus"
+
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d tuote"
+msgstr[1] "%d tuotetta"
+
+msgid "%d pick list"
+msgid_plural "%d pick lists"
+msgstr[0] "%d valintalista"
+msgstr[1] "%d valintalistaa"
+
+msgid "off"
+msgstr "alennus"
+
+msgid "Fixed"
+msgstr "Kiinteä"
+
+msgid "%d bulk discount"
+msgid_plural "%d bulk discounts"
+msgstr[0] "%d määräalennus"
+msgstr[1] "%d määräalennusta"
+
+msgid "Buy X, get Y"
+msgstr "Osta X, saat Y"
+
+msgid "related bundle"
+msgstr "liittyvä paketti"
+
+msgid "related bundles"
+msgstr "liittyvää pakettia"
+
+msgid "sale badge hidden"
+msgstr "ale-merkki piilotettu"
+
+msgid "%d more available"
+msgid_plural "%d more available"
+msgstr[0] "%d lisää saatavilla"
+msgstr[1] "%d lisää saatavilla"
+
+msgid "Nothing on"
+msgstr "Ei mitään käytössä"
+
+msgid "%d available"
+msgid_plural "%d available"
+msgstr[0] "%d saatavilla"
+msgstr[1] "%d saatavilla"
+
+msgid "Edit"
+msgstr "Muokkaa"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Not offered in this bundle."
+msgstr "Ei tarjolla tässä paketissa."
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "On"
+msgstr "Käytössä"
+
+msgid "Off"
+msgstr "Ei käytössä"
+
+msgid "Bundle"
+msgstr "Paketti"
+
+msgid "Product"
+msgstr "Tuote"
+
+msgid "In stock"
+msgstr "Varastossa"
+
+msgid "Out of stock"
+msgstr "Varasto loppu"
+
+msgid "cap"
+msgstr "enintään"
+
+msgid "photo hidden"
+msgstr "kuva piilotettu"
+
+msgid "Use this card name"
+msgstr "Käytä tätä kortin nimeä"
+
+msgid "Keep the name as it was"
+msgstr "Pidä nimi ennallaan"
+
+msgid "Toggle %s"
+msgstr "Päälle/pois: %s"
+
+msgid "Unavailable: needs BundleBoss Pro"
+msgstr "Ei saatavilla: vaatii BundleBoss Pron"
+
+msgid "An optional item needs BundleBoss Pro"
+msgstr "Valinnainen tuote vaatii BundleBoss Pron"
+
+msgid "Unavailable: an item is on hold"
+msgstr "Ei saatavilla: tuote on pidossa"
+
+msgid "Unavailable: an item is missing"
+msgstr "Ei saatavilla: tuote puuttuu"
+
+msgid "An optional item is on hold"
+msgstr "Valinnainen tuote on pidossa"
+
+msgid "An optional item is missing"
+msgstr "Valinnainen tuote puuttuu"
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "needs BundleBoss Pro"
+msgstr "vaatii BundleBoss Pron"
+
+msgid "a deleted product (was #%d)"
+msgstr "poistettu tuote (oli #%d)"
+
+msgid "it does not offer the included answer"
+msgstr "se ei tarjoa sisältyvää vastausta"
+
+msgid "Shoppers cannot buy this bundle: it includes %s."
+msgstr "Asiakkaat eivät voi ostaa tätä pakettia, koska siinä on: %s."
+
+msgid "Shoppers no longer see the optional %s."
+msgstr "Asiakkaat eivät enää näe näitä valinnaisia tuotteita: %s."
+
+msgid "The rest of the bundle still sells."
+msgstr "Paketin muuta sisältöä myydään edelleen."
+
+msgid "Activate your BundleBoss Pro licence to sell it again. Updating the bundle keeps the item as it is."
+msgstr "Aktivoi BundleBoss Pro -lisenssisi, niin voit myydä sitä taas. Kun päivität paketin, tuote säilyy ennallaan."
+
+msgid "Restore the product, or remove it from the bundle and update."
+msgstr "Palauta tuote tai poista se paketista ja päivitä."
+
+msgid "Under Other product options, choose an answer the product offers, or set the question to Not offered for it."
+msgstr "Valitse kohdassa Muut tuotteen valinnat vastaus, jota tuote tarjoaa, tai aseta kysymys tälle tuotteelle tilaan Ei tarjolla."
+
+msgid "BundleBoss:"
+msgstr "BundleBoss:"
+
+msgid "and %d more"
+msgstr "ja %d muuta"
+
+msgid "%1$s is part of these bundles: %2$s. Shoppers cannot buy them until it is restored or removed from them."
+msgstr "%1$s kuuluu näihin paketteihin: %2$s. Asiakkaat eivät voi ostaa niitä, ennen kuin tuote palautetaan tai poistetaan niistä."
+
+msgid "%1$s was an optional extra in: %2$s. Those bundles still sell without it."
+msgstr "%1$s oli valinnainen lisätuote näissä paketeissa: %2$s. Niitä myydään edelleen ilman sitä."
+
+msgid "This bundle is set to \"One fixed price\" but the price is empty, so it would sell for nothing. Enter the price, or switch to \"A percentage off the items\"."
+msgstr "Tämän paketin hinnoittelutapa on \"Yksi kiinteä hinta\", mutta hinta on tyhjä, joten paketti myytäisiin ilmaiseksi. Anna hinta tai vaihda tapaan \"Alennus prosentteina\"."
+
+msgid "This bundle is too large for your server to save in one request (it received %1$d of %2$d items), so your change was not saved and the existing items were kept. Ask your host to raise the PHP \"max_input_vars\" setting, or split the bundle into fewer items."
+msgstr "Tämä paketti on liian suuri, jotta palvelimesi voisi tallentaa sen yhdellä pyynnöllä (se vastaanotti %1$d / %2$d tuotetta), joten muutosta ei tallennettu ja aiemmat tuotteet säilytettiin. Pyydä palveluntarjoajaasi nostamaan PHP-asetusta \"max_input_vars\" tai vähennä paketin tuotteita."
+
+msgid "This bundle has one fixed price, but \"%1$s\" offers options priced from %2$s to %3$s, so a customer can pick any of them for the same bundle price. If that is not intended, restrict the options on that item (Options customers can pick)."
+msgstr "Tällä paketilla on yksi kiinteä hinta, mutta tuotteessa \"%1$s\" on vaihtoehtoja hinnasta %2$s hintaan %3$s, joten asiakas voi valita minkä tahansa niistä samaan paketin hintaan. Jos näin ei ole tarkoitus, rajaa kyseisen tuotteen vaihtoehtoja (Vaihtoehdot, joista asiakas voi valita)."
+
+msgid "Permission denied."
+msgstr "Käyttöoikeus evätty."
+
+msgid "Per-unit choices come from this product: %s. Edit them on the product."
+msgstr "Kappalekohtaiset valinnat tulevat tästä tuotteesta: %s. Muokkaa niitä tuotteessa."
+
+msgid "%s has no variation a customer can buy, so this bundle cannot be added to the cart. Add its variations and their prices in WooCommerce."
+msgid_plural "%s have no variation a customer can buy, so this bundle cannot be added to the cart. Add their variations and prices in WooCommerce."
+msgstr[0] "Tuotteella %s ei ole yhtään muunnelmaa, jonka asiakas voi ostaa, joten tätä pakettia ei voi lisätä ostoskoriin. Lisää sen muunnelmat ja niiden hinnat WooCommercessa."
+msgstr[1] "Tuotteilla %s ei ole yhtään muunnelmaa, jonka asiakas voi ostaa, joten tätä pakettia ei voi lisätä ostoskoriin. Lisää niiden muunnelmat ja hinnat WooCommercessa."
+
+msgctxt "a tag on a feature new in this release"
+msgid "New"
+msgstr "Uusi"
+
+msgid "Bundle pages can work like any product"
+msgstr "Pakettisivut voivat toimia kuten mikä tahansa tuote"
+
+msgid "A quantity box, the same button after adding, and no reload. Your bundle pages stay as they are until you choose it."
+msgstr "Määräkenttä, sama painike lisäämisen jälkeen eikä sivun uudelleenlatausta. Pakettisivusi pysyvät ennallaan, kunnes valitset tämän."
+
+msgid "Try it"
+msgstr "Kokeile"
+
+msgid "Not now"
+msgstr "Ei nyt"
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "Sinulla ei ole oikeutta tehdä tuota."
+
+msgid "Change it any time in Tools > Appearance."
+msgstr "Voit muuttaa tätä milloin tahansa kohdassa Työkalut > Ulkoasu."
+
+msgid "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgid_plural "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgstr[0] "%1$s päivitetty ja yhdistetty ostoskorissa olevaan samanlaiseen (yhteensä %2$d)."
+msgstr[1] "%1$s päivitetty ja yhdistetty ostoskorissa olevaan samanlaiseen (yhteensä %2$d)."
+
+msgid "%s updated."
+msgstr "%s päivitetty."
+
+msgid "%1$d %2$s in your cart"
+msgid_plural "%1$d %2$s in your cart"
+msgstr[0] "Ostoskorissa %1$d kpl (%2$s)"
+msgstr[1] "Ostoskorissa %1$d kpl (%2$s)"
+
+msgid "Another plugin or the theme printed text into the BundleBoss reply to %1$s. BundleBoss removed it, so the shopper's request still worked. The text began: %2$s"
+msgstr "Toinen lisäosa tai teema tulosti tekstiä BundleBossin vastaukseen pyyntöön %1$s. BundleBoss poisti sen, joten asiakkaan pyyntö onnistui silti. Teksti alkoi: %2$s"
+
+msgid "Whether an offer made this line free."
+msgstr "Tekikö tarjous tästä rivistä maksuttoman."
+
+msgid "Whether this free line shows only Free, without its own price struck."
+msgstr "Näyttääkö tämä maksuton rivi vain tekstin Maksuton ilman omaa yliviivattua hintaansa."
+
+msgid "A bundle line: \"edit\" when the shopper can change it, \"bundle\" when it is fixed, empty for any other line."
+msgstr "Paketin rivi: \"edit\", kun asiakas voi muuttaa sitä, \"bundle\", kun se on kiinteä, tyhjä muille riveille."
+
+msgid "Add %1$d more %2$s to unlock %3$s%% off."
+msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
+msgstr[0] "Lisää vielä %1$d kpl (%2$s), niin saat %3$s %% alennuksen."
+msgstr[1] "Lisää vielä %1$d kpl (%2$s), niin saat %3$s %% alennuksen."
+
+msgid "+ Add another like this"
+msgstr "+ Lisää toinen samanlainen"
+
+msgid "or configure a different one"
+msgstr "tai kokoa erilainen"
+
+msgid "Tier-discount upsell callouts for bundles in the cart."
+msgstr "Määräalennusten lisämyyntivihjeet ostoskorissa oleville paketeille."
+
+msgid "Component-stock shortages for bundles in the cart."
+msgstr "Osien varastovajeet ostoskorissa oleville paketeille."
+
+msgid "Frequently-bought-together offers to show in the cart."
+msgstr "Usein ostettu yhdessä -tarjoukset, jotka näytetään ostoskorissa."
+
+msgid "Free items the cart can add under a buy one, get one offer."
+msgstr "Maksuttomat tuotteet, jotka ostoskori voi lisätä Osta 1, saat 1 ilmaiseksi -tarjouksessa."
+
+msgid "Gifts the shopper can choose from under an offer."
+msgstr "Lahjat, joista asiakas voi valita tarjouksen yhteydessä."
+
+msgid "A gift still to be chosen, said at the checkout."
+msgstr "Vielä valittava lahja, mainitaan kassalla."
+
+msgid "What the offers save, as a price."
+msgstr "Tarjousten säästö hintana."
+
+msgid "Total savings"
+msgstr "Säästöt yhteensä"
+
+msgid "Free"
+msgstr "Maksuton"
+
+msgid "BossMage"
+msgstr "BossMage"
+
+msgid "Home"
+msgstr "Etusivu"
+
+msgid "Configurable product bundles, build-a-box, and quantity-break pricing."
+msgstr "Muokattavat tuotepaketit, Kokoa oma laatikko -toiminto ja määräalennukset."
+
+msgid "Create a bundle"
+msgstr "Luo paketti"
+
+msgid "Tools"
+msgstr "Työkalut"
+
+msgid "Product options, custom fields, personalisation and add-ons on any product."
+msgstr "Tuotevalinnat, mukautetut kentät, personointi ja lisävalinnat mille tahansa tuotteelle."
+
+msgid "Option sets"
+msgstr "Valintasarjat"
+
+msgid "Positions"
+msgstr "Painoalueet"
+
+msgid "AddOnBoss"
+msgstr "AddOnBoss"
+
+msgid "Your commerce toolkit, in one place."
+msgstr "Verkkokaupan työkalupakki yhdessä paikassa."
+
+msgctxt "a plugin of the family is installed and switched on"
+msgid "Active"
+msgstr "Käytössä"
+
+msgid "Some items in this bundle have sold out, so it cannot be made up right now."
+msgstr "Osa tämän paketin tuotteista on loppunut varastosta, joten pakettia ei voi koota juuri nyt."
+
+msgid "Only enough stock left for %1$d %2$s."
+msgid_plural "Only enough stock left for %1$d %2$s."
+msgstr[0] "Varastoa riittää enää %1$d kpl (%2$s)."
+msgstr[1] "Varastoa riittää enää %1$d kpl (%2$s)."
+
+msgid "Nothing in this bundle manages stock, so there is no limit on how many you can sell."
+msgstr "Minkään tämän paketin osan varastoa ei seurata, joten myytävien pakettien määrälle ei ole rajaa."
+
+msgid "a component"
+msgstr "jokin osa"
+
+msgid "Today's stock will not make up a single one of these."
+msgstr "Nykyinen varasto ei riitä yhteenkään."
+
+msgid "Today's stock will make %d of these."
+msgid_plural "Today's stock will make %d of these."
+msgstr[0] "Nykyinen varasto riittää %d kappaleeseen."
+msgstr[1] "Nykyinen varasto riittää %d kappaleeseen."
+
+msgid "The limit is this bundle's own stock, not its components."
+msgstr "Raja on tämän paketin oma varasto, ei sen osien."
+
+msgid "%1$s runs out first: %2$d in stock, %3$d used per bundle."
+msgstr "%1$s loppuu ensimmäisenä: varastossa %2$d, pakettia kohden käytetään %3$d."
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Photos"
+msgstr "Kuvat"
+
+msgid "Your choice"
+msgstr "Oma valinta"
+
+msgid "Swatches"
+msgstr "Värinäytteet"
+
+msgid "Swatches + names"
+msgstr "Värinäytteet + nimet"
+
+msgid "Names"
+msgstr "Nimet"
+
+msgid "Invalid bundle."
+msgstr "Virheellinen paketti."
+
+msgid "This product is currently unavailable."
+msgstr "Tämä tuote ei ole tällä hetkellä saatavilla."
+
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d tuote"
+msgstr[1] "%d tuotetta"
+
+msgid "%1$d for %2$s"
+msgstr "%1$d hintaan %2$s"
+
+msgid "%s each"
+msgstr "%s/kpl"
+
+msgid "%1$d for %2$d"
+msgstr "Ota %1$d, maksa %2$d"
+
+msgid "Sorry, \"%s\" is out of stock."
+msgstr "Valitettavasti \"%s\" on loppunut varastosta."
+
+msgid "Sorry, only %1$d of \"%2$s\" still available."
+msgstr "Valitettavasti tuotetta \"%2$s\" on jäljellä enää %1$d."
+
+msgid "%s% off unlocked"
+msgstr "%s % alennus saavutettu"
+
+msgid "Filter by category"
+msgstr "Suodata osaston mukaan"
+
+msgid "All"
+msgstr "Kaikki"
+
+msgid "View %s in a new tab"
+msgstr "Näytä uudessa välilehdessä: %s"
+
+msgid "Sold out"
+msgstr "Loppuunmyyty"
+
+msgid "Choose %1$d to %2$d"
+msgstr "Valitse %1$d-%2$d"
+
+msgid "Add as many as you like"
+msgstr "Lisää niin monta kuin haluat"
+
+msgid "Deal"
+msgstr "Tarjous"
+
+msgid "Kit"
+msgstr "Setti"
+
+msgid "That item is no longer on offer."
+msgstr "Tätä tuotetta ei ole enää tarjolla."
+
+msgid "Choose %s first."
+msgstr "Valitse ensin %s."
+
+msgid "That item could not be added."
+msgstr "Tuotetta ei voitu lisätä."
+
+msgid "This page has expired. Refresh it and try again."
+msgstr "Tämä sivu on vanhentunut. Päivitä sivu ja yritä uudelleen."
+
+msgid "From %s"
+msgstr "Alkaen %s"
+
+msgid "Add options for “%s”"
+msgstr "Lisää valinnat tuotteelle ”%s”"
+
+msgid "Add"
+msgstr "Lisää"
+
+msgid "Adding…"
+msgstr "Lisätään…"
+
+msgid "Choose options"
+msgstr "Valitse vaihtoehdot"
+
+msgid "Add options"
+msgstr "Lisää valinnat"
+
+msgid "The shop's security blocked this request. Please try again in a moment."
+msgstr "Kaupan tietoturva esti tämän pyynnön. Yritä hetken kuluttua uudelleen."
+
+msgid "We couldn't confirm the add. Check your cart before trying again."
+msgstr "Lisäystä ei voitu vahvistaa. Tarkista ostoskori ennen kuin yrität uudelleen."
+
+msgid "Add product"
+msgstr "Lisää tuote"
+
+msgid "Yes"
+msgstr "Kyllä"
+
+msgid "Ready"
+msgstr "Valmis"
+
+msgid "Remove file"
+msgstr "Poista tiedosto"
+
+msgid "Choose…"
+msgstr "Valitse…"
+
+msgid "Back"
+msgstr "Takaisin"
+
+msgid "Next"
+msgstr "Seuraava"
+
+msgid "Gift options"
+msgstr "Lahjavalinnat"
+
+msgid "Remove %s"
+msgstr "Poista %s"
+
+msgid "Fewer"
+msgstr "Vähemmän"
+
+msgid "More"
+msgstr "Enemmän"
+
+msgid "free"
+msgstr "ilmaiseksi"
+
+msgid "Buy one, get one"
+msgstr "Osta yksi, saat toisen"
+
+msgid "Buy 1, get 1 free"
+msgstr "Osta 1, saat 1 ilmaiseksi"
+
+msgid "Buy"
+msgstr "Osta"
+
+msgid "How many to buy"
+msgstr "Montako ostetaan"
+
+msgid "How many come with them"
+msgstr "Montako saa lisäksi"
+
+msgid "Reward"
+msgstr "Etu"
+
+msgid "Once per order"
+msgstr "Kerran tilausta kohden"
+
+msgid "How often"
+msgstr "Kuinka usein"
+
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgid "Search"
+msgstr "Hae"
+
+msgid "Categories"
+msgstr "Osastot"
+
+msgid "Products"
+msgstr "Tuotteet"
+
+msgid "Nothing found."
+msgstr "Mitään ei löytynyt."
+
+msgid "Starts %s"
+msgstr "Alkaa %s"
+
+msgid "Ended"
+msgstr "Päättynyt"
+
+msgid "Delete for good"
+msgstr "Poista pysyvästi"
+
+msgctxt "how a choice name is written inside Choose your %s"
+msgid "lower"
+msgstr "lower"
+
+msgid "Change options for “%s”"
+msgstr "Muuta tuotteen ”%s” valintoja"
+
+msgid "View cart"
+msgstr "Näytä ostoskori"
+
+msgid "%1$s × %2$d"
+msgstr "%1$s × %2$d"
+
+msgid "Free gift"
+msgstr "Kaupan päälle"
+
+msgid "Offer"
+msgstr "Tarjous"
+
+msgid "+%d more"
+msgstr "+%d lisää"
+
+msgid "Buy %1$d, get %2$d %3$s"
+msgstr "Osta %1$d, saat %2$d %3$s"
+
+msgid "Undo"
+msgstr "Kumoa"
+
+msgid "Brand colour"
+msgstr "Brändiväri"
+
+msgid "Preview"
+msgstr "Esikatselu"
+
+msgid "Offer ends %s"
+msgstr "Tarjous päättyy %s"
+
+msgid "✓ Added"
+msgstr "✓ Lisätty"
+
+msgid "If you return an item and the rest no longer qualify for the offer, the saving is deducted from your refund."
+msgstr "Jos palautat tuotteen ja loput eivät enää täytä tarjouksen ehtoja, saatu alennus vähennetään hyvityksestä."
+
+msgid "any"
+msgstr "rajaton"
+
+msgid "Included"
+msgstr "Sisältyy"
+
+msgid "%s, once for the bundle"
+msgstr "%s, kerran koko paketille"
+
+msgid "Choose one to add your %s."
+msgstr "Valitse yksi, jotta %s voidaan lisätä ostoskoriin."
+
+msgid "Optional"
+msgstr "Valinnainen"
+
+msgid "Options"
+msgstr "Valinnat"
+
+msgid "Shop page"
+msgstr "Kauppasivu"
+
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Price"
+msgstr "Hinta"
+
+msgid "applies to every %s"
+msgstr "koskee jokaista kappaletta: %s"
+
+msgid "Pick at least %d product"
+msgid_plural "Pick at least %d products"
+msgstr[0] "Valitse vähintään %d tuote"
+msgstr[1] "Valitse vähintään %d tuotetta"
+
+msgid "Search options…"
+msgstr "Hae vaihtoehtoja…"
+
+msgid "Search options"
+msgstr "Hae vaihtoehtoja"
+
+msgid "Loading options…"
+msgstr "Ladataan vaihtoehtoja…"
+
+msgid "Previous page"
+msgstr "Edellinen sivu"
+
+msgid "Next page"
+msgstr "Seuraava sivu"
+
+msgid "An item in this bundle is no longer available. Please refresh the page."
+msgstr "Jokin tämän paketin tuotteista ei ole enää saatavilla. Päivitä sivu."
+
+msgid "Slot %d"
+msgstr "Paikka %d"
+
+msgid "%1$s and %2$s"
+msgstr "%1$s ja %2$s"
+
+msgid "%1$s: %2$s."
+msgstr "%1$s: %2$s."
+
+msgid "Item %d"
+msgstr "Tuote %d"
+
+msgid "See it on your shop"
+msgstr "Näytä kaupassa"
+
+msgid "Once your bundle is published, its page link appears here."
+msgstr "Kun paketti on julkaistu, sen sivun linkki näkyy tässä."
+
+msgid "View your bundle"
+msgstr "Näytä paketti"
+
+msgid "%1$d of %2$d done"
+msgstr "%1$d/%2$d tehty"
+
+msgid "Want a hand building this bundle?"
+msgstr "Haluatko apua tämän paketin luomiseen?"
+
+msgid "The guided wizard sets everything up for you: pick what you are making and add your products. Or set it up yourself with the editor below."
+msgstr "Ohjattu toiminto tekee kaikki asetukset puolestasi: valitse, mitä olet tekemässä, ja lisää tuotteesi. Tai tee asetukset itse alla olevassa editorissa."
+
+msgid "Use the guided wizard"
+msgstr "Käytä ohjattua toimintoa"
+
+msgid "I'll set it up myself"
+msgstr "Teen asetukset itse"
+
+msgid "Start"
+msgstr "Aloita"
+
+msgid "Review"
+msgstr "Tarkista"
+
+msgid "Steps"
+msgstr "Vaiheet"
+
+msgid "What are you creating?"
+msgstr "Mitä olet luomassa?"
+
+msgid "Pick a starting point. We set it up for you, so you just add your products."
+msgstr "Valitse lähtökohta. Teemme asetukset puolestasi, joten sinun tarvitsee vain lisätä tuotteesi."
+
+msgid "Or copy a bundle you have"
+msgstr "Tai kopioi olemassa oleva paketti"
+
+msgid "Same items and price, saved as a draft for you to change."
+msgstr "Samat tuotteet ja hinta, tallennettu luonnoksena muokattavaksi."
+
+msgid "Bundle to copy"
+msgstr "Kopioitava paketti"
+
+msgid "Search your bundles…"
+msgstr "Hae paketeistasi…"
+
+msgid "Copy it"
+msgstr "Kopioi"
+
+msgid "The wizard is new. Found something confusing or missing?"
+msgstr "Ohjattu toiminto on uusi. Oliko jokin epäselvää tai puuttuiko jotain?"
+
+msgid "This bundle's products"
+msgstr "Tämän paketin tuotteet"
+
+msgid "Add your products"
+msgstr "Lisää tuotteita"
+
+msgid "Add products with the search, remove with the cross. A customer choice keeps its whole setup, and everything you do not touch is kept exactly as it is."
+msgstr "Lisää tuotteita haulla ja poista ne ×-painikkeella. Asiakkaan valinta säilyttää kaikki asetuksensa, ja kaikki, mihin et koske, säilyy täsmälleen ennallaan."
+
+msgid "Always in the bundle"
+msgstr "Aina paketissa"
+
+msgid "Everyone gets these."
+msgstr "Kaikki saavat nämä."
+
+msgid "Review and save"
+msgstr "Tarkista ja tallenna"
+
+msgid "Review and create"
+msgstr "Tarkista ja luo"
+
+msgid "Change what you need and save. Anything the wizard does not show is kept exactly as it is."
+msgstr "Muuta tarvittavat kohdat ja tallenna. Kaikki, mitä ohjattu toiminto ei näytä, säilyy täsmälleen ennallaan."
+
+msgid "Check the details and save. You can fine-tune everything in the editor afterwards."
+msgstr "Tarkista tiedot ja tallenna. Voit hienosäätää kaiken editorissa myöhemmin."
+
+msgid "Check the details and add any finishing touches. The wizard gets the essentials in place. Once your bundle is made, the full editor is one click away for anything else."
+msgstr "Tarkista tiedot ja tee viimeiset silaukset. Ohjattu toiminto tekee olennaiset asetukset. Kun pakettisi on tehty, editori on yhden napsautuksen päässä kaikkea muuta varten."
+
+msgid "Bundle name"
+msgstr "Paketin nimi"
+
+msgid "Short description"
+msgstr "Lyhyt kuvaus"
+
+msgid "optional"
+msgstr "valinnainen"
+
+msgid "Shown next to the price on the product page."
+msgstr "Näytetään hinnan vieressä tuotesivulla."
+
+msgid "Full description"
+msgstr "Koko kuvaus"
+
+msgid "The main description lower down the product page."
+msgstr "Pääkuvaus alempana tuotesivulla."
+
+msgid "Images"
+msgstr "Kuvat"
+
+msgid "Set main image"
+msgstr "Aseta pääkuva"
+
+msgid "Add gallery images"
+msgstr "Lisää kuvia galleriaan"
+
+msgid "Click an image to remove it"
+msgstr "Poista kuva napsauttamalla sitä"
+
+msgid "Add a bulk discount"
+msgstr "Lisää määräalennus"
+
+msgid "Bulk discounts work with a percentage off or one fixed price."
+msgstr "Määräalennukset toimivat prosenttialennuksen tai yhden kiinteän hinnan kanssa."
+
+msgid "Gift wrap fee"
+msgstr "Lahjapaketointimaksu"
+
+msgid "get"
+msgstr "saat"
+
+msgid "at"
+msgstr "josta"
+
+msgid "More display options"
+msgstr "Lisää näyttöasetuksia"
+
+msgid "only changes items a customer can buy several of"
+msgstr "koskee vain tuotteita, joita asiakas voi ostaa useita"
+
+msgid "Colour tiles"
+msgstr "Väriruudut"
+
+msgid "Main image"
+msgstr "Pääkuva"
+
+msgid "Auto (fits the bundle)"
+msgstr "Automaattinen (paketin mukaan)"
+
+msgid "label on shop listings; blank picks one to fit"
+msgstr "painikkeen teksti tuotelistauksissa; tyhjänä valitaan sopiva"
+
+msgid "Building your preview…"
+msgstr "Esikatselua luodaan…"
+
+msgid "Bundle preview"
+msgstr "Paketin esikatselu"
+
+msgid "Open the full editor"
+msgstr "Avaa koko editori"
+
+msgid "Make another bundle"
+msgstr "Tee toinen paketti"
+
+msgid "Finish in the editor instead"
+msgstr "Viimeistele mieluummin editorissa"
+
+msgid "Save as draft"
+msgstr "Tallenna luonnoksena"
+
+msgid "Continue"
+msgstr "Jatka"
+
+msgid "%s · has options (size, colour…)"
+msgstr "%s · sisältää valintoja (koko, väri…)"
+
+msgid "%s · this exact variation, fixed"
+msgstr "%s · juuri tämä muunnelma, kiinteä"
+
+msgid "out of stock"
+msgstr "varasto loppu"
+
+msgid "Publish bundle"
+msgstr "Julkaise paketti"
+
+msgid "Saving…"
+msgstr "Tallennetaan…"
+
+msgid "Add at least one product to continue."
+msgstr "Lisää vähintään yksi tuote jatkaaksesi."
+
+msgid "Creating…"
+msgstr "Luodaan…"
+
+msgid "Could not build the preview."
+msgstr "Esikatselua ei voitu luoda."
+
+msgid "Could not create the bundle."
+msgstr "Pakettia ei voitu luoda."
+
+msgid "Enter the bundle price. Without one, it would sell for nothing."
+msgstr "Anna paketin hinta. Ilman hintaa se myytäisiin ilmaiseksi."
+
+msgid "100% off gives the bundle away. Enter a smaller percentage."
+msgstr "100 %:n alennus antaa paketin ilmaiseksi. Anna pienempi prosentti."
+
+msgid "A bulk discount of 100% gives the bundle away. Enter a smaller percentage."
+msgstr "100 %:n määräalennus antaa paketin ilmaiseksi. Anna pienempi prosentti."
+
+msgid "Less than the %1$s%% everyone gets, so buying %2$s or more would cost more each."
+msgstr "Vähemmän kuin kaikkien saama %1$s %%, joten %2$s tai useamman ostaminen maksaisi enemmän paketilta."
+
+msgid "A bulk discount counts whole bundles and replaces the %s%% off from that many up."
+msgstr "Määräalennus laskee kokonaisia paketteja ja korvaa %s %%:n alennuksen siitä määrästä alkaen."
+
+msgid "A bulk discount counts whole bundles and comes off the fixed price from that many up."
+msgstr "Määräalennus laskee kokonaisia paketteja ja vähennetään kiinteästä hinnasta siitä määrästä alkaen."
+
+msgid "Copying…"
+msgstr "Kopioidaan…"
+
+msgid "Could not copy that bundle."
+msgstr "Pakettia ei voitu kopioida."
+
+msgid "Choose a bundle to copy first."
+msgstr "Valitse ensin kopioitava paketti."
+
+msgid "%s is out of stock, so the bundle cannot be bought until it is back. You can still publish it."
+msgstr "%s on loppunut varastosta, joten pakettia ei voi ostaa ennen kuin sitä taas on. Voit silti julkaista sen."
+
+msgid "%s are out of stock, so the bundle cannot be bought until they are back. You can still publish it."
+msgstr "%s ovat loppuneet varastosta, joten pakettia ei voi ostaa ennen kuin niitä taas on. Voit silti julkaista sen."
+
+msgid "%s is out of stock. It is optional, so the bundle still sells without it."
+msgstr "%s on loppunut varastosta. Se on valinnainen, joten pakettia myydään edelleen ilman sitä."
+
+msgid "%s are out of stock. They are optional, so the bundle still sells without them."
+msgstr "%s ovat loppuneet varastosta. Ne ovat valinnaisia, joten pakettia myydään edelleen ilman niitä."
+
+msgid "The same %1$s%% everyone gets, so buying %2$s or more saves nothing extra."
+msgstr "Sama %1$s %% kuin kaikilla, joten %2$s tai useamman ostaminen ei säästä mitään lisää."
+
+msgid "A bulk discount counts whole bundles and comes off the items from that many up."
+msgstr "Määräalennus laskee kokonaisia paketteja ja vähennetään tuotteista siitä määrästä alkaen."
+
+msgid "Items bought one by one"
+msgstr "Tuotteet erikseen ostettuina"
+
+msgid "Bundle price"
+msgstr "Paketin hinta"
+
+msgid "Shoppers save"
+msgstr "Asiakas säästää"
+
+msgid "%1$s (%2$s%%)"
+msgstr "%1$s (%2$s %%)"
+
+msgid "That is %s more than buying the items one by one, so shoppers see no saving."
+msgstr "Se on %s enemmän kuin tuotteiden ostaminen erikseen, joten asiakkaat eivät näe säästöä."
+
+msgid "%1$s or more: %2$s each"
+msgstr "%1$s tai enemmän: %2$s paketilta"
+
+msgid "%s is live"
+msgstr "%s on myynnissä"
+
+msgid "%s is saved as a draft"
+msgstr "%s on tallennettu luonnoksena"
+
+msgid "Shoppers can buy it now."
+msgstr "Asiakkaat voivat ostaa sen nyt."
+
+msgid "Only you can see it until you publish it."
+msgstr "Vain sinä näet sen, kunnes julkaiset sen."
+
+msgid "View it in your shop"
+msgstr "Katso kaupassasi"
+
+msgid "Preview it in your shop"
+msgstr "Esikatsele kaupassasi"
+
+msgid "Listed in your shop and its search"
+msgstr "Näkyy kaupassasi ja sen haussa"
+
+msgid "Hidden from your shop listings and search"
+msgstr "Piilotettu kauppasi listauksista ja hausta"
+
+msgid "Listed in your shop, hidden from search"
+msgstr "Näkyy kaupassasi, piilotettu hausta"
+
+msgid "Found by search, hidden from your shop listings"
+msgstr "Löytyy haulla, piilotettu kauppasi listauksista"
+
+msgid "In %s"
+msgstr "Osastot: %s"
+
+msgid "Not in a category yet. Add one in the editor so it shows on your category pages."
+msgstr "Ei vielä missään osastossa. Lisää osasto editorissa, jotta paketti näkyy osastosivuillasi."
+
+msgid "These are sold together at a discount. Add the products that go in it."
+msgstr "Tuotteet myydään yhdessä alennuksella. Lisää pakettiin kuuluvat tuotteet."
+
+msgid "These are sold together for one price. Add the products that go in it."
+msgstr "Tuotteet myydään yhdessä yhteishintaan. Lisää pakettiin kuuluvat tuotteet."
+
+msgid "Add the product your offer runs on. You set \"buy how many, get how many\" next."
+msgstr "Lisää tuote, jota tarjous koskee. Seuraavaksi määrität \"osta näin monta, saat näin monta\"."
+
+msgid "Add the products customers choose from to build their kit."
+msgstr "Lisää tuotteet, joista asiakkaat kokoavat oman settinsä."
+
+msgid "Add the products that go in the gift set."
+msgstr "Lisää lahjasarjaan kuuluvat tuotteet."
+
+msgid "Add the products customers can pick from to fill their box."
+msgstr "Lisää tuotteet, joista asiakkaat voivat valita laatikkoonsa."
+
+msgid "or one fixed price"
+msgstr "tai yksi kiinteä hinta"
+
+msgid "or a percentage off"
+msgstr "tai prosenttialennus"
+
+msgid "Choose images"
+msgstr "Valitse kuvat"
+
+msgid "Save changes"
+msgstr "Tallenna muutokset"
+
+msgid "Customers choose one"
+msgstr "Asiakas valitsee yhden"
+
+msgid "Customers choose %d"
+msgstr "Asiakas valitsee %d"
+
+msgid "This choice can only be edited in the full editor."
+msgstr "Tätä valintaa voi muokata vain varsinaisessa editorissa."
+
+msgid "Open the editor"
+msgstr "Avaa editori"
+
+msgid "This item has a quantity range, set in the editor."
+msgstr "Tällä tuotteella on määräväli, joka asetetaan editorissa."
+
+msgid "Choose one or more…"
+msgstr "Valitse yksi tai useampi…"
+
+msgid "or more bundles,"
+msgstr "tai useampi paketti,"
+
+msgid "% off each"
+msgstr "% alennus paketilta"
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Open in the full editor"
+msgstr "Avaa editorissa"
+
+msgid "Discounted set"
+msgstr "Alennettu sarja"
+
+msgid "A few products sold together for a percentage off."
+msgstr "Muutama tuote, jotka myydään yhdessä prosenttialennuksella."
+
+msgctxt "bundle noun: a few products sold together"
+msgid "Set"
+msgstr "Sarja"
+
+msgid "Fixed-price kit"
+msgstr "Kiinteähintainen setti"
+
+msgid "A set of products for one simple price."
+msgstr "Tuotesarja yhteen yksinkertaiseen hintaan."
+
+msgid "At this percentage the cheapest version of this bundle would cost nothing. Enter a smaller percentage."
+msgstr "Tällä prosentilla paketin halvin versio ei maksaisi mitään. Anna pienempi prosentti."
+
+msgid "%1$s off covers the whole price of this bundle (%2$s for its cheapest version), so it would sell for nothing. Enter a smaller amount."
+msgstr "%1$s alennusta kattaa paketin koko hinnan (%2$s sen edullisimmassa versiossa), joten se myytäisiin ilmaiseksi. Anna pienempi summa."
+
+msgid "Your bundle"
+msgstr "Pakettisi"
+
+msgid "That bundle could not be previewed."
+msgstr "Paketin esikatselu ei onnistunut."
+
+msgid "Add a product first."
+msgstr "Lisää ensin tuote."
+
+msgid "This is a preview of how the bundle looks. Options and Add to cart work on the live product."
+msgstr "Tämä on esikatselu paketin ulkoasusta. Valinnat ja Lisää ostoskoriin toimivat oikeassa tuotteessa."
+
+msgid "You save %s"
+msgstr "Säästät %s"
+
+msgid "Works on the live product."
+msgstr "Toimii oikeassa tuotteessa."
+
+msgid "Add to cart · %s"
+msgstr "Lisää ostoskoriin · %s"
+
+msgid "Swaps to match the chosen colour"
+msgstr "Vaihtuu valitun värin mukaan"
+
+msgid "Preview of your unsaved changes. Nothing here is live yet."
+msgstr "Tallentamattomien muutosten esikatselu. Mitään tästä ei ole vielä julkaistu."
+
+msgid "That bundle could not be edited."
+msgstr "Pakettia ei voitu muokata."
+
+msgid "A bundle needs at least one product."
+msgstr "Paketissa on oltava vähintään yksi tuote."
+
+msgid "You cannot publish products."
+msgstr "Et voi julkaista tuotteita."
+
+msgid "New bundle"
+msgstr "Uusi paketti"
+
+msgid "Could not create the product."
+msgstr "Tuotetta ei voitu luoda."
+
+msgid "\"%s\" was updated."
+msgstr "Paketti \"%s\" päivitettiin."
+
+msgid "Edit in wizard"
+msgstr "Muokkaa ohjatusti"
+
+msgid "Customers fill a box of %s"
+msgstr "Asiakas täyttää laatikon, koko %s"
+
+msgid "Customers choose %1$d to %2$d"
+msgstr "Asiakas valitsee %1$d-%2$d"
+
+msgid "Customers choose up to %d"
+msgstr "Asiakas valitsee enintään %d"
+
+msgid "Customers choose at least %d"
+msgstr "Asiakas valitsee vähintään %d"
+
+msgid "Customers choose any number"
+msgstr "Asiakas valitsee vapaan määrän"
+
+msgid "You just made your first bundle with the new wizard. If anything felt confusing or missing, we would honestly like to hear it."
+msgstr "Loit juuri ensimmäisen pakettisi uudella ohjatulla toiminnolla. Jos jokin tuntui epäselvältä tai puuttui, kuulisimme siitä todella mielellämme."
+
+msgid "Tell us directly."
+msgstr "Kerro meille suoraan."
+
+msgid "Tell us in the support forum."
+msgstr "Kerro meille tukifoorumilla."
+
+msgid "This bundle has no products configured yet."
+msgstr "Tähän pakettiin ei ole vielä määritetty tuotteita."
+
+msgid "This bundle needs to be configured first. Please choose its contents on the product page."
+msgstr "Tämä paketti on määritettävä ensin. Valitse sen sisältö tuotesivulla."
+
+msgid "Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again."
+msgstr "Valitettavasti jokin paketeissasi oleva tuote ei ole enää saatavilla. Muokkaa ostoskoria ja yritä uudelleen."
+
+msgid "Sorry, \"%s\" in your bundle is out of stock. Please edit your cart and try again."
+msgstr "Valitettavasti paketissasi oleva \"%s\" ei ole varastossa. Muokkaa ostoskoria ja yritä uudelleen."
+
+msgid "Sorry, we do not have enough \"%1$s\" in stock (%2$d available). Please reduce the quantity in your cart and try again."
+msgstr "Valitettavasti tuotetta \"%1$s\" ei ole tarpeeksi varastossa (%2$d saatavilla). Vähennä määrää ostoskorissa ja yritä uudelleen."
+
+msgid "Option surcharges"
+msgstr "Valintojen lisähinnat"
+
+msgid "%s once"
+msgstr "%s kertamaksuna"
+
+msgid "You save"
+msgstr "Säästät"
+
+msgid "%s by buying together"
+msgstr "%s ostamalla yhdessä"
+
+msgid "%1$s on %2$d %3$s"
+msgid_plural "%1$s on %2$d %3$s"
+msgstr[0] "%1$s (%3$s: %2$d)"
+msgstr[1] "%1$s (%3$s: %2$d)"
+
+msgid "%1$s per %2$s"
+msgstr "%1$s / %2$s"
+
+msgid "%1$s each × %2$d"
+msgstr "%1$s/kpl × %2$d"
+
+msgid "Configure to see price"
+msgstr "Tee valinnat nähdäksesi hinnan"
+
+msgid "Read more"
+msgstr "Lue lisää"
+
+msgid "Build your box"
+msgstr "Kokoa oma laatikko"
+
+msgid "Build your bundle"
+msgstr "Kokoa oma paketti"
+
+msgid "%1$s for %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Downloads in your bundle"
+msgstr "Paketin lataukset"
+
+msgid "Draft"
+msgstr "Luonnos"
+
+msgid "Last saved"
+msgstr "Viimeksi tallennettu"
+
+msgid "Desktop"
+msgstr "Työpöytä"
+
+msgid "Phone"
+msgstr "Puhelin"
+
+msgid "Shows the bundle as the form is set right now, before you save."
+msgstr "Näyttää paketin lomakkeen nykyisillä asetuksilla ennen tallennusta."
+
+msgid "Open the product page"
+msgstr "Avaa tuotesivu"
+
+msgid "Save the bundle once and its page previews here."
+msgstr "Tallenna paketti kerran, niin sen sivun esikatselu näkyy tässä."
+
+msgid "Updating…"
+msgstr "Päivitetään…"
+
+msgid "Updated just now"
+msgstr "Päivitetty juuri nyt"
+
+msgid "Add an item to see the preview."
+msgstr "Lisää tuote nähdäksesi esikatselun."
+
+msgid "The %1$s layout is interactive, so this preview shows your items in the List view. Save and open the product page to see the real %2$s."
+msgstr "Asettelu %1$s on interaktiivinen, joten tämä esikatselu näyttää tuotteet listanäkymässä. Tallenna ja avaa tuotesivu, niin näet todellisen asettelun (%2$s)."
+
+msgid "A non-bundle product already uses this slug."
+msgstr "Jokin muu kuin pakettituote käyttää jo tätä polkutunnusta."
+
+msgid "A size override was dropped: product \"%s\" was not found on this site."
+msgstr "Koon ohitusasetus poistettiin: tuotetta \"%s\" ei löytynyt tältä sivustolta."
+
+msgid "An expanded product was dropped: \"%s\" was not found on this site."
+msgstr "Laajennettu tuote poistettiin: tuotetta \"%s\" ei löytynyt tältä sivustolta."
+
+msgid "Some removed variations of \"%s\" no longer exist here, so they were not removed again."
+msgstr "Osa tuotteen \"%s\" poistetuista muunnelmista ei ole enää olemassa täällä, joten niitä ei poistettu uudelleen."
+
+msgid "Slot image \"%s\" is not in this media library, so the slot has no image. Images are matched, never downloaded."
+msgstr "Paikan kuva \"%s\" ei ole tässä mediakirjastossa, joten paikalla ei ole kuvaa. Kuvat yhdistetään, niitä ei koskaan ladata."
+
+msgid "Pool product \"%1$s\" not found on this site, so it was dropped from \"%2$s\"."
+msgstr "Valikoiman tuotetta \"%1$s\" ei löytynyt tältä sivustolta, joten se poistettiin kohdasta \"%2$s\"."
+
+msgid "Category \"%s\" could not be resolved for a choice slot."
+msgstr "Osastoa \"%s\" ei voitu yhdistää valintapaikkaan."
+
+msgid "Choice slot \"%s\" has no products to offer after import. Review it."
+msgstr "Valintapaikassa \"%s\" ei ole tuonnin jälkeen tarjottavia tuotteita. Tarkista se."
+
+msgid "Product \"%s\" not found on this site, so its bundle item was skipped."
+msgstr "Tuotetta \"%s\" ei löytynyt tältä sivustolta, joten sen pakettikohde ohitettiin."
+
+msgid "A rule was dropped because one of its slots did not import."
+msgstr "Sääntö poistettiin, koska yhtä sen paikoista ei tuotu."
+
+msgid "Rule removed: the tag or category \"%s\" does not exist on this site."
+msgstr "Sääntö poistettu: avainsanaa tai osastoa \"%s\" ei ole tällä sivustolla."
+
+msgid "Created missing term \"%s\"."
+msgstr "Luotiin puuttuva termi \"%s\"."
+
+msgid "Main image \"%s\" is not in this media library, so it was not set. Images are matched, never downloaded."
+msgstr "Pääkuva \"%s\" ei ole tässä mediakirjastossa, joten sitä ei asetettu. Kuvat yhdistetään, niitä ei koskaan ladata."
+
+msgid "%d gallery image is not in this media library and was skipped."
+msgid_plural "%d gallery images are not in this media library and were skipped."
+msgstr[0] "%d galleriakuva puuttuu tästä mediakirjastosta, ja se ohitettiin."
+msgstr[1] "%d galleriakuvaa puuttuu tästä mediakirjastosta, ja ne ohitettiin."
+
+msgid "This file is not a BundleBoss export."
+msgstr "Tämä tiedosto ei ole BundleBoss-vienti."
+
+msgid "This export was made by a newer BundleBoss version. Update the plugin first."
+msgstr "Tämä vienti on tehty uudemmalla BundleBoss-versiolla. Päivitä lisäosa ensin."
+
+msgid "The export contains no bundles."
+msgstr "Viennissä ei ole paketteja."
+
+msgid "Products to offer"
+msgstr "Tarjottavat tuotteet"
+
+msgid "Discount"
+msgstr "Alennus"
+
+msgid "off the extras when added together"
+msgstr "lisätuotteiden hinnasta, kun ne lisätään yhdessä"
+
+msgid "Each opens in a new tab, so the page in progress is not lost."
+msgstr "Jokainen avautuu uudelle välilehdelle, joten keskeneräinen sivu ei katoa."
+
+msgid "Two to four work best; extras start unticked."
+msgstr "Kahdesta neljään tuotetta toimii parhaiten; lisätuotteet ovat aluksi valitsematta."
+
+msgid "Frequently bought together"
+msgstr "Usein ostettu yhdessä"
+
+msgid "Offer products with this one"
+msgstr "Tarjoa tuotteita tämän kanssa"
+
+msgid "Under Add to cart, and again in the cart."
+msgstr "Lisää ostoskoriin -painikkeen alla ja uudelleen ostoskorissa."
+
+msgid "In a box under Add to cart."
+msgstr "Ruudussa Lisää ostoskoriin -painikkeen alla."
+
+msgctxt "bundle noun, singular"
+msgid "bundle"
+msgstr "paketti"
+
+msgid "A few products shoppers can tick to add with this %s, right above its Total."
+msgstr "Muutama tuote, jonka asiakkaat voivat valita ostettavaksi tämän kanssa (%s), suoraan Yhteensä-rivin yläpuolella."
+
+msgid "Bought together"
+msgstr "Ostettu yhdessä"
+
+msgid "Build your %s"
+msgstr "Kokoa oma %s"
+
+msgid "See the %s"
+msgstr "Katso %s"
+
+msgid "Choose items"
+msgstr "Valitse tuotteet"
+
+msgid "Rated %1$s out of 5 from %2$d review"
+msgid_plural "Rated %1$s out of 5 from %2$d reviews"
+msgstr[0] "Arvosana %1$s / 5 (%2$d arvostelu)"
+msgstr[1] "Arvosana %1$s / 5 (%2$d arvostelua)"
+
+msgid "Save %s%% when you buy them together"
+msgstr "Säästä %s %% ostamalla ne yhdessä"
+
+msgid "This item:"
+msgstr "Tämä tuote:"
+
+msgid "In your cart"
+msgstr "Ostoskorissa"
+
+msgid "Choose options for “%s”"
+msgstr "Valitse vaihtoehdot tuotteelle ”%s”"
+
+msgid "Options for %s"
+msgstr "Valinnat: %s"
+
+msgid "Express pay returns when nothing is ticked."
+msgstr "Pikamaksu palaa näkyviin, kun mitään ei ole valittu."
+
+msgid "The discount applies once this item is in your cart."
+msgstr "Alennus on voimassa, kun tämä tuote on ostoskorissa."
+
+msgid "Add selected to cart"
+msgstr "Lisää valitut ostoskoriin"
+
+msgid "Choose items to buy together"
+msgstr "Valitse yhdessä ostettavat tuotteet"
+
+msgid "%d item added to your cart."
+msgid_plural "%d items added to your cart."
+msgstr[0] "%d tuote lisätty ostoskoriin."
+msgstr[1] "%d tuotetta lisätty ostoskoriin."
+
+msgid "%1$d extra with your %2$s: +%3$s"
+msgid_plural "%1$d extras with your %2$s: +%3$s"
+msgstr[0] "%1$d lisätuote (%2$s): +%3$s"
+msgstr[1] "%1$d lisätuotetta (%2$s): +%3$s"
+
+msgid "Add %d item to cart"
+msgid_plural "Add %d items to cart"
+msgstr[0] "Lisää %d tuote ostoskoriin"
+msgstr[1] "Lisää %d tuotetta ostoskoriin"
+
+msgid "Add both to cart"
+msgstr "Lisää molemmat ostoskoriin"
+
+msgid "Add all %d to cart"
+msgid_plural "Add all %d to cart"
+msgstr[0] "Lisää kaikki %d ostoskoriin"
+msgstr[1] "Lisää kaikki %d ostoskoriin"
+
+msgid "Bought together with %s"
+msgstr "Ostettu yhdessä: %s"
+
+msgid "%1$s isn't available in %2$s."
+msgstr "%1$s ei ole saatavilla vaihtoehdossa %2$s."
+
+msgid "%s%% off"
+msgstr "%s %% alennus"
+
+msgid "In a box under Add to cart on simple and variable pages, above the Total on bundle pages. Each product sets its own picks in its BundleBoss tab."
+msgstr "Ruudussa Lisää ostoskoriin -painikkeen alla perus- ja muunnelmatuotteiden sivuilla, Yhteensä-rivin yläpuolella pakettisivuilla. Jokainen tuote määrittää omat valintansa BundleBoss-välilehdellään."
+
+msgid "Most shown"
+msgstr "Näytetään enintään"
+
+msgid "Extras start"
+msgstr "Lisätuotteet aluksi"
+
+msgid "Unticked, always"
+msgstr "Aina valitsematta"
+
+msgid "You have unsaved changes"
+msgstr "Sinulla on tallentamattomia muutoksia"
+
+msgid "an option"
+msgstr "vaihtoehto"
+
+msgid "Also added: %s."
+msgstr "Lisätty myös: %s."
+
+msgid "Make your first bundle"
+msgstr "Tee ensimmäinen pakettisi"
+
+msgid "The guided set-up walks you through it: products, saving, done."
+msgstr "Ohjattu käyttöönotto opastaa vaihe vaiheelta: tuotteet, tallennus, valmis."
+
+msgid "Create your first bundle"
+msgstr "Luo ensimmäinen pakettisi"
+
+msgid "Place a test order"
+msgstr "Tee testitilaus"
+
+msgid "Order it like a shopper would; any test payment will do."
+msgstr "Tilaa kuten asiakas tilaisi; mikä tahansa testimaksu käy."
+
+msgid "Order it yourself"
+msgstr "Tilaa itse"
+
+msgid "Your first bundle"
+msgstr "Ensimmäinen pakettisi"
+
+msgid "Dismiss this guide for good"
+msgstr "Sulje tämä opas pysyvästi"
+
+msgid "All three done: your bundle is live and selling. Dismiss this guide whenever you like."
+msgstr "Kaikki kolme tehty: pakettisi on julkaistu ja myynnissä. Voit sulkea tämän oppaan milloin haluat."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or as many as they like."
+msgstr "Asiakkaat maksavat %1$s, valitsivatpa he %2$d tai niin monta kuin haluavat."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or %3$d items."
+msgstr "Asiakkaat maksavat %1$s, valitsivatpa he %2$d tai %3$d tuotetta."
+
+msgid "Always %d items"
+msgstr "Aina %d tuotetta"
+
+msgid "Price each item"
+msgstr "Hinnoittele tuotteittain"
+
+msgid "This is intended"
+msgstr "Näin on tarkoitus"
+
+msgid "Same price for %d or more items"
+msgstr "Sama hinta, kun tuotteita on %d tai enemmän"
+
+msgid "Same price for %1$d to %2$d items"
+msgstr "Sama hinta, kun tuotteita on %1$d-%2$d"
+
+msgid "%d bundle charges the same price however many items a shopper picks."
+msgid_plural "%d bundles charge the same price however many items a shopper picks."
+msgstr[0] "%d paketti veloittaa saman hinnan riippumatta siitä, montako tuotetta asiakas valitsee."
+msgstr[1] "%d pakettia veloittaa saman hinnan riippumatta siitä, montako tuotetta asiakas valitsee."
+
+msgid "Review the bundle"
+msgid_plural "Review the bundles"
+msgstr[0] "Tarkista paketti"
+msgstr[1] "Tarkista paketit"
+
+msgid "This combination is currently unavailable"
+msgstr "Tämä yhdistelmä ei ole tällä hetkellä saatavilla"
+
+msgid "You save %s by buying together"
+msgstr "Säästät %s ostamalla yhdessä"
+
+msgid "Bought separately: %s"
+msgstr "Erikseen ostettuna: %s"
+
+msgid "Add %s to cart"
+msgstr "Lisää %s ostoskoriin"
+
+msgid "Only 1 left"
+msgstr "Vain 1 jäljellä"
+
+msgid "Only {n} left"
+msgstr "Vain {n} jäljellä"
+
+msgid "Not enough stock for one or more of your selections."
+msgstr "Yhtä tai useampaa valintaasi ei ole tarpeeksi varastossa."
+
+msgid "Choose your %s"
+msgstr "Valitse %s"
+
+msgid "Enter your %s"
+msgstr "Kirjoita %s"
+
+msgid "Add a file"
+msgstr "Lisää tiedosto"
+
+msgid "Tick this box"
+msgstr "Valitse tämä ruutu"
+
+msgid "Fill this in"
+msgstr "Täytä tämä"
+
+msgid "%s choice still needed."
+msgid_plural "%s choices still needed."
+msgstr[0] "%s valinta vielä tekemättä."
+msgstr[1] "%s valintaa vielä tekemättä."
+
+msgid "%s still to choose"
+msgid_plural "%s still to choose"
+msgstr[0] "Valitse vielä %s"
+msgstr[1] "Valitse vielä %s"
+
+msgid "%s too many"
+msgstr "%s liikaa"
+
+msgid "Finish this item to add your %s."
+msgstr "Viimeistele tämä tuote, jotta %s voidaan lisätä ostoskoriin."
+
+msgid "Add at least one item to your %s."
+msgstr "Lisää vähintään yksi tuote, sillä %s on vielä tyhjä."
+
+msgid "The bundle could not be added to the cart. Please try again."
+msgstr "Pakettia ei voitu lisätä ostoskoriin. Yritä uudelleen."
+
+msgid "We couldn't reach the shop. Check your connection and try again."
+msgstr "Kauppaan ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen."
+
+msgid "Something on the shop stopped the bundle being added. Please try again, or contact the shop."
+msgstr "Jokin kaupassa esti paketin lisäämisen. Yritä uudelleen tai ota yhteyttä kauppaan."
+
+msgid "Could not update your cart."
+msgstr "Ostoskoria ei voitu päivittää."
+
+msgid "Bundle added to your cart."
+msgstr "Paketti lisätty ostoskoriin."
+
+msgid "Add %1$s more %2$s to unlock %3$s% off"
+msgstr "Lisää vielä %1$s (%2$s), niin saat %3$s % alennuksen"
+
+msgid "Add %1$s more %2$s to reach %3$s% off"
+msgstr "Lisää vielä %1$s (%2$s), niin pääset %3$s % alennukseen"
+
+msgid "%s added to your cart"
+msgstr "%s lisätty ostoskoriin"
+
+msgid "%s updated in your cart"
+msgstr "%s päivitetty ostoskorissa"
+
+msgid "Editing"
+msgstr "Muokataan"
+
+msgid "Update"
+msgstr "Päivitä"
+
+msgid "Update %s"
+msgstr "Päivitä %s"
+
+msgid "Update %1$d %2$s"
+msgstr "Päivitä %2$s (%1$d)"
+
+msgid "Cart · %1$s %2$s · %3$s"
+msgstr "Ostoskori · %2$s: %1$s · %3$s"
+
+msgid "Checkout · %s"
+msgstr "Kassa · %s"
+
+msgid "%1$d %2$s · %3$s"
+msgid_plural "%1$d %2$s · %3$s"
+msgstr[0] "%2$s: %1$d · %3$s"
+msgstr[1] "%2$s: %1$d · %3$s"
+
+msgid "Checkout"
+msgstr "Kassa"
+
+msgid "%s item"
+msgstr "%s tuote"
+
+msgid "%s items"
+msgstr "%s tuotetta"
+
+msgid "Reduce quantity of %s"
+msgstr "Vähennä tuotteen %s määrää"
+
+msgid "Increase quantity of %s"
+msgstr "Lisää tuotteen %s määrää"
+
+msgid "Add back"
+msgstr "Lisää takaisin"
+
+msgid "Add back %s"
+msgstr "Lisää takaisin: %s"
+
+msgid "Removed: %s"
+msgstr "Poistettu: %s"
+
+msgid "Added back: %s"
+msgstr "Lisätty takaisin: %s"
+
+msgid "Your %s"
+msgstr "Omat %s"
+
+msgid "Decrease quantity"
+msgstr "Vähennä määrää"
+
+msgid "Increase quantity"
+msgstr "Lisää määrää"
+
+msgid "Link copied ✓"
+msgstr "Linkki kopioitu ✓"
+
+msgid "Copy this link:"
+msgstr "Kopioi tämä linkki:"
+
+msgid "View the design larger"
+msgstr "Näytä malli suurempana"
+
+msgid "The options did not load."
+msgstr "Vaihtoehtoja ei voitu ladata."
+
+msgid "Try again"
+msgstr "Yritä uudelleen"
+
+msgid "Pages"
+msgstr "Sivut"
+
+msgid "Page %s"
+msgstr "Sivu %s"
+
+msgid "%1$s to %2$s of %3$s"
+msgstr "%1$s-%2$s / %3$s"
+
+msgid "Showing %1$s to %2$s of %3$s"
+msgstr "Näytetään %1$s-%2$s / %3$s"
+
+msgid "No options found."
+msgstr "Vaihtoehtoja ei löytynyt."
+
+msgid "Please choose again."
+msgstr "Valitse uudelleen."
+
+msgid "Check compatibility"
+msgstr "Tarkista yhteensopivuus"
+
+msgid "Uploading…"
+msgstr "Ladataan…"
+
+msgid "Upload failed"
+msgstr "Lataus epäonnistui"
+
+msgid "Please choose a photo: %s."
+msgstr "Valitse kuva: %s."
+
+msgid "Add your photo to continue"
+msgstr "Lisää kuvasi jatkaaksesi"
+
+msgid "Still to choose: %s"
+msgstr "Vielä valittavana: %s"
+
+msgctxt "a photo still to add, in the Still to choose list"
+msgid "photo"
+msgstr "kuva"
+
+msgctxt "joins the choices in the Still to choose list"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Please select at least %1$d item for %2$s."
+msgid_plural "Please select at least %1$d items for %2$s."
+msgstr[0] "%2$s: valitse vähintään %1$d tuote."
+msgstr[1] "%2$s: valitse vähintään %1$d tuotetta."
+
+msgid "Please complete all selections for %s."
+msgstr "%s: tee kaikki valinnat."
+
+msgid "Invalid variation selected."
+msgstr "Valittu muunnelma ei kelpaa."
+
+msgid "Sorry, \"%1$s (%2$s)\" is out of stock."
+msgstr "Valitettavasti ”%1$s (%2$s)” on loppunut varastosta."
+
+msgid "An invalid option was selected."
+msgstr "Valittu vaihtoehto ei kelpaa."
+
+msgid "Sorry, only %1$d of \"%2$s (%3$s)\" still available."
+msgstr "Valitettavasti tuotetta ”%2$s (%3$s)” on jäljellä vain %1$d."
+
+msgid "Please choose at least %1$d item for %2$s."
+msgid_plural "Please choose at least %1$d items for %2$s."
+msgstr[0] "%2$s: valitse vähintään %1$d tuote."
+msgstr[1] "%2$s: valitse vähintään %1$d tuotetta."
+
+msgid "Please choose at most %1$d item for %2$s."
+msgid_plural "Please choose at most %1$d items for %2$s."
+msgstr[0] "%2$s: valitse enintään %1$d tuote."
+msgstr[1] "%2$s: valitse enintään %1$d tuotetta."
+
+msgid "Included on every item: %s"
+msgstr "Mukana jokaisessa tuotteessa: %s"
+
+msgid "View image"
+msgstr "Näytä kuva"
+
+msgid "Hide image"
+msgstr "Piilota kuva"
+
+msgid "Also included: %s"
+msgstr "Myös mukana: %s"
+
+msgid "Included on every item:"
+msgstr "Mukana jokaisessa tuotteessa:"
+
+msgid "Included once for the bundle: %1$s, %2$s"
+msgstr "Mukana kerran koko paketille: %1$s, %2$s"
+
+msgid "Included once for the bundle: %s"
+msgstr "Mukana kerran koko paketille: %s"
+
+msgid "Included: %s"
+msgstr "Mukana: %s"
+
+msgid "Not on this item: %s"
+msgstr "Ei tässä tuotteessa: %s"
+
+msgid "Configure once and every unit follows. Switch off afterwards to adjust single units."
+msgstr "Määritä kerran, niin sama koskee jokaista kappaletta. Kytke pois päältä jälkeenpäin, jos haluat muokata yksittäisiä kappaleita."
+
+msgid "All the same"
+msgstr "Kaikille samat"
+
+msgctxt "bundle noun, singular"
+msgid "box"
+msgstr "laatikko"
+
+msgctxt "bundle noun, plural"
+msgid "boxes"
+msgstr "laatikot"
+
+msgctxt "bundle noun, plural"
+msgid "bundles"
+msgstr "paketit"
+
+msgid "No selections received."
+msgstr "Valintoja ei vastaanotettu."
+
+msgid "Could not add bundle to cart."
+msgstr "Pakettia ei voitu lisätä ostoskoriin."
+
+msgid "\"%s\" has been added to your cart."
+msgstr "”%s” on lisätty ostoskoriin."
+
+msgid "Slim list"
+msgstr "Kapea lista"
+
+msgid "Photo row"
+msgstr "Kuvarivi"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Grid"
+msgstr "Ruudukko"
+
+msgid "Buy 1, get the 2nd %s"
+msgstr "Osta 1, saat toisen %s"
+
+msgid "half price"
+msgstr "puoleen hintaan"
+
+msgid "at %s%% off"
+msgstr "%s %% alennuksella"
+
+msgid "Shown by the price, on the product’s card in the shop, in the cart and on the order."
+msgstr "Näkyy hinnan vieressä, tuotekortissa kaupassa, ostoskorissa ja tilauksessa."
+
+msgid "At what price"
+msgstr "Mihin hintaan"
+
+msgid "as saved"
+msgstr "tallennettu"
+
+msgid "Percentage off"
+msgstr "Prosenttialennus"
+
+msgid "With every one bought"
+msgstr "Jokaista ostettua kohden"
+
+msgid "up to"
+msgstr "enintään"
+
+msgid "Most per order"
+msgstr "Enintään tilausta kohden"
+
+msgid "per order"
+msgstr "tilausta kohden"
+
+msgid "A badge on the product’s card"
+msgstr "Merkki tuotekortissa"
+
+msgid "%1$s to %2$s"
+msgstr "%1$s - %2$s"
+
+msgid "Add %1$d, save %2$s"
+msgstr "Lisää %1$d, säästä %2$s"
+
+msgid "Add %1$d, one of them %2$s"
+msgstr "Lisää %1$d, yksi niistä %2$s"
+
+msgid "Add %1$d, %2$d of them %3$s"
+msgstr "Lisää %1$d, niistä %2$d %3$s"
+
+msgid "Add %1$d: %2$s %3$s"
+msgstr "Lisää %1$d: %2$s %3$s"
+
+msgid "%1$s %2$s, added to your cart automatically"
+msgstr "%1$s %2$s, lisätty ostoskoriin automaattisesti"
+
+msgid "Discount applied in your cart"
+msgstr "Alennus huomioitu ostoskorissa"
+
+msgid "Choose it in your cart"
+msgstr "Valitse se ostoskorissa"
+
+msgid "Choose it in your cart, then add it"
+msgstr "Valitse se ostoskorissa ja lisää se sitten"
+
+msgid "The %s is out of stock."
+msgstr "%s on loppunut varastosta."
+
+msgid "If you return an item and the rest no longer qualify for the offer, the %s saving is deducted from your refund."
+msgstr "Jos palautat tuotteen ja loput eivät enää täytä tarjouksen ehtoja, säästö %s vähennetään hyvityksestä."
+
+msgid "Options charged per item"
+msgstr "Valinnat veloitetaan kappaleelta"
+
+msgid "See details"
+msgstr "Näytä tiedot"
+
+msgid "2nd half price"
+msgstr "Toinen puoleen hintaan"
+
+msgid "2nd %s%% off"
+msgstr "Toinen %s %% alennuksella"
+
+msgid "2nd %s"
+msgstr "Toinen %s"
+
+msgid "Add %d more for free"
+msgid_plural "Add %d more for free"
+msgstr[0] "Lisää vielä %d ilmaiseksi"
+msgstr[1] "Lisää vielä %d ilmaiseksi"
+
+msgid "Add %1$d more, get it %2$s"
+msgid_plural "Add %1$d more, get them %2$s"
+msgstr[0] "Lisää vielä %1$d, saat sen %2$s"
+msgstr[1] "Lisää vielä %1$d, saat ne %2$s"
+
+msgid "Add %1$d more, %2$d of them %3$s"
+msgstr "Lisää vielä %1$d, niistä %2$d %3$s"
+
+msgid "Add %1$d more, one of them %2$s"
+msgstr "Lisää vielä %1$d, yksi niistä %2$s"
+
+msgid "Add %1$d for %2$s"
+msgid_plural "Add %1$d for %2$s"
+msgstr[0] "Lisää %1$d hintaan %2$s"
+msgstr[1] "Lisää %1$d hintaan %2$s"
+
+msgid "Add %d, free"
+msgid_plural "Add %d, free"
+msgstr[0] "Lisää %d ilmaiseksi"
+msgstr[1] "Lisää %d ilmaiseksi"
+
+msgid "Add %1$d, options %2$s"
+msgid_plural "Add %1$d, options %2$s"
+msgstr[0] "Lisää %1$d, valinnat %2$s"
+msgstr[1] "Lisää %1$d, valinnat %2$s"
+
+msgid "You’ve qualified for a free gift. Choose it in your cart."
+msgstr "Olet ansainnut ilmaisen lahjan. Valitse se ostoskorissa."
+
+msgid "You’ve qualified for a gift. Choose it in your cart."
+msgstr "Olet ansainnut lahjan. Valitse se ostoskorissa."
+
+msgid "Offer applied: %1$d %2$s in your cart."
+msgid_plural "Offer applied: %1$d %2$s in your cart."
+msgstr[0] "Tarjous käytössä: %1$d %2$s ostoskorissa."
+msgstr[1] "Tarjous käytössä: %1$d %2$s ostoskorissa."
+
+msgid "Offer applied: %1$s %2$s in your cart."
+msgstr "Tarjous käytössä: %1$s %2$s ostoskorissa."
+
+msgid "%d in your cart."
+msgid_plural "%d in your cart."
+msgstr[0] "%d ostoskorissa."
+msgstr[1] "%d ostoskorissa."
+
+msgid "Add %1$d more, the most expensive is %2$s"
+msgid_plural "Add %1$d more, the most expensive is %2$s"
+msgstr[0] "Lisää vielä %1$d, saat kalleimman %2$s"
+msgstr[1] "Lisää vielä %1$d, saat kalleimman %2$s"
+
+msgid "Add %1$d more, the cheapest is %2$s"
+msgid_plural "Add %1$d more, the cheapest is %2$s"
+msgstr[0] "Lisää vielä %1$d, saat edullisimman %2$s"
+msgstr[1] "Lisää vielä %1$d, saat edullisimman %2$s"
+
+msgid "Shop all products in this offer"
+msgstr "Katso kaikki tarjouksen tuotteet"
+
+msgid "Add %1$s, get %2$s %3$s"
+msgstr "Lisää %1$s, saat: %2$s %3$s"
+
+msgid "your free gift"
+msgstr "ilmainen lahjasi"
+
+msgid "your gift"
+msgstr "lahjasi"
+
+msgid "your free %s"
+msgstr "%s (ilmainen)"
+
+msgid "your %s from the offer"
+msgstr "%s (tarjouksesta)"
+
+msgid "Not in your order yet: %s. Choose it in your cart."
+msgid_plural "Not in your order yet: %s. Choose them in your cart."
+msgstr[0] "Ei vielä tilauksessa: %s. Valitse se ostoskorissa."
+msgstr[1] "Ei vielä tilauksessa: %s. Valitse ne ostoskorissa."
+
+msgctxt "offer status"
+msgid "Archived"
+msgstr "Arkistoitu"
+
+msgid "Running"
+msgstr "Käynnissä"
+
+msgid "Scheduled"
+msgstr "Ajastettu"
+
+msgid "Paused"
+msgstr "Pysäytetty"
+
+msgid "Archived"
+msgstr "Arkistoitu"
+
+msgid "%d offer archived."
+msgid_plural "%d offers archived."
+msgstr[0] "%d tarjous arkistoitu."
+msgstr[1] "%d tarjousta arkistoitu."
+
+msgid "%d offer restored, paused."
+msgid_plural "%d offers restored, paused."
+msgstr[0] "%d tarjous palautettu pysäytettynä."
+msgstr[1] "%d tarjousta palautettu pysäytettyinä."
+
+msgid "%d offer paused."
+msgid_plural "%d offers paused."
+msgstr[0] "%d tarjous pysäytetty."
+msgstr[1] "%d tarjousta pysäytetty."
+
+msgid "%d offer running."
+msgid_plural "%d offers running."
+msgstr[0] "%d tarjous käynnissä."
+msgstr[1] "%d tarjousta käynnissä."
+
+msgid "%d offer deleted."
+msgid_plural "%d offers deleted."
+msgstr[0] "%d tarjous poistettu."
+msgstr[1] "%d tarjousta poistettu."
+
+msgid "Search offers by name, product, category, tag or brand"
+msgstr "Hae tarjouksia nimen, tuotteen, osaston, avainsanan tai tuotemerkin mukaan"
+
+msgid "Search offers"
+msgstr "Hae tarjouksia"
+
+msgid "Type"
+msgstr "Tyyppi"
+
+msgid "All types (%s)"
+msgstr "Kaikki tyypit (%s)"
+
+msgid "Offers by status"
+msgstr "Tarjoukset tilan mukaan"
+
+msgid "Filtering this page. Press Enter to search all %s offers."
+msgstr "Suodatetaan tätä sivua. Hae kaikista %s tarjouksesta painamalla Enter."
+
+msgid "Restore"
+msgstr "Palauta"
+
+msgid "Pause"
+msgstr "Pysäytä"
+
+msgid "Run"
+msgstr "Käynnistä"
+
+msgid "Archive"
+msgstr "Arkistoi"
+
+msgid "Select every offer on this page"
+msgstr "Valitse kaikki tämän sivun tarjoukset"
+
+msgid "Select"
+msgstr "Valitse"
+
+msgid "More for %s"
+msgstr "Lisää toimintoja: %s"
+
+msgid "Status"
+msgstr "Tila"
+
+msgid "On/off"
+msgstr "Päällä/pois"
+
+msgid "Select %s"
+msgstr "Valitse %s"
+
+msgid "%s offer"
+msgid_plural "%s offers"
+msgstr[0] "%s tarjous"
+msgstr[1] "%s tarjousta"
+
+msgid "Per page"
+msgstr "Sivua kohden"
+
+msgid "Inside bundles · %d"
+msgid_plural "Inside bundles · %d"
+msgstr[0] "Paketeissa · %d"
+msgstr[1] "Paketeissa · %d"
+
+msgid "A bundle's own Buy X, get Y is set in its Bundle Promotions tab."
+msgstr "Paketin oman Osta X, saat Y -tarjouksen voi asettaa sen Paketin kampanjat -välilehdellä."
+
+msgid "No offers on this page match. Press Enter to search them all."
+msgstr "Mikään tämän sivun tarjous ei vastaa hakua. Hae kaikista painamalla Enter."
+
+msgid "No offers match."
+msgstr "Ei vastaavia tarjouksia."
+
+msgid "Clear the search to see them all."
+msgstr "Tyhjennä haku nähdäksesi kaikki."
+
+msgid "Offers for one product are set on that product, in its BundleBoss tab, and listed here too: pause any of them here."
+msgstr "Yhden tuotteen tarjoukset asetetaan tuotteessa, sen BundleBoss-välilehdellä, ja ne näkyvät myös täällä: voit pysäyttää minkä tahansa niistä täältä."
+
+msgid "Offers"
+msgstr "Tarjoukset"
+
+msgid "Not running"
+msgstr "Ei käynnissä"
+
+msgid "Set on the product"
+msgstr "Asetettu tuotteessa"
+
+msgid "Set here"
+msgstr "Asetettu täällä"
+
+msgid "That offer is gone. Reload the page."
+msgstr "Tarjousta ei enää ole. Lataa sivu uudelleen."
+
+msgid "Offer deleted."
+msgstr "Tarjous poistettu."
+
+msgid "Loading offers…"
+msgstr "Ladataan tarjouksia…"
+
+msgid "Offer badge on shop pages"
+msgstr "Tarjousmerkki kauppasivuilla"
+
+msgid "Only on products in a running offer, naming the offer."
+msgstr "Vain käynnissä olevan tarjouksen tuotteissa, tarjouksen nimellä."
+
+msgid "No offers yet"
+msgstr "Ei vielä tarjouksia"
+
+msgid "Set an offer on any product, in its BundleBoss tab."
+msgstr "Aseta tarjous mille tahansa tuotteelle sen BundleBoss-välilehdellä."
+
+msgid "%d selected"
+msgstr "%d valittu"
+
+msgid "Press again to delete for good"
+msgstr "Paina uudelleen poistaaksesi lopullisesti"
+
+msgid "Delete %d offers for good?"
+msgstr "Poistetaanko %d tarjousta lopullisesti?"
+
+msgid "The offer has ended, so the free %s is not in this cart."
+msgstr "Tarjous on päättynyt, joten ilmainen tuote %s ei ole tässä ostoskorissa."
+
+msgid "Your free %s: choose its options"
+msgstr "%s (ilmainen): valitse vaihtoehdot"
+
+msgid "Your %s from the offer: choose its options"
+msgstr "%s (tarjouksesta): valitse vaihtoehdot"
+
+msgid "%s is back at its original price."
+msgstr "%s on taas alkuperäiseen hintaan."
+
+msgid "Rebuilt from order #%s at today's prices."
+msgstr "Koottu uudelleen tilauksesta #%s tämän päivän hinnoin."
+
+msgid "Today's offer is applied again."
+msgstr "Tämän päivän tarjous on taas käytössä."
+
+msgid "Includes the %d in your cart"
+msgid_plural "Includes the %d in your cart"
+msgstr[0] "Mukana ostoskorissa jo olevat: %d"
+msgstr[1] "Mukana ostoskorissa jo olevat: %d"
+
+msgid "Add %1$d more %2$s, get it %3$s"
+msgid_plural "Add %1$d more %2$s, get them %3$s"
+msgstr[0] "Lisää vielä %1$d (%2$s), saat sen %3$s"
+msgstr[1] "Lisää vielä %1$d (%2$s), saat ne %3$s"
+
+msgid "Add %1$d more %2$s, %3$d of them %4$s"
+msgstr "Lisää vielä %1$d (%2$s), niistä %3$d %4$s"
+
+msgid "Add %1$d more %2$s, one of them %3$s"
+msgstr "Lisää vielä %1$d (%2$s), yksi niistä %3$s"
+
+msgid "save %s"
+msgstr "säästö %s"
+
+msgid "Buy %1$d, get %2$s %3$s"
+msgstr "Osta %1$d, %2$s %3$s"
+
+msgid "Get %1$s %2$s"
+msgstr "%1$s %2$s"
+
+msgid "Up to %1$d %2$s per order"
+msgid_plural "Up to %1$d %2$s per order"
+msgstr[0] "Enintään %1$d kpl %2$s tilausta kohden"
+msgstr[1] "Enintään %1$d kpl %2$s tilausta kohden"
+
+msgid "No code needed"
+msgstr "Koodia ei tarvita"
+
+msgid "The free %s was removed from your cart because the offer no longer applies."
+msgstr "Ilmainen tuote %s poistettiin ostoskorista, koska tarjous ei ole enää voimassa."
+
+msgid "The %s was removed from your cart because its offer no longer applies."
+msgstr "%s poistettiin ostoskorista, koska sen tarjous ei ole enää voimassa."
+
+msgid "Charged per item"
+msgstr "Veloitetaan kappaleelta"
+
+msgid "Total savings:"
+msgstr "Säästöt yhteensä:"
+
+msgid "If one comes back and the rest no longer make the deal, take %s off its refund."
+msgstr "Jos yksi palautetaan eivätkä loput enää täytä tarjouksen ehtoja, vähennä hyvityksestä %s."
+
+msgid "If one item of the deal comes back, its share is %s; any other one, its full price."
+msgstr "Jos yksi tarjouksen tuotteista palautetaan, sen osuus on %s; muiden osalta koko hinta."
+
+msgid "If one item of the deal comes back, its share is %s."
+msgstr "Jos yksi tarjouksen tuotteista palautetaan, sen osuus on %s."
+
+msgid "If you return the %1$s and the rest no longer qualify for the offer, the %2$s saving is deducted from your refund."
+msgstr "Jos palautat tuotteen %1$s ja loput eivät enää täytä tarjouksen ehtoja, säästö %2$s vähennetään hyvityksestä."
+
+msgid "Got it"
+msgstr "Selvä"
+
+msgid "Skip tour"
+msgstr "Ohita esittely"
+
+msgid "Add a product"
+msgstr "Lisää tuote"
+
+msgid "BundleBoss is ready. Add a new product, pick the Bundle type, and this short tour will walk you through the rest."
+msgstr "BundleBoss on valmis. Lisää uusi tuote ja valitse tyypiksi Paketti, niin tämä lyhyt esittely näyttää loput."
+
+msgid "Pick the Bundle type"
+msgstr "Valitse tyypiksi Paketti"
+
+msgid "Choose “Bundle” here. The product data tabs below switch to bundle mode the moment you do."
+msgstr "Valitse tästä ”Paketti”. Alla olevat tuotetietojen välilehdet vaihtuvat pakettitilaan heti, kun teet sen."
+
+msgid "Add your items"
+msgstr "Lisää tuotteet"
+
+msgid "Bundle Items is where the bundle takes shape: search for products, set quantities, and mark items optional if shoppers may leave them out."
+msgstr "Paketin tuotteet -kohdassa paketti saa muotonsa: hae tuotteita, aseta määrät ja merkitse tuotteet valinnaisiksi, jos asiakkaat saavat jättää ne pois."
+
+msgid "Decide the price"
+msgstr "Päätä hinta"
+
+msgid "Bundle Pricing sets the cost: a percentage off the items added up, a set amount off, or one fixed price for the whole bundle."
+msgstr "Paketin hinnoittelu määrää hinnan: prosenttialennus tuotteiden yhteishinnasta, kiinteä alennus tai yksi kiinteä hinta koko paketille."
+
+msgid "Publish it"
+msgstr "Julkaise"
+
+msgid "That’s it. Publish, and your product page shows the finished bundle automatically. Every screen here has “?” tips when you need detail."
+msgstr "Siinä kaikki. Julkaise, niin tuotesivu näyttää valmiin paketin automaattisesti. Jokaisessa näkymässä on ”?”-vinkkejä, kun tarvitset lisätietoja."
+
+msgid "Pack size"
+msgstr "Pakkauskoko"
+
+msgid "Selected items"
+msgstr "Valitut tuotteet"
+
+msgid "Item"
+msgstr "Tuote"
+
+msgid "Bundle discount"
+msgstr "Pakettialennus"
+
+msgid "Bundle contents: pick list"
+msgstr "Paketin sisältö: keräilylista"
+
+msgid "SKU"
+msgstr "Tuotetunnus"
+
+msgid "download"
+msgstr "ladattava"
+
+msgid "Stock reduced for bundle contents:"
+msgstr "Paketin sisällön varastoa vähennetty:"
+
+msgid "Stock restored for bundle contents:"
+msgstr "Paketin sisällön varasto palautettu:"
+
+msgid "Search products"
+msgstr "Etsi tuotteita"
+
+msgid "Bundle Items"
+msgstr "Paketin tuotteet"
+
+msgid "Bundle Pricing"
+msgstr "Paketin hinnoittelu"
+
+msgid "Bundle Promotions"
+msgstr "Paketin kampanjat"
+
+msgid "Bundle Display"
+msgstr "Paketin näkymä"
+
+msgid "Help"
+msgstr "Apua"
+
+msgid "Bundle orders so far"
+msgstr "Pakettitilauksia tähän mennessä"
+
+msgid "Your bundles are selling."
+msgstr "Pakettisi käyvät kaupaksi."
+
+msgid "If BundleBoss has been good for your shop, a short review on WordPress.org helps other shops find it. If something isn't right, tell us in the support forum and we'll fix it."
+msgstr "Jos BundleBoss on palvellut kauppaasi hyvin, lyhyt arvostelu WordPress.orgissa auttaa muita kauppoja löytämään sen. Jos jokin ei toimi, kerro siitä tukifoorumilla, niin korjaamme sen."
+
+msgid "Leave a review"
+msgstr "Jätä arvostelu"
+
+msgid "Something isn't right"
+msgstr "Jokin ei toimi"
+
+msgid "No thanks"
+msgstr "Ei kiitos"
+
+msgid "Swatch colour"
+msgstr "Värinäytteen väri"
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option."
+msgstr "Valinnainen. Kun tämä on asetettu, BundleBoss näyttää tälle vaihtoehdolle värinäytteen tekstin sijaan."
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option. Clear the field to go back to text."
+msgstr "Valinnainen. Kun tämä on asetettu, BundleBoss näyttää tälle vaihtoehdolle värinäytteen tekstin sijaan. Tyhjennä kenttä palataksesi tekstiin."
+
+msgid "Swatch"
+msgstr "Värinäyte"
+
+msgid "No file uploaded."
+msgstr "Tiedostoa ei ladattu."
+
+msgid "The file is not valid JSON."
+msgstr "Tiedosto ei ole kelvollista JSONia."
+
+msgid "The link you followed has expired."
+msgstr "Seuraamasi linkki on vanhentunut."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "BundleBoss Tools"
+msgstr "BundleBoss-työkalut"
+
+msgid "Settings saved."
+msgstr "Asetukset tallennettu."
+
+msgid "Import failed."
+msgstr "Tuonti epäonnistui."
+
+msgid "Import finished: %1$s, %2$s."
+msgstr "Tuonti valmis: %1$s, %2$s."
+
+msgid "%d bundle created"
+msgid_plural "%d bundles created"
+msgstr[0] "%d paketti luotu"
+msgstr[1] "%d pakettia luotu"
+
+msgid "%d updated"
+msgid_plural "%d updated"
+msgstr[0] "%d päivitetty"
+msgstr[1] "%d päivitetty"
+
+msgid "Back up and move your bundles, and control how they look on your storefront."
+msgstr "Varmuuskopioi ja siirrä pakettisi ja määritä, miltä ne näyttävät kaupassasi."
+
+msgid "Upgrade to BundleBoss Pro"
+msgstr "Päivitä BundleBoss Pro -versioon"
+
+msgid "You are on the free version. Pro adds the power features:"
+msgstr "Käytössäsi on ilmainen versio. Pro tuo lisää tehokkaita ominaisuuksia:"
+
+msgid "Step by step and Configurator layouts, and build a box"
+msgstr "Vaihe vaiheelta- ja Konfiguraattori-asettelut sekä oman laatikon kokoaminen"
+
+msgid "Choice slots with compatibility rules"
+msgstr "Valintapaikat yhteensopivuussäännöillä"
+
+msgid "Per-item personalisation and file uploads"
+msgstr "Tuotekohtainen personointi ja tiedostojen lataus"
+
+msgid "The variation quantity grid (order by size and colour)"
+msgstr "Muunnelmien määräruudukko (tilaus koon ja värin mukaan)"
+
+msgid "Offers across products (3 for 2 on a category, a free gift) and gift mode"
+msgstr "Tuotteiden väliset tarjoukset (3 kahden hinnalla kategoriassa, ilmainen lahja) sekä lahjatila"
+
+msgid "See Pro plans"
+msgstr "Katso Pro-hinnoittelu"
+
+msgid "Export"
+msgstr "Vie"
+
+msgid "bundle on this store"
+msgid_plural "bundles on this store"
+msgstr[0] "paketti tässä kaupassa"
+msgstr[1] "pakettia tässä kaupassa"
+
+msgid "Download them all as one portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site."
+msgstr "Lataa kaikki yhtenä siirrettävänä JSON-tiedostona: tuotteet, valintavalikoimat, säännöt, hinnoittelu ja kampanjat. Käytä sitä varmuuskopiona tai siirtääksesi paketit toiselle sivustolle."
+
+msgid "Download export"
+msgstr "Lataa vientitiedosto"
+
+msgid "Import"
+msgstr "Tuo"
+
+msgid "Upload a BundleBoss export. Existing bundles are updated, new ones are created as drafts."
+msgstr "Lähetä BundleBoss-vientitiedosto. Olemassa olevat paketit päivitetään, uudet luodaan luonnoksina."
+
+msgid "How matching works"
+msgstr "Miten yhdistäminen toimii"
+
+msgid "Bundles are matched by slug: existing ones are updated, new ones are created, and each keeps the status it was exported with (published, draft or private). Products are matched by SKU, then slug. Images are re-linked when the same file exists in this media library (always true when restoring on the same site); they are never downloaded. Anything that cannot be found on this site is reported after the import, never guessed."
+msgstr "Paketit yhdistetään polkutunnuksen perusteella: olemassa olevat päivitetään, uudet luodaan, ja kukin säilyttää tilan, jolla se vietiin (julkaistu, luonnos tai yksityinen). Tuotteet yhdistetään tuotetunnuksen ja sitten polkutunnuksen perusteella. Kuvat linkitetään uudelleen, kun sama tiedosto on tämän sivuston mediakirjastossa (aina, kun palautetaan samalle sivustolle); niitä ei koskaan ladata. Kaikki, mitä tältä sivustolta ei löydy, raportoidaan tuonnin jälkeen eikä sitä koskaan arvata."
+
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+msgid "How your bundle pages look and speak on the storefront."
+msgstr "Miltä pakettisivusi näyttävät ja kuulostavat kaupassa."
+
+msgid "The accent used across the builder: buttons, highlights and links. Leave it empty for the default, which is built to sit cleanly on any theme."
+msgstr "Kokoajan korostusväri: painikkeet, korostukset ja linkit. Jätä tyhjäksi käyttääksesi oletusta, joka sopii siististi mihin tahansa teemaan."
+
+msgid "Bundle word"
+msgstr "Paketin nimitys"
+
+msgid "What your shoppers call one of these: \"box\", \"kit\", \"hamper\", \"case\". Leave empty for automatic: \"box\" for build-a-box bundles, \"bundle\" for everything else."
+msgstr "Miksi asiakkaasi kutsuvat tällaista: ”laatikko”, ”setti”, ”kori”, ”kotelo”. Jätä tyhjäksi, niin valinta on automaattinen: ”laatikko” Kokoa oma laatikko -paketeille, ”paketti” kaikelle muulle."
+
+msgid "Singular"
+msgstr "Yksikkö"
+
+msgid "box"
+msgstr "laatikko"
+
+msgid "Plural"
+msgstr "Monikko"
+
+msgid "boxes"
+msgstr "laatikot"
+
+msgid "Your shoppers see"
+msgstr "Asiakkaasi näkevät"
+
+msgid "2+ %s: 10% off"
+msgstr "2+ %s: 10 % alennus"
+
+msgid "Bundle label"
+msgstr "Pakettimerkintä"
+
+msgid "The small label that marks a bundle on your shop's product cards and above its title on its own page."
+msgstr "Pieni merkintä, joka erottaa paketin kauppasi tuotekorteissa ja sen otsikon yläpuolella sen omalla sivulla."
+
+msgid "Show it"
+msgstr "Näytä se"
+
+msgid "Rounded"
+msgstr "Pyöristetty"
+
+msgid "Friendly, the default"
+msgstr "Ystävällinen, oletus"
+
+msgid "Soft"
+msgstr "Pehmeä"
+
+msgid "Sits between the two"
+msgstr "Näiden kahden välissä"
+
+msgid "Square"
+msgstr "Neliö"
+
+msgid "Sharp and technical"
+msgstr "Terävä ja tekninen"
+
+msgid "Corner style"
+msgstr "Kulmien tyyli"
+
+msgid "How round the builder's cards, buttons and chips are. Colour swatches stay round whatever you pick."
+msgstr "Kuinka pyöreitä kokoajan kortit, painikkeet ja tunnisteet ovat. Värinäytteet pysyvät pyöreinä valinnasta riippumatta."
+
+msgid "Colours from your swatch plugin"
+msgstr "Värit värinäytelisäosastasi"
+
+msgid "Show the colours you set in Qode or VillaTheme Variation Swatches as dots in your bundles, as on your product pages."
+msgstr "Näytä Qode- tai VillaTheme Variation Swatches -lisäosassa asettamasi värit pisteinä paketeissasi, kuten tuotesivuillasi."
+
+msgid "Show them as dots"
+msgstr "Näytä pisteinä"
+
+msgid "Ready to add again"
+msgstr "Valmis lisättäväksi uudelleen"
+
+msgid "Works like any product: a quantity box, the same button after adding, no reload. Item cards stay open."
+msgstr "Toimii kuin mikä tahansa tuote: määräkenttä, sama painike lisäämisen jälkeen, ei uudelleenlatausta. Tuotekortit pysyvät auki."
+
+msgid "List the bundles in the cart"
+msgstr "Listaa ostoskorissa olevat paketit"
+
+msgid "Shows the %1$s already in the cart and a %2$s button. Item cards fold."
+msgstr "Näyttää ostoskorissa jo olevat %1$s ja painikkeen ”%2$s”. Tuotekortit taittuvat kiinni."
+
+msgid "Build a new %s"
+msgstr "Kokoa uusi %s"
+
+msgid "After adding to the cart"
+msgstr "Ostoskoriin lisäämisen jälkeen"
+
+msgid "What the bundle page does once a bundle is in the cart."
+msgstr "Mitä pakettisivu tekee, kun paketti on ostoskorissa."
+
+msgid "Optional items"
+msgstr "Valinnaiset tuotteet"
+
+msgid "Items a shopper can leave out of a bundle. Turn this off to start them left out, so shoppers add the ones they want."
+msgstr "Tuotteet, jotka asiakas voi jättää paketista pois. Poista tämä käytöstä, niin ne ovat aluksi pois ja asiakkaat lisäävät haluamansa."
+
+msgid "Start them included"
+msgstr "Aluksi mukana"
+
+msgid "Data"
+msgstr "Tiedot"
+
+msgid "Delete all BundleBoss data when the plugin is uninstalled"
+msgstr "Poista kaikki BundleBoss-tiedot, kun lisäosan asennus poistetaan"
+
+msgid "Off by default. Deactivating or uninstalling normally keeps every bundle safe. Turn this on only if you want uninstalling to permanently remove all bundle products, their configuration and plugin settings."
+msgstr "Oletuksena pois päältä. Käytöstä poistaminen tai asennuksen poisto säilyttää normaalisti jokaisen paketin. Ota tämä käyttöön vain, jos haluat asennuksen poiston poistavan pysyvästi kaikki pakettituotteet, niiden määritykset ja lisäosan asetukset."
+
+msgid "Uninstalling will permanently delete your %d bundle and every setting. Download an export first."
+msgid_plural "Uninstalling will permanently delete all %d bundles and every setting. Download an export first."
+msgstr[0] "Asennuksen poisto poistaa pysyvästi %d paketin ja kaikki asetukset. Lataa ensin vientitiedosto."
+msgstr[1] "Asennuksen poisto poistaa pysyvästi kaikki %d pakettia ja kaikki asetukset. Lataa ensin vientitiedosto."
+
+msgid "%s (included)"
+msgstr "%s (sisältyy)"
+
+msgid "Dismiss"
+msgstr "Sulje"
+
+msgid "What's new"
+msgstr "Uutta"
+
+msgid "Add to cart like any product"
+msgstr "Lisää ostoskoriin kuten mikä tahansa tuote"
+
+msgid "A quantity box, and the same button after adding. Choose it in Tools > Appearance."
+msgstr "Määräkenttä ja sama painike lisäämisen jälkeen. Valitse se kohdassa Työkalut > Ulkoasu."
+
+msgid "Free gifts by spend now show at the top of the cart."
+msgstr "Ostosummaan perustuvat ilmaiset lahjat näkyvät nyt ostoskorin yläosassa."
+
+msgid "This bundle is currently unavailable."
+msgstr "Tämä paketti ei ole tällä hetkellä saatavilla."
+
+msgid "Sale Ending in"
+msgstr "Ale päättyy"
+
+msgid "Days"
+msgstr "Päivää"
+
+msgid "Hrs"
+msgstr "Tuntia"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Sec"
+msgstr "Sek"
+
+msgid "1 %1$s: %2$s%% off"
+msgstr "1 %1$s: %2$s %% alennus"
+
+msgid "%s off"
+msgstr "%s alennus"
+
+msgid "%1$d+ %2$s: %3$s%% off"
+msgstr "%1$d+ %2$s: %3$s %% alennus"
+
+msgid "In this bundle"
+msgstr "Tässä paketissa"
+
+msgid "Choose a size · %s"
+msgstr "Valitse koko · %s"
+
+msgid "Choose a size · %1$s to %2$s"
+msgstr "Valitse koko · %1$s - %2$s"
+
+msgid "Add %1$d to %2$d"
+msgstr "Lisää %1$d-%2$d"
+
+msgid "Add %d"
+msgstr "Lisää %d"
+
+msgid "Add at least %d"
+msgstr "Lisää vähintään %d"
+
+msgid "Add up to %d"
+msgstr "Lisää enintään %d"
+
+msgid "Choose 1 option · quantity %d or more"
+msgstr "Valitse 1 vaihtoehto · määrä %d tai enemmän"
+
+msgid "Choose 1 option · quantity %1$d to %2$d"
+msgstr "Valitse 1 vaihtoehto · määrä %1$d-%2$d"
+
+msgid "Choose 1 option · quantity %d"
+msgstr "Valitse 1 vaihtoehto · määrä %d"
+
+msgid "Choose 1 option"
+msgstr "Valitse 1 vaihtoehto"
+
+msgid "Choose %d or more"
+msgstr "Valitse %d tai enemmän"
+
+msgid "Include %s"
+msgstr "Ota %s mukaan"
+
+msgid "Editing %1$d identical %2$s"
+msgstr "Muokataan kerralla %1$d samanlaista: %2$s"
+
+msgid "In your %s"
+msgstr "Oma %s"
+
+msgid "What's inside"
+msgstr "Sisältö"
+
+msgid "Total"
+msgstr "Yhteensä"
+
+msgid "How many?"
+msgstr "Kuinka monta?"
+
+msgid "Bundle quantity"
+msgstr "Pakettien määrä"
+
+msgid "Start another %s"
+msgstr "Aloita uusi %s"
+
+msgid "Picks cleared"
+msgstr "Valinnat tyhjennetty"
+
+msgid "The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help."
+msgstr "Paketin kokoaja ei latautunut. Päivitä sivu. Jos ongelma toistuu, ota yhteyttä, niin autamme."
+
+msgid "This bundle builder needs JavaScript enabled to choose options and add it to your cart."
+msgstr "Paketin kokoaja vaatii JavaScriptin vaihtoehtojen valitsemiseen ja ostoskoriin lisäämiseen."
+
+msgid "You Might Also Like"
+msgstr "Saattaisit myös tykätä"
+
+msgid "Previous"
+msgstr "Edellinen"
+
+msgid "Configure →"
+msgstr "Määritä →"
+
+msgid "Gift message"
+msgstr "Lahjaviesti"
+
+msgid "Choose an option"
+msgstr "Valitse"
+
+msgid "Add gift wrap"
+msgstr "Lisää lahjapaketointi"
+
+msgid "Personalisation"
+msgstr "Personointi"
+
+msgid "Invalid choice slot."
+msgstr "Virheellinen valintapaikka."
+
+msgid "%d%% off"
+msgstr "%d %% alennus"
+
+msgid "Sale"
+msgstr "Alennus"
+
+msgid "Popular"
+msgstr "Suosittu"
+
+msgid "Limited to %1$d by your %2$s choice"
+msgstr "Enintään %1$d valintasi perusteella (%2$s)"
+
+msgid "This product is not available for this slot."
+msgstr "Tätä tuotetta ei voi valita tähän kohtaan."
+
+msgid "%d more item"
+msgid_plural "%d more items"
+msgstr[0] "%d tuote lisää"
+msgstr[1] "%d tuotetta lisää"
+
+msgid "Upgrade for %s"
+msgstr "Vaihda isompaan (+%s)"
+
+msgid "Upgrade"
+msgstr "Vaihda isompaan"
+
+msgid "%1$s · %2$s each"
+msgstr "%1$s · %2$s/kpl"
+
+msgid "Your box is full. %s less per item, and your picks stay."
+msgstr "Laatikko on täynnä. %s vähemmän kappaleelta, ja valintasi säilyvät."
+
+msgid "%1$s · %2$d more items"
+msgstr "%1$s · %2$d tuotetta lisää"
+
+msgid "Your box is full. Your picks stay."
+msgstr "Laatikko on täynnä. Valintasi säilyvät."
+
+msgid "%1$s chosen. Pick %2$d more."
+msgstr "%1$s valittu. Valitse vielä %2$d."
+
+msgid "Buy one, get one free"
+msgstr "Osta yksi, saat toisen ilmaiseksi"
+
+msgid "Buy %1$d, get %2$d free"
+msgstr "Osta %1$d, saat %2$d ilmaiseksi"
+
+msgid "Buy %1$d, get %2$d at %3$d%% off"
+msgstr "Osta %1$d, saat %2$d kpl %3$d %% alennuksella"
+
+msgid "your box"
+msgstr "laatikkosi"
+
+msgid "Please choose a size for \"%s\"."
+msgstr "Valitse koko kohtaan ”%s”."
+
+msgid "Please add items to \"%s\"."
+msgstr "Lisää tuotteita kohtaan ”%s”."
+
+msgid "Please add at least %1$d item to \"%2$s\"."
+msgid_plural "Please add at least %1$d items to \"%2$s\"."
+msgstr[0] "Lisää vähintään %1$d tuote kohtaan ”%2$s”."
+msgstr[1] "Lisää vähintään %1$d tuotetta kohtaan ”%2$s”."
+
+msgid "You can add at most %1$d to \"%2$s\"."
+msgstr "Voit lisätä kohtaan ”%2$s” enintään %1$d."
+
+msgid "Please choose at most %1$d different item for \"%2$s\"."
+msgid_plural "Please choose at most %1$d different items for \"%2$s\"."
+msgstr[0] "Valitse kohtaan ”%2$s” enintään %1$d eri tuote."
+msgstr[1] "Valitse kohtaan ”%2$s” enintään %1$d eri tuotetta."
+
+msgid "An item chosen for \"%s\" is not available."
+msgstr "Kohtaan ”%s” valittu tuote ei ole saatavilla."
+
+msgid "You can add at most %1$d of each item to \"%2$s\"."
+msgstr "Voit lisätä kohtaan ”%2$s” kutakin tuotetta enintään %1$d."
+
+msgid "An item in this box is no longer available. Please refresh the page."
+msgstr "Jokin tämän laatikon tuote ei ole enää saatavilla. Päivitä sivu."
+
+msgid "Please choose options for \"%s\"."
+msgstr "Valitse vaihtoehdot kohteelle ”%s”."
+
+msgctxt "the size of a build-your-own box (small, medium, large), on its cart line"
+msgid "Size"
+msgstr "Koko"
+
+msgid "Choose a size to start"
+msgstr "Aloita valitsemalla koko"
+
+msgid "%1$s of %2$s kinds"
+msgstr "%1$s / %2$s eri tuotetta"
+
+msgid "add %1$s more for %2$s% off"
+msgstr "lisää vielä %1$s, niin saat %2$s % alennusta"
+
+msgid "biggest saving"
+msgstr "suurin säästö"
+
+msgid "%1$s+ items: %2$s%% off"
+msgstr "%1$s+ tuotetta: %2$s %% alennus"
+
+msgid "%s%%"
+msgstr "%s %%"
+
+msgid "Choose a size"
+msgstr "Valitse koko"
+
+msgid "Now fill it"
+msgstr "Täytä nyt"
+
+msgid "Search items…"
+msgstr "Etsi tuotteita…"
+
+msgid "Search items"
+msgstr "Etsi tuotteita"
+
+msgid "View %s larger"
+msgstr "Näytä %s suurempana"
+
+msgid "Select options for %s"
+msgstr "Valitse vaihtoehdot: %s"
+
+msgid "%s chosen"
+msgid_plural "%s chosen"
+msgstr[0] "%s valittu"
+msgstr[1] "%s valittua"
+
+msgid "You’ve picked %1$d of %2$d. Remove one to add another."
+msgstr "Valittu %1$d/%2$d. Poista yksi, jotta voit lisätä toisen."
+
+msgid "Choose options for %s"
+msgstr "Valitse vaihtoehdot: %s"
+
+msgid "Remove one %s"
+msgstr "Poista yksi: %s"
+
+msgid "Quantity of %s"
+msgstr "Määrä: %s"
+
+msgid "Add one %s"
+msgstr "Lisää yksi: %s"
+
+msgid "No items match your search."
+msgstr "Haulla ei löytynyt tuotteita."
+
+msgid "Choose %d"
+msgstr "Valitse %d"
+
+msgid "Choose up to %d"
+msgstr "Valitse enintään %d"
+
+msgid "Choose at least %d"
+msgstr "Valitse vähintään %d"
+
+msgid "The choice you picked for \"%s\" is no longer available. Please refresh the page to see the current choices."
+msgstr "Kohteelle ”%s” tekemäsi valinta ei ole enää saatavilla. Päivitä sivu nähdäksesi nykyiset vaihtoehdot."
+
+msgid "An invalid option was selected for \"%s\"."
+msgstr "Kohteelle ”%s” valittiin virheellinen vaihtoehto."
+
+msgid "Your box"
+msgstr "Laatikkosi"
+
+msgid "option"
+msgstr "vaihtoehto"
+
+msgid "%s added to your cart."
+msgstr "%s lisätty ostoskoriin."
+
+msgid "Choose %s"
+msgstr "Valitse %s"
+
+msgid "You may also like"
+msgstr "Saattaisit myös tykätä"
+
+msgid "Choose"
+msgstr "Valitse"
+
+msgctxt "a list of file types"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgctxt "the last of a list of file types"
+msgid "%1$s or %2$s"
+msgstr "%1$s tai %2$s"
+
+msgid "%1$s, up to %2$s MB"
+msgstr "%1$s, enintään %2$s Mt"
+
+msgid "Required"
+msgstr "Pakollinen"
+
+msgid "Width"
+msgstr "Leveys"
+
+msgid "Height"
+msgstr "Korkeus"
+
+msgid "Choose a photo"
+msgstr "Valitse kuva"
+
+msgid "Choose file"
+msgstr "Valitse tiedosto"
+
+msgid "or drag it here"
+msgstr "tai vedä se tähän"
+
+msgid "Download template"
+msgstr "Lataa mallipohja"
+
+msgid "per character"
+msgstr "merkiltä"
+
+msgid "per square %s"
+msgstr "/%s²"
+
+msgid "per unit entered"
+msgstr "syötetyltä yksiköltä"
+
+msgid "Your build"
+msgstr "Kokoonpanosi"
+
+msgid "Start choosing"
+msgstr "Aloita valinta"
+
+msgid "item in your build"
+msgstr "tuote kokoonpanossa"
+
+msgid "items in your build"
+msgstr "tuotetta kokoonpanossa"
+
+msgid "Lowest price"
+msgstr "Alin hinta"
+
+msgctxt "shopper price line, as in Save £5"
+msgid "Save"
+msgstr "Säästä"
+
+msgid "Selected"
+msgstr "Valittu"
+
+msgid "Bundle steps"
+msgstr "Paketin vaiheet"
+
+msgid "Share this build"
+msgstr "Jaa tämä kokoonpano"
+
+msgid "Please choose a product for \"%s\"."
+msgstr "Valitse tuote kohtaan ”%s”."
+
+msgid "The selected product is not available for \"%s\"."
+msgstr "Valittu tuote ei sovi kohtaan ”%s”."
+
+msgid "Gift"
+msgstr "Lahja"
+
+msgid "Gift recipient"
+msgstr "Lahjan saaja"
+
+msgid "Gift wrap"
+msgstr "Lahjapaketointi"
+
+msgid "Gift receipt"
+msgstr "Lahjakuitti"
+
+msgid "Requested"
+msgstr "Pyydetty"
+
+msgid "This is a gift"
+msgstr "Tämä on lahja"
+
+msgid "Add the recipient's name and a message, and we include them with the order."
+msgstr "Lisää saajan nimi ja viesti, niin liitämme ne tilaukseen."
+
+msgid "Recipient name"
+msgstr "Saajan nimi"
+
+msgid "Include a gift receipt (no prices for the recipient)"
+msgstr "Liitä lahjakuitti (ei hintoja saajalle)"
+
+msgid "Add a run of %s across every colour"
+msgstr "Lisää koko %s kaikkiin väreihin"
+
+msgid "Subtotal"
+msgstr "Välisumma"
+
+msgid "chosen"
+msgstr "valittu"
+
+msgid "%s sold out"
+msgstr "%s: varasto loppu"
+
+msgid "Choose a total of %d"
+msgstr "Valitse yhteensä %d"
+
+msgid "Choose %1$d to %2$d in total"
+msgstr "Valitse yhteensä %1$d-%2$d"
+
+msgid "Choose up to %d in total"
+msgstr "Valitse yhteensä enintään %d"
+
+msgid "Choose at least %d in total"
+msgstr "Valitse yhteensä vähintään %d"
+
+msgid "Choose your quantities"
+msgstr "Valitse määrät"
+
+msgid "Another product"
+msgstr "Toinen tuote"
+
+msgid "Mix and match"
+msgstr "Yhdistele vapaasti"
+
+msgid "Buy A + B, get C"
+msgstr "Osta A + B, saat C"
+
+msgid "Choose a gift"
+msgstr "Valitse lahja"
+
+msgid "and"
+msgstr "ja"
+
+msgid "Free. Options you add are charged as usual."
+msgstr "Ilmainen. Lisäämäsi valinnat veloitetaan normaalisti."
+
+msgid "Free with %s"
+msgstr "Ilmaiseksi tuotteen %s kanssa"
+
+msgid "On offer with %s"
+msgstr "Tarjouksessa tuotteen %s kanssa"
+
+msgid "Add gift"
+msgstr "Lisää lahja"
+
+msgid "Choose this"
+msgstr "Valitse tämä"
+
+msgid "Added: %s"
+msgstr "Lisätty: %s"
+
+msgid "Your free %1$s could not be added: %2$s Choose it in your cart."
+msgstr "Ilmaista tuotetta %1$s ei voitu lisätä: %2$s Valitse se ostoskorissa."
+
+msgid "Choose your free gift"
+msgstr "Valitse ilmainen lahja"
+
+msgid "Choose your gift"
+msgstr "Valitse lahja"
+
+msgid "%1$d for %2$d, most expensive product free"
+msgstr "Ota %1$d, maksa %2$d, kallein tuote ilmaiseksi"
+
+msgid "%1$d for %2$d, cheapest product free"
+msgstr "Ota %1$d, maksa %2$d, edullisin tuote ilmaiseksi"
+
+msgid "Buy %1$d, get the most expensive %2$s"
+msgstr "Osta %1$d, saat kalleimman %2$s"
+
+msgid "Buy %1$d, get the cheapest %2$s"
+msgstr "Osta %1$d, saat edullisimman %2$s"
+
+msgid "Buy %1$d, get the %2$d most expensive %3$s"
+msgstr "Osta %1$d, saat %2$d kalleinta %3$s"
+
+msgid "Buy %1$d, get the %2$d cheapest %3$s"
+msgstr "Osta %1$d, saat %2$d edullisinta %3$s"
+
+msgid "Buy %1$s, get %2$s %3$s"
+msgstr "Osta %1$s, %2$s %3$s"
+
+msgid "Buy %d, choose a free gift"
+msgid_plural "Buy %d, choose a free gift"
+msgstr[0] "Osta %d, valitse ilmainen lahja"
+msgstr[1] "Osta %d, valitse ilmainen lahja"
+
+msgid "Buy %1$d, choose a gift %2$s"
+msgstr "Osta %1$d, valitse lahja %2$s"
+
+msgid "On selected %s"
+msgstr "Valikoiduissa tuotteissa: %s"
+
+msgid "Your free gift"
+msgstr "Ilmainen lahjasi"
+
+msgid "Your gift"
+msgstr "Lahjasi"
+
+msgid "If you return items from the %s offer and the rest no longer qualify, the saving is deducted from your refund."
+msgstr "Jos palautat tuotteita tarjouksesta ”%s” ja loput eivät enää täytä ehtoja, säästö vähennetään hyvityksestä."
+
+msgid "If you return the qualifying items, return the %s too."
+msgstr "Jos palautat tarjoukseen oikeuttaneet tuotteet, palauta myös %s."
+
+msgid "You keep the %s even if you return the qualifying items."
+msgstr "%s jää sinulle, vaikka palauttaisit tarjoukseen oikeuttaneet tuotteet."
+
+msgid "If you return the qualifying items, return the %1$s too, or keep it and %2$s is deducted from your refund."
+msgstr "Jos palautat tarjoukseen oikeuttaneet tuotteet, palauta myös %1$s tai pidä se, jolloin %2$s vähennetään hyvityksestä."
+
+msgid "Discount codes can’t be used with %s."
+msgstr "Alennuskoodeja ei voi käyttää tarjouksen ”%s” kanssa."
+
+msgid "%s saves more than this code, so the code was not applied."
+msgstr "Tarjouksella ”%s” säästät enemmän kuin tällä koodilla, joten koodia ei otettu käyttöön."
+
+msgid "Code %s saves more, so this offer was not applied."
+msgstr "Koodilla %s säästät enemmän, joten tätä tarjousta ei otettu käyttöön."
+
+msgid "Free gift with %s spend"
+msgstr "Ilmainen lahja, kun ostat vähintään %s"
+
+msgid "You’ve qualified for %s."
+msgstr "Ostoksiin kuuluu nyt %s."
+
+msgid "Choose your gifts"
+msgstr "Valitse lahjat"
+
+msgctxt "an amount still to spend"
+msgid "%s more"
+msgstr "Vielä %s"
+
+msgid "%1$s of %2$s towards your next free gift"
+msgstr "%1$s / %2$s seuraavaan ilmaiseen lahjaan"
+
+msgid "You’ve qualified for every free gift."
+msgstr "Olet ansainnut kaikki ilmaiset lahjat."
+
+msgid "get your %s gift back"
+msgid_plural "get your %s gifts back"
+msgstr[0] "saat takaisin lahjan (ostoraja %s)"
+msgstr[1] "saat takaisin lahjat (ostoraja %s)"
+
+msgid "choose your next %s"
+msgstr "valitse seuraavaksi %s"
+
+msgid "choose %s"
+msgstr "valitse %s"
+
+msgid "%1$s of %2$s towards a free gift"
+msgstr "%1$s / %2$s ilmaiseen lahjaan"
+
+msgid "Free gift removed: %1$s. Your cart is under %2$s."
+msgid_plural "Free gifts removed: %1$s. Your cart is under %2$s."
+msgstr[0] "Ilmainen lahja poistettu: %1$s. Ostoskorin summa on alle %2$s."
+msgstr[1] "Ilmaiset lahjat poistettu: %1$s. Ostoskorin summa on alle %2$s."
+
+msgid "Free gifts removed: %s."
+msgstr "Ilmaiset lahjat poistettu: %s."
+
+msgid "Free gift removed: %s."
+msgstr "Ilmainen lahja poistettu: %s."
+
+msgid "Free gifts added back: %s."
+msgstr "Ilmaiset lahjat lisätty takaisin: %s."
+
+msgid "Free gift added back: %s."
+msgstr "Ilmainen lahja lisätty takaisin: %s."
+
+msgid "Not added back: %1$s. Your %2$s gift is already chosen."
+msgid_plural "Not added back: %1$s. Your %2$s gifts are already chosen."
+msgstr[0] "Ei lisätty takaisin: %1$s. Lahja (ostoraja %2$s) on jo valittu."
+msgstr[1] "Ei lisätty takaisin: %1$s. Lahjat (ostoraja %2$s) on jo valittu."
+
+msgid "Update gift"
+msgstr "Päivitä lahja"
+
+msgid "You’ve qualified for a free gift: %1$schoose your gift%2$s."
+msgstr "Ansaitsit ilmaisen lahjan: %1$svalitse lahja%2$s."
+
+msgid "You keep the %s even if you return items."
+msgid_plural "You keep the %s even if you return items."
+msgstr[0] "%s jää sinulle, vaikka palauttaisit tuotteita."
+msgstr[1] "%s jäävät sinulle, vaikka palauttaisit tuotteita."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too:"
+msgstr "Jos palautus laskee tilauksen summan alle lahjan ostorajan, palauta myös kyseinen lahja:"
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund:"
+msgstr "Jos palautus laskee tilauksen summan alle lahjan ostorajan, palauta myös kyseinen lahja tai pidä se, jolloin sen hinta vähennetään hyvityksestä:"
+
+msgid "%1$s spend: %2$s"
+msgstr "Ostoraja %1$s: %2$s"
+
+msgid "%1$s spend: %2$s (%3$s)"
+msgstr "Ostoraja %1$s: %2$s (%3$s)"
+
+msgid "If a return takes your order below %1$s, return the %2$s too."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too."
+msgstr[0] "Jos palautus laskee tilauksen summan alle %1$s, palauta myös %2$s."
+msgstr[1] "Jos palautus laskee tilauksen summan alle %1$s, palauta myös %2$s."
+
+msgid "If a return takes your order below %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too, or keep them and %3$s is deducted from your refund."
+msgstr[0] "Jos palautus laskee tilauksen summan alle %1$s, palauta myös %2$s tai pidä se, jolloin %3$s vähennetään hyvityksestä."
+msgstr[1] "Jos palautus laskee tilauksen summan alle %1$s, palauta myös %2$s tai pidä ne, jolloin %3$s vähennetään hyvityksestä."
+
+msgid "You keep your free gift even if you return items."
+msgid_plural "You keep your free gifts even if you return items."
+msgstr[0] "Ilmainen lahja jää sinulle, vaikka palauttaisit tuotteita."
+msgstr[1] "Ilmaiset lahjat jäävät sinulle, vaikka palauttaisit tuotteita."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too."
+msgstr "Jos palautus laskee tilauksen summan alle lahjan ostorajan, palauta myös kyseinen lahja."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund."
+msgstr "Jos palautus laskee tilauksen summan alle lahjan ostorajan, palauta myös kyseinen lahja tai pidä se, jolloin sen hinta vähennetään hyvityksestä."
+
+msgid "Free gifts with %1$s or %2$s spend"
+msgstr "Ilmaisia lahjoja, kun ostat vähintään %1$s tai %2$s"
+
+msgid " or "
+msgstr " tai "
+
+msgid "a free gift"
+msgstr "ilmainen lahja"
+
+msgid "%d free gift"
+msgid_plural "%d free gifts"
+msgstr[0] "%d ilmainen lahja"
+msgstr[1] "%d ilmaista lahjaa"
+
+msgid "Spend %1$s to %2$s"
+msgstr "Osta %1$s ja %2$s"
+
+msgid "Spend %1$s more to %2$s"
+msgstr "Osta vielä %1$s ja %2$s"
+
+msgid "free gift"
+msgstr "ilmainen lahja"
+
+msgid "Choose %d free gift"
+msgid_plural "Choose %d free gifts"
+msgstr[0] "Valitse %d ilmainen lahja"
+msgstr[1] "Valitse %d ilmaista lahjaa"
+
+msgid "Counted after discounts, before delivery. Free gifts and gift cards don’t count."
+msgstr "Lasketaan alennusten jälkeen ja ennen toimituskuluja. Ilmaisia lahjoja ja lahjakortteja ei lasketa mukaan."
+
+msgid "Counted after discounts, before delivery. Free gifts aren’t counted towards the spend."
+msgstr "Lasketaan alennusten jälkeen ja ennen toimituskuluja. Ilmaisia lahjoja ei lasketa ostorajaan."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts and gift cards don’t count."
+msgstr "Lasketaan alennusten jälkeen ja ennen toimituskuluja ja ALV:tä. Ilmaisia lahjoja ja lahjakortteja ei lasketa mukaan."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts aren’t counted towards the spend."
+msgstr "Lasketaan alennusten jälkeen ja ennen toimituskuluja ja ALV:tä. Ilmaisia lahjoja ei lasketa ostorajaan."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts and gift cards don’t count."
+msgstr "Lasketaan alennusten jälkeen ja ennen toimituskuluja ja veroja. Ilmaisia lahjoja ja lahjakortteja ei lasketa mukaan."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts aren’t counted towards the spend."
+msgstr "Lasketaan alennusten jälkeen ja ennen toimituskuluja ja veroja. Ilmaisia lahjoja ei lasketa ostorajaan."
+
+msgid "Choose %d more free gift."
+msgid_plural "Choose %d more free gifts."
+msgstr[0] "Valitse vielä %d ilmainen lahja."
+msgstr[1] "Valitse vielä %d ilmaista lahjaa."
+
+msgid "Keep your %s gifts, or change them below."
+msgstr "Pidä lahjat (ostoraja %s) tai vaihda ne alempana."
+
+msgid "Keep your %s gift, or change it below."
+msgstr "Pidä lahja (ostoraja %s) tai vaihda se alempana."
+
+msgid "Added: %s. Remove"
+msgstr "Lisätty: %s. Poista"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Free with %s spend"
+msgstr "Ilmainen, kun ostat vähintään %s"
+
+msgid "Change your free gift: %s"
+msgstr "Vaihda ilmainen lahja: %s"
+
+msgid "Ready to choose"
+msgstr "Valittavissa"
+
+msgid "With %s spend"
+msgstr "Kun ostat vähintään %s"
+
+msgid "%1$d of %2$d added"
+msgstr "%1$d/%2$d lisätty"
+
+msgctxt "the price an offer item sells at"
+msgid "for %s"
+msgstr "hintaan %s"
+
+msgid "Free %s"
+msgstr "%s ilmaiseksi"
+
+msgid "%1$s with %2$s"
+msgstr "%1$s tuotteen %2$s kanssa"
+
+msgid "Free %s removed."
+msgstr "Ilmainen tuote poistettu: %s."
+
+msgid "Add it back, free"
+msgstr "Lisää takaisin ilmaiseksi"
+
+msgid "Add it back"
+msgstr "Lisää takaisin"
+
+msgid "Choose its options"
+msgstr "Valitse sen vaihtoehdot"
+
+msgid "Choose your free %s"
+msgstr "Valitse ilmainen tuote: %s"
+
+msgid "Choose your %s from the offer"
+msgstr "Valitse tarjouksesta: %s"
+
+msgid "Choose its options and add it to your cart. It’s free. Options are charged as usual."
+msgstr "Valitse sen vaihtoehdot ja lisää se ostoskoriin. Se on ilmainen. Vaihtoehdot veloitetaan normaalisti."
+
+msgid "Choose its options and add it to your cart. It’s at the offer price. Options are charged as usual."
+msgstr "Valitse sen vaihtoehdot ja lisää se ostoskoriin. Saat sen tarjoushintaan. Vaihtoehdot veloitetaan normaalisti."
+
+msgid "“%s” has already been used with this email. Remove its free item to continue."
+msgstr "Tarjousta ”%s” on jo käytetty tällä sähköpostiosoitteella. Jatka poistamalla sen ilmainen tuote."
+
+msgid "If you return the %1$s, return the %2$s too."
+msgstr "Jos palautat tuotteen %1$s, palauta myös %2$s."
+
+msgid "You keep the %2$s even if you return the %1$s."
+msgstr "%2$s jää sinulle, vaikka palauttaisit tuotteen %1$s."
+
+msgid "If you return the %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgstr "Jos palautat tuotteen %1$s, palauta myös %2$s tai pidä se, jolloin %3$s vähennetään hyvityksestä."
+
+msgid "Please choose %1$s for %2$s."
+msgstr "Valitse %1$s tuotteelle %2$s."
+
+msgid "Please choose %s."
+msgstr "Valitse %s."
+
+msgid "%1$s does not come with the %2$s you chose. Please choose another."
+msgstr "%1$s ei ole saatavilla valintasi kanssa (%2$s). Valitse toinen."
+
+msgid "Pick at least one"
+msgstr "Valitse vähintään yksi"
+
+msgid "%s included. Add more if you like."
+msgstr "Sisältyy: %s. Lisää halutessasi muita."
+
+msgid "+%s once"
+msgstr "+%s/tilaus"
+
+msgid "+%s each"
+msgstr "+%s/kpl"
+
+msgid "Up to +%s each"
+msgstr "Enintään +%s/kpl"
+
+msgid "+%1$s to +%2$s each"
+msgstr "+%1$s - +%2$s/kpl"
+
+msgid "bundle"
+msgstr "paketti"
+
+msgid "Tick any that apply, for the whole %s."
+msgstr "Valitse kaikki sopivat (koko %s)."
+
+msgid "Tick any that apply, for every %1$s in this %2$s."
+msgstr "Valitse kaikki sopivat (%2$s: jokainen %1$s)."
+
+msgid "Tick any that apply, for every item in this %s."
+msgstr "Valitse kaikki sopivat (%s: jokainen tuote)."
+
+msgid "One choice for the whole %s."
+msgstr "Yksi valinta (koko %s)."
+
+msgid "One choice for every %1$s in this %2$s."
+msgstr "Yksi valinta (%2$s: jokainen %1$s)."
+
+msgid "One choice for every item in this %s."
+msgstr "Yksi valinta (%s: jokainen tuote)."
+
+msgid "Tick at least one to add your %s."
+msgstr "Valitse vähintään yksi, jotta %s voidaan lisätä ostoskoriin."
+
+msgid "Some items in your %s do not come with this choice."
+msgstr "Valitsemasi %s sisältää tuotteita, joita ei ole saatavilla tällä valinnalla."
+
+msgid "%s in total"
+msgstr "%s yhteensä"
+
+msgid "Tick any that go together, for every item you pick here."
+msgstr "Valitse kaikki yhteensopivat. Koskee jokaista tästä valitsemaasi tuotetta."
+
+msgid "Tick any that go together."
+msgstr "Valitse kaikki yhteensopivat."
+
+msgid "Tick any that apply, for every item you pick here."
+msgstr "Valitse kaikki sopivat. Koskee jokaista tästä valitsemaasi tuotetta."
+
+msgid "Tick any that apply."
+msgstr "Valitse kaikki sopivat."
+
+msgid "One choice for every item you pick here."
+msgstr "Yksi valinta jokaiselle tästä valitsemallesi tuotteelle."
+
+msgid "Some items here do not come with this choice."
+msgstr "Osa näistä tuotteista ei ole saatavilla tällä valinnalla."
+
+msgid "Tick at least one for this item."
+msgstr "Valitse vähintään yksi tälle tuotteelle."
+
+msgid "Choose one for this item."
+msgstr "Valitse yksi tälle tuotteelle."
+
+msgid "Add your branding (applies to every item)"
+msgstr "Lisää brändäys (koskee jokaista tuotetta)"
+
+msgid "Applies to every item"
+msgstr "Koskee jokaista tuotetta"
+
+msgid "Please complete \"%s\"."
+msgstr "Täytä kenttä ”%s”."
+
+msgid "That is a lot of files at once. Please wait a moment and try again."
+msgstr "Liian monta tiedostoa kerralla. Odota hetki ja yritä uudelleen."
+
+msgid "No file received."
+msgstr "Tiedostoa ei vastaanotettu."
+
+msgid "This upload field is not available."
+msgstr "Tämä latauskenttä ei ole käytettävissä."
+
+msgid "Upload failed, please try again."
+msgstr "Lataus epäonnistui, yritä uudelleen."
+
+msgid "That file is too large (max %s)."
+msgstr "Tiedosto on liian suuri (enintään %s)."
+
+msgid "Sorry, that file type is not allowed."
+msgstr "Tämä tiedostotyyppi ei valitettavasti ole sallittu."
+
+msgid "Could not save the file."
+msgstr "Tiedostoa ei voitu tallentaa."
+
+msgid "BundleBoss personalisation"
+msgstr "BundleBoss-personointi"
+
+msgid "applies to all of them"
+msgstr "koskee kaikkia"
+
+msgid "Personalise this item"
+msgstr "Personoi tämä tuote"
+
+msgid "Personalise all"
+msgstr "Personoi kaikki"
+
+msgid "for each"
+msgstr "kappaleelta"
+
+msgid "once"
+msgstr "kertamaksuna"
+
+msgid "per letter"
+msgstr "kirjaimelta"
+
+msgid "Added"
+msgstr "Lisätty"
+
+msgid "%d added"
+msgstr "%d lisätty"
+
+msgid "%1$d of %2$d"
+msgstr "%1$d / %2$d"
+
+msgid "You can add up to %d."
+msgstr "Voit lisätä enintään %d."
+
+msgid "your extras"
+msgstr "lisävalintasi"
+
+msgid "Please pick at least %1$d product for \"%2$s\"."
+msgid_plural "Please pick at least %1$d products for \"%2$s\"."
+msgstr[0] "Valitse vähintään %1$d tuote kohtaan ”%2$s”."
+msgstr[1] "Valitse vähintään %1$d tuotetta kohtaan ”%2$s”."
+
+msgid "You can pick up to %1$d item for \"%2$s\"."
+msgid_plural "You can pick up to %1$d items for \"%2$s\"."
+msgstr[0] "Voit valita kohtaan ”%2$s” enintään %1$d tuotteen."
+msgstr[1] "Voit valita kohtaan ”%2$s” enintään %1$d tuotetta."
+
+msgid "\"%s\" is out of stock."
+msgstr "”%s” on loppunut varastosta."
+
+msgid "Quantity grid (order by colour and size)"
+msgstr "Määräruudukko (tilaa värin ja koon mukaan)"
+
+msgid "biggest saving unlocked"
+msgstr "suurin säästö saavutettu"
+
+msgid "%1$s+ pieces: %2$s%% off"
+msgstr "%1$s+ kpl: %2$s %% alennus"
+
+msgid "must have"
+msgstr "sisältää vain"
+
+msgid "must not have"
+msgstr "ei saa sisältää"
+
+msgid "can have at most"
+msgstr "saa sisältää enintään"
+
+msgid "is shown"
+msgstr "näytetään"
+
+msgid "is hidden"
+msgstr "piilotetaan"
+
+msgid "May not be compatible with your %s choice"
+msgstr "Ei ehkä sovi yhteen valintasi kanssa (%s)"
+
+msgid "\"%1$s\" (%2$s) %3$s."
+msgstr "”%1$s” (%2$s) %3$s."
+
+msgid "%1$s: maximum %2$d with your %3$s choice."
+msgstr "%1$s: enintään %2$d valintasi perusteella (%3$s)."

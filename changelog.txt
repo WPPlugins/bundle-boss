@@ -2,7 +2,708 @@ BundleBoss changelog
 ====================
 
 The full release history. The most recent versions also appear in readme.txt,
-which wp.org caps at 5000 characters for its Changelog section.
+which wp.org caps at 5,000 words for its Changelog section.
+
+= 6.12.5 - 2026-11-29 =
+* New: Tools, Appearance, "Bundle label". Turn it off to remove the small "Bundle" label from your shop's product cards and from above a bundle's title. On by default, so nothing changes until you choose.
+* New: Tools, Appearance, "Optional items". Turn it off to start optional items left out, so shoppers add the ones they want. On by default (optional items start in the bundle, as before). A bundle edited from the cart or opened from a shared link still comes back as the shopper left it.
+* Fixed: a product in a bundle that no customer can buy (a product with sizes or colours but no variation for sale) says "This product is currently unavailable." once, in place of rows of choices that could only end in "unavailable". It is no longer counted as chosen, pressing Add points at that line, and the bundle's edit screen names the product and says to add its variations and their prices in WooCommerce.
+* Fixed: an optional item that a show/hide rule brings back (Pro) stays in or out as its own switch says, instead of being added.
+* Fixed: in the Cart and Checkout blocks, a change to an offer (its returns rule, its gifts, its saving) shows straight away. The blocks kept a copy of the basket in the browser and showed the old wording until the shopper changed the basket; seen on WordPress 7.2. The order itself always recorded the rule as it stood.
+* Fixed: themes that add to the cart without reloading the page, such as WoodMart and Blocksy, work again with products that have AddOnBoss options, with an add that takes a free gift along (Pro), and with a product opened from a Frequently bought together link. BundleBoss answered their add with a redirect, so the side cart could open without the new line, or nothing showed the add had worked.
+* Fixed: on a product page shown again because an add of a product with AddOnBoss options was refused, a product card's "View cart" now opens the cart instead of that product's page, and a shop that sends shoppers to the cart after adding sends them there.
+* Fixed: with WooCommerce's "Enable AJAX add to cart buttons on archives" off, a bundle with nothing to choose added from a shop page now stays on that page with WooCommerce's added notice, as any product does, instead of opening the bundle's page. A refresh does not add it again, and a shop that sends shoppers to the cart after adding sends them there.
+* Fixed (Pro): a bundle holding a product with AddOnBoss options and a long photo list, such as over a thousand colour photos, opens in a few seconds, however many of it the bundle holds. Its page could take over a minute to draw, or fail with an error.
+* Fixed: the setup tour for a shop's first bundle no longer opens on a product you are editing that is not a bundle, where its "Pick the Bundle type" bubble sat over the product's own settings, such as AddOnBoss's Product options. There it waits until you make the product a Bundle and starts at its items; a new product starts at its type, as before.
+* Fixed: free gifts by spend (Pro) keep their look in a theme's side cart on a shop that removes unused CSS, such as with WP Rocket's "Remove Unused CSS". Such a plugin keeps only the styles a page used when it first read it, with an empty basket, so the side cart could show the gift pictures full size and the bar as a thin grey line. The page now notices when BundleBoss's offer and cart styles were cut down and loads them in full; on a shop that removes nothing, nothing more loads.
+* Fixed: a free item's price in the cart keeps its space, "£45.00 Free", on themes that lay the price out in a row, such as Shoptimizer on a phone, where it read "£45.00Free".
+* Fixed: ready for PHP 8.5 and 8.6. Two calls those versions report as deprecated ran on the basket (offers) and in pack sizes (Pro); on a site that shows errors the notice could break a basket update.
+* Changed: the admin scripts no longer use a jQuery helper that jQuery 4 removes, ready for the WordPress version that brings it.
+* Changed: tested up to WordPress 7.2.
+
+= 6.12.4 - 2026-11-26 =
+* Fixed: in the Slim list, a product with choices that customers can buy more than one of ("Choose 1 or more") keeps its controls under its name. The choices sat above the product name with a gap under the text, and adding a second one put "All the same" and the choices side by side and pushed the name down. The quantity buttons, the switch and each choice now sit in one column under the text, and a single choice is no longer labelled "Item 1".
+* Fixed: in the Slim list on a phone, a choice with a long name wraps inside its box. It ran past the row and was cut off at the edge, and the price could sit behind it. The price now sits under the choice on a narrow screen.
+* Changed: a product with only one choice, bought more than one at a time, is shown once. Five of it drew "Item 1" to "Item 5", each with the same single choice, under an "All the same" switch that could change nothing. The choice now shows once with the quantity beside its price ("5 × £15.00"), and the row stays the same height at any quantity. A product whose items each ask their own question keeps a row per item.
+
+= 6.12.3 - 2026-11-24 =
+* Fixed (WPML): a bundle translated in WPML's Translation Editor now keeps every setting and its price. One made there arrived with 10 of its 38 settings, so it could lose its layout, its amount off, its sale price, its "no coupons" rule and its promotions, and it read "configure to see the price" under its title. The bundle's note, its shop button text, its order questions heading and a product's name on box cards are offered to the translator beside the title. A translation made before this update takes its price the next time the bundle is saved.
+* Fixed (WPML and Polylang): the shop's words inside a bundle can be translated. Slot names, item notes, box size names, personalisation questions and their answers, and pack labels are listed in String Translation (WPML) or Languages, Translations (Polylang) under "BundleBoss", and read in the shopper's language. The shop's own word for a bundle (box, kit, hamper) is translated too.
+* Fixed (Pro, WPML): offers work in every language. A buy-one-get-one set on the English coffee showed nothing on the French coffee's page and gave nothing free in a French basket. Offers now cover their product's translations, shop-wide offers cover translated categories, tags and brands, and the free item or gift goes in the basket in the shopper's language.
+* Fixed (WPML): Bought together offers the browsed language's products, its category rules (Pro) reach translated products, and a slot limited to some colours or sizes offers their translations. On a French page, a slot kept to "Blue" offered nothing when the French colour is "Bleu".
+* Fixed (WPML): a bundle edited later keeps its translations in step: a translation no longer keeps the old items. Slot names a shop typed straight into a translated bundle are now translated in String Translation instead.
+* Fixed (WPML): the same bundle added in two languages counts once towards its quantity breaks, and storefront requests answer in the page's language.
+
+= 6.12.2 - 2026-11-23 =
+* Fixed (Pro): in a box, when the box's rules leave a question only one answer (every coffee in 250g), that answer comes chosen, so picking the grind completes the card. Before, the lone size had to be tapped on every card or Add stayed off.
+* Fixed (Pro): on a computer, box card photos of different shapes no longer make cards of different heights. Every photo sits whole in the same square, and the + and - buttons line up along each row, as they already did on phones.
+* Fixed (Pro): in the Slim list, a choice slot the shop set no picture for no longer shows an empty dashed frame beside its heading. A slot with its own picture is unchanged.
+* Fixed (Pro): in the Slim list, choice card photos load at the size they are drawn, so a photo is no longer stretched from a smaller copy and soft.
+
+= 6.12.1 - 2026-11-20 =
+* Fixed: an option that cannot be bought with the other picks (a size sold out in the chosen colour, or a colour and size the shop never made) is struck through before it is pressed, in every layout. Only the Slim list did this; the list and grid let a shopper press it, then squeezed "This combination is currently unavailable" into the price's place. That note now reads quietly under the options.
+* Fixed: on themes that colour every button, such as Hello Elementor, colour swatches keep their own colour and ring, and choice cards in the Slim list keep their colours and the ring on the chosen one instead of turning the theme's colour on hover.
+* Fixed: in the Slim list, an item whose prices the shop hid shows no price on its row, and a fixed-price bundle shows its price before anything is picked, not "From" that price.
+* Fixed (Pro): choice slot cards show the card name you typed for a product, as box cards do, not its full product name.
+* Fixed (Pro): in the Slim list, a choice slot whose few options would spill onto a second row sits on one row, with slightly narrower cards. A box at the default card size with a few products sits on one row too, not in two stretched columns.
+* Fixed (Pro): the Configurator's summary bar on a phone reaches the edges of the screen and never past them. On themes with a narrow side margin, such as Hello Elementor, the whole page scrolled sideways.
+
+= 6.12.0 - 2026-11-18 =
+* New (Pro): Sell in packs. One product sold as 1 or as a pack, each pack with its own price, picked on the product's own page: "1 can £8.49, Pack of 2 £15.99, Pack of 4 £29.99", each row with its price per item and its saving, and "Best value" on the cheapest per item. Set up in the product's BundleBoss tab: a price for each pack, or a % off the single price that follows each size on a product with variations (rounded to end in .99 if you like). The packs live on the product itself, with no extra pack products; a pack takes its units from the product's own stock, at the basket, at checkout, on the order and back on a refund. A pack is one line in the basket ("Jerry Can, Pack of 4 × 2, 8 cans") and on the order, and shop cards say "Packs from £7.50 each". Works in block and classic themes.
+* Changed: a product's own Buy one, get one stands aside while it sells in packs, and comes back when packs are switched off; the setup asks first.
+* New: the bundle wizard's product search offers each variation too ("Hoodie, Navy, L · this exact variation, fixed"). Picked, that exact variation goes in the bundle with its own price and stock, and the shopper is asked nothing about it.
+* Fixed (Pro): with WOOCS/FOX taking payment in your shop's currency and a shopper viewing another, free gifts by spend unlock at the amount you set. A 100 euro gift was compared with the basket as 5,924 lira, so it needed 5,924 euros of shopping, and its progress bar read ₺350,941.31.
+* Fixed: with a currency switcher, a fixed bundle's sale price and "You save" are rounded in your shop's money before they are converted. In yen, a card read ¥8.120 for a sale price of ¥8.032, and the saving ¥883 for ¥794.
+* Fixed (Pro): with a currency switcher, an answer you set a price on (a slot's choice, or a question asked for the whole order) shows its price in the shopper's currency, on the card, the choice list and the page total, as the basket already charged it. A €3.50 answer read "+₺3,50 each" for ₺207,34.
+* Fixed (Pro): with a currency switcher, the bigger box offer says its price in the shopper's currency ("Upgrade for ₺1.066,33", not "₺18.00"), and the Cart block's struck price on a free item priced by its options is the item's own.
+* Fixed: on the order screen, the pick list's once fees and the refund notes for offers and gifts by spend are written in the order's currency, not the shop's ("$355.44" for a lira saving).
+* Improved: the links to our guides inside the plugin say they came from the plugin, so we can tell which guides shops open from it. A shop that points the guides at its own documentation keeps its links as they are.
+
+= 6.11.6 - 2026-11-18 =
+* Fixed (Pro): a rule built on a colour or other attribute reads the one the shopper picked. "If the jacket is navy, the trousers must be navy" no longer fires on a black jacket, and trousers sold in navy and black are offered in navy only, so a black pair can no longer be bought against the rule. Show and hide rules and quantity rules read the pick the same way.
+* Fixed (Pro): a choice slot that shows its colours on the card offers only the colours the slot allows.
+* Fixed (Pro): a warn-only colour rule warns about the colour picked, a bundle reopened from the cart or a share link offers only the colours its rules allow, and a slot picked straight after an earlier choice no longer opens with colours that choice rules out.
+* Fixed: with WOOCS/FOX taking payment in the shopper's currency, CURCY or YayCurrency, a percentage-off bundle's page shows what the basket charges. A 13.33% bundle read ₺5.391,07 over a basket charging ₺5.390,87; the page now rounds where the basket does, in your shop's currency, then converts.
+* Fixed: with WOOCS/FOX taking payment in your shop's currency and a shopper viewing yen, the basket's "You save" and item prices keep your shop's cents. A 10.50 euro saving read ¥1.942 where the page and checkout say ¥1.854.
+* Fixed (Pro): the bundle editor's "Other product options" card stays in your shop's currency when it updates under WOOCS/FOX, after you had viewed the shop in another currency.
+* Fixed: with WOOCS/FOX taking payment in the shopper's currency, CURCY or YayCurrency, a bundle's page total is what the basket charges in a currency without decimals, such as yen. The page added the items as shown, each converted and rounded, while the basket converts the bundle once: a bundle read ¥18.535 over a basket charging ¥18.536, a quantity grid with a bulk discount ¥11.397 over ¥11.398 and a box with a quantity break ¥21.844 over ¥21.846 (Pro).
+* Fixed: with CURCY, WOOCS/FOX taking payment in the shopper's currency or YayCurrency, a product bought with Frequently bought together is charged its discounted price once. The discounted price was converted twice, so a 24.50 euro cream at 13.33% off was charged ₺74.519,56 instead of ₺1.257,67, many times its price. The same happened to its own price when the product it was bought with left the basket. The block now also shows exactly what the basket charges for each one.
+* Fixed: with YayCurrency or WooCommerce Multilingual & Multicurrency, prices a bundle page fetches after it opens are in the shopper's currency. They came in your shop's currency: a Frequently bought together product chosen with its options ("₺23,58" for a cream charged ₺1.396,89), a choice slot's products and the chosen one's price, an offer's box (it switched to "€24,00 €12,00" on a lira page) and badges, and the mini cart after Add or a change of quantity (Pro for choice slots and offers' extras). So is the saving an offer shows as the quantity changes. The basket was always right.
+* Fixed: with YayCurrency installed, a "buy one, get one free" offer makes the free item free in the basket, in every currency including your shop's own. Two items were charged in full under a page saying "Add 2: €12,00".
+* Fixed: with CURCY, WOOCS/FOX taking payment in the shopper's currency or YayCurrency, an offer that discounts an item (such as "2nd half price") charges the discounted item once. Its price was converted twice, so two 7.45 euro mugs were charged ₺13.513,90 instead of ₺662,31; the offer box now shows the same figure as the basket.
+* Fixed: with CURCY, WOOCS/FOX taking payment in the shopper's currency or YayCurrency, in a currency without decimals such as yen, a bought-together or offer discount on a product priced by its AddOnBoss options keeps your shop's cents. A 24.50 euro cream 13.33% off was charged as 21 euros.
+* Fixed (Pro): with Price Based on Country or WooCommerce Multilingual & Multicurrency, an offer's set price ("Buy 1, get 1 for €5") is charged in the shopper's currency. The item sold for ₺5. With any currency switcher, the offer's words show that price in the shopper's currency, not "for ₺5,00".
+* Fixed (Pro): with YayCurrency, free gifts by spend unlock at the amount you set, in the shopper's currency. A €100 spend read "With ₺100 spend" and a 34.50 euro basket earned the gift.
+* Fixed: with a currency switcher, a bundle offered in Frequently bought together shows its From price in the shopper's currency. It read "From ₺91,00" for a 91 euro bundle.
+* Fixed: the bundle editor's live preview and the bundle wizard's preview and price summary stay in your shop's currency. With WOOCS/FOX, after you had viewed the shop in another currency, they showed that currency ("¥18.536" in the wizard for a bundle priced in euros).
+* Fixed: with WPML or Polylang, a bundle's line in the basket names its items in the language being browsed. A bundle added on the German page kept "Tasse" and "Blau" in the English basket.
+* New: for developers, `bundle_boss_line_rate` gives the rate a currency plugin converts the bundle line at.
+
+= 6.11.5 - 2026-11-13 =
+* Fixed: on a shop with a full-page cache and a currency switcher (WOOCS/FOX, CURCY, YayCurrency, WooCommerce Multilingual & Multicurrency, Price Based on Country), a bundle's page and a Frequently bought together box show each shopper their own currency. The cache kept the page in the currency of whoever opened it first, so the next shopper saw that currency's total and prices while the basket charged their own. Each is now drawn again in the shopper's currency as the page loads, unless they have already started choosing. Where the switcher shows more than one currency (or Price Based on Country has a pricing zone), a page with a step-by-step, configurator, build-a-box or quantity grid bundle (Pro), with more than three bundles, or with Frequently bought together on a product with options is no longer kept by the cache. A switcher left with one currency changes nothing.
+* Fixed: on a page-cached shop, where two offers cover a product, its page and its shop card name the offer an empty basket gets, and each shopper sees the one their own basket gets once the page has loaded. The cache kept the first shopper's choice for everyone. In Pro, a "Better deal only" offer no longer shows everyone its full price because one shopper's coupon code beat it. With a currency switcher, the offer box and the card's price follow each shopper's currency too.
+* Fixed: bundles in a theme's side cart keep their layout on page-cached shops. Their styles loaded only once a bundle was in the basket, so a cached page could be missing them; they now also load on every page that shows a mini cart, whatever the basket holds.
+* Fixed: Frequently bought together's own form (on a quantity grid page), a free gift's options chosen in the cart (Pro) and the cart's "Add to your order" row (Pro) no longer fail on a page left open, or kept by a cache, longer than its security token lasts (about a day). Each fetches a fresh one and goes through; the form used to add nothing and say nothing. A photo upload (Pro) and the tray's refresh do the same.
+* New: for developers, `bundle_boss_currency_plugin_running`, `bundle_boss_page_shows_mini_cart` and `bundle_boss_refreshable_nonces`.
+
+= 6.11.4 - 2026-11-12 =
+* Fixed: on a shop with a full-page cache (W3 Total Cache and others like it), a bundle's page no longer shows one shopper's basket to everyone. The page carried the shopper's "Your bundles" list, so the cache could keep one shopper's copy and show it to every visitor. The page is now the same for everyone, and each shopper's own list and count arrive once the page has loaded.
+* Fixed: page caches no longer keep a bundle opened from the basket to edit, a product page showing "added to your cart", or a Frequently bought together box that marks a product "In your cart".
+* Fixed: in themes that lay the product summary out as a flexible column, the "Bundle" label no longer stretches across the page, and no empty band opens under Add to cart.
+* Fixed: Hide main photo also hides a gallery printed as WooCommerce's plain image box (some themes and gallery plugins print it that way) and Gallery Slider for WooCommerce's gallery. Where a gallery is not hidden, the product details no longer drop below it.
+* Fixed: in Slim list, an item's note sits on its own line under the name and SKU, above its choices, and no longer opens a gap under the SKU.
+* Fixed: a bundle with nothing in it no longer reports a price its product kept from before it became a bundle (to structured data, the Store API and pay-later widgets such as Afterpay), while its page says "Configure to see price". Such stored prices are cleared once on update. Added by a link, it now says it has no products yet.
+
+= 6.11.3 - 2026-11-12 =
+* New (Pro): on a Pro trial, the BundleBoss page header counts down the days left ("Pro trial · 9 days left"), and one card on the Tools tab shows the two steps to a first Pro bundle.
+* New (Pro): three days before a Pro trial ends, the card says when it ends and which bundles will pause. Once it has ended, it says what is paused and how to bring it back. Each card can be closed, See plans opens BundleBoss's plans on bossmage.com, and the trial's words are in every language BundleBoss is translated into.
+* Fixed: the Upgrade page inside WordPress shows BundleBoss Pro's own plans. It showed only the BossMage All-Access plans. All-Access is still sold on bossmage.com, and an All-Access licence activates BundleBoss Pro as before.
+* Fixed: on a shop with a page cache (LiteSpeed Cache, WP Rocket and the like) and Price Based on Country's "Load products price in the background", a bundle's price follows the shopper's currency like every other product. The other cards turned to lira while the bundle stayed at "From €91,00". The bundle's page is drawn again in the shopper's currency too, unless the shopper has already started choosing.
+* Fixed: on a page-cached shop, a bundle's price on shop cards and product lists also follows the currency refresh of CURCY ("Use cache plugin") and WOOCS/FOX ("I am using cache plugin on my site").
+* Fixed: the price in Add to cart no longer drops to a line of its own starting with "·" in themes that make every part of a button a block (Qode themes do). Where the words and the price do not fit on one line, the price is left out. The Bought together button does the same.
+* Fixed: the tabs at the top of the BundleBoss page no longer show a small scrollbar on Windows, or two stray lines beside a clicked tab. The keyboard focus ring still shows.
+* New: for developers, `bundle_boss_page_cache_price_classes` lists the currency plugin classes whose page-cache price wrapper a bundle's price goes through.
+
+= 6.11.2 - 2026-11-10 =
+* Fixed: with WooCommerce Multilingual & Multicurrency, a bundle is priced and charged in the shopper's currency. A shop selling in euros charged a shopper paying in lira 91 lira for a 91 euro bundle, took 10 lira off where it should take 10 euros, and showed "From ₺91,00" on every bundle card. The shop card, product page, mini cart, basket, checkout and order now all show the same converted figure.
+* Fixed: with WOOCS/FOX, CURCY, YayCurrency or WooCommerce Multilingual & Multicurrency, a bundle's From price worked out while a shopper browses in another currency (for example when an order changes an item's stock) stays in your shop's currency. It was saved as the shopper's figure (5,391.07 "euros" for a 91 euro bundle), and every shop card then showed that figure converted again.
+* Fixed: in a currency without decimals, such as yen, under WOOCS/FOX, CURCY or YayCurrency, a bundle is charged what its page says. A 94.50 euro bundle was rounded to 95 euros before it was converted, and charged 16,770 yen under a page saying 16,682.
+* Fixed: with WOOCS/FOX set to take payment in your shop's currency, the bundle page shows its total and savings in the shopper's currency. It showed "Total ₺91,00" under a title of ₺5.390,87.
+* New: for developers, `bundle_boss_currency_plugin_classes` lists the classes whose price conversion BundleBoss switches off while it works out your shop's own figures, and `bundle_boss_display_only_rate` gives the rate for a currency plugin that converts prices only as it prints them.
+
+= 6.11.1 - 2026-11-10 =
+* New: Tools > Appearance > "Colours from your swatch plugin". Turn it on and a bundle draws the colours and pictures you set in Qode Variation Swatches or VillaTheme Variation Swatches as dots, as your product pages do, with each shade's name on hover and for screen readers. Off by default, so no bundle changes until you turn it on. Your own BundleBoss colours, and those from Variation Swatches for WooCommerce, still come first, an item set to Dropdown stays a dropdown, and nothing is guessed from a name.
+* Fixed: with Price Based on Country, a bundle is priced and charged in the shopper's currency. A shop selling in euros charged a shopper in its Turkish lira zone 91 lira for a 91 euro bundle: the shop card read "From ₺91", the basket and the checkout charged ₺91 and "You save" took 91 off the items' lira prices. The bundle's own money (a fixed price, an amount off, a pack price, a fee) is now converted at the zone's exchange rate, the items are charged at the zone's own prices as the product page adds them up, and the card, mini cart, basket, checkout, order and the Store API all read the same figure. A shop in one currency sees nothing change.
+* Fixed: Add to cart no longer waits for the page's background security refresh. On a slow host, pressing Add soon after the page opened took two server round trips; it now takes one. A page served from an old cache still adds, with one quiet retry.
+* New: for developers, `bundle_boss_amount_in_current_currency` converts BundleBoss's own amounts for a currency plugin not covered (filter: converted amount, base amount, context, product), and `bundle_boss_cart_line_in_current_currency` tells BundleBoss that the running plugin leaves a price set on a cart line alone, so the bundle line is set in the shopper's currency.
+
+= 6.11.0 - 2026-11-09 =
+* New (Pro): a file field is a drop zone: its button, "or drag it here" and the files it takes, a progress bar, then the file as a chip with its picture, name, size and Ready. A dropped file uploads as if chosen, a second pick during an upload wins, and the keyboard focus stays in the field. It names the file types the shop's server takes. A file field in a units table cell stays a compact button.
+* New (Pro): a file field can take photos only (Accepts: Photos only). Its button says "Choose a photo", PDFs are refused, and an empty one says "Add your photo to continue".
+* New (Pro): the editor says "Free: shoppers pay nothing for this box." beside a box size with items and no price, so a size left blank is never a surprise.
+* Fixed: a bundle whose price cannot change (every item fixed, nothing to pick, no charged extra) shows its plain price on its shop card and page, "£22.99", not "From £22.99". A free question such as one photo for the whole set keeps it plain; any size, quantity range, optional item, paid extra, priced question asked once for the whole order (a print, "Front" or "Back +£3"), gift wrap fee or buy-more price keeps "From".
+* Fixed: a press of Add with choices still to make now marks an empty required field (a photo) on the same press as the sizes and colours, and in Slim list and Photo row the line under Add names everything left, in page order: "Still to choose: Size, frame, photo". It keeps itself current and goes once nothing is left. The sticky bar says it too, from the same press: a fresh page is not told off before it starts.
+* Fixed: the price under a bundle's title follows the build. Once every choice that prices it is made it shows what the bundle costs, the same as the total, and goes back to "From" when a choice is cleared. Only the bundle's own price follows, never the same bundle in a products widget.
+* Fixed: in Slim list, a product with a ninth or later choice (size, colour, material...) gives each its own row; the ninth used to sit on top of the eighth. Up to twenty now.
+* Fixed: the From price takes a product's own quantity price, as the basket does (two caps at £8 each for 2 or more read From as if they cost £10).
+* Fixed: "Bought separately" and "You save" on the page now match the basket and the order: a box sold by the pack counts its items at their own prices, and a slot's own % off counts as a saving. A bundle that costs nothing shows no saving, as the basket never did.
+* Fixed: the Frequently bought together button keeps its total on a product whose AddOnBoss options are all free (AddOnBoss prints no total there from its next release).
+* Fixed: the wizard's two descriptions are WordPress's own text box, so formatting shows as formatting instead of HTML tags, and a short description keeps its bold, lists and links. Saved as plain text before, any change in the wizard deleted them.
+* Fixed: the wizard's "copy a bundle" search finds the bundles vendor staff may edit through a per-bundle permission (Dokan, WCFM, co-author plugins). With none of their own the list was empty and the copy row hidden.
+* Fixed: on a product sold through AddOnBoss's quantity grid with an offer on it, the grid's "3 items added to your cart" now stays after an add. It went about half a second later whenever the page total was still asking about the order (a name typed just before Add), because that late answer, about an order the grid no longer held, drew the grid again.
+* Fixed: a signed-in shopper who had emptied the cart could lose part of an add. The page total asks about the order while the add is still putting its lines in (a quantity grid, a bundle with extras bought together); its question read the first lines from the saved cart and, ending after the add, saved them over the rest. The question now writes nothing.
+* Fixed (Pro): with Buy X Get Y on, a box sold by the pack no longer counts its items toward the offer. The basket charged less than the page said (a £20 box of 12 beside two £10 items: £26 in the basket, £30 on the page); now both say £30.
+* Fixed (Pro): the From price of a Buy X Get Y bundle with a box sold by the pack frees an item, never the pack, so it matches what the cheapest build costs.
+* Fixed (Pro): a box size priced at 0.00 is a free box. Its items no longer show prices nobody pays, and Add to cart now works once the box is filled (it stayed greyed out with no reason).
+* Fixed (Pro): a bundle's % or amount off never reaches a box sold by the pack, as the basket has always charged it, and now the page and the From price agree (at 10% off, a £20 box beside £20 of items showed £36 and charged £38; both now say £38).
+* Fixed (Pro): Buy X Get Y with an amount off shows the saving the basket gives (£5 off and one of two £10 items free: the page said £25, the basket charged £27.50).
+* Fixed (Pro): Buy X Get Y with a buy-more quantity tier shows what the basket charges for two or more bundles (the page used the bundle's own % for the free item instead of the tier's).
+* Fixed (Pro): Buy X Get Y frees an item at what it costs in the bundle, after a box's quantity break or a slot's own % off. Four £2 socks at 25% off cost £1.50 each, so two of them free left £2.00 to pay; it is now £3.00, on the page and in the basket.
+* Fixed (Pro): the From price of a pick-your-own box takes off the quantity break its smallest fill reaches (a box of 4 at 25% off showed From £8.00 and cost £6.00).
+* Fixed (Pro): a block of whole-bundle questions with a required one is no longer a fold that can be closed.
+* Fixed (Pro): a privacy erase now deletes a bundle's whole-bundle files (a team logo, one photo for the whole set) and their answers, without AddOnBoss installed, takes the readable line off an older order too, and keeps a file another order still uses (a reorder) until the last of them is erased.
+
+= 6.10.0 - 2026-11-07 =
+* New: after Publish, the wizard says the bundle is live, with a link to it in your shop and where shoppers will find it (shop, search, categories), instead of dropping you into the full editor.
+* New: the wizard shows the price as you build: items bought one by one, the bundle price, what shoppers save, and each bulk discount. The preview shows the same price and the Add to cart button the shop will show.
+* New: start a bundle by copying one you already have. Same items and price, saved as a draft for you to change.
+* New: layouts in the wizard are picture cards, the same as the editor, with Slim list marked Recommended. Settings most bundles leave alone sit under "More display options".
+* New: a copied bundle (or any draft) opened in the wizard can be published from there, with the same price check as a new bundle. Copying follows WooCommerce's own rule for who may duplicate products.
+* New: on a wide screen the wizard's Review step shows the preview beside the settings, kept in view as you scroll, so each change shows where you are looking. Editing a bundle opens the preview on the bundle itself rather than the top of the page. Narrower screens keep the preview under the settings.
+* Changed: a new bundle starts on **Slim list**, the layout the editor recommends, in the bundle editor and in the wizard (Discounted set, Fixed-price kit, and in Pro Buy X, get Y, Configurable kit and Gift set; Build a box still starts on Grid). Existing bundles keep their layout.
+* Changed: the bundle's name follows the products you pick until you type your own, and names with "&" read correctly. Out of stock products are marked in the search and on Review.
+* Changed: the wizard's price summary quotes what the cart charges, with Buy X, get Y, fees and a running sale included, and says "From" exactly where the shop does. A choice reads the way it is set up ("Customers choose 1 to 3", "Customers fill a box of 6 / 12").
+* Changed: "Or copy a bundle you have" is a search. It used to list only the 50 bundles edited last, so in a bigger shop the older ones could not be copied; now any bundle can be found by name or ID, and opened empty it lists the ones edited last. Drafts say so, and someone who may edit only their own products is shown theirs.
+* Changed: in the bundle editor, bulk discounts step aside while the price is an amount off, since the cart applies none there.
+* Fixed: the bundle wizard no longer publishes a bundle that sells for nothing. A "One fixed price" left empty went live at 0.00, and an amount off as big as the items took the price to nothing; Publish now says why, beside the price box, and keeps the bundle off the shop. Save as draft still works, and a draft saved without its price stays not for sale.
+* Fixed: in the bundle wizard, the first click on Publish just after typing a price was lost (the preview rebuilt and moved the button). One click now publishes.
+* Fixed: bulk discounts no longer show on a bundle priced by "An amount off". The cart never applied them there, so the product page promised a saving the shopper did not get. In the wizard, a bulk discount now reads "Buy 2 or more bundles, 15% off each", starts above the bundle's own discount, and says when it would not be a saving.
+* Fixed: editing a bundle in the wizard checks the price the cart will really charge, kits and boxes included, and keeps a bundle you made free on purpose free. A bulk discount of 100% or more is refused.
+* Fixed: the wizard's Review step fits a phone, and a box sold by the container no longer asks for sizes when it is sold by count. Editing a "pick N" choice keeps its label.
+* Fixed: a bundle made or edited in the wizard now keeps its "From" price in step when a product in it changes price, the same as one saved in the editor.
+* Fixed: the wizard's product, category and copy searches said "No results found" and "Please enter 1 or more characters" in English whatever the admin's language. They now use WooCommerce's own words, translated as in its own searches.
+* Fixed: in the Slim list layout, a product's first choice (such as Volume) could sit above its name on shops that minify their CSS with LiteSpeed Cache, whose minifier broke one of the layout's rules. The rule is written so any minifier keeps it.
+* Fixed: in the Slim list layout, a product with five or more choices (size, colour, material and so on) shows each on its own row. On a wide screen the fifth used to sit above the product's name.
+* Fixed: bundles made in the wizard on earlier versions are filed for price updates the first time an admin page opens after updating.
+
+= 6.9.0 - 2026-11-06 =
+* New: two bundle layouts, in the free version and Pro. **Slim list** shows each item as one tidy row: its photo, its name with a short line from its description, and its price on the same line, with any size, colour or choice right under it. **Photo row** shows a set with nothing to choose as same-size photos joined by plus signs. Pick them in a bundle's Display tab; existing bundles keep their layout. See [Layouts](https://bossmage.com/docs/bundleboss/layouts/).
+* New: in Slim list and Photo row, Add to cart says **Select options** until everything is chosen, in its own colours, then its usual words and the bundle's price. Pressed early, it says right under the button what is still to choose and marks each row it means.
+* New: in Slim list, an unfinished bundle's total reads "From" the cheapest finished bundle, a choice still to make is marked by its row, and long option names sit under their label on a phone. A picked colour is named beside its swatches; a picked choice slot becomes that product's own row; a quantity range is priced each, with its limits beside the stepper; an optional item has a tick box beside the price it adds, and a tap on its name or photo ticks it, with an optional pick's choices folded away until it is ticked; bundle tiers sit beside How many? and light up as the quantity reaches them. Pro personalisation, the sale countdown with its bar and the gift option sit as lines of the list. Picking a size or colour on a phone leaves the page where it is.
+* New: **Line under the button**, in a bundle's Display tab: a short line of your own under Add to cart, such as "Gift wrapped in one box". Empty shows nothing.
+* New: in Slim list, a size or colour that is sold out given the other picks is struck through before it is pressed, instead of "This combination is currently unavailable" after.
+* Fixed: a bundle whose required item is out of stock now says so before a press ("Sorry, \"…\" is out of stock.") with Add held back, instead of letting Add be pressed for the basket to refuse it. An optional extra out of stock still holds nothing back.
+* Fixed: the add bar at the bottom of a phone screen showed a plain grey button on themes that leave buttons unstyled, such as Twenty Twenty-Five. It now matches the main Add to cart button.
+* Fixed (Pro): Start another bundle on a Step by step bundle now starts again from the first step.
+* Fixed: a row of sizes or colours laid out before the theme's font had loaded could stay wrapped onto two lines, then jump onto one when something was picked, moving the page under the shopper. Rows now settle once the fonts are in, in every layout.
+* Fixed: on Astra, the theme's floating back-to-top button sat on the Add button of the add bar at the bottom of a phone screen. While the bar shows, the back-to-top buttons of Astra, OceanWP, Kadence, Blocksy, GeneratePress and Divi now sit above it.
+* Fixed: on Blocksy, a bundle set to show its items below the product, across the full page, ran from one edge of the screen to the other. It now keeps the theme's margins.
+* Fixed (Pro): on themes that colour prices themselves, such as OceanWP, the price inside a chosen box size took the theme's colour on the filled tile and was hard to read. It is now white like the rest of the tile.
+* Fixed: on a shop whose BundleBoss Pro licence has lapsed, a bundle with a Pro item (a choice slot, Pick many or Build a box) showed a chooser stuck on "Loading options…" that could never be added. A required Pro item now makes the bundle unavailable, as a removed product does; an optional one leaves the page and the rest still sells. The Products list and the bundle editor say which item needs Pro.
+* Fixed: on such a shop, pressing Update on the bundle deleted its Pro items. They are now kept exactly as they were, and sell again the moment Pro is active.
+* Fixed: the Pro note in the bundle editor and the Upgrade card on the BundleBoss page listed "Buy X, get Y" as Pro, though the free plugin already gives buy X, get Y on any product. They now name what Pro adds: offers across products, such as 3 for 2 on a category.
+* Fixed: saving a bundle with a Pro item on a shop without Pro wrote a PHP warning ("Undefined array key") to the log.
+* Changed: the readme now says plainly that the free version includes the Freemius SDK, what its opt-in asks, and that it sends nothing unless you choose to. Its free feature lists now include the four page layouts and Itemise on the order.
+
+= 6.8.5 - 2026-11-04 =
+* Changed: **Itemise on the order** is now in the free version. Switch it on in a bundle's Pricing tab and each item in the bundle goes on the order as its own line for its own product, so a stock, warehouse or accounting system can match it by SKU or EAN. The order total stays exactly the same.
+* Fixed (Pro): free gifts by spend no longer read the cart too early when WooCommerce empties it at login, logout or from a scheduled task. It logged "Get cart should not be called before the wp_loaded action" in the PHP log.
+
+= 6.8.4 - 2026-11-01 =
+* Fixed: the bundle builder fills the column a page builder gives it. An Elementor container with Align items set to Start sizes the widget to its content, which left the builder 0 px wide and every card a sliver. Nothing on the page has to change. In Pro, the free gifts by spend panel is held the same way.
+
+= 6.8.3 - 2026-10-31 =
+* New: German, including the words shoppers see in Pro. It says "du", as WooCommerce's own German does.
+* New: English (Australia). It says "cart", as WooCommerce's own Australian English does.
+* New: English (Canada). It says "cart" and spells personalize with a z, as WooCommerce's own Canadian English does.
+* New: Polish, including the words shoppers see in Pro.
+* New: Portuguese (Portugal), beside the Brazilian file, including the words shoppers see in Pro. It keeps WooCommerce's own Portuguese (Portugal) spelling.
+* New: Swedish, including the words shoppers see in Pro.
+* New: Danish, including the words shoppers see in Pro.
+* New: Finnish, including the words shoppers see in Pro.
+* Fixed (Pro): in a theme's side cart that sizes its item list to the room left in the drawer (Shoptimizer's cart drawer), the free gifts by spend picker and the "You may also like" row no longer squeeze the cart items into a thin strip. The items keep their full size and the drawer scrolls as one, the gifts after the subtotal.
+* Fixed: in German, an option's name keeps its capital inside a sentence ("Farbe wählen", not "farbe wählen") in the Frequently bought together box and its choose window, and in Pro in the side cart's "You may also like" row, the free gift window and the offer editor.
+* Fixed: the bundle editor's tab summaries count in the language's own plural forms, so Polish says "5 produktów", not "5 produkty".
+* Fixed: "Active", "Set", "Size", "for %s" and "%s more" now tell translators where each one appears, so a language can use a different word in each place.
+* Fixed: the import note on the Tools page now says plainly that each imported bundle keeps the status it was exported with (published, draft or private).
+
+= 6.8.2 - 2026-10-30 =
+* Fixed (Pro): uploaded artwork is no longer deleted two days after it is uploaded. With AddOnBoss installed both plugins keep uploads in the same folder, and BundleBoss cleared anything not yet ordered after 48 hours, including files AddOnBoss keeps for 30 days. BundleBoss now leaves that folder to AddOnBoss. On its own it keeps unordered uploads for 30 days, and never touches files an order uses or the per-order copies.
+* Fixed (Pro): a free gift offer's returns rule with its switch off stays off every page and email the shopper sees: the checkout, the order received page, the order in My account and the order emails. The switch is now called "Show to shoppers" (it was "Show at checkout", and off left the rule out of the checkout only). The order screen keeps the rule beside each gift for your staff. An order placed before this update follows its gift offer's switch too, while that offer exists.
+* Fixed: the bundle editor's Shop button help says what the button does now: on shop and category pages it opens the bundle's page when there is something to choose, and adds the bundle to the cart when there is nothing to choose.
+
+= 6.8.1 - 2026-10-30 =
+* Fixed: the Checkout block shows an offer's returns rule under the order total, before Place order, as the classic checkout does (in Pro, the rule for free gifts by spend). Until now only the classic checkout showed it. Show at checkout, off, leaves it out of both.
+* Fixed (Pro): in a theme's side cart (Shoptimizer's drawer, Storefront's header cart and others), a free gift's Add, Choose options and Change put the gift in without leaving the page: the side cart updates where it is and stays open. Until now the page loaded again and the side cart closed, on every tier.
+* Improved (Pro): free gifts by spend are calmer to choose. Adding a gift turns its tier, where it is, into one line: ✓ the gift, "Free with £30 spend" and Change. Nothing else in the panel opens, closes or moves, and the gift's cart line goes in without moving the page. Change opens that tier's gifts again in the same place; once every gift is chosen, the ✓ lines stay. The same in the cart, the Cart block, a theme's side cart, the Mini-Cart drawer and both checkouts, and the classic cart no longer loads again on each press.
+* Improved: every saving says what it is measured against. A bundle's saving reads "You save £5.85 by buying together" (what its items cost bought separately, less what you pay) in the bundle summary, the cart, mini-cart and side cart, the Cart, Mini-Cart and Checkout blocks, the order screen and the order emails, which now show it on a fixed price bundle's line too. Above the Total, what the items cost bought separately is written out, "Bought separately: £26.85", where it was struck through, for every kind of bundle. The opt-in line under a fixed price reads "Bought separately: £26.85 · You save £5.85 by buying together" (it read "Worth £26.85 separately"). A struck price is only ever the shop's own Regular price, as WooCommerce strikes it; with "Show the regular price of items on sale" on, the summary still strikes the items' regular prices and their total.
+* Fixed: in the Cart, Mini-Cart and Checkout blocks, a fixed price bundle's "Save" badge is exactly its sale: £24.00 on sale at £21.00 strikes £24.00 and says "Save £3.00". When the line adds options on top of the bundle's price, both prices carry them and the badge still says "Save £3.00". A bundle the shopper builds shows no badge, since its stored price is its cheapest build, never a price that line was sold at.
+* New: a bundle with nothing to choose (a fixed set of simple products, no options, no optional items) is bought like any product. Its shop card says Add to cart and adds it in place, in the classic shop, the Product Collection block and the "You Might Also Like" cards on a bundle page. A bundle with choices still opens its page with its usual button.
+* Fixed: the order screen's pick list leaves an empty SKU or option cell empty, and leaves out a column no item fills. It printed a long dash. A colour attribute's Swatch column leaves a term without a colour empty too, and (Pro) a question's "Not offered" answer shows no price.
+* Fixed (Pro): changing a free gift for another keeps its line where the old one stood in the cart, side cart, Cart block and Mini-Cart. It moved to the end of the cart.
+* Improved: a "You Might Also Like" card that adds in place turns its own strip into "✓ Added" and "View cart" after the add. WooCommerce's View cart link no longer appears inside the card as a second bar.
+* Fixed: on a bundle page with Frequently bought together, the bundle's Total includes the extras you tick, at the price the box shows them. The bundle's button adds them with it, but the Total left them out: "1 extra with your Bundle: +$30.00" sat over a Total still at "From $350.00". It now reads "From $380.00", and the right figure once the bundle is complete, in the phone's sticky bar too. The extras are counted once, however many bundles you add, as the cart takes them. "Bought separately" counts each ticked extra at its own price and "You save" includes what it saves with the bundle: "Bought separately: £64.00", Total £57.60, "You save £6.40 by buying together".
+
+= 6.8.0 - 2026-10-29 =
+* New: bundle pages can work like any product. Tools > Appearance, After adding to the cart, Ready to add again: a How many? box on every bundle, the same button after adding with no reload, and "1 bundle in your cart" with View cart and Checkout. Where the shopper picks which products go in, Start another clears the picks, with Undo. List the bundles in the cart keeps the page as it was. Shops already using BundleBoss stay on the list until they choose, with one notice about it; new installs start on Ready to add again.
+* Changed: the same bundle with the same picks added again joins its cart line and its quantity adds up, as with any WooCommerce product. A line with typed text, an uploaded file, gift details or a fee taken once per line keeps a line of its own. Edit on a line of several edits all of them.
+* Changed: with Ready to add again, the button reads "Adding…" while the add runs, and a second tap adds nothing. An add clears a gift message and any typed text but keeps the picks, and Update on a cart line's edit page goes back to the cart, which says "Bundle updated."
+* Fixed: a fixed bundle, with nothing to choose, keeps its add button after adding.
+* Fixed: a cart line of several bundles says its whole saving ("£3.20 on 2 boxes") and each item's count per bundle ("£1.40 each × 2 per box"), and the order, its emails and the pick list say the same, with the discount as money. The bar under a bundle page counts bundles: "2 bundles · £34.20".
+* Fixed: an unfinished build no longer shows a price break's "You save" and struck price.
+* Fixed: the bar that follows a bundle down the page sits above a theme's own bottom bar on a phone, and steps aside while a theme's header cart is open. On Storefront the phone footer covered it and the cart dropdown ran under it. On Storefront, the minus, plus and remove in a bundle's summary are 44px to tap, as on other themes.
+* Fixed: in the cart, "(Edit)" keeps its brackets on one line, and in the side cart it is plain text inside the name's link.
+* Changed: with Link items to their product pages on, the item's name is the link too, in bundle cards and in Order Builder and Build a Box cards (Pro).
+* Fixed: in the Frequently bought together choose window, a pick that lets go of another says so: "Navy isn't available in Adult."
+* Fixed: on themes that add to the cart without a reload (Shoptimizer and many others), Frequently bought together's "Add both to cart" puts the items in the side cart and the header count straight away, and its button reads "In your cart". Lazy loaders (WP Rocket and others) no longer blank its pictures.
+* Fixed: a chat button (Tidio, Intercom, Crisp, Tawk.to and more), a notice bar or a sticky bar no longer covers BundleBoss windows. Anything the shop fixes on the screen steps aside while one is open and comes back as it closes, and the page carries the class bb-modal-open meanwhile.
+* Fixed (Pro): a required name, file or tick left empty is named before the add is sent, and the shopper is taken to it. "Required" is a word, not a dot, and a capped field's count follows the typing.
+* Fixed (Pro): a bundle's own block, such as "Make it a gift", shows under its own heading in the cart, the order and its emails, says its charge ("Gift wrap this box: Yes (+£2.50)") and prints once on the order screen. A setup charged once on top says its amount, "Included once for the bundle: Set up new artwork, +£15.00", and the pick list lists it once. The ready-made upload field is called "Logo".
+* Fixed (Pro): a question that is the only one in its "pick at least one" section reads Required; a section of several says "Pick at least one" once, above its questions.
+* Fixed (Pro): a Build a Box or Order Builder box in the Gallery look keeps two cards a row on a phone at every card size, and its Select options button fits inside the card.
+* Changed (Pro): free gifts by spend open the cart. The message and its bar sit above the items in the Cart block, the classic cart, the side cart and the Mini-Cart, and count what is left to choose. A chosen gift is its own cart line with Change, and each tier reached shows all its gifts: rows on a desktop, a row to swipe on a phone.
+* New (Pro): the add that reaches a free gift says so once: "You've qualified for a free gift: choose your gift." On product and shop pages the gift line reads "You've qualified for a free gift." with Choose your gift as a link, and its bar runs on to the next gift.
+* Changed (Pro): a free gift of one item with colours and sizes is chosen with buttons, and Change on its cart line opens it in one tap where its tier has only that gift. The way back names its tier ("Spend £10.00 more to get your £100 gift back"), and gifts that leave say why ("Your cart is under £60.").
+* Fixed (Pro): a free gift shows the price of what the shopper gets: the weight or size the offer gives, or "From" the lowest of several. A gift in many colours or flavours names two and how many more: "+7 more".
+* New (Pro): two switches for spend offers, both on by default. Show what the gift is worth: off shows Free alone, with no struck price. Show at checkout, for the returns rule: off leaves it out of the checkout, and it stays on the order received page, in the emails and on the order screen.
+* Changed (Pro): at checkout the returns rule for free gifts by spend is one short sentence. The order received page, the emails and the order screen keep the full rule, with each gift and its price.
+* Fixed (Pro): Choose your gift on a product page lands on the gifts in the Cart block, and the offer editor's preview shows one gift per row.
+* Fixed (Pro): You may also like in a side cart works when the cart was empty as the page loaded and on cached pages, and switching it off shows straight away. Saving the tab empties WP Rocket's page cache.
+
+= 6.7.1 - 2026-10-29 =
+* New: Dutch, for shops in the Netherlands (informal and formal) and Belgium, including the words shoppers see in Pro.
+* Fixed: adding a bundle no longer says "A network error occurred" when another plugin or the theme prints into the add. When the shop answers too late to be sure, the page asks the shopper to check the cart instead of inviting a second add. The free gift add (Pro) and the Frequently bought together add recover the same way.
+* Fixed: the side cart and the header mini cart show a bundle at the price the cart charges as soon as the page loads, with its paid extras and its own saving. A bundle with paid names or dearer picks showed its starting price there.
+* Fixed: in the Cart block, "(Edit)" shows only on a bundle the shopper can change. A fixed set showed it too, and a bundle hidden from the catalogue now has it.
+* Fixed (Pro): a bundle's From price includes what every build pays, such as a required paid name on each item; optional extras stay out. Bundles already saved show it after the update.
+* Fixed: Total savings in the cart and at checkout counts each bundle's own saving, as well as offers and Frequently bought together, and the order and its emails say the same figure.
+* Fixed (Pro): in the Checkout block, a bundle's Whole order answers start on their own line, under their heading.
+* Fixed (Pro): a box in the gallery look fills a wide product page (a product without a photo, or a full-width theme layout) instead of stopping two thirds of the way across.
+* Fixed (Pro): the "Save" beside a cheaper choice and the offer editor's Save button are translated separately. In Spanish, Italian and Greek the button read as the shopper's word.
+
+= 6.7.0 - 2026-10-28 =
+* New (Pro): free gifts by spend. A Choose a gift offer can be earned by what the cart spends: up to three tiers, such as £250, £500 and £750, each with its own gifts and how many the shopper chooses. A bar names the next tier, and shoppers choose their gifts in the cart, the Cart block, the side cart and a block theme's Mini-Cart.
+* New (Pro): gifts from each tier reached, or from the highest tier only. Each gift once per order. A gift with colours and sizes can be any of them, or only the ones you tick.
+* New (Pro): below a tier, its gifts leave the cart and the shopper is told which. Back at the tier, they return with their colour and size.
+* New (Pro): the offer editor shows what each tier's gifts cost against the spend, the share of your orders that reach it, and the gifts claimed in the last 30 days.
+* New (Pro): a gift earned and not chosen is chosen at checkout, without leaving it, in the classic checkout and the Checkout block. On unless the shop switches it off.
+* New (Pro): the gift progress can also show on product pages and shop pages, a line with the next gift's picture and the amount left. Off until the shop ticks the page. Also as a shortcode, [bundle_boss_gift_progress].
+* Changed (Pro): the offer editor uses the whole screen, with the shopper preview in a column beside the settings that stays in view.
+* New (Pro): gift cards never count towards the spend. A coupon that takes the order under a tier at checkout is said there, naming the gift that left, and an order placed with a gift earned and not chosen gets a note naming it.
+* New: a bundle can show each item's regular price crossed out beside its sale price, as on the item's own page, and each item's SKU, following the colour or size chosen. With regular prices shown, the bundle's crossed-out total and its saving count from them, and the basket agrees. Both are off until ticked under On the bundle page.
+* New (Pro): a fixed-price bundle can keep the answers you include in its price and charge every answer the customer adds on top, in any question: a chest logo in the price, a back print at its own. Option extra charges: Customer picks on top. Each answer the customer adds shows its price, on the page and on the order, its emails and the pick list, and the editor warns when an item has nothing included, so the fixed price cannot be bought as it is. Bundles set to the other two charge as before.
+* New: edit a bundle from its summary. Each item in What's inside has − and + for its quantity, and an item the shopper can skip has a remove button; a removed item stays in the list, crossed out, with Add back. An item with colours or sizes steps the same way when every unit is the same choice. The cards above follow every change. Off until ticked under On the bundle page.
+* Fixed: an item still waiting for a choice, such as a finish, was missing from What's inside. It is listed with what it needs, "Choose your finish", and that takes the shopper to it.
+* Fixed: a colour a swatch plugin sets on the product itself (Variation Swatches by CartFlows) shows as its colour in a bundle, not as a word, and a swatch that is a picture shows as that picture.
+* Fixed: a list that is not a colour, such as a strain or a flavour, no longer shows dots coloured from words in its names ("Lemon Skunk" showed as a yellow dot beside names in words). A list shows all dots or all words.
+* Fixed: prices on the bundle page and in Frequently bought together always use the shop's own currency and format, even where an optimisation plugin delays or combines our scripts; such a page could show pounds in a euro shop, and the Frequently bought together button read "undefined" before its total.
+* New: a fixed-price bundle whose items can be chosen in different numbers is flagged, because it charges the same for the fewest as for the most. The editor says so with the numbers and offers Always N items, Price each item or This is intended; the bundles list marks it; one notice says how many bundles do it. No price changes.
+* Fixed: on themes that space every button and box (Flatsome), the quantity stepper and switches keep their own shape, the item picture loads at once, a stray "…" before a choice is gone, and All the same shows only for two or more of an item.
+* Fixed: without WooCommerce, activating BundleBoss stays on Plugins with Install WooCommerce or Activate WooCommerce, rather than a page WordPress said you were not allowed to see.
+* Fixed: the bundle tray never counts an ordinary product in the cart as a bundle. A cart holding a plain product could add it to a bundle's count and log a PHP warning.
+* Fixed: with Link items to their product pages on, the arrow after an item's name opens its page in a new tab without folding the item's card, or opening or shutting it in the Order Builder, so the shopper comes back to the card as they left it.
+* Fixed (Pro): a question whose answers cannot all go together says "Tick any that go together", and the configurator's count of your build matches In your bundle from the start.
+* New (Pro): with AddOnBoss, an answer the shop includes says what it is: the note written on it in AddOnBoss reads under its name on the Included line, as the customer's own picks already did.
+* Fixed: on a phone, an item without a picture no longer keeps an empty column, so its choices get the card's full width and an answer card's name breaks between words, never mid-word (Pro). The − and + of a quantity are easier to tap, and with AddOnBoss the picture's column is white, not grey.
+
+= 6.6.1 - 2026-10-26 =
+* Fixed: a bundle item whose product has a default colour or size starts at its smallest quantity, not its largest, on a new page and when the bundle is edited from the cart.
+* New: a note for shoppers on each bundle item, written by the shop and shown above the item's quantity, such as "One kit per door opening". Set it in the item's More options.
+* Changed: a bundle whose every item can be skipped shows a From price, its cheapest item at its smallest quantity, in place of "Configure to see price". Bundles already saved show it after the update.
+* Fixed (Pro): a choice slot of more than one item whose choices fit on its cards showed no quantity, so a shopper always got one. It now shows the chosen product with its quantity and a choice for each item, and the slot's note shows above its choices.
+* Fixed: in the Frequently bought together window, a product with AddOnBoss options showed a second total at full price beside the bought-together price. The window shows one price.
+* Fixed: in the Cart block, a line an offer made free showed its description and options in bold.
+* Fixed (Pro): a build-a-box whose quantity had fallen out of step with its own minimum showed a From price above its smallest box.
+* Fixed (Pro): a build-a-box left an empty band about 70px tall under its cards and under its bigger-box offer.
+
+= 6.6.0 - 2026-10-25 =
+* New: Frequently bought together is free, and works on simple, variable and bundle pages. It sits in a box of its own under Add to cart, whose button adds the product with what is ticked (Add all 3 to cart · £47.85) and which says why its prices are struck (Save 15% when you buy them together); Add to cart on its own adds the product alone. In the cart each extra shows its own price struck, and Total savings counts it. Shoppers pick a size or colour in the row and see its photo, nothing starts ticked, each name opens its page in a new tab (a setting). Anything that needs choosing (more colours and sizes than a row holds, options of its own such as a name to print, a quantity grid, a bundle, a grouped product) is chosen in a window over the page and joins the set at its price, every option charged. Options it can go without, such as a logo, are never hidden: Add options opens the same window.
+* New: Buy one, get one free, set on any product, free or a % off, once or for every one bought, with a most-per-order. Two in the cart is one paid and one free, with no button to press. A badge names the offer on shop pages as shops do (3 for 2, 2nd half price, 3 for £30.00), and the offer under the price says where the cart stands ("1 in your cart. Add 2 more, one of them free", then "Offer applied"). Returning part of a deal takes off the refund only the saving the rest no longer earn, as the checkout and the order email say. The thank-you page and the email keep Total savings, and a free line reads Free everywhere, the Cart and Checkout blocks included.
+* New: BundleBoss page tabs: Offers, Bought together and Tools. Offers lists every offer in the shop, with a switch to pause each one in place, and a What's new card shows this release with its videos.
+* New (Pro): the cart row, You may also like, in the cart and side cart: picked from what is in the cart, with sizes chosen in the row and everything else in the same window, Add options included.
+* New (Pro): bought-together picks by category, tag or brand, for products with none of their own, offered in the order you pick them.
+* New (Pro): four more offer types (another product free, 3 for 2, buy A and B get C, choose a gift), shop-wide by category, tag or brand, with dates, limits, returns rules and coupon rules (both apply, better deal only, or the offer only). A gift with options of its own (a polo, a printed T-shirt) is chosen in a window on the product's page or in the cart, never on another page, and one whose options are all optional goes in by itself, with Add options; one still to be chosen is named at the checkout, and a free item that has run out is said on the product and in the cart. A limit per customer is said on the product and at checkout; a free item that no longer applies is said as it leaves.
+* New (Pro): the bigger box. When a box with pack sizes is full, it offers the next size, priced per item, keeping every pick, in the box and on its cart line.
+* Changed: Order again works offers and bought-together prices out from today, and says what changed, in either cart.
+* Changed (Pro): a bundle priced buy 2, get 1 free reads 3 for 2 (buy 3, get 1: 4 for 3), as shops say it.
+* Changed: customers can type a bundle item's quantity.
+* New: with AddOnBoss, the running total under a product's options and under its quantity grid takes the offer off as the cart will: the total before it struck through, what it saves, and below the threshold what one more would save. A product already in the cart counts.
+* New (Pro): one question in a bundle can include some answers in the price and let customers add more at their own price, such as Left Breast Embroidery included and Right Breast Print at +£5.45 each. Each answer is Included, Customer picks or Not offered, for the whole order or per section. An extra always shows its price, and an answer the product cannot take beside an included one is not offered.
+* Fixed (Pro): a question asked once for the whole bundle, such as an artwork setup, shows what the basket charges. Included in a fixed price, it shows no price; charged on top, it shows its price once, even where the bundle hides prices on choices.
+* Fixed (Pro): a bundle question shows the note the shop wrote on the answer picked, as the product's own page does. Needs AddOnBoss 2.8.0.
+* Fixed (Pro): a personalisation fee charged once is taken once for a basket line of several bundles, on the page and in the basket.
+* Fixed: more of an extra than of its product goes in at its own price with every option chosen. The extra units lost all but their colour or size.
+* Fixed: the side cart shows an extra bought together at the price the basket charges.
+* Fixed: after adding a product with extras bought together, going Back from the basket no longer adds them all again.
+
+= 6.5.4 - 2026-10-21 =
+* Fixed (Pro): bundles moved to another site with Export and Import keep an info block's formatting, such as bold text and paragraphs. They arrived as plain text.
+* Fixed (Pro): a question that its section's "at least one" rule asks for no longer reads "Optional".
+
+= 6.5.3 - 2026-10-20 =
+* Fixed (Pro): an option set to Always added behind a question set to Not offered now saves and is included. A bundle that turned off its "Blank or personalise" question and included a print position behind it lost the print position on every Update, and the page and basket left it out. A question whose answer charges is still never added for the customer.
+
+= 6.5.2 - 2026-10-20 =
+* Fixed (Pro): a product with colours or sizes in a box shows again when the options you offer can be bought, even if WooCommerce's overall price for that product reads 0. It was left out of the box although its own page sold it.
+* New (Pro): the bundle editor says on that product's row when WooCommerce's price for it is out of date, with a link to the product.
+
+= 6.5.1 - 2026-10-19 =
+* Fixed: on a big bundle, every setting saves. A bundle with many products and choices sent more fields than many servers accept (PHP's max_input_vars), and the server dropped the last ones, so switching an option from Customer picks to Always added did not save while everything above it did.
+* Fixed (Pro): on a big bundle, the Other product options card keeps following your edits. On a server with a low field limit it stopped updating.
+* Fixed (Pro): switching an option to Always added no longer ticks its first answer, such as None, for you, so the answer you tick is the only one included.
+* Fixed (Pro): a box with pack sizes fills to the size chosen. Its + stopped at the box's earlier maximum, so a bucket of 6 could hold only one.
+* Fixed: with a VAT display switch active, such as Tax Switch for WooCommerce, a box's pack size prices and a bundle's amount off show one price instead of two side by side.
+* Fixed: where a theme or page builder prints each product's buying form in its shop cards, a bundle shows its button there instead of its whole builder squeezed into the card.
+
+= 6.5.0 - 2026-10-17 =
+* New (Pro): in a box step, a product with colours and sizes shows a Select options button and dots for its colours, where the plain products show their counter. Once something is picked, the button fills with the count, such as 2 chosen, and the card says what it holds, such as Red M ×2. Cards in a row share one height, with the prices and buttons level.
+* Changed (Pro): opening that product leaves its card where it was clicked. Its colours and sizes open under its row, with Done to close them, instead of the card jumping to the top of the step. The step's header and a phone's size window show how many of the box are chosen.
+* Changed: product photos show whole on bundle cards, under You Might Also Like and, with Pro, in Frequently bought together and Complete your order in the cart. The shop's square catalogue thumbnail cut the collar and hem off tall garment photos.
+* Changed: with a brand colour set, finished steps, the progress bar, the chosen price, You save and a card's running total take its shades instead of a fixed green.
+* Fixed (Pro): a picked product with colours and sizes keeps its outline beside the photo and lists its picks under the price.
+* Fixed (Pro): in a full box, + on another colour or size looks spent, and pressed, it says why, as Pick many does. It did nothing before.
+* New: British English. Shops in English (UK) see basket wherever WooCommerce's own British English does, and BundleBoss's English text says cart, as WooCommerce's does.
+
+= 6.4.4 - 2026-10-16 =
+* Fixed: on shops using WP Rocket, BundleBoss's scripts are no longer held back by "Delay JavaScript execution", so a shopper's first tap on a bundle works instead of only waking the page.
+* Fixed: after a BundleBoss update, WP Rocket's cached and minified copies are cleared once, so shoppers get the new version. WP Rocket kept serving the old files until its cache was cleared by hand.
+
+= 6.4.3 - 2026-10-16 =
+* Fixed (Pro): a picked card's tick sits in its top-right corner, so a product on sale keeps its discount badge in view, and in place, once it is chosen.
+* Fixed (Pro): on a phone, a picked product's row fits the screen. With a theme's larger type it ran off the edge, cutting the name and the Change button.
+* Fixed: the label above a bundle's title uses the word you set in Tools, such as Kit, instead of always saying Bundle.
+* Fixed (Pro): a product or category name with an ampersand, such as "H & Secuencial", reads correctly on Pick cards instead of showing "&amp;".
+
+= 6.4.2 - 2026-10-15 =
+* Changed (Pro): in a fixed-price bundle, "Worth separately" and "You save" now count the personalisation the price includes, such as embroidery on each garment, at what it costs on that product bought on its own. They counted only the plain items before, so a bundle that includes personalisation could show no saving at all. What the customer pays is unchanged.
+* Fixed: your brand colour now reaches every part of the bundle page when AddOnBoss is also active. AddOnBoss's own styles were putting the default purple back on the bundle's questions panel and on the border of a picked product.
+* Changed (Pro): product photos on gallery cards sit on white instead of a grey tile, so white-backed photos no longer show a grey frame. The small photo on an opened card shows the whole garment instead of a cropped one, and the gap between a slot's products and its own question is closed up.
+* Changed: the Tools page saves Appearance and Data together, with one Save bar that stays in reach as you scroll, instead of a Save button in each card.
+* Changed (Pro): at the Comfortable and Large card sizes, gallery cards now match Pick one cards, with the same width and a square photo, so a bundle that moves from a gallery step to a Pick one step keeps one card size. Three cards sit in one row wherever the column has room for three.
+* Fixed (Pro): a gallery step with three products could show two cards and one on a row of its own in a narrow column, even when three fitted.
+* Fixed (Pro): the step buttons of a step-by-step bundle no longer show a second number from the theme beside their own, as Divi did.
+* Fixed (Pro): "Out of stock" on a Pick one card, "No options found." and the file upload messages now show in the shop's language instead of always in English.
+* Fixed (Pro): a bundle opened in a quick view from a shop page now loads its Pick one choices. They stayed on "Loading options" before, so the bundle could not be bought from the quick view.
+* Fixed: closing a quick view no longer leaves the bundle's sticky total bar on the shop page, where it covered the products beneath it.
+
+= 6.4.1 - 2026-10-13 =
+* Fixed: sizes whose names are spelled out, such as XLarge or XX-Large, sort in garment order inside a bundle (S, M, L, XL, 2XL) instead of putting XL last.
+* Fixed: a colour painted by a swatch plugin such as Variation Swatches shows as its colour dot inside a bundle, not as a word.
+
+= 6.4.0 - 2026-10-13 =
+* New: a waiting Add to basket says what is still to choose. Pressing it marks each missing choice where it sits, such as "Choose your size" under the item that needs it, and one line says how many choices are still needed.
+* New (Pro): a Pick many row counts its picks in the heading, such as "2 of 3". At its most it stops calmly with "You've picked 3 of 3. Remove one to add another." instead of letting more in.
+* Fixed (Pro): a Pick many maximum counts items, so each unit chosen in a garment's size grid counts as one and a maximum of 3 stops at 3.
+* Fixed (Pro): a number typed into a Pick many row that is more than the row takes keeps its line until the count moves, rather than jumping back.
+* New (Pro): Pick one and Pick many cards show the whole product photo on a light tile, whatever its shape. A new setting, Fill the square, crops it to fill the card instead, which suits photos that are already square. Comfortable and large cards take the photo to both edges.
+* New (Pro): Prices on choices, in a bundle's pricing: Each product's own (the default) or Hidden, which drops the extra price AddOnBoss shows on colours, sizes and options inside the bundle. Totals stay the same. Shows only when AddOnBoss is active.
+* Fixed (Pro): a colour a shop cleared in AddOnBoss stays without a colour dot inside a bundle, instead of a dot guessed from its name. Needs AddOnBoss 2.3.2.
+
+= 6.3.0 - 2026-10-11 =
+* New (Pro): in a Pick many row, a product asked colour and size through option sets opens as the quantity grid, the way it does in a box: colour tiles, then a quantity per size, or the colour by size table when "Show repeated items as" is Table. Units in any cell add the product as one pick; every unit is priced and carried into the basket. Products without such options keep their one-tap card.
+* Changed (Pro): an included option that costs nothing and only unlocks other options (a "print or embroidery" switch) is no longer listed on the page, in the basket or on the order; the options it unlocks are. The Other product options card marks it Included quietly and names what it unlocks.
+* Changed (Pro): setting such a switch to Not offered no longer hides the options behind it. The switch leaves the page and customers choose the print positions on their own, each of which can still be set to Not offered in turn. Only when the answer that shows them has a price does Not offered keep hiding them, and the card says so.
+* Fixed (Pro): in the Other product options card, a question's name no longer breaks into a column of single letters beside its Required or Tick several tag.
+* New (Pro): a product's own quantity price holds inside a bundle. Twelve polos picked across colours and sizes cost what twelve cost on the polo's own page, its size charges included, in rows, boxes, quantity grids and Pick many grids, on the page and in the basket. Needs AddOnBoss 2.3.0.
+* New (Pro): a quantity grid cell shows how many are left in the same words as the product's own page, and its stepper stops there. Sizes nobody counts show nothing.
+* Fixed (Pro): a Pick many row counts the units added, not the products, and asks for "at least 2 products" in full.
+* Fixed (Pro): when a product's option set says two of its choices cannot go together, such as a left sleeve printed or embroidered, a bundle that asks the question once for the whole bundle now greys the clashing choice and says why, and the basket refuses the pair. Needs AddOnBoss 2.3.0.
+* New (Pro): a garment's colour tiles and size cells in a bundle show their prices the way the product's own page does: what a dearer colour or size adds, every choice's own price, or nothing, as set on the product. The colour by size table marks its headings the same way. A row whose item prices are hidden shows none. Needs AddOnBoss 2.3.0.
+* Fixed (Pro): on a phone, the included answers shown inside an item card sit one to a row, so a name such as Left breast print no longer breaks one letter to a line.
+* Fixed (Pro): a Buy X, get Y bundle shows the offer in its From price from the save that switches the offer on, and drops it on the save that switches it off. Before, the From price caught up only on the next save.
+* Fixed (Pro): on an item bought in quantity, Personalise all now comes after the colour and size choices, so customers choose the items first and personalise them after. All the same stays at the top.
+* Changed (Pro): AddOnBoss 2.3.0 asks which bundles include one of its options under its own name. BundleBoss answers that name as well as the old one, so the warning before an included option is deleted keeps naming the bundles whichever plugin is updated first.
+* Fixed: in every language BundleBoss ships a translation for, its own translation now loads even after WordPress downloads a language pack, so wording missing from the pack no longer shows in English. Other languages still use the pack.
+* New (Pro): pressing a colour in a quantity grid opens its sizes in a row right under it on a computer, and in a window from the foot of the screen on a phone, instead of below the whole list. A Pick many garment opens the same way, and its card says what it holds: 12 added · 4 colours.
+* Fixed (Pro): the bundle's order summary lists what a Pick many garment holds, each colour and size with its price, not just how many were added.
+
+= 6.2.0 - 2026-10-09 =
+* New (Pro): an option customers answer with several ticks, such as where a garment is printed, is asked once for the whole bundle and carried into the basket and the order. Needs AddOnBoss 2.2.0.
+* New (Pro): a section that asks for at least one answer on a product's own page asks for it in a bundle too. The shop's sentence sits above the section's options, Add to basket waits until one is chosen, and an answer the bundle includes already counts. Needs AddOnBoss 2.2.0.
+* New (Pro): an option shown only after another option on the same product, such as a lamination finish after Printed, is asked under each item that picks it, and only there.
+* Fixed (Pro): the Other product options card said Not on this item for an option the product does answer.
+* Fixed (Pro): a bundle split into separate order lines keeps each line's answers, and the order screen no longer shows the plugin's internal rows.
+* Fixed: on a shop with a VAT switch, the editor preview showed every price twice.
+
+= 6.1.0 - 2026-10-08 =
+* New: a bundle at a fixed price can say what its items are worth separately and what the shopper saves, under the price, once every choice is made. Turn on Worth separately in Bundle Promotions; it is off until you do.
+* Fixed: a fixed-price bundle with extras on top no longer shows its price struck through as if it were on sale.
+* New (Pro): the Other product options card in the bundle editor is redrawn. Each group of products has its own box, one coloured bar says whether every product can be bought, and the page's Update button saves it.
+* New (Pro): when some products in a box do not have an option the others share, one button opens a window with a row for each of them: Same as the others, Its own options, or Nothing. Several of a product's own options can stand in for the shared one, and each of its other options can be left out of the bundle or offered to the customer. Needs AddOnBoss 2.1.0.
+* New (Pro): a bundle can include several answers of one option, such as two prints. Their charges add up on the card, and the shop page shows the included answers side by side, each with its picture.
+* New (Pro): a required option can be Not offered in a bundle.
+* Fixed (Pro): a one-off charge a fixed price includes, such as an artwork setup, now counts in the saving the shopper is shown.
+* Updated Freemius SDK to the latest version.
+
+= 6.0.3 - 2026-10-06 =
+* Improved: the request for a WordPress.org review now waits until a shop's bundles are selling. It appears a week after the first paid order with a bundle in it, shows how many such orders there have been, and has a button for when something isn't right. It still shows only on BundleBoss screens, a few times at most, and never again once answered or dismissed.
+* New: a shop with no bundles yet sees a Your first bundle guide at the top of the BundleBoss screen, with three steps: make a first bundle, see it on your shop, and place a test order. Each step ticks itself off, and the guide can be dismissed for good. A shop that already has a bundle never sees it.
+* Fixed: on a block theme, a bundle with no photo, or with Main product photo set to Hide, no longer leaves an empty column where the photo would be. The bundle takes the full width of the page.
+
+= 6.0.2 - 2026-10-05 =
+* Improved: in a fixed bundle, a product's large photo and the In your bundle thumbnails show the colour that was picked, as soon as it is picked and before any size. Before, only a small thumbnail beside the price changed. Clearing the colour brings the product's own photo back.
+
+= 6.0.1 - 2026-10-05 =
+* Fixed: removing a bundle from the list of bundles you have added, or changing its quantity there, shows at once. The row used to wait dimmed until the shop answered, which on a slow server took seconds. If the shop refuses the change, what was there comes back.
+* Fixed: in a quick view opened from a shop or category listing, a bundle shows its buy one get one preview, its gift option and its show and hide rules.
+* Fixed (Pro): a product page that uses an AddOnBoss quantity grid works when a bundle appears on the same page, for instance in related products. The colour tile opened and shut again, and one press added two.
+* Fixed (Pro): Frequently bought together shows on a product sold through an AddOnBoss quantity grid. It offers the companions, and their discount applies once the product is in the cart.
+* Fixed (Pro): a plain product row shown as a quantity grid offers its quantity breaks in the bundle editor and keeps them on save.
+* Fixed (Pro): in a Pick one chooser, a quantity limit set by an earlier choice holds when an older answer from the shop arrives late.
+* Fixed (Pro): on a box size tile, the tick no longer covers the end of a long size name on a phone.
+
+= 6.0.0 - 2026-10-02 =
+* New (Pro): with AddOnBoss 2.0, the questions a product asks besides colour and size, such as the print on a workwear kit or an artwork setup, are asked once for the whole bundle, after the items. Each garment keeps its own colour and size. In the Step by step layout a question is asked on the step of the last product it applies to, and a question about every product on the last step. Until now a build-a-box pool folded those questions into one long dropdown on every item and other rows did not ask them at all, so a bundle holding such a product changes when both plugins are updated. A shop running an earlier AddOnBoss, or none, sees no change.
+* New (Pro): in the bundle editor, Other product options sets each of those questions per product. No change asks the customer once for the bundle, Included answers it inside the bundle's price, Not offered leaves it out, and On each slot asks it on the slot's own card and charges it on that slot's items only. A one-off charge is taken once for the bundle, the From price includes the cheapest required answer, and a question an AddOnBoss rule reveals appears once its trigger is answered.
+* New (Pro): when a bundle asks questions, the tray and the basket list each item with its colour and size, its own price, every answer given for it with what that adds, and what one item comes to. The tray also shows each item's photo, and the order lists the answers under each item. An answer charged once for the bundle, such as an artwork setup, is listed once at the end and on no item.
+* New (Pro): in a build-a-box pool, a product with two option types, such as colour and size, opens on the quantity grid instead of a dropdown of every combination, whether it is a variable product or uses AddOnBoss option sets. Existing boxes change too: set the product's Shows as to One card to keep a single card, which now shows colour swatches, then sizes, with a photo that follows the chosen colour. A product with one option type keeps its card.
+* New (Pro): on a Pick many slot, a garment asks its colour, then its size, on its own card, and the row can carry answers set under Other product options.
+* New (Pro): a long Pick one list is shown in pages with Previous page and Next page buttons, and with category buttons once it holds 12 or more products in at least two categories. The Keep all products visible after selection switch keeps the list open after a pick.
+* Changed (Pro): in a box with the Gallery, Accordion or Order pad look, each product now opens on the quantity grid. To keep the colour by size table, set Show repeated items as to Table.
+* Changed (Pro): Show repeated items as lists the quantity grid first, and a new bundle starts on it. Existing bundles keep their setting.
+* Changed (Pro): after a pick, a Pick one step without a picture of its own shows the chosen product's photo in its chosen bar instead of a column beside it, so the step keeps its width on a phone.
+* Improved (Pro): a quantity grid card in a box follows the Card size and Photo preview settings like every other box card.
+* Fixed: with Tax Switch for WooCommerce, every price the plugin draws now moves with the switch, including the cards a Pick one list or a configurator loads after the page, and no price shows both amounts side by side.
+* Fixed: the tray lists the items in the order the page shows them. A simple item placed above a variable item was listed after it.
+* Fixed (Pro): a product with AddOnBoss option sets, bought in quantity, showed its Personalise all block twice, and two different answers put both charges in the page total while the basket charged one.
+* Fixed (Pro): a bundle made only of a Pick many slot never enabled Add to cart, and the basket counted each Pick many pick twice, so "You save" could show a saving on a bundle with no discount.
+* Fixed (Pro): with three left in stock and a box of two already in the basket, a second box of two was accepted and only refused on the basket page. It is now refused when it is added.
+* Fixed (Pro): a step finished by a count, such as choose three, read done on the quantity grid as soon as one garment was picked, and never read done in a box or a Pick many slot. Its card and step pill now follow the count.
+* Fixed (Pro): a tile grid card keeps its row at every card size, and a narrow chooser shows the whole product name instead of cutting it at two lines.
+* Fixed (Pro): when a theme shows the chosen product's thumbnail, the stepper showed the same photo twice side by side. It now shows one.
+* Fixed (Pro): a box saved before boxes had their own look showed Simple in the editor while the page drew the gallery, and Update then saved Simple over it. The editor now shows the look the page draws.
+* Fixed: the product page now quotes to the penny what the basket charges. A percentage off that lands on a half penny rounds as the basket rounds it, the saving matches the basket's, and a shop that enters prices with VAT and shows them without it, or the reverse, no longer sees totals a penny apart.
+* Fixed: an item line in the basket, the order and its emails reads "£4.16 each × 3" only where that multiplies out to what the items cost. Otherwise it says what they cost, such as "× 50 · £416.25".
+* Fixed: prices round the same on every PHP version. On PHP 8.4 some discounted prices came out a penny lower.
+* Fixed (Pro): a Frequently bought together total matches the basket in a shop that shows prices in the other VAT basis.
+* Fixed: the How many? box and the You save pill in the tray keep their own size. Under a theme that styles number fields, such as Astra, the box stretched across the tray and squeezed its plus and minus beside it.
+* Improved (Pro): in a box that mixes quantity grid rows with one plain or One card product, that product is drawn as a row like its neighbours instead of a narrow card beside empty space.
+* Fixed: every storefront line added in this release is translated in all ten languages the plugin ships.
+
+= 5.9.5 - 2026-09-23 =
+* Fixed: since 5.7.0, a shop set to Spanish, Italian or Greek showed parts of the storefront in English, such as a mix and match box's size and fill steps, its search and its saving lines. Those screens are translated again.
+* Fixed: the messages added in 5.9.4, such as "This bundle is currently unavailable." and the notices about a removed product, now appear in all ten languages the plugin ships instead of in English.
+
+= 5.9.4 - 2026-09-23 =
+* Fixed: a bundle kept selling after one of its products was moved to the trash, set to draft or private, or deleted. A missing item now counts as sold out: if the bundle needs it, the bundle is unavailable until the product is restored or taken out of the bundle, and if it was an optional extra it leaves the page while the rest of the bundle still sells. A basket or checkout that still holds a removed item is stopped with a clear message, and your Products list flags the affected bundle while its editor names the missing item.
+* Fixed: a variable product inside a bundle opened with no option chosen, even when the shop had set a default for it in WooCommerce, so a bundle priced from its items could show no price until every row was answered. Each row now opens on the product's own default, as the product's own page does. An edited basket or a share link still opens on its saved choice, and a row that does not offer the default opens empty as before.
+* Fixed: a bundle that allows only some of a product's options showed "Configure to see price" instead of its From price when those options belong to a custom attribute, one typed on the product itself rather than set up under Products > Attributes. The From price now counts the options the bundle allows.
+* Fixed: with a currency switcher such as WOOCS, several prices the plugin works out itself showed the store's own amount under the shopper's symbol, so a £20 fixed-price bundle could open its total at "€20" beside a price of €40. The running total, the "off" label, a sized box's price range, the Total the page opens on and the savings in the basket and the order tray now all show in the shopper's currency. What the shopper is charged was already right and does not change.
+* Fixed: the order tray's "You save" shrank by any charge on the bundle as a whole, such as gift wrap, so a bundle saving £6 with £5 of gift wrap said "You save £1.00" in the tray while the basket said £6.00. The tray now takes those charges out first, as the basket does.
+* Fixed: on a shop that enters prices without tax and shows them with tax, the "£5.00 off" label on an amount-off bundle stated the amount before tax while the total took off the amount with tax. The label now states what the total actually takes off, and the Total a bundle opens on uses the same figures.
+* Fixed: on a shop that shows prices with no decimals, with no thousands separator or with the currency symbol after the amount, some live totals ignored those settings: two decimals came back, a blank separator turned into a comma, and the configurator always put the symbol first. Every live total now follows the shop's own price format.
+* Fixed: in a sized box whose choices are shown as a grid of tiles, picking a size left the total reading "From" until the first item went in. The total now shows the chosen size's price at once, as the other box layouts already did.
+* Fixed: on a phone, box cards cut long product names off after two lines, so two items could read the same, such as a pair of socks losing the size range that told them apart. Phones now show the whole name, every quantity control in a row sits on the same line, and each product photo stays square instead of taking the shape of its file.
+* Fixed: on the narrowest phones a box pool could still show one card a row, because the layout script overrode the two-a-row layout that 5.9.1 introduced. Phones now keep two cards a row at every width, which halves the scrolling on a large pool.
+* Fixed: a box pool could keep a column count worked out for a width it no longer had, for example after the theme finished arranging the page, and on a tablet its cards could run past the edge of the page. The pool now measures its own width again whenever that width changes.
+
+= 5.9.3 - 2026-09-22 =
+* Fixed: on a phone, a step whose name runs to a few words had it broken one word per line, so its pill grew several times taller than its neighbours and could start past the edge of the screen. A step name now stays on one line, and on a phone the row of step pills wraps onto another row instead of scrolling sideways, so every step is on screen at once.
+* Fixed: a theme that keeps the builder in a narrow side column could show the choices as one giant card a row, even though a phone, which is narrower still, keeps two. Any column with room for a pair now keeps two cards a row. Pages with ordinary room, and the Comfortable and Large card sizes, are exactly as before.
+
+= 5.9.2 - 2026-09-22 =
+* Fixed: a mix and match pick that had gone out of stock, or that you had removed from the box, was refused with "An invalid option was selected", which blamed the shopper for a page that was simply older than the change. A shopper whose page was served before the change now reads what actually happened: sold out says it is out of stock, and anything else that has gone says the choice is no longer available and asks for a refresh. Page caching makes that gap hours wide, so this reached ordinary shoppers who had done nothing unusual.
+
+= 5.9.1 - 2026-09-18 =
+* Fixed: with Card size set to Comfortable or Large, a phone showed one card a row with the photo blown up to the full width of the screen, so a wall of forty items ran roughly twice as long as it needed to. A phone now keeps two cards a row and the smaller photo those sizes always meant to use there, and a laptop is unchanged: the roomier sizes still give the bigger picture they are chosen for.
+
+= 5.9.0 - 2026-09-18 =
+* Improved: adding a bundle to the cart is now a single request. Before, on a store with page caching, the first add could spend seconds recovering from a security token the cache had let expire, and every successful add paid for a second trip to refresh the mini-cart. The page now refreshes the token quietly in the background while the shopper is still choosing, and the mini-cart update rides back with the add itself. On one customer's store this took the first add from about seven seconds to about two; quantity changes in the order tray are quicker by the same change.
+* Fixed: in a box pool with expanded variations, a variation without a photo wore the first character of its label in the photo slot, so a card whose label starts with a number showed a lone digit, drawn at the wrong size, warping the whole grid. An imageless card now shows the product's initial in a tile exactly the size of its neighbours' photos.
+* Improved: the upload endpoint behind personalisation fields now enforces the same artwork size ceiling as options uploads, and turns away rapid-fire bursts.
+
+= 5.8.2 - 2026-09-13 =
+* Fixed: in product grids and Related products drawn by page builders such as Elementor Pro, the Bundle badge could still show dark text on its dark background. The change in 5.8.1 did not hold against the rules those builders write. The badge now carries its colours on the element itself, where a theme or builder stylesheet cannot repaint them. A shop that wants a different chip can set the CSS variables --bb-badge-bg and --bb-badge-fg.
+
+= 5.8.1 - 2026-09-12 =
+* Fixed: in product grids and Related products drawn by page builders such as Elementor Pro, the Bundle badge could show dark text on its dark background. The badge now keeps its own colours wherever it renders.
+* Improved: an option with only one available answer arrives already chosen. A bundle that fixes, say, the colour no longer asks the shopper to pick the only colour there is; only the choices that genuinely differ still ask. Editing a bundle from the cart keeps its saved choices exactly as before.
+* Improved: on a Pick one card, a choice without a colour, such as a size, now reads as a small text button. Before, it drew an empty circle with the name in tiny print underneath.
+
+= 5.8.0 - 2026-09-12 =
+* New: on a Pick one slot where each product asks one short question, the choices now sit on the card itself. A shopper taps Navy once and that picks the hoodie in navy, rather than choosing a product and then answering a second question underneath it. Slots whose products ask anything more involved keep the flow they have today, so an existing bundle looks unchanged unless its pool fits.
+* Fixed: on a box pool set to Comfortable or Large cards, the product photo sat flush against the left edge of its card and stopped short of the right, and any product without a photo drew a narrower card, so one pool could show a dozen different card widths. Every card in a pool is now the same width and the photo meets both edges.
+* Fixed: choosing on a Pick one slot moved the cards under the shopper. A row holding two cards dropped to one card per row the moment anything was picked. The cards now stay exactly where they were.
+* Fixed: sizes sorted wrongly wherever a size names a range. L/XL sat at the end of the ladder instead of between S/M and XXL. A combined size now sorts where it starts.
+* Fixed: the quantity grid's size row put one quantity box per line on narrow screens and left a ragged last line on wide ones. The lines are now even, and each quantity control sits at its natural width instead of stretching across its column.
+* Fixed: long colour names in the quantity grid broke mid word. They now shrink to fit the tile.
+* Fixed: a build a box could be filled past what the pack holds. Plus stops at the pack size and a typed number settles at the room left, so the basket is never refused for a box the page let you build.
+* Fixed: a pack priced box printed each product's own shop price on its card. That figure reads the same on every pack and is money nobody pays, because the pack price is what the pack costs. It is now hidden wherever a pack carries a price. An open box still shows its item price, because there the shopper does pay it.
+* Fixed: the chosen product bar rendered an empty image while nothing was chosen, which made the browser load and discard a broken image on every choice slot.
+* Fixed: saving a bundle whose slots predate the choice mode setting wrote a warning into the site's error log.
+
+= 5.7.0 - 2026-09-11 =
+* New: Pick many, a third kind of choice slot. Pick one asks a shopper for a single product and Build a box hands them a pool with a size to fill; Pick many sits between the two. Shoppers tick as many of the pool as they want, one of each, and every pick adds its own price on top of the bundle. Set the minimum to zero and the section becomes optional extras.
+* New: a Pick one slot now draws the same photo-first cards a box pool does, so Card size and Photo preview work there too. Compact is untouched, so an existing Pick one slot looks exactly as it does today until you choose a size.
+* Fixed: Photo preview was offered on every kind of choice slot but only ever worked on a box pool. Switching it on for a Pick one slot did nothing at all. It now works wherever it is offered.
+* Fixed: Comfortable and Large drew the same card as each other at most window widths, because the setting raised the grid's minimum column width instead of sizing the card. Each size now sets its own card, at every width, phones included.
+* Fixed: a box pool left noticeably more space around each card than the Pick one and Pick many choosers did on the same Card size. All three now match.
+* Fixed: on a slot carrying its own discount, the saving line counted the extras at full price, so "You save" read higher than the basket charged. The two figures agree again.
+
+= 5.6.0 - 2026-09-10 =
+* New: a Card size choice for build-a-box pools. Each box slot can show its products as Compact (the original look, still the default), Comfortable or Large cards, and bigger cards load sharper photos to match. Nothing changes on an existing box unless you pick a size.
+* New: an optional Photo preview on box cards. Switch it on per slot and shoppers can click a product photo to see it larger, then click once more for a full-size look. It starts off, and off keeps the cards exactly as they are today.
+* Fixed: on shops whose listing pages are built with a page builder (a Divi or Elementor shop module, or a products shortcode on a page), BundleBoss loaded none of its files there, so a bundle opened in a quick view arrived unstyled with a greyed out Add to cart and no explanation. The files now load on any page where a bundle actually appears, wherever that is.
+
+= 5.5.5 - 2026-09-09 =
+* Fixed: on the Enfold theme, publishing a bundle broke every page that lists products. The shop page, search results and product grids showed "There has been a critical error on this website" as soon as a bundle appeared in them, while the bundle's own page and the basket kept working. Enfold expects the WooCommerce Product Bundles extension when it meets the bundle product type in a listing; BundleBoss now answers in its place, on Enfold only, and steps aside if that extension is genuinely installed.
+
+= 5.5.4 - 2026-09-08 =
+* Fixed: a bundle opened in a quick view, a popup or an AJAX loaded listing arrived without its configurator running, so Add to cart stayed greyed out and nothing on screen explained why. The storefront files now load on any listing that can show a bundle, and the configurator starts wherever its form appears rather than once when the page first loads. Quick view and page builder authors can also start it themselves by calling window.bundleBoss.initForms().
+* Fixed: on stores using the block based cart and checkout, bundle contents and personalisation details printed without their labels. Every row now carries its own label.
+* Fixed: the sticky order bar ran off the side of the screen on narrow displays.
+
+= 5.5.3 - 2026-09-03 =
+* Fixed: on shops running a page cache, a bundle page served from an old cached copy carried an expired security token, so every add to cart failed with "An error occurred." The page now fetches a fresh token and quietly retries, and the add goes through. Quantity changes in the order panel recover the same way.
+* Fixed: the From price on a Buy X Get Y bundle now includes the offer, so the page no longer advertises a higher figure than the cheapest real build.
+* Fixed: box cards showed a Choose 1 line borrowed from another field. Each card now describes only its own choices.
+
+= 5.5.2 - 2026-08-31 =
+* New: BundleBoss speaks French, Brazilian Portuguese and Greek. Every free feature is translated, storefront and admin, with the wording calibrated to each language's WooCommerce conventions: France and Canada get "Ajouter au panier" with proper French typography, Brazil gets "Adicionar ao carrinho" and the "monte seu box" vocabulary its build-a-box market actually uses, and the existing Greek translation grows from a partial set to full coverage. With Spanish and Italian already on board, that is seven locales in the box.
+* New: a Bundle preview panel on the bundle editor. The Draft tab shows the bundle exactly as the form is set right now, before you save, main photo included, and follows your edits after a quiet moment. The Last saved tab shows the live page as shoppers see it. A Desktop and Phone switch covers both. Nothing is ever saved by previewing.
+* Fixed: the cart tray heading mixed singular and plural in every translation ("Votre lots"). It now agrees properly in all seven locales.
+* Fixed: bundle pages printed image tags with an empty address for variation photos not yet chosen, and browsers treat an empty address as a request for the page itself. The tags now carry no address until a photo is picked, so the page is no longer silently requested twice.
+
+= 5.5.1 - 2026-08-31 =
+* New: BundleBoss speaks Spanish. Every free feature is translated, storefront and admin, with the wording calibrated per region: Spain, Mexico and Colombia keep "Añadir al carrito" as their WooCommerce translations do, Argentina and Peru say "Agregar al carrito". Your own bundle word (say, "Conjunto") slots straight into the translated storefront.
+* Fixed: translations shipped inside the plugin never loaded, because nothing registered the languages folder. They load now, which also brings the bundled Greek translation to life. Language packs from WordPress.org still take precedence when they exist.
+
+= 5.5.0 - 2026-08-30 =
+* New (Pro): a "Where items appear" setting on each bundle. WooCommerce draws the add-to-cart form inside the product summary, which is about a third of the page: right for a price and a button, wrong for a bundle with a pool to pick from. On a 1440px window that left the picking grid 445px wide with 900px of empty page beside it. Choose "Below, across the full page" and the items take the full content width under the product details. Only the items move; the photo, title, price and description keep their row. The default is unchanged, so no existing bundle looks any different until you ask it to.
+* Fixed: a build-a-box whose items did not exactly fill a row held empty columns open and squeezed the real cards to make room for them. One item in a wide row rendered at 255px with four phantom tracks beside it. Empty tracks now collapse and the cards that exist take the space. A row that was already full is untouched.
+* Fixed: two option rows whose name, label and note ran together into the same text were treated as the same row, so the second silently disappeared into the first. A row named "AB" labelled "C" no longer collides with one named "A" labelled "BC".
+* Fixed: on shops running a lazy-loading plugin, the photo of a product chosen in a choice slot was replaced by the placeholder image a moment later. The loader was swapping its own stored address back over the picture the builder had just set. Every attribute such a loader reads now points at the chosen photo.
+* Fixed: the translation template shipped with 543 fewer strings than the plugin actually contains, leaving most of the Pro half untranslatable, and told translators to report problems at an address that went nowhere. The template now covers the whole plugin and carries the right address.
+
+= 5.4.0 - 2026-08-22 =
+* New (Pro): card names. In the bundle editor's Product cards section, a small pencil on every product and every variation sets a shorter name for its card in a build-a-box. Type it once and every box showing that product uses it; the real WooCommerce name stays on the product, in the cart, on orders and in emails. Clear the field and the real name returns.
+* Improved (Pro): order summaries and emails now list a boxed bundle's picks one per line. The chosen pack size gets its own line, and every selected item shows its name, its variation and its quantity, plain to read on a phone.
+
+= 5.3.1 - 2026-08-22 =
+* Improved (Pro): in a build-a-box, a card for one variation now leads with the variation itself. The flavour or size is the bold title with room for two lines, and the product's name sits above it as a small line, so a wall of cards from one product no longer reads as the same name repeated. Nothing is shortened or renamed, and the cart still records the full product name.
+* Fixed: on stores that load scripts late, as many speed and caching setups do, the page could start without its opening state. A build-a-box arrived with the fill grid fully awake before a size was chosen, steppers live and nothing dimmed. Every part of the page now takes care of its own start, however the theme or an optimiser schedules the scripts.
+* New (Pro): tapping the fill grid before choosing a size now points you to the size chooser with a gentle pulse, instead of doing nothing.
+* Fixed (Pro): a box with a single size described itself as a price range with the same figure at both ends. It now shows the one price.
+
+= 5.3.0 - 2026-08-19 =
+* New (Pro): a category offer can now leave products out. Under the slot's categories the Builder shows a count line that opens into the category's products: cross one off and it is never shown and never sold in that slot, while new products you give the category still join by themselves. Big categories get a finder box and a capped list, and exported bundles carry the crossed-off products to another site like the rest of the pool.
+
+= 5.2.5 - 2026-08-18 =
+* New: an Exclude from coupons switch on each bundle, under Pricing. Tick it once and coupon codes stop discounting that bundle: percentage and fixed product coupons skip it, and a fixed cart discount comes off the other items in the basket instead. Built for bundles whose prices are already discounted, so codes cannot stack on top, and it covers every coupon in the shop without editing any of them.
+* Fixed (Pro): on a step-by-step bundle, a step made only of optional fields could still arrive pre-ticked, the one case the 5.2.4 fix missed. A step now earns its tick only after the shopper has actually had it on screen, whatever it contains.
+
+= 5.2.4 - 2026-08-18 =
+* Fixed: choosing a colour swatch nudged the whole page down a few pixels. The selected ring was drawn with a border and padding that changed the chip's size, most visibly with AddOnBoss active where the two plugins share the same chips. The ring is now drawn without taking any room, so choosing a swatch moves nothing, whichever plugins are running.
+* Fixed: on pages where AddOnBoss draws its quantity grid, this stylesheet's stepper spacing overrode the grid's own bottom anchor, so cells showing a price figure and cells without one carried their steppers at different heights. The spacing now stays out of the options engine's grid, and a row of steppers holds one line.
+* Fixed (Pro): on a step-by-step bundle, a step with nothing to configure showed its tick the moment the page loaded, so a fresh visitor arrived at a row of steps all marked done before touching anything. A step like that now earns its tick once the shopper has actually had it on screen, and a step with real choices keeps showing live completion exactly as before.
+
+= 5.2.3 - 2026-08-17 =
+* Changed: in a build-a-box, a card made from a single variation now shows the product name together with the variation, so several products that share a variation name no longer produce a row of cards all wearing the same label. The spoken labels on the card's buttons say the full name too.
+* Fixed: the "Want a hand building this bundle?" offer sat visible on the product editor from the moment the page opened, and its close buttons recorded the dismissal without visibly closing anything. It now stays hidden until Bundle is chosen as the product type, and closes the moment it is dismissed.
+
+= 5.2.2 - 2026-08-15 =
+* Fixed: a personalisation field saved on a build-a-box slot made the box impossible to buy. The box never drew the field, so there was nothing on the page to fill in, but the basket still insisted on it and turned every attempt away with no way forward. A box no longer asks for a field it does not show, and the editor no longer offers to add one to a box, so the state cannot be reached again. A field already saved on a box still appears, with a line saying it does not apply and a button to take it off.
+* Changed: four pieces of output in the Pro files are now escaped where they are printed, and the wording the box hands to the browser carries notes for translators, so the whole plugin translates rather than only the free half.
+
+= 5.2.1 - 2026-08-15 =
+* Fixed: a product with two option types, shown in a box as a quantity grid, ignored the restrictions set on that box. If you had told the box to take one size only, the grid still offered every size, and the basket then refused the ones it should never have offered. The grid now offers exactly what the box will accept, and a colour or size you have ruled out no longer takes up a row of its own.
+* Fixed: exporting a bundle lost track of which variations you had kept out of a box. They were recorded as numbers that only mean anything on the site they came from, so importing that bundle somewhere else could keep out the wrong ones. They now travel by their colour and size, and if one of them does not exist on the site you import to, the import tells you rather than guessing.
+
+= 5.2.0 - 2026-08-15 =
+* New: a product with variations in a build-a-box can now show as a card per variation. Pick the product in the box's pool and set "Shows as" to a card per variation: every flavour or colour becomes its own card with its own counter, photo and stock, and customers mix them freely in one box. Click a variation in the editor to keep it out of that box; variations you add to the product later join by themselves. A product with two option types, like colour and size, shows as one card holding a quantity grid instead. Nothing changes for any bundle until you switch a product over, and category pools behave exactly as before.
+* New: a bundle can say how many of it the shop could actually build right now. It walks the components, divides what is in stock by what each bundle uses, and the product page shows the tightest answer, so a shopper is never invited to order more than the shelves can make.
+* Fixed: the "You save" line counted a personalisation charge as a smaller discount. A 120 bundle at 10 percent off with a 5 name on it said "You save 5" instead of 10; anything charged on top now comes back out of the sum first, so a charge reads as a charge and the saving is the real saving.
+* Changed: a box card's stepper re-checks its own state after you switch options, closing a rare case where the plus button could stop responding.
+* Changed: tested up to WordPress 7.1.
+
+= 5.1.2 - 2026-08-08 =
+* Fixed: a bundle set to one fixed price, with the price box left empty, was on sale for nothing. The product page was right to show no price and ask you to finish setting it up, but the bundle could still be put in the basket and it cost 0.00. An empty price now means the bundle is not for sale, exactly as it does for any other WooCommerce product, while a price of 0 typed on purpose still sells as a genuinely free bundle.
+
+= 5.1.1 - 2026-08-07 =
+* Fixed: the BossMage home page lists AddOnBoss again when you run both plugins. The page used to be assembled from a list each plugin added itself to; AddOnBoss stopped using that list, and this page quietly went back to showing BundleBoss on its own. It now works out which of our plugins are installed rather than waiting to be told, so it is right whatever versions you have and whichever was installed first.
+* Changed: the two lines of styling for the shared menu are handed to WordPress rather than written into the page, and the last name this plugin put in the shared namespace has gone.
+* Changed: the documentation and pricing links point at bossmage.com, which is where both plugins now live.
+
+= 5.1.0 - 2026-08-05 =
+* Fixed: activating BundleBoss dropped you on an error page saying you were not allowed to view it. The plugin had installed correctly and nothing was actually wrong, but it was the first thing a new user saw. Activating now opens the BundleBoss screen.
+* Fixed: a bundle quoted one price on the page and charged another. Where components carried their own extra charges, the running total on the product page could come up short of what the cart took. The page and the till now agree.
+* Fixed: a currency switcher converted the tax basis but left the shown bundle price in the shop's own currency, so a fixed-price bundle read at the wrong number until the cart.
+* New: option photos reach the bundle grid, so a design or a flavour is chosen by sight rather than by name.
+* Fixed: AddOnBoss styling now reaches bundle pages. A bundle carries no options itself, they live on its components, so AddOnBoss loaded none of its stylesheet and a merchant's chosen colours and button shapes had no effect there.
+* Fixed: a component photo squashed out of shape in the bundle item cell, and the bottom corner of the last row escaped the card's curve.
+* Changed: the readme no longer describes product options, which moved to AddOnBoss when the two plugins split.
+
+= 5.0.2 - 2026-07-30 =
+* Fixed: the "Itemise on the order" switch is a Pro feature, and the free plugin no longer shows a control for it. Nothing you have saved is changed.
+
+= 5.0.1 - 2026-07-28 =
+* Improved (Pro): Itemise on the order now sits on the Pricing tab, next to price and tax, with clearer wording. How it works is unchanged.
+
+= 5.0.0 - 2026-07-28 =
+* New: BundleBoss is now part of the BossMage family. Option sets, custom fields and positions on a product's own page have moved to a companion plugin, AddOnBoss. Install AddOnBoss to keep using them. Your bundles are not affected and nothing you built was removed.
+* New (Pro): Itemise on the order. A bundle can optionally be recorded on the order as one native, individually priced and taxed line per component, for ERP and point-of-sale systems that read native product lines. Off by default, so existing orders are unchanged.
+* Improved: faster rendering for large build-a-box product pools.
+
+= 4.18.1 - 2026-07-24 =
+* Fixed: adding a BundleBoss product no longer jumps to the basket. A bundle, a quantity grid or an optioned product confirms in place and keeps the shopper on the product page whatever the shop's "redirect to basket after add" setting, so they keep their place to order more.
+* Fixed (Pro): a personalisation field left blank could still leave an empty line on the order and its emails, even though the basket already skipped it. It is skipped everywhere now.
+
+= 4.18.0 - 2026-07-24 =
+* New (Pro): two-tone swatches. An option can carry a second colour, so a two-colour item such as a navy and red jacket shows a split swatch instead of one flat dot, everywhere the option appears.
+* New (Pro): a note on an option. Add a line of help to any option, what "Print protection" actually does for instance, and it appears under the choices as soon as a shopper picks it.
+* New (Pro): choose the main option sets. On a product with more than two sets you mark up to two as the main choices; those are what a shopper configures inside a bundle and what forms the quantity grid, and everything else is offered once for the whole order. It works for any sets, not only colour and size.
+* Fixed (Pro): a product with three or more option sets could fail to load inside a bundle. A bundle now loads only its main one or two sets, so it always opens and adds to the basket.
+* Fixed (Pro): the quantity grid did not follow a VAT toggle. Its total, order summary and per-size surcharges now switch between including and excluding VAT with the rest of the shop.
+* Fixed (Pro): the quantity grid always jumped to the basket after adding. It now follows the shop's redirect-to-basket setting, confirming in place and updating the basket count otherwise, like a normal add.
+* Fixed (Pro): a personalisation field left blank could leave an empty line on the basket and order. Only fields the shopper filled in show now.
+* Improved (Pro): on a phone, after a shopper picks a colour the sizes stay in reach instead of being pushed down the page when there are many colours.
+* Improved: clicking BundleBoss in the admin menu now opens its list of pages instead of loading one page.
+
+= 4.17.1 - 2026-07-23 =
+* Fixed (Pro): on a page-builder theme (Divi with the Visual Builder), a product set to the quantity grid could show the normal one-at-a-time options form as well as the grid, because the theme renders its own add-to-cart form. The grid now hides the theme's form and its option pickers so only the grid shows, and the product stays purchasable so nothing changes for search engines.
+* Fixed (Pro): the "per item / once" charge dropdown appeared next to the grid's own colour and size in the Product options tab on some themes, where it has no meaning. It shows only on the whole-order choices now.
+
+= 4.17.0 - 2026-07-23 =
+* New (Pro): the quantity grid. Turn a product's colour and size into one grid on its page, so a customer sets how many of each they want and adds the whole run to the basket at once, rather than adding each one separately. Every colour and size lands as its own basket line at its own price. Made for team kit, workwear and anything ordered by the batch.
+* New (Pro): the grid works on a simple product with option sets too, not only a variable one. Colour and size can be options rather than variations, so a made-to-order product prices against its one stock pool.
+* New (Pro): whole-order choices. When a product has a further option set such as printing, a finish or packaging, it is offered once for the whole order instead of as a grid cell, and its charge is worked out across the quantity. You choose in the Product options tab whether each is charged for every item or once, and the sets sort themselves into the grid and the whole-order choices with arrows to move them.
+* New (Pro): personalisation on the grid. A printed name, a logo or a message applies to the whole order and prices for every item, per letter or once, and each charge shows on a live order summary so the total always reconciles.
+* Improved (Pro): the order summary groups by colour with a subtotal each, marks a dearer size's surcharge (for example 2XL +£3.00), and keeps the total and Add button in reach however large the order gets.
+
+= 4.16.1 - 2026-07-21 =
+* Fixed (Pro): an option set attached to a product on the Product options tab did not save. The set showed in the editor but was dropped when you pressed Update, so a new product saved its title and price but not its options (fields and groups were unaffected, only newly attached sets were lost). Attaching sets works again.
+* New (Pro): an Info / HTML block field. Drop a block of text onto a product, on its own or revealed by a choice, for design notes, instructions or a "what happens next" message. Basic HTML is allowed, and the block keeps its own markup with no wrapper of ours around it.
+* Improved (Pro): groups on a product page. A group no longer needs a name (an untitled group is simply a plain section), a group is not collapsible, and its title reads like an option set's. A conditional option or field now stays out of sight until the choice that unlocks it is made, then appears in place, with no "available when" line.
+
+= 4.16.0 - 2026-07-21 =
+* New (Pro): custom fields on a product's own page. Add a name or text line, a longer message, a number, a tick box, a drop-down or a file upload straight onto a simple product, with no bundle involved. Each field can be optional or required, and each can carry a fee, charged once, per character or per unit, so an engraving line or a rush note prices itself on the page and lands in the order.
+* New (Pro): group the options panel into sections. Drag fields and option sets into a named group and it becomes a collapsible block on the product page, so a product with many choices reads as a few tidy sections rather than one long list. A group is a real container, so moving it carries only what sits inside it.
+* New (Pro): a field can reveal itself on a choice. "Available only when Gift wrap is Yes" keeps a message box out of the way until it applies, the same rule option sets already follow, and a hidden field is inert on the server, never required and never charged.
+* New (Pro): file uploads are a field of their own now, so a product can ask for more than one, each optional or required, each revealable by a choice, and each with its own template link for the customer to download, fill in and send back. A product that used the earlier single artwork upload keeps it, now as one of these file fields, with nothing lost.
+* Improved (Pro): the product options editor. The add controls sit together in one bar and the option set picker is searchable, so a shop with hundreds of sets finds one by typing. Deleting a group asks first when it holds anything and offers to keep its sets rather than take them along, on both the product panel and the option sets library. The remove control on a row or group stays visible instead of appearing only on hover.
+* Fixed: on a shop running a VAT toggle plugin (both tax bases with a switch), the sticky bar that stands in for the add button could show the excluding and including totals at once until the switch was next flipped. It shows one figure now and follows the switch straight away.
+* Fixed (Pro): the same on a product's own page. The options total, the chosen option's summary in a group header, and the sticky bars each carried both figures until a flip. Every one shows a single figure now and answers the switch the moment you use it.
+
+= 4.15.2 - 2026-07-21 =
+* Fixed: on a shop running a VAT toggle plugin (both tax bases with a switch), the sticky bar that stands in for the add button while it is off screen held its total in one basis and could run the two figures together. It answers the switch now, the same way the order tray does.
+* Fixed (Pro): the product page options total and its sticky bar did the same on such a shop. Both carry the two bases now and follow the switch.
+* Fixed (Pro): a chosen option's summary in the group header ran the two figures together there too. It mirrors the choice's own price now, so it reads and switches with the rest of the page.
+* Fixed (Pro): the option sets page offers Import before the first set exists, so a shop arriving from another store can bring its library in as its first action.
+
+= 4.15.1 - 2026-07-21 =
+* Fixed (Pro): on a product's own page the option group titles (Printing, Design service) showed as a faint, tiny label that read as less important than the line beneath them. They are clear dark headings now, and the whole options panel holds a readable text size on themes that set a very small base font.
+* Fixed (Pro): a product carrying several priced option sets stated each choice as the whole product price rather than the add-on it is. Each choice shows its surcharge now (for example +£35), while a product with a single priced set keeps stating the whole price.
+* Fixed (Pro): on a shop running a price plugin that shows both tax bases (excluding and including VAT), an option's price could print the two figures run together (for example £58.29£69.95). The option price keeps its formatting now, the same as the rest of the shop.
+
+= 4.15.0 - 2026-07-20 =
+* New (Pro): Product options. Define an option set once (colours, sizes, weights, anything), attach it to any simple product, and the product offers those choices like a variable product without a single variation being created. Sets work inside bundles, where shoppers pick per unit, and on the product's own page. Ready-made starter sets included, and your library exports to a file so a second store imports it in one click.
+* New (Pro): each bundle can narrow an option set (offer only some colours in this bundle, or switch a set off for it), and a fixed-price bundle chooses whether a dearer option is included in the price or charged on top.
+* New (Pro): options can carry photos. Give the Blue option this product's blue photo and the product image swaps when a shopper picks it, exactly as variations do. A set can hold a default photo per option and each product can override it with its own.
+* New (Pro): Suggest photos. One click proposes a photo for each option, from the product's own pictures first and then the media library's file names (RX500-BLK finds Black), each proposal shown with its reason. You review, change or skip any of them, and nothing applies until you choose to use them and update the product.
+* New (Pro): option sets work on variable products too. The variations keep owning colour, size, stock and photos; sets ride along as extras on top (a design service, a fixing kit), each pick priced on top of the chosen variation's price.
+* New (Pro): an option can reveal another set. One plain rule on the product, "Available only when Design service is Printed", and the follow-up set unlocks the moment the shopper makes that pick. A locked set is inert, never required and never charged, enforced on the server, not just disabled in the browser.
+* New (Pro): an artwork upload on the product's own page. Optional or required, revealable by a choice, with a template link inside the upload box so customers download your template, fill it in and upload it back. Files land in the same protected storage bundle uploads use, and ordered files are kept safe from cleanup.
+* New (Pro): measured sets. A set can price by size, weight or volume instead of a list: give it up to three dimensions and the maths follows, per metre, per square metre, per cubic metre, per kilogram or per litre, with a minimum charge. The sizes customers see are presets carrying their dimensions as plain facts (A2, 420 by 594 mm, with its price); typing only exists behind an explicit Custom size choice, and you can switch custom sizes off per set, enforced on the server. A preset with its own price beats the computed one.
+* New (Pro): the product page tells one price story. Under the options, a running total reconciles everything: the product price plus the chosen options equals the total, live with every pick, matching the cart to the penny. On variable products the chosen variation's price joins the story the moment it is picked.
+* New (Pro): the options panel reads like a configurator, and nothing hides. Every group is a header showing the current answer: Choose in your accent colour while it waits, the pick and its price once made, so nothing needs an asterisk. Every group stays visible, so the page never grows as choices are made, and a small line tells the shopper how many decisions the product holds. A follow-up group that depends on an earlier pick shows from the start, locked, with the reason to unlock it, rather than appearing out of nowhere. On phones, a slim bar keeps the running total and the add button in reach while the real button is off screen.
+* New (Pro): attach a set to a whole category in one click, from the set's own page. Products that already offer it keep their charges, photos and rules exactly as they were, and it stays removable per product.
+* New (Pro): the Order Builder. A colour by size matrix for bulk ordering, with three looks, volume discounts on the whole order, and per-line personalisation. Built for workwear, teams and wholesale buyers.
+* New: the redesigned admin. Same tabs, same places, better signage: each bundle tab shows a live summary of what is set, Bundle Display is its own tab, and Bundle Promotions lists every offer as a row you switch on and off, so nothing is hidden and nothing has moved. The compatibility rules and personalisation field editors were rebuilt so a saved rule reads as a plain sentence and a saved field collapses to one line.
+* New: "How to price it" shows all three pricing modes side by side with a plain explanation and a worked example of the chosen one, in the editor and in the wizard.
+* New (Pro): the Share this build button now has its own switch per bundle. Bundles that already had it keep it on updating; new bundles start with it off until you choose.
+* Improved: the guided wizard and the editor use the same controls for the same questions, buttons and inputs across the admin share one rounded style, and both BundleBoss tabs on a simple product carry the BundleBoss mark so you always know whose feature you are in.
+* Improved: tooltips across the editor say what they need in half the words, and notices quote the real control names.
+* Fixed: on a shop using a comma as the decimal separator, every money field truncated at the comma when saving, so a bundle priced 59,99 saved as 59. Prices, discounts, tiers, fees and option charges all keep their decimals now, whatever the shop's number format.
+* Fixed: the Bundle discount arrows move by whole percents instead of a hundredth at a time. Typed decimals still work.
+* Fixed: on a shop running a VAT toggle plugin (showing prices in both bases with a switch), the bundle's live total froze in one basis after the first pick and the order tray's line prices never answered the switch at all. Every price the page updates live now carries both bases, so the toggle works on bundles exactly as it does on the rest of the shop.
+* Changed (Pro): the automatic "best value" badge on pack sizes has been removed. It returns in a later release as a choice: off unless you turn it on, saying whatever you want it to say.
+* Changed: the storefront says Cart in source English; the UK English translation says basket, the same way WooCommerce handles it.
+* Changed: "Hide item prices" now also applies to pick-one lists. It only worked on box choosers before, so if you ticked it on a pick-one bundle it starts working on this update.
+
+= 4.14.1 - 2026-07-16 =
+* Fixed: the order tray on a product page could print a bundle price twice, the excluding-tax and including-tax figures run together (for example £115.00£138.00), on a shop running a price plugin such as a VAT toggle. The tray now shows one price, in the tax basis your shop displays.
+* Fixed: the "Build a new bundle" button in the order tray could stay invisible until you hovered it on some themes (Divi), because the theme forced its label white over a see-through button. It is a filled button now, so the label reads whatever colour the theme applies.
+
 = 4.14.0 - 2026-07-15 =
 * Fixed: bundle prices now follow your "Display prices in the shop" setting. On a shop that enters prices including VAT and displays them excluding it, a bundle printed the raw figure instead, so the headline price, the running total, the struck-through "was" and the "You save" line could each be in a different money. The saving was the worst of it: it took an ex-VAT subtotal off an inc-VAT full price, so a real saving of £6.40 showed as £30.68. Every figure on the page, in the order summary, in the basket and on the cart page now reads in the basis you chose. What you charge has not changed.
 * Fixed (Pro): a personalisation fee was charged twice on a bundle priced with a set amount off, so the basket came out higher than the page said.

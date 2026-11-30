@@ -91,16 +91,32 @@ function bundle_boss_fs() {
             'is_require_payment' => false,
         ),
         'menu'             => array(
-            'slug'    => 'bundle-boss-tools',
+            'slug'    => 'bundle-boss',
             'support' => false,
             'contact' => false,
             'parent'  => array(
-                'slug' => 'woocommerce',
+                'slug' => 'bossmage',
             ),
         ),
         'is_live'          => true,
         'is_org_compliant' => true,
     ) );
+    // No page to land on without WooCommerce: the plugin stops before it adds
+    // its menu, so the SDK's post-activation trip to admin.php?page=bundle-boss
+    // ended on WordPress's "Sorry, you are not allowed to access this page" for
+    // a shop that installs BundleBoss before WooCommerce (and on directory
+    // checks that activate every plugin on a bare WordPress). Without
+    // WooCommerce the activation stays on Plugins, where the notice says what
+    // to do next.
+    $bundle_boss_fs->add_filter( 'redirect_on_activation', function ( $go ) {
+        return $go && class_exists( 'WooCommerce' );
+    } );
+    // The mark on Freemius's own screens (opt-in, Account, Pricing). Without
+    // this the SDK falls back to its generic grey plug: the premium slug is
+    // not on wp.org, so it can never fetch an icon on its own.
+    $bundle_boss_fs->add_filter( 'plugin_icon', function () {
+        return BUNDLE_BOSS_PATH . 'img/plugin-icon.png';
+    } );
     // Freemius owns the uninstall event; our cleanup runs through it.
     require_once BUNDLE_BOSS_PATH . 'includes/uninstall.php';
     $bundle_boss_fs->add_action( 'after_uninstall', 'bundle_boss_uninstall_cleanup' );
@@ -124,11 +140,21 @@ function bundle_boss_premium_code_present() : bool {
  */
 function bundle_boss_known_layouts() : array {
     return (array) apply_filters( 'bundle_boss_known_layouts', array(
+        'compact',
+        'side',
         'list',
         'grid',
         'stepper',
         'configurator'
     ) );
+}
+
+/**
+ * Slim list ('compact') and Photo row ('side') arrived in 6.9.0 and carry a
+ * "New" mark in the editor for two minor releases, gone from 6.11.0 on its own.
+ */
+function bundle_boss_layouts_are_new() : bool {
+    return version_compare( BUNDLE_BOSS_VERSION, '6.11.0', '<' );
 }
 
 /**
@@ -144,11 +170,19 @@ function bundle_boss_known_layouts() : array {
  */
 function bundle_boss_layout_choices() : array {
     return (array) apply_filters( 'bundle_boss_layout_choices', array(
-        'list' => array(
+        'compact' => array(
+            'label'          => __( 'Slim list', 'bundle-boss' ),
+            'static_preview' => true,
+        ),
+        'side'    => array(
+            'label'          => __( 'Photo row', 'bundle-boss' ),
+            'static_preview' => true,
+        ),
+        'list'    => array(
             'label'          => __( 'List', 'bundle-boss' ),
             'static_preview' => true,
         ),
-        'grid' => array(
+        'grid'    => array(
             'label'          => __( 'Grid', 'bundle-boss' ),
             'static_preview' => true,
         ),
@@ -165,5 +199,15 @@ function bundle_boss_layout_choices() : array {
 function bundle_boss_effective_layout(  Bundle_Boss_Product_Bundle $bundle  ) : string {
     $layout = $bundle->get_bundle_layout();
     $renderable = (array) apply_filters( 'bundle_boss_renderable_layouts', array_keys( bundle_boss_layout_choices() ) );
-    return ( in_array( $layout, $renderable, true ) ? $layout : 'list' );
+    if ( !in_array( $layout, $renderable, true ) ) {
+        return 'list';
+    }
+    // Photo row draws the set as photos joined by "+", with nothing under them:
+    // a bundle the shopper has anything to choose in (a variant, a pick, a
+    // quantity, an optional item, a question, a gift) shows as Slim list
+    // instead, so a photo is never repeated in a second list of choices.
+    if ( 'side' === $layout && !$bundle->has_nothing_to_choose() ) {
+        return 'compact';
+    }
+    return $layout;
 }

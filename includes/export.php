@@ -55,12 +55,26 @@ function bundle_boss_export_meta_keys(): array {
 		'_bundle_gift_wrap_fee',
 		'_bundle_grid_tile_style',
 		'_bundle_main_image_mode',
+		'_bundle_builder_width',
 		'_bundle_sold_individually',
 		'_bundle_virtual',
 		'_bundle_sale_anchor',
 		'_bundle_link_items',
+		'_bundle_show_regular',
+		'_bundle_show_sku',
+		'_bundle_summary_edit', // the summary's quantities and removes (#169)
+		'_bundle_item_lines', // Slim list and Photo row: the item's one line ('no' = off)
+		'_bundle_buy_note', // the shop's own line under the add button
 		'_bundle_hide_sale_badge',
+		'_bundle_worth_line', // bundle promotion: "Worth X separately" under a fixed price
 		'_bundle_shop_button_text',
+		'_bundle_share_enabled',
+		'_bundle_bigger_box', // bundle promotion: offer the next pack size when the box is full ('no' = off)
+		'_bundle_option_bump_mode', // slot options: fixed-price bump semantics (included | on_top)
+		'_bundle_choice_prices', // extra prices on choices: as each product sets (product) | hide
+		'_bundle_boss_itemise_order', // bundle setting: record components as their own priced + taxed order lines
+		'_bundle_boss_no_coupons', // bundle setting: coupons never apply to this bundle
+		'_bundle_fixed_range_ok', // "This is intended": a fixed price over a count that varies, for these numbers
 	);
 }
 
@@ -86,6 +100,13 @@ function bundle_boss_export_covered_meta_keys(): array {
 		'_bundle_related_ids',
 		'_bundle_order_addons', // carried in the settings section (settings.order_addons)
 		'_bundle_order_addons_title', // carried in the settings section (settings.order_addons_title)
+		'_bundle_boss_product_options', // PRODUCT-level meta (slot-options attachment on component products, never on a bundle); slot-options portability ships as its own document section with the feature
+		'_bundle_boss_order_layout', // PRODUCT-level meta (a variable product's "quantity grid" order layout choice, never on a bundle); travels with the product like the options attachment
+		'_bundle_boss_grid_roles', // PRODUCT-level meta (which sets are the grid matrix vs whole-order, and their per-item/once charge); travels with the product like the options attachment
+		'_bundle_boss_standalone_upload', // PRODUCT-level meta (the standalone artwork upload config on component products, never on a bundle); travels with the product like the options attachment
+		'_bundle_boss_grid_personalise_label', // PRODUCT-level meta (the merchant's own heading over the whole-order extras); travels with the product like the options attachment
+		'_bundle_boss_product_option_views', // PRODUCT-level meta (the product's named sides and their photos, which placements print on); travels with the product like the options attachment
+		'_bundle_boss_card_name', // PRODUCT-level meta (a merchant-typed box-card display name on pool products and their variations, never on a bundle); travels with the product like the options attachment
 	);
 }
 
@@ -96,10 +117,19 @@ function bundle_boss_export_runtime_meta_keys(): array {
 		'_bundle_boss_bundle_name', // order line meta, not bundle config
 		'_bundle_boss_contents',    // order line meta
 		'_bundle_boss_discount',    // order line meta
+		'_bundle_boss_option_surcharge', // order line meta
 		'_bundle_boss_gift',        // order line meta
 		'_bundle_boss_selections',  // order line meta
 		'_bundle_boss_order_addons', // order line meta (whole-order personalisation)
+		'_bundle_boss_order_addons_label', // order line meta: the heading those answers went under
 		'_bundle_boss_components_reduced', // order line meta: how much stock this line still owes back
+		'_bundle_boss_standalone_options', // order line meta (options picked on a product's own page)
+		'_bundle_boss_product_fields', // order line meta (custom fields filled on a product's own page)
+		'_bundle_boss_itemised',   // order line meta: marks the zeroed grouping line of an itemised bundle
+		'_bundle_boss_group',      // order line meta: the bundle name a split component line belongs to
+		'_bundle_boss_group_id',   // order line meta: the bundle id a split component line belongs to
+		'_bundle_boss_group_key',  // order line meta: the split key a component line belongs to
+		'_bundle_boss_answers',    // order line meta: what was chosen for a split component line
 	);
 }
 
@@ -110,7 +140,7 @@ function bundle_boss_export_runtime_meta_keys(): array {
  * the admin/builder code is either in this list or consciously local.
  */
 function bundle_boss_export_ref_item_keys(): array {
-	return array( 'product_id', 'choice_product_ids', 'choice_category', 'choice_categories', 'box_size_overrides', 'slot_image_id' );
+	return array( 'product_id', 'choice_product_ids', 'choice_exclude_ids', 'choice_category', 'choice_categories', 'box_size_overrides', 'slot_image_id' );
 }
 
 // -----------------------------------------------------------------
@@ -179,6 +209,18 @@ function bundle_boss_export_item( array $item ): array {
 		unset( $row['choice_product_ids'] );
 	}
 
+	if ( array_key_exists( 'choice_exclude_ids', $item ) ) {
+		$row['choice_excludes'] = array_values(
+			array_filter(
+				array_map(
+					'bundle_boss_export_product_ref',
+					array_map( 'intval', (array) $item['choice_exclude_ids'] )
+				)
+			)
+		);
+		unset( $row['choice_exclude_ids'] );
+	}
+
 	if ( ! empty( $item['choice_category'] ) ) {
 		$row['choice_category'] = bundle_boss_export_term_ref( 'product_cat', (int) $item['choice_category'] );
 	} else {
@@ -212,6 +254,46 @@ function bundle_boss_export_item( array $item ): array {
 			}
 		}
 		$row['box_size_overrides'] = $rows;
+	}
+
+	// An expanded pool product is keyed by product id, and the variations it
+	// removed are raw variation ids. Both are meaningless on another site, so
+	// they travel as a product reference and as attribute combinations, the
+	// same way everything else here does. Untranslated, an imported bundle
+	// would silently prune whichever variations happened to hold those ids.
+	if ( ! empty( $item['box_expand'] ) && is_array( $item['box_expand'] ) ) {
+		$rows = array();
+		foreach ( $item['box_expand'] as $pid => $conf ) {
+			$ref = bundle_boss_export_product_ref( (int) $pid );
+			if ( ! $ref || ! is_array( $conf ) ) {
+				continue;
+			}
+			$combos = array();
+			foreach ( (array) ( $conf['off_vars'] ?? array() ) as $vid ) {
+				$variation = wc_get_product( (int) $vid );
+				if ( ! $variation instanceof WC_Product_Variation ) {
+					continue;
+				}
+				$attrs = array();
+				foreach ( $variation->get_attributes() as $a => $v ) {
+					$v = sanitize_title( (string) $v );
+					if ( '' !== $v ) {
+						$attrs[ sanitize_title( (string) $a ) ] = $v;
+					}
+				}
+				if ( $attrs ) {
+					$combos[] = $attrs;
+				}
+			}
+			$rows[] = array(
+				'product'    => $ref,
+				'on'         => empty( $conf['on'] ) ? 0 : 1,
+				'off_combos' => $combos,
+				// Attribute slugs are already portable, so they travel as they are.
+				'off_values' => (array) ( $conf['off_values'] ?? array() ),
+			);
+		}
+		$row['box_expand'] = $rows;
 	}
 
 	if ( ! empty( $item['slot_image_id'] ) ) {
@@ -434,8 +516,12 @@ function bundle_boss_resolve_image_ref( $ref ): int {
  * are text-fielded, scalars keep their type, keys are slug-cleaned.
  * This is what lets unknown (future) item keys travel safely without
  * the importer growing a field list of its own.
+ *
+ * One key is kept as HTML: `content`, the body of an info block, which the
+ * editor itself stores as safe HTML (wp_kses_post). Cleaned to plain text it
+ * lost its bold and ran its paragraphs together (BB #161).
  */
-function bundle_boss_import_clean( $value, int $depth = 0 ) {
+function bundle_boss_import_clean( $value, int $depth = 0, string $key = '' ) {
 	if ( $depth > 6 ) {
 		return null;
 	}
@@ -446,7 +532,7 @@ function bundle_boss_import_clean( $value, int $depth = 0 ) {
 			if ( '' === $ck && ! is_int( $ck ) ) {
 				continue;
 			}
-			$cv = bundle_boss_import_clean( $v, $depth + 1 );
+			$cv = bundle_boss_import_clean( $v, $depth + 1, (string) $ck );
 			if ( null !== $cv ) {
 				$out[ $ck ] = $cv;
 			}
@@ -454,7 +540,7 @@ function bundle_boss_import_clean( $value, int $depth = 0 ) {
 		return $out;
 	}
 	if ( is_string( $value ) ) {
-		return sanitize_text_field( $value );
+		return 'content' === $key ? wp_kses_post( $value ) : sanitize_text_field( $value );
 	}
 	if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) ) {
 		return $value;
@@ -519,9 +605,12 @@ function bundle_boss_import_bundle( array $data ): array {
 			$item['product_id'],
 			$item['choice_products'],
 			$item['choice_product_ids'],
+			$item['choice_excludes'],
+			$item['choice_exclude_ids'],
 			$item['choice_category'],
 			$item['choice_categories'],
 			$item['box_size_overrides'],
+			$item['box_expand'],
 			$item['slot_image'],
 			$item['slot_image_id'],
 			$item['quantity'],
@@ -544,6 +633,9 @@ function bundle_boss_import_bundle( array $data ): array {
 		$item['allowed_attributes'] = $allowed;
 		$item['variation_display']  = ( ( $row['variation_display'] ?? '' ) === 'dropdown' ) ? 'dropdown' : 'pills';
 		$item['product_id']         = 0;
+		if ( isset( $row['note'] ) ) {
+			$item['note'] = bundle_boss_item_note_clean( $row['note'] );
+		}
 
 		// Per-product size overrides: re-key each exported row onto the
 		// product it resolves to here; unresolved rows are dropped loudly.
@@ -558,13 +650,78 @@ function bundle_boss_import_bundle( array $data ): array {
 					$overrides[ $pid ] = bundle_boss_import_clean( $ovr['value'] ?? '' );
 				} else {
 					$item_notes[] = sprintf(
-						/* translators: %s: product name */
+						/* translators: %s: what it is called, a product or an option */
 						__( 'A size override was dropped: product "%s" was not found on this site.', 'bundle-boss' ),
 						$ovr['product']['name'] ?? '?'
 					);
 				}
 			}
 			$item['box_size_overrides'] = $overrides;
+		}
+
+		// Expanded pool products: resolve the product, then re-find each removed
+		// variation by its attribute combination on THIS site. A combination
+		// that no longer exists is simply not pruned, which shows the merchant
+		// one variation too many rather than silently removing a stranger's.
+		if ( ! empty( $row['box_expand'] ) && is_array( $row['box_expand'] ) ) {
+			$expand = array();
+			foreach ( $row['box_expand'] as $xp ) {
+				if ( ! is_array( $xp ) ) {
+					continue;
+				}
+				$pid = bundle_boss_resolve_product_ref( $xp['product'] ?? null );
+				if ( ! $pid ) {
+					$item_notes[] = sprintf(
+						/* translators: %s: what it is called, a product or an option */
+						__( 'An expanded product was dropped: "%s" was not found on this site.', 'bundle-boss' ),
+						$xp['product']['name'] ?? '?'
+					);
+					continue;
+				}
+				$off_vars = array();
+				$parent   = wc_get_product( $pid );
+				$combos   = (array) ( $xp['off_combos'] ?? array() );
+				if ( $combos && $parent instanceof WC_Product_Variable ) {
+					foreach ( $parent->get_children() as $child_id ) {
+						$variation = wc_get_product( $child_id );
+						if ( ! $variation instanceof WC_Product_Variation ) {
+							continue;
+						}
+						$attrs = array();
+						foreach ( $variation->get_attributes() as $a => $v ) {
+							$v = sanitize_title( (string) $v );
+							if ( '' !== $v ) {
+								$attrs[ sanitize_title( (string) $a ) ] = $v;
+							}
+						}
+						foreach ( $combos as $combo ) {
+							$combo = array_map( 'sanitize_title', array_map( 'strval', (array) $combo ) );
+							ksort( $combo );
+							$mine = $attrs;
+							ksort( $mine );
+							if ( $combo === $mine ) {
+								$off_vars[] = (int) $child_id;
+								break;
+							}
+						}
+					}
+					if ( count( $off_vars ) < count( $combos ) ) {
+						$item_notes[] = sprintf(
+							/* translators: %s: what it is called, a product or an option */
+							__( 'Some removed variations of "%s" no longer exist here, so they were not removed again.', 'bundle-boss' ),
+							$xp['product']['name'] ?? '?'
+						);
+					}
+				}
+				$expand[ $pid ] = array(
+					'on'         => empty( $xp['on'] ) ? 0 : 1,
+					'off_vars'   => $off_vars,
+					'off_values' => (array) ( $xp['off_values'] ?? array() ),
+				);
+			}
+			if ( $expand ) {
+				$item['box_expand'] = $expand;
+			}
 		}
 
 		if ( ! empty( $row['slot_image'] ) ) {
@@ -592,7 +749,7 @@ function bundle_boss_import_bundle( array $data ): array {
 						/* translators: 1: product name, 2: slot label */
 						__( 'Pool product "%1$s" not found on this site, so it was dropped from "%2$s".', 'bundle-boss' ),
 						$ref['name'] ?? '?',
-						/* translators: %d: item position */
+						/* translators: %d: which item, counting from one */
 						( $row['slot_label'] ?? '' ) ?: sprintf( __( 'Slot %d', 'bundle-boss' ), $i + 1 )
 					);
 				}
@@ -626,14 +783,29 @@ function bundle_boss_import_bundle( array $data ): array {
 			if ( ! $pool && ! $category && ! $categories ) {
 				$item_notes[] = sprintf(
 					/* translators: %s: slot label */
-					__( 'Choice slot "%s" has an empty pool after import. Review it.', 'bundle-boss' ),
-					/* translators: %d: item position */
+					__( 'Choice slot "%s" has no products to offer after import. Review it.', 'bundle-boss' ),
+					/* translators: %d: which item, counting from one */
 					( $row['slot_label'] ?? '' ) ?: sprintf( __( 'Slot %d', 'bundle-boss' ), $i + 1 )
 				);
 			}
 			$item['source']             = 'choice';
 			$item['slot_label']         = sanitize_text_field( $row['slot_label'] ?? '' );
 			$item['choice_product_ids'] = $pool;
+
+			// Crossed-off products, only when the document carries the key
+			// (legacy exports round-trip keyless). An unresolved reference
+			// means the product does not exist on this site, so it cannot
+			// be offered anyway; the exclusion is moot and drops silently.
+			if ( array_key_exists( 'choice_excludes', $row ) ) {
+				$excludes = array();
+				foreach ( (array) $row['choice_excludes'] as $xref ) {
+					$xid = bundle_boss_resolve_product_ref( $xref );
+					if ( $xid ) {
+						$excludes[] = $xid;
+					}
+				}
+				$item['choice_exclude_ids'] = $excludes;
+			}
 			$item['choice_category']    = $category;
 			if ( $categories ) {
 				$item['choice_categories'] = $categories;
@@ -645,7 +817,7 @@ function bundle_boss_import_bundle( array $data ): array {
 			$pid = bundle_boss_resolve_product_ref( $row['product'] ?? null );
 			if ( ! $pid ) {
 				$item_notes[] = sprintf(
-					/* translators: %s: product name */
+					/* translators: %s: what it is called, a product or an option */
 					__( 'Product "%s" not found on this site, so its bundle item was skipped.', 'bundle-boss' ),
 					$row['product']['name'] ?? '?'
 				);
@@ -678,7 +850,7 @@ function bundle_boss_import_bundle( array $data ): array {
 		if ( ! $source ) {
 			$item_notes[] = sprintf(
 				/* translators: %s: term name */
-				__( 'Rule dropped: term "%s" could not be resolved.', 'bundle-boss' ),
+				__( 'Rule removed: the tag or category "%s" does not exist on this site.', 'bundle-boss' ),
 				$rule['source_term']['name'] ?? '?'
 			);
 			continue;
@@ -706,7 +878,7 @@ function bundle_boss_import_bundle( array $data ): array {
 			if ( ! $target ) {
 				$item_notes[] = sprintf(
 					/* translators: %s: term name */
-					__( 'Rule dropped: term "%s" could not be resolved.', 'bundle-boss' ),
+					__( 'Rule removed: the tag or category "%s" does not exist on this site.', 'bundle-boss' ),
 					$rule['target_term']['name'] ?? '?'
 				);
 				continue;

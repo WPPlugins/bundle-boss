@@ -1,0 +1,3982 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BundleBoss 5.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bundle-boss\n"
+"PO-Revision-Date: 2026-08-31 12:00+0000\n"
+"Last-Translator: BossMage <support@bossmage.com>\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: BundleBoss dev tools\n"
+
+msgid "BundleBoss - Product Bundles, Mix and Match & Build a Box for WooCommerce"
+msgstr "BundleBoss - Bundle di prodotti, Mix and Match e Build a Box per WooCommerce"
+
+msgid "https://bossmage.com/bundleboss/"
+msgstr "https://bossmage.com/bundleboss/"
+
+msgid "Flexible WooCommerce product bundles. The admin fixes the products and quantities, and customers configure each unit independently."
+msgstr "Bundle di prodotti flessibili per WooCommerce. L'amministratore fissa prodotti e quantità, e ogni cliente configura ogni unità in modo indipendente."
+
+msgid "Stefanos Konstantinou"
+msgstr "Stefanos Konstantinou"
+
+msgid "Two copies of BundleBoss are active (the free version and BundleBoss Premium). Please keep only one active: deactivate the free version on the Plugins screen. Your bundles are safe."
+msgstr "Sono attive due copie di BundleBoss (la versione gratuita e BundleBoss Premium). Lasciane attiva solo una: disattiva la versione gratuita dalla schermata Plugin. I tuoi bundle sono al sicuro."
+
+msgid "Activate WooCommerce"
+msgstr "Attiva WooCommerce"
+
+msgid "Install WooCommerce"
+msgstr "Installa WooCommerce"
+
+msgid "BundleBoss works inside WooCommerce, so it needs WooCommerce installed and active."
+msgstr "BundleBoss funziona all'interno di WooCommerce, quindi richiede WooCommerce installato e attivo."
+
+msgid "BundleBoss"
+msgstr "BundleBoss"
+
+msgid "Bundles"
+msgstr "Bundle"
+
+msgid "Stacked"
+msgstr "Impilati"
+
+msgid "Compact cards"
+msgstr "Schede compatte"
+
+msgid "Table"
+msgstr "Tabella"
+
+msgid "One tidy row per item."
+msgstr "Una riga ordinata per articolo."
+
+msgid "New"
+msgstr "Nuovo"
+
+msgid "Recommended"
+msgstr "Consigliato"
+
+msgid "Photos joined by plus signs."
+msgstr "Foto unite da segni più."
+
+msgid "Rows, top to bottom."
+msgstr "Righe, dall'alto in basso."
+
+msgid "Photo forward, side by side."
+msgstr "Foto in primo piano, uno accanto all'altro."
+
+msgid "One decision at a time."
+msgstr "Una decisione alla volta."
+
+msgid "Options left, order rail right."
+msgstr "Opzioni a sinistra, riepilogo dell'ordine a destra."
+
+msgid "Pick one"
+msgstr "Scegli uno"
+
+msgid "Pick many"
+msgstr "Scegli più prodotti"
+
+msgid "Build a box"
+msgstr "Build a Box"
+
+msgid "%1$s · needs BundleBoss Pro. Kept as it is; shoppers do not see it until Pro is active."
+msgstr "%1$s · richiede BundleBoss Pro. Resta com'è; i clienti non lo vedono finché Pro non è attivo."
+
+msgid "Remove product"
+msgstr "Rimuovi prodotto"
+
+msgid "Add products to this bundle. For variable products, customers configure each unit independently."
+msgstr "Aggiungi prodotti a questo bundle. Nei prodotti variabili, ogni cliente configura ogni unità in modo indipendente."
+
+msgid "Prefer a guided setup? Use the bundle wizard."
+msgstr "Preferisci una configurazione guidata? Usa la procedura guidata dei bundle."
+
+msgid "+ Add product"
+msgstr "+ Aggiungi prodotto"
+
+msgid "A product that is always part of the bundle. Customers pick its size/colour, not the product itself."
+msgstr "Un prodotto che fa sempre parte del bundle. Il cliente ne sceglie taglia o colore, non il prodotto in sé."
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "How the items are arranged on the product page."
+msgstr "Come sono disposti gli articoli nella pagina del prodotto."
+
+msgid "This bundle has things to choose, so shoppers see it as Slim list."
+msgstr "Questo bundle ha delle scelte da fare, quindi i clienti lo vedono come Elenco compatto."
+
+msgid "Show repeated items as"
+msgstr "Mostra gli articoli ripetuti come"
+
+msgid "for products with choices, in a range or a box"
+msgstr "per prodotti con opzioni, in quantità o in un box"
+
+msgid "How a customer sets the options for each unit when buying several of the same product."
+msgstr "Come il cliente imposta le opzioni di ogni unità quando ne acquista diverse dello stesso prodotto."
+
+msgid "In a box with the Gallery, Accordion or Order pad look, Table opens each product to the table and the other choices open the quantity grid."
+msgstr "In un box con l'aspetto Gallery, Accordion o Order pad, Tabella apre ogni prodotto nella tabella e le altre scelte aprono la griglia delle quantità."
+
+msgid "A picker per unit, stacked."
+msgstr "Un selettore per unità, uno sotto l'altro."
+
+msgid "Tight cards, side by side."
+msgstr "Schede compatte, una accanto all'altra."
+
+msgid "Everything in rows."
+msgstr "Tutto in righe."
+
+msgid "Colour by size, a qty in each cell."
+msgstr "Colore per taglia, una quantità in ogni cella."
+
+msgid "Not used by a box with the Simple look."
+msgstr "Non usato da un box con l'aspetto Simple."
+
+msgid "On the bundle page"
+msgstr "Nella pagina del bundle"
+
+msgid "Link items to their product pages"
+msgstr "Collega gli articoli alle loro pagine prodotto"
+
+msgid "Each item's page opens in a new tab, so the bundle in progress is not lost."
+msgstr "La pagina di ogni articolo si apre in una nuova scheda, così il bundle in corso non va perso."
+
+msgid "Show the regular price of items on sale"
+msgstr "Mostra il prezzo di listino degli articoli in offerta"
+
+msgid "An item with a sale price shows its regular price crossed out beside it, as on its own page."
+msgstr "Un articolo con prezzo in offerta mostra accanto il prezzo di listino barrato, come nella sua pagina."
+
+msgid "Show each item's SKU"
+msgstr "Mostra lo SKU di ogni articolo"
+
+msgid "Each item shows its SKU under its name. An item with variations shows the SKU of the one chosen."
+msgstr "Ogni articolo mostra lo SKU sotto il nome. Un articolo con variazioni mostra lo SKU di quella scelta."
+
+msgid "Let shoppers change quantities and remove items in the summary"
+msgstr "Consenti ai clienti di cambiare le quantità e rimuovere articoli nel riepilogo"
+
+msgid "Each line under What's inside gets − and + for its quantity, and an optional item gets × to take it out."
+msgstr "Ogni riga di «Cosa contiene» ha − e + per la quantità, e un articolo facoltativo ha × per toglierlo."
+
+msgid "Show a short line under each item"
+msgstr "Mostra una breve riga sotto ogni articolo"
+
+msgid "Slim list and Photo row"
+msgstr "Elenco compatto e Fila di foto"
+
+msgid "The first words of each item's short description, on one line under its name. An item without one shows its name alone."
+msgstr "Le prime parole della descrizione breve di ogni articolo, su una riga sotto il nome. Un articolo senza descrizione breve mostra solo il nome."
+
+msgid "Line under the button"
+msgstr "Riga sotto il pulsante"
+
+msgid "Gift wrapped in one box"
+msgstr "Confezionato regalo in un’unica scatola"
+
+msgid "A short line under the add button, in your own words. Leave it empty to show nothing."
+msgstr "Una breve riga sotto il pulsante, con parole tue. Lasciala vuota per non mostrare nulla."
+
+msgid "Main product photo"
+msgstr "Foto principale del prodotto"
+
+msgid "Show"
+msgstr "Mostra"
+
+msgid "Hide"
+msgstr "Nascondi"
+
+msgid "Hide suits bundles where the items below show their own photos."
+msgstr "Nascondi va bene nei bundle in cui gli articoli qui sotto mostrano le proprie foto."
+
+msgid "Where items appear"
+msgstr "Dove appaiono gli articoli"
+
+msgid "With the product details"
+msgstr "Accanto ai dettagli del prodotto"
+
+msgid "Below, across the full page"
+msgstr "Sotto, a tutta pagina"
+
+msgid "WooCommerce shows the items in the column next to the product details, which is about a third of the page. A bundle with a lot to choose from can take the full width below instead. The photo, title, price and description stay where they are."
+msgstr "WooCommerce mostra gli articoli nella colonna accanto ai dettagli del prodotto, circa un terzo della pagina. Un bundle con molto da scegliere può invece occupare tutta la larghezza qui sotto. Foto, titolo, prezzo e descrizione restano dove sono."
+
+msgid "Shop button"
+msgstr "Pulsante nel negozio"
+
+msgid "Select options"
+msgstr "Seleziona le opzioni"
+
+msgid "On shop and category listings, the button opens the bundle's page when there is something to choose, and adds it to the cart when there is nothing to choose. Leave blank for an automatic label."
+msgstr "Nel negozio e nelle categorie, il pulsante apre la pagina del bundle quando c'è qualcosa da scegliere e lo aggiunge al carrello quando non c'è nulla da scegliere. Lascia vuoto per un'etichetta automatica."
+
+msgid "Pro adds choice slots, build-a-box, per-item personalisation, the Step by step and Configurator layouts, and offers across products, such as 3 for 2 on a category."
+msgstr "Pro aggiunge gli slot di scelta, il build-a-box, la personalizzazione per articolo, i layout Passo dopo passo e Configuratore, e offerte su più prodotti, come 3x2 su una categoria."
+
+msgid "See BundleBoss Pro"
+msgstr "Scopri BundleBoss Pro"
+
+msgid "in the trash"
+msgstr "nel cestino"
+
+msgid "not published"
+msgstr "non pubblicato"
+
+msgid "This product no longer exists (#%d)"
+msgstr "Questo prodotto non esiste più (#%d)"
+
+msgid "Qty %d"
+msgstr "Qtà %d"
+
+msgid "%1$d to %2$d"
+msgstr "da %1$d a %2$d"
+
+msgid "%d or more"
+msgstr "%d o più"
+
+msgctxt "a chip on a bundle item that has a note for shoppers"
+msgid "Note"
+msgstr "Nota"
+
+msgid "More options"
+msgstr "Altre opzioni"
+
+msgid "Quantity"
+msgstr "Quantità"
+
+msgid "Qty"
+msgstr "Qtà"
+
+msgid "Up to"
+msgstr "Fino a"
+
+msgid "Set Up to above Qty to let the customer choose how many; leave it blank for no limit."
+msgstr "Imposta Fino a sopra la Qtà per lasciar scegliere al cliente quante; lascia vuoto per nessun limite."
+
+msgid "Shopper can skip this item"
+msgstr "Il cliente può saltare questo articolo"
+
+msgid "Note for shoppers"
+msgstr "Nota per i clienti"
+
+msgid "(optional)"
+msgstr "(facoltativo)"
+
+msgid "e.g. One kit per door opening. Openings over 3 m need two."
+msgstr "es. Un kit per ogni vano porta. Per vani oltre 3 m ne servono due."
+
+msgid "Shown above the quantity. Tell shoppers how many they need."
+msgstr "Mostrata sopra la quantità. Indica ai clienti quanti ne servono."
+
+msgid "Shoppers see"
+msgstr "I clienti vedono"
+
+msgid "On the page"
+msgstr "Nella pagina"
+
+msgid "Hide this item's photo"
+msgstr "Nascondi la foto di questo articolo"
+
+msgid "Hide this item's price (the bundle total still shows)"
+msgstr "Nascondi il prezzo di questo articolo (il totale del bundle resta visibile)"
+
+msgid "Show the options as"
+msgstr "Mostra le opzioni come"
+
+msgid "Buttons"
+msgstr "Pulsanti"
+
+msgid "Dropdown"
+msgstr "Menu a tendina"
+
+msgid "Options customers can pick"
+msgstr "Opzioni che il cliente può scegliere"
+
+msgid "(leave all unselected to allow everything)"
+msgstr "(lascia tutto deselezionato per permettere tutto)"
+
+msgid "%1$d of %2$d offered"
+msgstr "%1$d di %2$d offerte"
+
+msgid "All %d offered"
+msgstr "Tutte e %d offerte"
+
+msgid "Change"
+msgstr "Cambia"
+
+msgid "Filter…"
+msgstr "Filtra…"
+
+msgid "Offer all"
+msgstr "Offri tutte"
+
+msgid "Clear"
+msgstr "Svuota"
+
+msgid "How to price it"
+msgstr "Come stabilire il prezzo"
+
+msgid "A percentage off"
+msgstr "Una percentuale di sconto"
+
+msgid "An amount off"
+msgstr "Un importo di sconto"
+
+msgid "One fixed price"
+msgstr "Un prezzo fisso"
+
+msgid "The chosen items added up, minus a percentage."
+msgstr "La somma degli articoli scelti, meno una percentuale."
+
+msgid "Items at %1$s50 with 10%% off sell for %1$s45."
+msgstr "Articoli a %1$s50 con il 10%% di sconto si vendono a %1$s45."
+
+msgid "The chosen items added up, minus a set amount."
+msgstr "La somma degli articoli scelti, meno un importo fisso."
+
+msgid "Items at %1$s50 with %1$s5 off sell for %1$s45."
+msgstr "Articoli a %1$s50 con %1$s5 di sconto si vendono a %1$s45."
+
+msgid "The same price whatever the customer picks."
+msgstr "Lo stesso prezzo qualunque cosa scelga il cliente."
+
+msgid "Items at %1$s50 can sell as one %1$s39.99 pack."
+msgstr "Articoli a %1$s50 possono vendersi come un unico bundle a %1$s39.99."
+
+msgid "Bundle discount (%)"
+msgstr "Sconto del bundle (%)"
+
+msgid "The price is the chosen items added up, minus this. 0 means no discount."
+msgstr "Il prezzo è la somma degli articoli scelti, meno questo. 0 significa nessuno sconto."
+
+msgid "Bundle price (%s)"
+msgstr "Prezzo del bundle (%s)"
+
+msgid "The bundle always sells for this price, regardless of which options the customer chooses."
+msgstr "Il bundle si vende sempre a questo prezzo, qualunque opzione scelga il cliente."
+
+msgid "Amount off (%s)"
+msgstr "Importo di sconto (%s)"
+
+msgid "The price is the chosen items added up, minus this fixed amount. 0 means no discount."
+msgstr "Il prezzo è la somma degli articoli scelti, meno questo importo fisso. 0 significa nessuno sconto."
+
+msgid "Running a sale? The sale price and its dates live on the Sale countdown timer row in Bundle Promotions."
+msgstr "Hai un'offerta in corso? Il prezzo scontato e le sue date sono nella riga Conto alla rovescia dell'offerta, in Promozioni del bundle."
+
+msgid "Bulk discounts"
+msgstr "Sconti per quantità"
+
+msgid "Reward buying several bundles at once. With a percentage off, a bulk discount replaces it from that many bundles up; with one fixed price, it comes off that price. An amount off takes no bulk discount."
+msgstr "Premia l'acquisto di più bundle insieme. Con uno sconto percentuale, uno sconto per quantità lo sostituisce da quel numero di bundle in su; con un prezzo fisso, si applica a quel prezzo. Uno sconto in importo non ha sconti per quantità."
+
+msgid "From"
+msgstr "Da"
+
+msgid "bundles,"
+msgstr "bundle,"
+
+msgid "% off"
+msgstr "% di sconto"
+
+msgid "Remove this bulk discount"
+msgstr "Rimuovi questo sconto per quantità"
+
+msgid "+ Add a bulk discount"
+msgstr "+ Aggiungi uno sconto per quantità"
+
+msgid "Tax status"
+msgstr "Stato dell'imposta"
+
+msgid "Whether the bundle is taxed. Choose \"None\" to make it tax-exempt."
+msgstr "Se il bundle è soggetto a imposte. Scegli \"Nessuna\" per renderlo esente."
+
+msgid "Taxable"
+msgstr "Imponibile"
+
+msgid "Shipping only"
+msgstr "Solo spedizione"
+
+msgctxt "Tax status"
+msgid "None"
+msgstr "Nessuna"
+
+msgid "Tax class"
+msgstr "Classe di imposta"
+
+msgid "Pick a reduced or zero-rate class for goods taxed below the standard rate."
+msgstr "Scegli una classe ridotta o ad aliquota zero per beni tassati sotto l'aliquota standard."
+
+msgid "Itemise on the order"
+msgstr "Dettaglia nell'ordine"
+
+msgid "Record each component as its own priced and taxed order line, instead of one bundle line, so stock control and any ERP or POS integration can read native product lines. The shopper still buys and pays for the bundle as one; only the order record is itemised."
+msgstr "Registra ogni componente come riga d'ordine separata, con prezzo e imposte, invece di un'unica riga bundle, così la gestione del magazzino e le integrazioni ERP o POS leggono righe prodotto native. Il cliente continua ad acquistare e pagare il bundle come uno solo; solo la registrazione dell'ordine è dettagliata."
+
+msgid "Exclude from coupons"
+msgstr "Escludi dai codici promozionali"
+
+msgid "Coupons will not discount this bundle. Percentage and fixed product coupons skip it, and a fixed cart discount comes off the other items in the cart instead. Useful when the bundle price is already discounted, so codes cannot stack on top."
+msgstr "I codici promozionali non sconteranno questo bundle. I codici percentuali e a importo fisso per prodotto lo saltano, e uno sconto fisso sul carrello si applica agli altri articoli. Utile quando il prezzo del bundle è già scontato, così i codici non si accumulano."
+
+msgid "Everything this bundle can offer on top of the products, always all on screen. A feature that is off is one calm line, so you always know what exists without anything shouting."
+msgstr "Tutto ciò che questo bundle può offrire oltre ai prodotti, sempre tutto a schermo. Una funzione spenta è una riga discreta, così sai sempre cosa esiste senza che nulla gridi."
+
+msgid "Runs until %s."
+msgstr "Attiva fino al %s."
+
+msgid "Running."
+msgstr "Attiva."
+
+msgid "Sale starts"
+msgstr "L'offerta inizia"
+
+msgid "Select date & time…"
+msgstr "Seleziona data e ora…"
+
+msgid "Leave blank to start immediately."
+msgstr "Lascia vuoto per iniziare subito."
+
+msgid "Sale ends"
+msgstr "L'offerta termina"
+
+msgid "Countdown runs to this moment."
+msgstr "Il conto alla rovescia corre fino a questo momento."
+
+msgid "Sale price (%s)"
+msgstr "Prezzo in offerta (%s)"
+
+msgid "Charged instead of the fixed price while the countdown runs, and shown struck through against it. Fixed-price bundles only; leave blank for a countdown with no price change."
+msgstr "Addebitato al posto del prezzo fisso mentre corre il conto alla rovescia, e mostrato accanto ad esso barrato. Solo bundle a prezzo fisso; lascia vuoto per un conto alla rovescia senza cambio di prezzo."
+
+msgid "Sale badge"
+msgstr "Badge offerta"
+
+msgid "Hide the shop's Sale flash on this bundle while the promotion runs. The countdown and the struck-through price stay."
+msgstr "Nascondi il badge Offerta del negozio su questo bundle durante la promozione. Il conto alla rovescia e il prezzo barrato restano."
+
+msgid "Sale countdown timer"
+msgstr "Conto alla rovescia dell'offerta"
+
+msgid "A live countdown bar on the product page while the sale is active."
+msgstr "Una barra con conto alla rovescia in tempo reale sulla pagina del prodotto mentre l'offerta è attiva."
+
+msgid "Bought separately"
+msgstr "Acquistati separatamente"
+
+msgid "Under a fixed price, once every choice is made: what the items cost bought one by one, and what the shopper saves."
+msgstr "Sotto un prezzo fisso, una volta fatte tutte le scelte: quanto costerebbero gli articoli comprati uno per uno e quanto risparmia il cliente."
+
+msgid "Shown under the price."
+msgstr "Mostrato sotto il prezzo."
+
+msgid "Related bundles"
+msgstr "Bundle correlati"
+
+msgid "Search for a bundle…"
+msgstr "Cerca un bundle…"
+
+msgid "You might also like"
+msgstr "Potrebbe piacerti anche"
+
+msgid "Hand picked bundles shown in a carousel below this one."
+msgstr "Bundle scelti a mano, mostrati in un carosello sotto questo."
+
+msgid "%d bundle suggested."
+msgid_plural "%d bundles suggested."
+msgstr[0] "%d bundle suggerito."
+msgstr[1] "%d bundle suggeriti."
+
+msgid "Docs"
+msgstr "Documentazione"
+
+msgid "Build your first bundle"
+msgstr "Crea il tuo primo bundle"
+
+msgid "Bundle items & quantities"
+msgstr "Articoli e quantità del bundle"
+
+msgid "Pricing & discounts"
+msgstr "Prezzi e sconti"
+
+msgid "Layouts: which one to use"
+msgstr "Layout: quale usare"
+
+msgid "Colour swatches"
+msgstr "Campioni colore"
+
+msgid "Colours & branding"
+msgstr "Colori e brand"
+
+msgid "Right where it is today. Guides, the wizard for a fresh start, and a line to us."
+msgstr "Proprio dove serve. Guide, la procedura guidata per iniziare da zero e una linea diretta con noi."
+
+msgid "Wizard"
+msgstr "Procedura guidata"
+
+msgid "Start a bundle with the wizard"
+msgstr "Inizia un bundle con la procedura guidata"
+
+msgid "A guided setup that builds a new bundle, the same bundle you would build here."
+msgstr "Una configurazione guidata che crea un nuovo bundle, lo stesso che creeresti qui."
+
+msgid "Open"
+msgstr "Apri"
+
+msgid "Documentation"
+msgstr "Documentazione"
+
+msgid "Every feature, with pictures. Opens in a new tab."
+msgstr "Ogni funzione, con immagini. Si apre in una nuova scheda."
+
+msgid "Guides"
+msgstr "Guide"
+
+msgid "Guides & how-tos"
+msgstr "Guide e tutorial"
+
+msgid "Step-by-step help for every feature. Each link opens in a new tab."
+msgstr "Aiuto passo dopo passo per ogni funzione. Ogni link si apre in una nuova scheda."
+
+msgid "Limit total bundles available"
+msgstr "Limita il totale di bundle disponibili"
+
+msgid "Sets a stock count for the bundle itself so it cannot oversell."
+msgstr "Imposta una scorta per il bundle stesso, così non può vendere oltre la disponibilità."
+
+msgid "Sold individually"
+msgstr "Venduto singolarmente"
+
+msgid "Limit purchases to one of this bundle per order."
+msgstr "Limita l'acquisto a un bundle di questo tipo per ordine."
+
+msgid "Stock quantity"
+msgstr "Quantità in magazzino"
+
+msgid "Total number of this bundle that can be sold."
+msgstr "Numero totale di bundle di questo tipo che si possono vendere."
+
+msgid "Low stock threshold"
+msgstr "Soglia di scorta bassa"
+
+msgid "Send a low stock notification when stock reaches this level. Leave blank to use the store default."
+msgstr "Invia un avviso di scorta bassa quando il magazzino raggiunge questo livello. Lascia vuoto per usare il valore predefinito del negozio."
+
+msgid "Virtual bundle"
+msgstr "Bundle virtuale"
+
+msgid "A digital or service bundle with nothing to ship. Skips shipping and delivery."
+msgstr "Un bundle digitale o di servizi senza nulla da spedire. Salta spedizione e consegna."
+
+msgid "Bundle weight"
+msgstr "Peso del bundle"
+
+msgid "Automatic: sum of chosen products"
+msgstr "Automatico: somma dei prodotti scelti"
+
+msgid "Manual: use the weight set above"
+msgstr "Manuale: usa il peso indicato sopra"
+
+msgid "Search for a product…"
+msgstr "Cerca un prodotto…"
+
+msgid "all"
+msgstr "tutte"
+
+msgid "Remove this item from the bundle?"
+msgstr "Rimuovere questo articolo dal bundle?"
+
+msgid "Give the bundle a name before publishing. WordPress will not save a product with no name and no description, and everything set up below would be lost."
+msgstr "Dai un nome al bundle prima di pubblicarlo. WordPress non salva un prodotto senza nome e senza descrizione, e tutto quanto configurato qui sotto andrebbe perso."
+
+msgid "Customer picks"
+msgstr "Sceglie il cliente"
+
+msgid "Always %s"
+msgstr "Sempre %s"
+
+msgid "%s: default"
+msgstr "%s: predefinito"
+
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d prodotto"
+msgstr[1] "%d prodotti"
+
+msgid "%d pick list"
+msgid_plural "%d pick lists"
+msgstr[0] "%d lista di scelta"
+msgstr[1] "%d liste di scelta"
+
+msgid "off"
+msgstr "di sconto"
+
+msgid "Fixed"
+msgstr "Fisso"
+
+msgid "%d bulk discount"
+msgid_plural "%d bulk discounts"
+msgstr[0] "%d sconto per quantità"
+msgstr[1] "%d sconti per quantità"
+
+msgid "Buy X, get Y"
+msgstr "Compra X, ottieni Y"
+
+msgid "related bundle"
+msgstr "bundle correlato"
+
+msgid "related bundles"
+msgstr "bundle correlati"
+
+msgid "sale badge hidden"
+msgstr "badge offerta nascosto"
+
+msgid "%d more available"
+msgid_plural "%d more available"
+msgstr[0] "%d altro da attivare"
+msgstr[1] "%d altri da attivare"
+
+msgid "Nothing on"
+msgstr "Niente attivo"
+
+msgid "%d available"
+msgid_plural "%d available"
+msgstr[0] "%d disponibile"
+msgstr[1] "%d disponibili"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Not offered in this bundle."
+msgstr "Non offerto in questo bundle."
+
+msgid "Done"
+msgstr "Fatto"
+
+msgid "On"
+msgstr "Attivo"
+
+msgid "Off"
+msgstr "Spento"
+
+msgid "Bundle"
+msgstr "Bundle"
+
+msgid "Product"
+msgstr "Prodotto"
+
+msgid "In stock"
+msgstr "Disponibile"
+
+msgid "Out of stock"
+msgstr "Esaurito"
+
+msgid "cap"
+msgstr "limite"
+
+msgid "photo hidden"
+msgstr "foto nascosta"
+
+msgid "Use this card name"
+msgstr "Usa questo nome della scheda"
+
+msgid "Keep the name as it was"
+msgstr "Mantieni il nome com'era"
+
+msgid "Toggle %s"
+msgstr "Attiva/disattiva %s"
+
+msgid "Unavailable: needs BundleBoss Pro"
+msgstr "Non disponibile: richiede BundleBoss Pro"
+
+msgid "An optional item needs BundleBoss Pro"
+msgstr "Un articolo facoltativo richiede BundleBoss Pro"
+
+msgid "Unavailable: an item is on hold"
+msgstr "Non disponibile: un articolo è in attesa"
+
+msgid "Unavailable: an item is missing"
+msgstr "Non disponibile: manca un articolo"
+
+msgid "An optional item is on hold"
+msgstr "Un articolo facoltativo è in attesa"
+
+msgid "An optional item is missing"
+msgstr "Manca un articolo facoltativo"
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "needs BundleBoss Pro"
+msgstr "richiede BundleBoss Pro"
+
+msgid "a deleted product (was #%d)"
+msgstr "un prodotto eliminato (era il #%d)"
+
+msgid "it does not offer the included answer"
+msgstr "non offre la risposta inclusa"
+
+msgid "Shoppers cannot buy this bundle: it includes %s."
+msgstr "I clienti non possono acquistare questo bundle: include %s."
+
+msgid "Shoppers no longer see the optional %s."
+msgstr "I clienti non vedono più gli articoli facoltativi: %s."
+
+msgid "The rest of the bundle still sells."
+msgstr "Il resto del bundle resta in vendita."
+
+msgid "Activate your BundleBoss Pro licence to sell it again. Updating the bundle keeps the item as it is."
+msgstr "Attiva la tua licenza BundleBoss Pro per tornare a venderlo. Se aggiorni il bundle, l'articolo resta com'è."
+
+msgid "Restore the product, or remove it from the bundle and update."
+msgstr "Ripristina il prodotto, oppure rimuovilo dal bundle e aggiorna."
+
+msgid "Under Other product options, choose an answer the product offers, or set the question to Not offered for it."
+msgstr "In «Other product options», scegli una risposta offerta dal prodotto oppure imposta la domanda su «Not offered» per questo prodotto."
+
+msgid "BundleBoss:"
+msgstr "BundleBoss:"
+
+msgid "and %d more"
+msgstr "e altri %d"
+
+msgid "%1$s is part of these bundles: %2$s. Shoppers cannot buy them until it is restored or removed from them."
+msgstr "%1$s fa parte di questi bundle: %2$s. I clienti non possono acquistarli finché non lo ripristini o lo rimuovi da questi bundle."
+
+msgid "%1$s was an optional extra in: %2$s. Those bundles still sell without it."
+msgstr "%1$s era un articolo facoltativo in: %2$s. Quei bundle restano in vendita anche senza."
+
+msgid "This bundle is set to \"One fixed price\" but the price is empty, so it would sell for nothing. Enter the price, or switch to \"A percentage off the items\"."
+msgstr "Questo bundle è impostato su \"Un prezzo fisso\" ma il prezzo è vuoto, quindi si venderebbe gratis. Inserisci il prezzo o passa a \"Una percentuale di sconto\"."
+
+msgid "This bundle is too large for your server to save in one request (it received %1$d of %2$d items), so your change was not saved and the existing items were kept. Ask your host to raise the PHP \"max_input_vars\" setting, or split the bundle into fewer items."
+msgstr "Questo bundle è troppo grande perché il tuo server lo salvi in una sola richiesta (ha ricevuto %1$d articoli su %2$d), quindi la modifica non è stata salvata e gli articoli esistenti sono stati mantenuti. Chiedi al tuo hosting di alzare l'impostazione PHP \"max_input_vars\", oppure dividi il bundle in meno articoli."
+
+msgid "This bundle has one fixed price, but \"%1$s\" offers options priced from %2$s to %3$s, so a customer can pick any of them for the same bundle price. If that is not intended, restrict the options on that item (Options customers can pick)."
+msgstr "Questo bundle ha un prezzo fisso, ma \"%1$s\" offre opzioni con prezzi da %2$s a %3$s, quindi un cliente può sceglierne una qualsiasi allo stesso prezzo del bundle. Se non è quello che vuoi, limita le opzioni di quell'articolo (Opzioni che il cliente può scegliere)."
+
+msgid "Permission denied."
+msgstr "Permesso negato."
+
+msgid "Per-unit choices come from this product: %s. Edit them on the product."
+msgstr "Le scelte per unità vengono da questo prodotto: %s. Modificale sul prodotto."
+
+msgid "%s has no variation a customer can buy, so this bundle cannot be added to the cart. Add its variations and their prices in WooCommerce."
+msgid_plural "%s have no variation a customer can buy, so this bundle cannot be added to the cart. Add their variations and prices in WooCommerce."
+msgstr[0] "%s non ha nessuna variazione che un cliente possa acquistare, quindi questo bundle non può essere aggiunto al carrello. Aggiungi le sue variazioni e i relativi prezzi in WooCommerce."
+msgstr[1] "%s non hanno nessuna variazione che un cliente possa acquistare, quindi questo bundle non può essere aggiunto al carrello. Aggiungi le loro variazioni e i relativi prezzi in WooCommerce."
+
+msgctxt "a tag on a feature new in this release"
+msgid "New"
+msgstr "Nuovo"
+
+msgid "Bundle pages can work like any product"
+msgstr "Le pagine dei bundle possono funzionare come qualsiasi prodotto"
+
+msgid "A quantity box, the same button after adding, and no reload. Your bundle pages stay as they are until you choose it."
+msgstr "Un campo quantità, lo stesso pulsante dopo l’aggiunta e nessun ricaricamento. Le tue pagine dei bundle restano come sono finché non lo scegli."
+
+msgid "Try it"
+msgstr "Provalo"
+
+msgid "Not now"
+msgstr "Non ora"
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "Spiacenti, non hai i permessi per farlo."
+
+msgid "Change it any time in Tools > Appearance."
+msgstr "Puoi cambiarlo quando vuoi in Strumenti > Aspetto."
+
+msgid "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgid_plural "%1$s updated and joined the matching one in your cart (%2$d in all)."
+msgstr[0] "%1$s: modifiche salvate; unito a quello uguale già nel carrello (%2$d in tutto)."
+msgstr[1] "%1$s: modifiche salvate; unito a quello uguale già nel carrello (%2$d in tutto)."
+
+msgid "%s updated."
+msgstr "%s: modifiche salvate."
+
+msgid "%1$d %2$s in your cart"
+msgid_plural "%1$d %2$s in your cart"
+msgstr[0] "%1$d %2$s nel carrello"
+msgstr[1] "%1$d %2$s nel carrello"
+
+msgid "Another plugin or the theme printed text into the BundleBoss reply to %1$s. BundleBoss removed it, so the shopper's request still worked. The text began: %2$s"
+msgstr "Un altro plugin o il tema ha stampato del testo nella risposta di BundleBoss a %1$s. BundleBoss lo ha rimosso, quindi la richiesta del cliente ha funzionato comunque. Il testo iniziava così: %2$s"
+
+msgid "Whether an offer made this line free."
+msgstr "Se un’offerta ha reso gratuita questa riga."
+
+msgid "Whether this free line shows only Free, without its own price struck."
+msgstr "Se questa riga gratuita mostra solo Gratis, senza il suo prezzo barrato."
+
+msgid "A bundle line: \"edit\" when the shopper can change it, \"bundle\" when it is fixed, empty for any other line."
+msgstr "Una riga di bundle: \"edit\" quando il cliente può modificarla, \"bundle\" quando è fissa, vuoto per ogni altra riga."
+
+msgid "Add %1$d more %2$s to unlock %3$s%% off."
+msgid_plural "Add %1$d more %2$s to unlock %3$s%% off."
+msgstr[0] "Aggiungi ancora %1$d %2$s per sbloccare il %3$s%% di sconto."
+msgstr[1] "Aggiungi ancora %1$d %2$s per sbloccare il %3$s%% di sconto."
+
+msgid "+ Add another like this"
+msgstr "+ Aggiungine un altro uguale"
+
+msgid "or configure a different one"
+msgstr "oppure configurane uno diverso"
+
+msgid "Tier-discount upsell callouts for bundles in the cart."
+msgstr "Avvisi di sconto per quantità per i bundle nel carrello."
+
+msgid "Component-stock shortages for bundles in the cart."
+msgstr "Carenze di scorta dei componenti per i bundle nel carrello."
+
+msgid "Frequently-bought-together offers to show in the cart."
+msgstr "Offerte Spesso acquistati insieme da mostrare nel carrello."
+
+msgid "Free items the cart can add under a buy one, get one offer."
+msgstr "Articoli gratuiti che il carrello può aggiungere con un’offerta compra uno, ricevi uno."
+
+msgid "Gifts the shopper can choose from under an offer."
+msgstr "Regali che il cliente può scegliere in un’offerta."
+
+msgid "A gift still to be chosen, said at the checkout."
+msgstr "Un regalo ancora da scegliere, segnalato al checkout."
+
+msgid "What the offers save, as a price."
+msgstr "Quanto fanno risparmiare le offerte, come prezzo."
+
+msgid "Total savings"
+msgstr "Risparmio totale"
+
+msgid "Free"
+msgstr "Gratis"
+
+msgid "BossMage"
+msgstr "BossMage"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Configurable product bundles, build-a-box, and quantity-break pricing."
+msgstr "Bundle di prodotti configurabili, build-a-box e prezzi a scaglioni di quantità."
+
+msgid "Create a bundle"
+msgstr "Crea un bundle"
+
+msgid "Tools"
+msgstr "Strumenti"
+
+msgid "Product options, custom fields, personalisation and add-ons on any product."
+msgstr "Opzioni di prodotto, campi personalizzati, personalizzazione e add-on su qualsiasi prodotto."
+
+msgid "Option sets"
+msgstr "Set di opzioni"
+
+msgid "Positions"
+msgstr "Posizioni"
+
+msgid "AddOnBoss"
+msgstr "AddOnBoss"
+
+msgid "Your commerce toolkit, in one place."
+msgstr "I tuoi strumenti di commercio, in un unico posto."
+
+msgctxt "a plugin of the family is installed and switched on"
+msgid "Active"
+msgstr "Attivo"
+
+msgid "Some items in this bundle have sold out, so it cannot be made up right now."
+msgstr "Alcuni articoli di questo bundle sono esauriti, quindi al momento non può essere composto."
+
+msgid "Only enough stock left for %1$d %2$s."
+msgid_plural "Only enough stock left for %1$d %2$s."
+msgstr[0] "La scorta basta solo per %1$d %2$s."
+msgstr[1] "La scorta basta solo per %1$d %2$s."
+
+msgid "Nothing in this bundle manages stock, so there is no limit on how many you can sell."
+msgstr "Niente in questo bundle gestisce la scorta, quindi non c'è limite a quanti puoi venderne."
+
+msgid "a component"
+msgstr "un componente"
+
+msgid "Today's stock will not make up a single one of these."
+msgstr "Con la scorta di oggi non se ne compone nemmeno uno."
+
+msgid "Today's stock will make %d of these."
+msgid_plural "Today's stock will make %d of these."
+msgstr[0] "Con la scorta di oggi se ne compongono %d."
+msgstr[1] "Con la scorta di oggi se ne compongono %d."
+
+msgid "The limit is this bundle's own stock, not its components."
+msgstr "Il limite è la scorta del bundle stesso, non dei suoi componenti."
+
+msgid "%1$s runs out first: %2$d in stock, %3$d used per bundle."
+msgstr "%1$s si esaurisce per primo: %2$d in magazzino, %3$d per bundle."
+
+msgid "None"
+msgstr "Nessuno"
+
+msgid "Photos"
+msgstr "Foto"
+
+msgid "Your choice"
+msgstr "A tua scelta"
+
+msgid "Swatches"
+msgstr "Campioni"
+
+msgid "Swatches + names"
+msgstr "Campioni + nomi"
+
+msgid "Names"
+msgstr "Nomi"
+
+msgid "Invalid bundle."
+msgstr "Bundle non valido."
+
+msgid "This product is currently unavailable."
+msgstr "Questo prodotto al momento non è disponibile."
+
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d articolo"
+msgstr[1] "%d articoli"
+
+msgid "%1$d for %2$s"
+msgstr "%1$d a %2$s"
+
+msgid "%s each"
+msgstr "%s l'uno"
+
+msgid "%1$d for %2$d"
+msgstr "Prendi %1$d paghi %2$d"
+
+msgid "Sorry, \"%s\" is out of stock."
+msgstr "Spiacenti, \"%s\" è esaurito."
+
+msgid "Sorry, only %1$d of \"%2$s\" still available."
+msgstr "Spiacenti, di \"%2$s\" ne restano solo %1$d."
+
+msgid "%s% off unlocked"
+msgstr "%s% di sconto sbloccato"
+
+msgid "Filter by category"
+msgstr "Filtra per categoria"
+
+msgid "All"
+msgstr "Tutti"
+
+msgid "View %s in a new tab"
+msgstr "Vedi %s in una nuova scheda"
+
+msgid "Sold out"
+msgstr "Esaurito"
+
+msgid "Choose %1$d to %2$d"
+msgstr "Scegli da %1$d a %2$d"
+
+msgid "Add as many as you like"
+msgstr "Aggiungine quanti vuoi"
+
+msgid "Deal"
+msgstr "Offerta"
+
+msgid "Kit"
+msgstr "Kit"
+
+msgid "That item is no longer on offer."
+msgstr "Questo articolo non è più proposto."
+
+msgid "Choose %s first."
+msgstr "Scegli prima: %s."
+
+msgid "That item could not be added."
+msgstr "Non è stato possibile aggiungere questo articolo."
+
+msgid "This page has expired. Refresh it and try again."
+msgstr "Questa pagina è scaduta. Aggiornala e riprova."
+
+msgid "From %s"
+msgstr "Da %s"
+
+msgid "Add options for “%s”"
+msgstr "Aggiungi opzioni per “%s”"
+
+msgid "Add"
+msgstr "Aggiungi"
+
+msgid "Adding…"
+msgstr "Aggiunta in corso…"
+
+msgid "Choose options"
+msgstr "Scegli le opzioni"
+
+msgid "Add options"
+msgstr "Aggiungi opzioni"
+
+msgid "The shop's security blocked this request. Please try again in a moment."
+msgstr "La sicurezza del negozio ha bloccato questa richiesta. Riprova tra qualche istante."
+
+msgid "We couldn't confirm the add. Check your cart before trying again."
+msgstr "Impossibile confermare l'aggiunta. Controlla il carrello prima di riprovare."
+
+msgid "Add product"
+msgstr "Aggiungi prodotto"
+
+msgid "Yes"
+msgstr "Sì"
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "Remove file"
+msgstr "Rimuovi file"
+
+msgid "Choose…"
+msgstr "Scegli…"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Next"
+msgstr "Avanti"
+
+msgid "Gift options"
+msgstr "Opzioni regalo"
+
+msgid "Remove %s"
+msgstr "Rimuovi %s"
+
+msgid "Fewer"
+msgstr "Di meno"
+
+msgid "More"
+msgstr "Di più"
+
+msgid "free"
+msgstr "gratis"
+
+msgid "Buy one, get one"
+msgstr "Prendi 2, paghi 1"
+
+msgid "Buy 1, get 1 free"
+msgstr "Prendi 2 paghi 1"
+
+msgid "Buy"
+msgstr "Compra"
+
+msgid "How many to buy"
+msgstr "Quanti acquistarne"
+
+msgid "How many come with them"
+msgstr "Quanti ne ricevono in più"
+
+msgid "Reward"
+msgstr "Premio"
+
+msgid "Once per order"
+msgstr "Una volta per ordine"
+
+msgid "How often"
+msgstr "Con quale frequenza"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Categories"
+msgstr "Categorie"
+
+msgid "Products"
+msgstr "Prodotti"
+
+msgid "Nothing found."
+msgstr "Nessun risultato."
+
+msgid "Starts %s"
+msgstr "Inizia il %s"
+
+msgid "Ended"
+msgstr "Terminata"
+
+msgid "Delete for good"
+msgstr "Elimina definitivamente"
+
+msgctxt "how a choice name is written inside Choose your %s"
+msgid "lower"
+msgstr "lower"
+
+msgid "Change options for “%s”"
+msgstr "Cambia le opzioni per “%s”"
+
+msgid "View cart"
+msgstr "Visualizza carrello"
+
+msgid "%1$s × %2$d"
+msgstr "%1$s × %2$d"
+
+msgid "Free gift"
+msgstr "Regalo gratuito"
+
+msgid "Offer"
+msgstr "Offerta"
+
+msgid "+%d more"
+msgstr "+%d altri"
+
+msgid "Buy %1$d, get %2$d %3$s"
+msgstr "Compra %1$d, ricevi %2$d %3$s"
+
+msgid "Undo"
+msgstr "Annulla"
+
+msgid "Brand colour"
+msgstr "Colore del brand"
+
+msgid "Preview"
+msgstr "Anteprima"
+
+msgid "Offer ends %s"
+msgstr "L’offerta termina il %s"
+
+msgid "✓ Added"
+msgstr "✓ Aggiunto"
+
+msgid "If you return an item and the rest no longer qualify for the offer, the saving is deducted from your refund."
+msgstr "Se restituisci un articolo e gli altri non rientrano più nell’offerta, il risparmio viene detratto dal rimborso."
+
+msgid "any"
+msgstr "senza limite"
+
+msgid "Included"
+msgstr "Incluso"
+
+msgid "%s, once for the bundle"
+msgstr "%s, una volta per bundle"
+
+msgid "Choose one to add your %s."
+msgstr "Scegline una per aggiungere il tuo %s."
+
+msgid "Optional"
+msgstr "Facoltativo"
+
+msgid "Options"
+msgstr "Opzioni"
+
+msgid "Shop page"
+msgstr "Pagina del negozio"
+
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Price"
+msgstr "Prezzo"
+
+msgid "applies to every %s"
+msgstr "si applica a ogni %s"
+
+msgid "Pick at least %d product"
+msgid_plural "Pick at least %d products"
+msgstr[0] "Scegli almeno %d prodotto"
+msgstr[1] "Scegli almeno %d prodotti"
+
+msgid "Search options…"
+msgstr "Cerca tra le opzioni…"
+
+msgid "Search options"
+msgstr "Cerca tra le opzioni"
+
+msgid "Loading options…"
+msgstr "Caricamento opzioni…"
+
+msgid "Previous page"
+msgstr "Pagina precedente"
+
+msgid "Next page"
+msgstr "Pagina successiva"
+
+msgid "An item in this bundle is no longer available. Please refresh the page."
+msgstr "Un articolo di questo bundle non è più disponibile. Ricarica la pagina."
+
+msgid "Slot %d"
+msgstr "Slot %d"
+
+msgid "%1$s and %2$s"
+msgstr "%1$s e %2$s"
+
+msgid "%1$s: %2$s."
+msgstr "%1$s: %2$s."
+
+msgid "Item %d"
+msgstr "Articolo %d"
+
+msgid "See it on your shop"
+msgstr "Guardalo nel tuo negozio"
+
+msgid "Once your bundle is published, its page link appears here."
+msgstr "Non appena il tuo bundle è pubblicato, qui compare il link alla sua pagina."
+
+msgid "View your bundle"
+msgstr "Vedi il tuo bundle"
+
+msgid "%1$d of %2$d done"
+msgstr "%1$d di %2$d completati"
+
+msgid "Want a hand building this bundle?"
+msgstr "Vuoi una mano a creare questo bundle?"
+
+msgid "The guided wizard sets everything up for you: pick what you are making and add your products. Or set it up yourself with the editor below."
+msgstr "La procedura guidata configura tutto per te: scegli cosa stai creando e aggiungi i tuoi prodotti. Oppure configuralo tu con l'editor qui sotto."
+
+msgid "Use the guided wizard"
+msgstr "Usa la procedura guidata"
+
+msgid "I'll set it up myself"
+msgstr "Lo configuro da solo"
+
+msgid "Start"
+msgstr "Inizia"
+
+msgid "Review"
+msgstr "Rivedi"
+
+msgid "Steps"
+msgstr "Passaggi"
+
+msgid "What are you creating?"
+msgstr "Cosa stai creando?"
+
+msgid "Pick a starting point. We set it up for you, so you just add your products."
+msgstr "Scegli un punto di partenza. Lo configuriamo per te, tu aggiungi solo i tuoi prodotti."
+
+msgid "Or copy a bundle you have"
+msgstr "Oppure copia un bundle che hai già"
+
+msgid "Same items and price, saved as a draft for you to change."
+msgstr "Stessi prodotti e stesso prezzo, salvato come bozza da modificare."
+
+msgid "Bundle to copy"
+msgstr "Bundle da copiare"
+
+msgid "Search your bundles…"
+msgstr "Cerca tra i tuoi bundle…"
+
+msgid "Copy it"
+msgstr "Copialo"
+
+msgid "The wizard is new. Found something confusing or missing?"
+msgstr "La procedura guidata è nuova. Qualcosa di confuso o mancante?"
+
+msgid "This bundle's products"
+msgstr "I prodotti di questo bundle"
+
+msgid "Add your products"
+msgstr "Aggiungi i tuoi prodotti"
+
+msgid "Add products with the search, remove with the cross. A customer choice keeps its whole setup, and everything you do not touch is kept exactly as it is."
+msgstr "Aggiungi prodotti con la ricerca, rimuovili con la croce. Una scelta del cliente conserva tutta la sua configurazione, e tutto ciò che non tocchi resta esattamente com'è."
+
+msgid "Always in the bundle"
+msgstr "Sempre nel bundle"
+
+msgid "Everyone gets these."
+msgstr "Questi li ricevono tutti."
+
+msgid "Review and save"
+msgstr "Rivedi e salva"
+
+msgid "Review and create"
+msgstr "Rivedi e crea"
+
+msgid "Change what you need and save. Anything the wizard does not show is kept exactly as it is."
+msgstr "Cambia ciò che ti serve e salva. Tutto ciò che la procedura guidata non mostra resta esattamente com'è."
+
+msgid "Check the details and save. You can fine-tune everything in the editor afterwards."
+msgstr "Controlla i dettagli e salva. Dopo puoi rifinire tutto nell'editor."
+
+msgid "Check the details and add any finishing touches. The wizard gets the essentials in place. Once your bundle is made, the full editor is one click away for anything else."
+msgstr "Controlla i dettagli e aggiungi gli ultimi ritocchi. La procedura guidata sistema l'essenziale. Una volta creato il tuo bundle, l'editor completo è a un clic per tutto il resto."
+
+msgid "Bundle name"
+msgstr "Nome del bundle"
+
+msgid "Short description"
+msgstr "Descrizione breve"
+
+msgid "optional"
+msgstr "facoltativo"
+
+msgid "Shown next to the price on the product page."
+msgstr "Mostrata accanto al prezzo nella pagina del prodotto."
+
+msgid "Full description"
+msgstr "Descrizione completa"
+
+msgid "The main description lower down the product page."
+msgstr "La descrizione principale, più in basso nella pagina del prodotto."
+
+msgid "Images"
+msgstr "Immagini"
+
+msgid "Set main image"
+msgstr "Imposta immagine principale"
+
+msgid "Add gallery images"
+msgstr "Aggiungi immagini alla galleria"
+
+msgid "Click an image to remove it"
+msgstr "Fai clic su un'immagine per rimuoverla"
+
+msgid "Add a bulk discount"
+msgstr "Aggiungi uno sconto per quantità"
+
+msgid "Bulk discounts work with a percentage off or one fixed price."
+msgstr "Gli sconti per quantità funzionano con uno sconto percentuale o un prezzo fisso."
+
+msgid "Gift wrap fee"
+msgstr "Costo della confezione regalo"
+
+msgid "get"
+msgstr "ottieni"
+
+msgid "at"
+msgstr "a"
+
+msgid "More display options"
+msgstr "Altre opzioni di visualizzazione"
+
+msgid "only changes items a customer can buy several of"
+msgstr "cambia solo gli articoli di cui il cliente può acquistarne diversi"
+
+msgid "Colour tiles"
+msgstr "Riquadri colore"
+
+msgid "Main image"
+msgstr "Immagine principale"
+
+msgid "Auto (fits the bundle)"
+msgstr "Auto (si adatta al bundle)"
+
+msgid "label on shop listings; blank picks one to fit"
+msgstr "etichetta nel negozio; vuota ne sceglie una adatta"
+
+msgid "Building your preview…"
+msgstr "Preparazione dell'anteprima…"
+
+msgid "Bundle preview"
+msgstr "Anteprima del bundle"
+
+msgid "Open the full editor"
+msgstr "Apri l'editor completo"
+
+msgid "Make another bundle"
+msgstr "Crea un altro bundle"
+
+msgid "Finish in the editor instead"
+msgstr "Concludi invece nell'editor"
+
+msgid "Save as draft"
+msgstr "Salva come bozza"
+
+msgid "Continue"
+msgstr "Continua"
+
+msgid "%s · has options (size, colour…)"
+msgstr "%s · ha opzioni (taglia, colore…)"
+
+msgid "%s · this exact variation, fixed"
+msgstr "%s · esattamente questa variazione, fissa"
+
+msgid "out of stock"
+msgstr "esaurito"
+
+msgid "Publish bundle"
+msgstr "Pubblica bundle"
+
+msgid "Saving…"
+msgstr "Salvataggio…"
+
+msgid "Add at least one product to continue."
+msgstr "Aggiungi almeno un prodotto per continuare."
+
+msgid "Creating…"
+msgstr "Creazione…"
+
+msgid "Could not build the preview."
+msgstr "Impossibile generare l'anteprima."
+
+msgid "Could not create the bundle."
+msgstr "Impossibile creare il bundle."
+
+msgid "Enter the bundle price. Without one, it would sell for nothing."
+msgstr "Inserisci il prezzo del bundle. Senza prezzo, verrebbe venduto gratis."
+
+msgid "100% off gives the bundle away. Enter a smaller percentage."
+msgstr "Uno sconto del 100% regala il bundle. Inserisci una percentuale più bassa."
+
+msgid "A bulk discount of 100% gives the bundle away. Enter a smaller percentage."
+msgstr "Uno sconto per quantità del 100% regala il bundle. Inserisci una percentuale più bassa."
+
+msgid "Less than the %1$s%% everyone gets, so buying %2$s or more would cost more each."
+msgstr "Meno del %1$s%% che ottengono tutti, quindi comprarne %2$s o più costerebbe di più ciascuno."
+
+msgid "A bulk discount counts whole bundles and replaces the %s%% off from that many up."
+msgstr "Uno sconto per quantità conta bundle interi e sostituisce il %s%% di sconto da quel numero in su."
+
+msgid "A bulk discount counts whole bundles and comes off the fixed price from that many up."
+msgstr "Uno sconto per quantità conta bundle interi e si applica al prezzo fisso da quel numero in su."
+
+msgid "Copying…"
+msgstr "Copia in corso…"
+
+msgid "Could not copy that bundle."
+msgstr "Impossibile copiare il bundle."
+
+msgid "Choose a bundle to copy first."
+msgstr "Scegli prima un bundle da copiare."
+
+msgid "%s is out of stock, so the bundle cannot be bought until it is back. You can still publish it."
+msgstr "%s è esaurito, quindi il bundle non si può acquistare finché non torna disponibile. Puoi comunque pubblicarlo."
+
+msgid "%s are out of stock, so the bundle cannot be bought until they are back. You can still publish it."
+msgstr "%s sono esauriti, quindi il bundle non si può acquistare finché non tornano disponibili. Puoi comunque pubblicarlo."
+
+msgid "%s is out of stock. It is optional, so the bundle still sells without it."
+msgstr "%s è esaurito. È facoltativo, quindi il bundle si vende comunque senza."
+
+msgid "%s are out of stock. They are optional, so the bundle still sells without them."
+msgstr "%s sono esauriti. Sono facoltativi, quindi il bundle si vende comunque senza."
+
+msgid "The same %1$s%% everyone gets, so buying %2$s or more saves nothing extra."
+msgstr "Lo stesso %1$s%% che ottengono tutti, quindi comprarne %2$s o più non fa risparmiare nulla in più."
+
+msgid "A bulk discount counts whole bundles and comes off the items from that many up."
+msgstr "Uno sconto quantità conta bundle interi e si applica agli articoli da quel numero in su."
+
+msgid "Items bought one by one"
+msgstr "Prodotti acquistati singolarmente"
+
+msgid "Bundle price"
+msgstr "Prezzo del bundle"
+
+msgid "Shoppers save"
+msgstr "I clienti risparmiano"
+
+msgid "%1$s (%2$s%%)"
+msgstr "%1$s (%2$s%%)"
+
+msgid "That is %s more than buying the items one by one, so shoppers see no saving."
+msgstr "Sono %s in più rispetto all'acquisto dei prodotti singolarmente, quindi i clienti non vedono alcun risparmio."
+
+msgid "%1$s or more: %2$s each"
+msgstr "%1$s o più: %2$s ciascuno"
+
+msgid "%s is live"
+msgstr "%s è in vendita"
+
+msgid "%s is saved as a draft"
+msgstr "%s è salvato come bozza"
+
+msgid "Shoppers can buy it now."
+msgstr "I clienti possono comprarlo adesso."
+
+msgid "Only you can see it until you publish it."
+msgstr "Solo tu puoi vederlo finché non lo pubblichi."
+
+msgid "View it in your shop"
+msgstr "Vedilo nel tuo negozio"
+
+msgid "Preview it in your shop"
+msgstr "Anteprima nel tuo negozio"
+
+msgid "Listed in your shop and its search"
+msgstr "Visibile nel tuo negozio e nella sua ricerca"
+
+msgid "Hidden from your shop listings and search"
+msgstr "Nascosto dagli elenchi del tuo negozio e dalla ricerca"
+
+msgid "Listed in your shop, hidden from search"
+msgstr "Visibile nel tuo negozio, nascosto dalla ricerca"
+
+msgid "Found by search, hidden from your shop listings"
+msgstr "Trovato con la ricerca, nascosto dagli elenchi del tuo negozio"
+
+msgid "In %s"
+msgstr "In %s"
+
+msgid "Not in a category yet. Add one in the editor so it shows on your category pages."
+msgstr "Non è ancora in una categoria. Aggiungine una nell'editor perché compaia nelle tue pagine di categoria."
+
+msgid "These are sold together at a discount. Add the products that go in it."
+msgstr "Si vendono insieme con uno sconto. Aggiungi i prodotti che ne fanno parte."
+
+msgid "These are sold together for one price. Add the products that go in it."
+msgstr "Si vendono insieme a un unico prezzo. Aggiungi i prodotti che ne fanno parte."
+
+msgid "Add the product your offer runs on. You set \"buy how many, get how many\" next."
+msgstr "Aggiungi il prodotto su cui corre l'offerta. Dopo imposti \"compra quanti, ottieni quanti\"."
+
+msgid "Add the products customers choose from to build their kit."
+msgstr "Aggiungi i prodotti tra cui il cliente sceglie per comporre il suo kit."
+
+msgid "Add the products that go in the gift set."
+msgstr "Aggiungi i prodotti che vanno nel set regalo."
+
+msgid "Add the products customers can pick from to fill their box."
+msgstr "Aggiungi i prodotti che il cliente può scegliere per riempire il suo box."
+
+msgid "or one fixed price"
+msgstr "o un prezzo fisso"
+
+msgid "or a percentage off"
+msgstr "o una percentuale di sconto"
+
+msgid "Choose images"
+msgstr "Scegli le immagini"
+
+msgid "Save changes"
+msgstr "Salva le modifiche"
+
+msgid "Customers choose one"
+msgstr "Il cliente ne sceglie uno"
+
+msgid "Customers choose %d"
+msgstr "Il cliente ne sceglie %d"
+
+msgid "This choice can only be edited in the full editor."
+msgstr "Questa scelta si può modificare solo nell'editor completo."
+
+msgid "Open the editor"
+msgstr "Apri l'editor"
+
+msgid "This item has a quantity range, set in the editor."
+msgstr "Questo articolo ha un intervallo di quantità, impostato nell'editor."
+
+msgid "Choose one or more…"
+msgstr "Scegline uno o più…"
+
+msgid "or more bundles,"
+msgstr "o più bundle,"
+
+msgid "% off each"
+msgstr "% di sconto ciascuno"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Open in the full editor"
+msgstr "Apri nell'editor completo"
+
+msgid "Discounted set"
+msgstr "Set scontato"
+
+msgid "A few products sold together for a percentage off."
+msgstr "Alcuni prodotti venduti insieme con una percentuale di sconto."
+
+msgctxt "bundle noun: a few products sold together"
+msgid "Set"
+msgstr "Set"
+
+msgid "Fixed-price kit"
+msgstr "Kit a prezzo fisso"
+
+msgid "A set of products for one simple price."
+msgstr "Un insieme di prodotti a un unico prezzo."
+
+msgid "At this percentage the cheapest version of this bundle would cost nothing. Enter a smaller percentage."
+msgstr "Con questa percentuale la versione più economica del bundle non costerebbe nulla. Inserisci una percentuale più bassa."
+
+msgid "%1$s off covers the whole price of this bundle (%2$s for its cheapest version), so it would sell for nothing. Enter a smaller amount."
+msgstr "Uno sconto di %1$s copre l'intero prezzo di questo bundle (%2$s nella versione più economica), quindi verrebbe venduto gratis. Inserisci un importo più basso."
+
+msgid "Your bundle"
+msgstr "Il tuo bundle"
+
+msgid "That bundle could not be previewed."
+msgstr "Impossibile mostrare l'anteprima di quel bundle."
+
+msgid "Add a product first."
+msgstr "Aggiungi prima un prodotto."
+
+msgid "This is a preview of how the bundle looks. Options and Add to cart work on the live product."
+msgstr "Questa è un'anteprima dell'aspetto del bundle. Le opzioni e Aggiungi al carrello funzionano sul prodotto reale."
+
+msgid "You save %s"
+msgstr "Risparmi %s"
+
+msgid "Works on the live product."
+msgstr "Funziona sul prodotto reale."
+
+msgid "Add to cart · %s"
+msgstr "Aggiungi al carrello · %s"
+
+msgid "Swaps to match the chosen colour"
+msgstr "Cambia per riflettere il colore scelto"
+
+msgid "Preview of your unsaved changes. Nothing here is live yet."
+msgstr "Anteprima delle modifiche non salvate. Niente di questo è ancora pubblicato."
+
+msgid "That bundle could not be edited."
+msgstr "Impossibile modificare quel bundle."
+
+msgid "A bundle needs at least one product."
+msgstr "Un bundle ha bisogno di almeno un prodotto."
+
+msgid "You cannot publish products."
+msgstr "Non puoi pubblicare prodotti."
+
+msgid "New bundle"
+msgstr "Nuovo bundle"
+
+msgid "Could not create the product."
+msgstr "Impossibile creare il prodotto."
+
+msgid "\"%s\" was updated."
+msgstr "\"%s\" è stato aggiornato."
+
+msgid "Edit in wizard"
+msgstr "Modifica nella procedura guidata"
+
+msgid "Customers fill a box of %s"
+msgstr "Il cliente riempie una scatola da %s"
+
+msgid "Customers choose %1$d to %2$d"
+msgstr "Il cliente ne sceglie da %1$d a %2$d"
+
+msgid "Customers choose up to %d"
+msgstr "Il cliente ne sceglie fino a %d"
+
+msgid "Customers choose at least %d"
+msgstr "Il cliente ne sceglie almeno %d"
+
+msgid "Customers choose any number"
+msgstr "Il cliente ne sceglie quanti vuole"
+
+msgid "You just made your first bundle with the new wizard. If anything felt confusing or missing, we would honestly like to hear it."
+msgstr "Hai appena creato il tuo primo bundle con la nuova procedura guidata. Se qualcosa ti è sembrato confuso o mancante, ci farebbe davvero piacere saperlo."
+
+msgid "Tell us directly."
+msgstr "Diccelo direttamente."
+
+msgid "Tell us in the support forum."
+msgstr "Diccelo nel forum di supporto."
+
+msgid "This bundle has no products configured yet."
+msgstr "Questo bundle non ha ancora prodotti configurati."
+
+msgid "This bundle needs to be configured first. Please choose its contents on the product page."
+msgstr "Questo bundle va prima configurato. Scegli il suo contenuto nella pagina del prodotto."
+
+msgid "Sorry, a product in one of your bundles is no longer available. Please edit your cart and try again."
+msgstr "Spiacenti, un prodotto in uno dei tuoi bundle non è più disponibile. Modifica il carrello e riprova."
+
+msgid "Sorry, \"%s\" in your bundle is out of stock. Please edit your cart and try again."
+msgstr "Spiacenti, \"%s\" nel tuo bundle è esaurito. Modifica il carrello e riprova."
+
+msgid "Sorry, we do not have enough \"%1$s\" in stock (%2$d available). Please reduce the quantity in your cart and try again."
+msgstr "Spiacenti, non abbiamo abbastanza \"%1$s\" in magazzino (%2$d disponibili). Riduci la quantità nel carrello e riprova."
+
+msgid "Option surcharges"
+msgstr "Supplementi delle opzioni"
+
+msgid "%s once"
+msgstr "%s una volta"
+
+msgid "You save"
+msgstr "Risparmi"
+
+msgid "%s by buying together"
+msgstr "%s acquistandoli insieme"
+
+msgid "%1$s on %2$d %3$s"
+msgid_plural "%1$s on %2$d %3$s"
+msgstr[0] "%1$s su %2$d %3$s"
+msgstr[1] "%1$s su %2$d %3$s"
+
+msgid "%1$s per %2$s"
+msgstr "%1$s per %2$s"
+
+msgid "%1$s each × %2$d"
+msgstr "%1$s l'uno × %2$d"
+
+msgid "Configure to see price"
+msgstr "Configura per vedere il prezzo"
+
+msgid "Read more"
+msgstr "Leggi di più"
+
+msgid "Build your box"
+msgstr "Componi il tuo box"
+
+msgid "Build your bundle"
+msgstr "Componi il tuo bundle"
+
+msgid "%1$s for %2$s"
+msgstr "%1$s per %2$s"
+
+msgid "Downloads in your bundle"
+msgstr "Download nel tuo bundle"
+
+msgid "Draft"
+msgstr "Bozza"
+
+msgid "Last saved"
+msgstr "Ultimo salvataggio"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Phone"
+msgstr "Smartphone"
+
+msgid "Shows the bundle as the form is set right now, before you save."
+msgstr "Mostra il bundle come il modulo è impostato in questo momento, prima del salvataggio."
+
+msgid "Open the product page"
+msgstr "Apri la pagina del prodotto"
+
+msgid "Save the bundle once and its page previews here."
+msgstr "Salva il bundle una volta e la sua pagina appare qui in anteprima."
+
+msgid "Updating…"
+msgstr "Aggiornamento…"
+
+msgid "Updated just now"
+msgstr "Aggiornato proprio ora"
+
+msgid "Add an item to see the preview."
+msgstr "Aggiungi un articolo per vedere l'anteprima."
+
+msgid "The %1$s layout is interactive, so this preview shows your items in the List view. Save and open the product page to see the real %2$s."
+msgstr "Il layout %1$s è interattivo, quindi questa anteprima mostra i tuoi articoli nella vista Elenco. Salva e apri la pagina del prodotto per vedere il vero %2$s."
+
+msgid "A non-bundle product already uses this slug."
+msgstr "Un prodotto che non è un bundle usa già questo slug."
+
+msgid "A size override was dropped: product \"%s\" was not found on this site."
+msgstr "Una modifica di taglia è stata scartata: il prodotto \"%s\" non è stato trovato su questo sito."
+
+msgid "An expanded product was dropped: \"%s\" was not found on this site."
+msgstr "Un prodotto espanso è stato scartato: \"%s\" non è stato trovato su questo sito."
+
+msgid "Some removed variations of \"%s\" no longer exist here, so they were not removed again."
+msgstr "Alcune variazioni rimosse di \"%s\" non esistono più qui, quindi non sono state rimosse di nuovo."
+
+msgid "Slot image \"%s\" is not in this media library, so the slot has no image. Images are matched, never downloaded."
+msgstr "L'immagine dello slot \"%s\" non è in questa libreria dei media, quindi lo slot resta senza immagine. Le immagini vengono abbinate, mai scaricate."
+
+msgid "Pool product \"%1$s\" not found on this site, so it was dropped from \"%2$s\"."
+msgstr "Il prodotto \"%1$s\" non è stato trovato su questo sito, quindi è stato tolto da \"%2$s\"."
+
+msgid "Category \"%s\" could not be resolved for a choice slot."
+msgstr "La categoria \"%s\" non è stata risolta per uno slot di scelta."
+
+msgid "Choice slot \"%s\" has no products to offer after import. Review it."
+msgstr "Lo slot di scelta \"%s\" è rimasto senza prodotti da offrire dopo l'importazione. Controllalo."
+
+msgid "Product \"%s\" not found on this site, so its bundle item was skipped."
+msgstr "Il prodotto \"%s\" non è stato trovato su questo sito, quindi il suo articolo del bundle è stato saltato."
+
+msgid "A rule was dropped because one of its slots did not import."
+msgstr "Una regola è stata scartata perché uno dei suoi slot non è stato importato."
+
+msgid "Rule removed: the tag or category \"%s\" does not exist on this site."
+msgstr "Regola rimossa: il tag o la categoria \"%s\" non esiste su questo sito."
+
+msgid "Created missing term \"%s\"."
+msgstr "Creato il termine mancante \"%s\"."
+
+msgid "Main image \"%s\" is not in this media library, so it was not set. Images are matched, never downloaded."
+msgstr "L'immagine principale \"%s\" non è in questa libreria dei media, quindi non è stata impostata. Le immagini vengono abbinate, mai scaricate."
+
+msgid "%d gallery image is not in this media library and was skipped."
+msgid_plural "%d gallery images are not in this media library and were skipped."
+msgstr[0] "%d immagine della galleria non è in questa libreria dei media ed è stata saltata."
+msgstr[1] "%d immagini della galleria non sono in questa libreria dei media e sono state saltate."
+
+msgid "This file is not a BundleBoss export."
+msgstr "Questo file non è un'esportazione di BundleBoss."
+
+msgid "This export was made by a newer BundleBoss version. Update the plugin first."
+msgstr "Questa esportazione è stata creata con una versione più recente di BundleBoss. Aggiorna prima il plugin."
+
+msgid "The export contains no bundles."
+msgstr "L'esportazione non contiene bundle."
+
+msgid "Products to offer"
+msgstr "Prodotti da proporre"
+
+msgid "Discount"
+msgstr "Sconto"
+
+msgid "off the extras when added together"
+msgstr "di sconto sugli extra se aggiunti insieme"
+
+msgid "Each opens in a new tab, so the page in progress is not lost."
+msgstr "Ognuno si apre in una nuova scheda, così la pagina in corso non va persa."
+
+msgid "Two to four work best; extras start unticked."
+msgstr "Ne bastano da due a quattro; gli extra partono non selezionati."
+
+msgid "Frequently bought together"
+msgstr "Spesso acquistati insieme"
+
+msgid "Offer products with this one"
+msgstr "Proponi prodotti con questo"
+
+msgid "Under Add to cart, and again in the cart."
+msgstr "Sotto «Aggiungi al carrello», e di nuovo nel carrello."
+
+msgid "In a box under Add to cart."
+msgstr "In un riquadro sotto «Aggiungi al carrello»."
+
+msgctxt "bundle noun, singular"
+msgid "bundle"
+msgstr "bundle"
+
+msgid "A few products shoppers can tick to add with this %s, right above its Total."
+msgstr "Alcuni prodotti che il cliente può spuntare per aggiungerli con questo %s, proprio sopra il Totale."
+
+msgid "Bought together"
+msgstr "Acquistati insieme"
+
+msgid "Build your %s"
+msgstr "Componi il tuo %s"
+
+msgid "See the %s"
+msgstr "Vedi il %s"
+
+msgid "Choose items"
+msgstr "Scegli i prodotti"
+
+msgid "Rated %1$s out of 5 from %2$d review"
+msgid_plural "Rated %1$s out of 5 from %2$d reviews"
+msgstr[0] "Valutato %1$s su 5 da %2$d recensione"
+msgstr[1] "Valutato %1$s su 5 da %2$d recensioni"
+
+msgid "Save %s%% when you buy them together"
+msgstr "Risparmia il %s%% se li acquisti insieme"
+
+msgid "This item:"
+msgstr "Questo articolo:"
+
+msgid "In your cart"
+msgstr "Nel carrello"
+
+msgid "Choose options for “%s”"
+msgstr "Scegli le opzioni per “%s”"
+
+msgid "Options for %s"
+msgstr "Opzioni per %s"
+
+msgid "Express pay returns when nothing is ticked."
+msgstr "Il pagamento rapido torna quando non è spuntato nulla."
+
+msgid "The discount applies once this item is in your cart."
+msgstr "Lo sconto si applica quando questo articolo è nel carrello."
+
+msgid "Add selected to cart"
+msgstr "Aggiungi i selezionati al carrello"
+
+msgid "Choose items to buy together"
+msgstr "Scegli i prodotti da acquistare insieme"
+
+msgid "%d item added to your cart."
+msgid_plural "%d items added to your cart."
+msgstr[0] "%d articolo aggiunto al carrello."
+msgstr[1] "%d articoli aggiunti al carrello."
+
+msgid "%1$d extra with your %2$s: +%3$s"
+msgid_plural "%1$d extras with your %2$s: +%3$s"
+msgstr[0] "%1$d extra con il tuo %2$s: +%3$s"
+msgstr[1] "%1$d extra con il tuo %2$s: +%3$s"
+
+msgid "Add %d item to cart"
+msgid_plural "Add %d items to cart"
+msgstr[0] "Aggiungi %d articolo al carrello"
+msgstr[1] "Aggiungi %d articoli al carrello"
+
+msgid "Add both to cart"
+msgstr "Aggiungi entrambi al carrello"
+
+msgid "Add all %d to cart"
+msgid_plural "Add all %d to cart"
+msgstr[0] "Aggiungi tutti e %d al carrello"
+msgstr[1] "Aggiungi tutti e %d al carrello"
+
+msgid "Bought together with %s"
+msgstr "Acquistato insieme a %s"
+
+msgid "%1$s isn't available in %2$s."
+msgstr "%1$s non è disponibile in %2$s."
+
+msgid "%s%% off"
+msgstr "%s%% di sconto"
+
+msgid "In a box under Add to cart on simple and variable pages, above the Total on bundle pages. Each product sets its own picks in its BundleBoss tab."
+msgstr "In un riquadro sotto «Aggiungi al carrello» su prodotti semplici e variabili, sopra il Totale nei bundle. Ogni prodotto sceglie i propri nella sua scheda BundleBoss."
+
+msgid "Most shown"
+msgstr "Numero massimo"
+
+msgid "Extras start"
+msgstr "Gli extra partono"
+
+msgid "Unticked, always"
+msgstr "Non selezionati, sempre"
+
+msgid "You have unsaved changes"
+msgstr "Hai modifiche non salvate"
+
+msgid "an option"
+msgstr "un'opzione"
+
+msgid "Also added: %s."
+msgstr "Aggiunti anche: %s."
+
+msgid "Make your first bundle"
+msgstr "Fai il tuo primo bundle"
+
+msgid "The guided set-up walks you through it: products, saving, done."
+msgstr "La configurazione guidata ti accompagna passo passo: prodotti, risparmio, fatto."
+
+msgid "Create your first bundle"
+msgstr "Crea il tuo primo bundle"
+
+msgid "Place a test order"
+msgstr "Fai un ordine di prova"
+
+msgid "Order it like a shopper would; any test payment will do."
+msgstr "Ordinalo come farebbe un cliente; va bene qualsiasi pagamento di prova."
+
+msgid "Order it yourself"
+msgstr "Ordinalo tu"
+
+msgid "Your first bundle"
+msgstr "Il tuo primo bundle"
+
+msgid "Dismiss this guide for good"
+msgstr "Nascondi questa guida per sempre"
+
+msgid "All three done: your bundle is live and selling. Dismiss this guide whenever you like."
+msgstr "Tutti e tre completati: il tuo bundle è online e vende. Nascondi questa guida quando vuoi."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or as many as they like."
+msgstr "I clienti pagano %1$s sia che scelgano %2$d sia che ne scelgano quanti vogliono."
+
+msgid "Shoppers pay %1$s whether they choose %2$d or %3$d items."
+msgstr "I clienti pagano %1$s sia che scelgano %2$d sia che scelgano %3$d articoli."
+
+msgid "Always %d items"
+msgstr "Sempre %d articoli"
+
+msgid "Price each item"
+msgstr "Prezzo per articolo"
+
+msgid "This is intended"
+msgstr "È voluto"
+
+msgid "Same price for %d or more items"
+msgstr "Stesso prezzo per %d o più articoli"
+
+msgid "Same price for %1$d to %2$d items"
+msgstr "Stesso prezzo da %1$d a %2$d articoli"
+
+msgid "%d bundle charges the same price however many items a shopper picks."
+msgid_plural "%d bundles charge the same price however many items a shopper picks."
+msgstr[0] "%d bundle ha lo stesso prezzo qualunque sia il numero di articoli scelti dal cliente."
+msgstr[1] "%d bundle hanno lo stesso prezzo qualunque sia il numero di articoli scelti dal cliente."
+
+msgid "Review the bundle"
+msgid_plural "Review the bundles"
+msgstr[0] "Controlla il bundle"
+msgstr[1] "Controlla i bundle"
+
+msgid "This combination is currently unavailable"
+msgstr "Questa combinazione al momento non è disponibile"
+
+msgid "You save %s by buying together"
+msgstr "Risparmi %s acquistandoli insieme"
+
+msgid "Bought separately: %s"
+msgstr "Acquistati separatamente: %s"
+
+msgid "Add %s to cart"
+msgstr "Aggiungi %s al carrello"
+
+msgid "Only 1 left"
+msgstr "Ne resta solo 1"
+
+msgid "Only {n} left"
+msgstr "Ne restano solo {n}"
+
+msgid "Not enough stock for one or more of your selections."
+msgstr "Scorta insufficiente per una o più delle tue scelte."
+
+msgid "Choose your %s"
+msgstr "Scegli %s"
+
+msgid "Enter your %s"
+msgstr "Inserisci %s"
+
+msgid "Add a file"
+msgstr "Aggiungi un file"
+
+msgid "Tick this box"
+msgstr "Spunta questa casella"
+
+msgid "Fill this in"
+msgstr "Compila questo campo"
+
+msgid "%s choice still needed."
+msgid_plural "%s choices still needed."
+msgstr[0] "Manca ancora %s scelta."
+msgstr[1] "Mancano ancora %s scelte."
+
+msgid "%s still to choose"
+msgid_plural "%s still to choose"
+msgstr[0] "Ancora %s da scegliere"
+msgstr[1] "Ancora %s da scegliere"
+
+msgid "%s too many"
+msgstr "%s di troppo"
+
+msgid "Finish this item to add your %s."
+msgstr "Completa questo articolo per aggiungere il tuo %s."
+
+msgid "Add at least one item to your %s."
+msgstr "Aggiungi almeno un articolo al tuo %s."
+
+msgid "The bundle could not be added to the cart. Please try again."
+msgstr "Impossibile aggiungere il bundle al carrello. Riprova."
+
+msgid "We couldn't reach the shop. Check your connection and try again."
+msgstr "Impossibile raggiungere il negozio. Verifica la tua connessione e riprova."
+
+msgid "Something on the shop stopped the bundle being added. Please try again, or contact the shop."
+msgstr "Qualcosa nel negozio ha impedito di aggiungere il bundle. Riprova oppure contatta il negozio."
+
+msgid "Could not update your cart."
+msgstr "Impossibile aggiornare il carrello."
+
+msgid "Bundle added to your cart."
+msgstr "Bundle aggiunto al carrello."
+
+msgid "Add %1$s more %2$s to unlock %3$s% off"
+msgstr "Aggiungi ancora %1$s %2$s per sbloccare il %3$s% di sconto"
+
+msgid "Add %1$s more %2$s to reach %3$s% off"
+msgstr "Aggiungi ancora %1$s %2$s per arrivare al %3$s% di sconto"
+
+msgid "%s added to your cart"
+msgstr "Hai aggiunto %s al carrello"
+
+msgid "%s updated in your cart"
+msgstr "Hai aggiornato %s nel carrello"
+
+msgid "Editing"
+msgstr "Stai modificando"
+
+msgid "Update"
+msgstr "Aggiorna"
+
+msgid "Update %s"
+msgstr "Aggiorna %s"
+
+msgid "Update %1$d %2$s"
+msgstr "Aggiorna %1$d %2$s"
+
+msgid "Cart · %1$s %2$s · %3$s"
+msgstr "Carrello · %1$s %2$s · %3$s"
+
+msgid "Checkout · %s"
+msgstr "Checkout · %s"
+
+msgid "%1$d %2$s · %3$s"
+msgid_plural "%1$d %2$s · %3$s"
+msgstr[0] "%1$d %2$s · %3$s"
+msgstr[1] "%1$d %2$s · %3$s"
+
+msgid "Checkout"
+msgstr "Checkout"
+
+msgid "%s item"
+msgstr "%s articolo"
+
+msgid "%s items"
+msgstr "%s articoli"
+
+msgid "Reduce quantity of %s"
+msgstr "Riduci la quantità di %s"
+
+msgid "Increase quantity of %s"
+msgstr "Aumenta quantità di %s"
+
+msgid "Add back"
+msgstr "Aggiungi di nuovo"
+
+msgid "Add back %s"
+msgstr "Aggiungi di nuovo %s"
+
+msgid "Removed: %s"
+msgstr "Rimosso: %s"
+
+msgid "Added back: %s"
+msgstr "Aggiunto di nuovo: %s"
+
+msgid "Your %s"
+msgstr "I tuoi %s"
+
+msgid "Decrease quantity"
+msgstr "Riduci quantità"
+
+msgid "Increase quantity"
+msgstr "Aumenta quantità"
+
+msgid "Link copied ✓"
+msgstr "Link copiato ✓"
+
+msgid "Copy this link:"
+msgstr "Copia questo link:"
+
+msgid "View the design larger"
+msgstr "Vedi il design ingrandito"
+
+msgid "The options did not load."
+msgstr "Le opzioni non si sono caricate."
+
+msgid "Try again"
+msgstr "Riprova"
+
+msgid "Pages"
+msgstr "Pagine"
+
+msgid "Page %s"
+msgstr "Pagina %s"
+
+msgid "%1$s to %2$s of %3$s"
+msgstr "da %1$s a %2$s di %3$s"
+
+msgid "Showing %1$s to %2$s of %3$s"
+msgstr "Visualizzati da %1$s a %2$s di %3$s"
+
+msgid "No options found."
+msgstr "Nessuna opzione trovata."
+
+msgid "Please choose again."
+msgstr "Scegli di nuovo."
+
+msgid "Check compatibility"
+msgstr "Verifica la compatibilità"
+
+msgid "Uploading…"
+msgstr "Caricamento…"
+
+msgid "Upload failed"
+msgstr "Caricamento non riuscito"
+
+msgid "Please choose a photo: %s."
+msgstr "Scegli una foto: %s."
+
+msgid "Add your photo to continue"
+msgstr "Aggiungi la tua foto per continuare"
+
+msgid "Still to choose: %s"
+msgstr "Ancora da scegliere: %s"
+
+msgctxt "a photo still to add, in the Still to choose list"
+msgid "photo"
+msgstr "foto"
+
+msgctxt "joins the choices in the Still to choose list"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Please select at least %1$d item for %2$s."
+msgid_plural "Please select at least %1$d items for %2$s."
+msgstr[0] "Seleziona almeno %1$d articolo per %2$s."
+msgstr[1] "Seleziona almeno %1$d articoli per %2$s."
+
+msgid "Please complete all selections for %s."
+msgstr "Completa tutte le scelte per %s."
+
+msgid "Invalid variation selected."
+msgstr "La variazione selezionata non è valida."
+
+msgid "Sorry, \"%1$s (%2$s)\" is out of stock."
+msgstr "Spiacenti, \"%1$s (%2$s)\" è esaurito."
+
+msgid "An invalid option was selected."
+msgstr "È stata selezionata un'opzione non valida."
+
+msgid "Sorry, only %1$d of \"%2$s (%3$s)\" still available."
+msgstr "Spiacenti, di \"%2$s (%3$s)\" ne restano solo %1$d."
+
+msgid "Please choose at least %1$d item for %2$s."
+msgid_plural "Please choose at least %1$d items for %2$s."
+msgstr[0] "Scegli almeno %1$d articolo per %2$s."
+msgstr[1] "Scegli almeno %1$d articoli per %2$s."
+
+msgid "Please choose at most %1$d item for %2$s."
+msgid_plural "Please choose at most %1$d items for %2$s."
+msgstr[0] "Scegli al massimo %1$d articolo per %2$s."
+msgstr[1] "Scegli al massimo %1$d articoli per %2$s."
+
+msgid "Included on every item: %s"
+msgstr "Incluso in ogni articolo: %s"
+
+msgid "View image"
+msgstr "Vedi immagine"
+
+msgid "Hide image"
+msgstr "Nascondi immagine"
+
+msgid "Also included: %s"
+msgstr "Incluso anche: %s"
+
+msgid "Included on every item:"
+msgstr "Incluso in ogni articolo:"
+
+msgid "Included once for the bundle: %1$s, %2$s"
+msgstr "Incluso una volta per bundle: %1$s, %2$s"
+
+msgid "Included once for the bundle: %s"
+msgstr "Incluso una volta per bundle: %s"
+
+msgid "Included: %s"
+msgstr "Incluso: %s"
+
+msgid "Not on this item: %s"
+msgstr "Non su questo articolo: %s"
+
+msgid "Configure once and every unit follows. Switch off afterwards to adjust single units."
+msgstr "Configura una volta e tutte le unità seguono. Disattiva dopo per regolare le singole unità."
+
+msgid "All the same"
+msgstr "Tutte uguali"
+
+msgctxt "bundle noun, singular"
+msgid "box"
+msgstr "box"
+
+msgctxt "bundle noun, plural"
+msgid "boxes"
+msgstr "box"
+
+msgctxt "bundle noun, plural"
+msgid "bundles"
+msgstr "bundle"
+
+msgid "No selections received."
+msgstr "Nessuna scelta ricevuta."
+
+msgid "Could not add bundle to cart."
+msgstr "Impossibile aggiungere il bundle al carrello."
+
+msgid "\"%s\" has been added to your cart."
+msgstr "\"%s\" è stato aggiunto al carrello."
+
+msgid "Slim list"
+msgstr "Elenco compatto"
+
+msgid "Photo row"
+msgstr "Fila di foto"
+
+msgid "List"
+msgstr "Elenco"
+
+msgid "Grid"
+msgstr "Griglia"
+
+msgid "Buy 1, get the 2nd %s"
+msgstr "Compra 1, prendi il 2° %s"
+
+msgid "half price"
+msgstr "a metà prezzo"
+
+msgid "at %s%% off"
+msgstr "con il %s%% di sconto"
+
+msgid "Shown by the price, on the product’s card in the shop, in the cart and on the order."
+msgstr "Mostrata accanto al prezzo, sulla scheda del prodotto nel negozio, nel carrello e nell’ordine."
+
+msgid "At what price"
+msgstr "A che prezzo"
+
+msgid "as saved"
+msgstr "come salvato"
+
+msgid "Percentage off"
+msgstr "Percentuale di sconto"
+
+msgid "With every one bought"
+msgstr "Per ognuno acquistato"
+
+msgid "up to"
+msgstr "fino a"
+
+msgid "Most per order"
+msgstr "Massimo per ordine"
+
+msgid "per order"
+msgstr "per ordine"
+
+msgid "A badge on the product’s card"
+msgstr "Un badge sulla scheda del prodotto"
+
+msgid "%1$s to %2$s"
+msgstr "dal %1$s al %2$s"
+
+msgid "Add %1$d, save %2$s"
+msgstr "Aggiungine %1$d, risparmi %2$s"
+
+msgid "Add %1$d, one of them %2$s"
+msgstr "Aggiungine %1$d, uno %2$s"
+
+msgid "Add %1$d, %2$d of them %3$s"
+msgstr "Aggiungine %1$d, %2$d %3$s"
+
+msgid "Add %1$d: %2$s %3$s"
+msgstr "Aggiungine %1$d: %2$s %3$s"
+
+msgid "%1$s %2$s, added to your cart automatically"
+msgstr "%1$s %2$s, aggiunto automaticamente al carrello"
+
+msgid "Discount applied in your cart"
+msgstr "Sconto applicato nel carrello"
+
+msgid "Choose it in your cart"
+msgstr "Sceglilo nel carrello"
+
+msgid "Choose it in your cart, then add it"
+msgstr "Sceglilo nel carrello e aggiungilo"
+
+msgid "The %s is out of stock."
+msgstr "%s è esaurito."
+
+msgid "If you return an item and the rest no longer qualify for the offer, the %s saving is deducted from your refund."
+msgstr "Se restituisci un articolo e gli altri non rientrano più nell’offerta, il risparmio di %s viene detratto dal rimborso."
+
+msgid "Options charged per item"
+msgstr "Opzioni a pagamento per articolo"
+
+msgid "See details"
+msgstr "Vedi i dettagli"
+
+msgid "2nd half price"
+msgstr "2° a metà prezzo"
+
+msgid "2nd %s%% off"
+msgstr "2° pezzo -%s%%"
+
+msgid "2nd %s"
+msgstr "2° pezzo %s"
+
+msgid "Add %d more for free"
+msgid_plural "Add %d more for free"
+msgstr[0] "Aggiungine ancora %d gratis"
+msgstr[1] "Aggiungine ancora %d gratis"
+
+msgid "Add %1$d more, get it %2$s"
+msgid_plural "Add %1$d more, get them %2$s"
+msgstr[0] "Aggiungine ancora %1$d e prendilo %2$s"
+msgstr[1] "Aggiungine ancora %1$d e prendili %2$s"
+
+msgid "Add %1$d more, %2$d of them %3$s"
+msgstr "Aggiungine ancora %1$d, %2$d di questi %3$s"
+
+msgid "Add %1$d more, one of them %2$s"
+msgstr "Aggiungine ancora %1$d, uno di questi %2$s"
+
+msgid "Add %1$d for %2$s"
+msgid_plural "Add %1$d for %2$s"
+msgstr[0] "Aggiungi %1$d per %2$s"
+msgstr[1] "Aggiungi %1$d per %2$s"
+
+msgid "Add %d, free"
+msgid_plural "Add %d, free"
+msgstr[0] "Aggiungi %d gratis"
+msgstr[1] "Aggiungi %d gratis"
+
+msgid "Add %1$d, options %2$s"
+msgid_plural "Add %1$d, options %2$s"
+msgstr[0] "Aggiungi %1$d, opzioni %2$s"
+msgstr[1] "Aggiungi %1$d, opzioni %2$s"
+
+msgid "You’ve qualified for a free gift. Choose it in your cart."
+msgstr "Hai diritto a un regalo gratis. Sceglilo nel carrello."
+
+msgid "You’ve qualified for a gift. Choose it in your cart."
+msgstr "Hai diritto a un regalo. Sceglilo nel carrello."
+
+msgid "Offer applied: %1$d %2$s in your cart."
+msgid_plural "Offer applied: %1$d %2$s in your cart."
+msgstr[0] "Offerta applicata: %1$d %2$s nel carrello."
+msgstr[1] "Offerta applicata: %1$d %2$s nel carrello."
+
+msgid "Offer applied: %1$s %2$s in your cart."
+msgstr "Offerta applicata: %1$s %2$s nel carrello."
+
+msgid "%d in your cart."
+msgid_plural "%d in your cart."
+msgstr[0] "%d nel carrello."
+msgstr[1] "%d nel carrello."
+
+msgid "Add %1$d more, the most expensive is %2$s"
+msgid_plural "Add %1$d more, the most expensive is %2$s"
+msgstr[0] "Aggiungine ancora %1$d, il più caro è %2$s"
+msgstr[1] "Aggiungine ancora %1$d, il più caro è %2$s"
+
+msgid "Add %1$d more, the cheapest is %2$s"
+msgid_plural "Add %1$d more, the cheapest is %2$s"
+msgstr[0] "Aggiungine ancora %1$d, il più economico è %2$s"
+msgstr[1] "Aggiungine ancora %1$d, il più economico è %2$s"
+
+msgid "Shop all products in this offer"
+msgstr "Vedi tutti i prodotti in offerta"
+
+msgid "Add %1$s, get %2$s %3$s"
+msgstr "Aggiungi %1$s e ricevi %2$s %3$s"
+
+msgid "your free gift"
+msgstr "il tuo regalo gratis"
+
+msgid "your gift"
+msgstr "il tuo regalo"
+
+msgid "your free %s"
+msgstr "il tuo %s gratis"
+
+msgid "your %s from the offer"
+msgstr "il tuo %s dell’offerta"
+
+msgid "Not in your order yet: %s. Choose it in your cart."
+msgid_plural "Not in your order yet: %s. Choose them in your cart."
+msgstr[0] "Non ancora nel tuo ordine: %s. Sceglilo nel carrello."
+msgstr[1] "Non ancora nel tuo ordine: %s. Sceglili nel carrello."
+
+msgctxt "offer status"
+msgid "Archived"
+msgstr "Archiviato"
+
+msgid "Running"
+msgstr "In corso"
+
+msgid "Scheduled"
+msgstr "Programmato"
+
+msgid "Paused"
+msgstr "In pausa"
+
+msgid "Archived"
+msgstr "Archiviato"
+
+msgid "%d offer archived."
+msgid_plural "%d offers archived."
+msgstr[0] "%d offerta archiviata."
+msgstr[1] "%d offerte archiviate."
+
+msgid "%d offer restored, paused."
+msgid_plural "%d offers restored, paused."
+msgstr[0] "%d offerta ripristinata, in pausa."
+msgstr[1] "%d offerte ripristinate, in pausa."
+
+msgid "%d offer paused."
+msgid_plural "%d offers paused."
+msgstr[0] "%d offerta in pausa."
+msgstr[1] "%d offerte in pausa."
+
+msgid "%d offer running."
+msgid_plural "%d offers running."
+msgstr[0] "%d offerta in corso."
+msgstr[1] "%d offerte in corso."
+
+msgid "%d offer deleted."
+msgid_plural "%d offers deleted."
+msgstr[0] "%d offerta eliminata."
+msgstr[1] "%d offerte eliminate."
+
+msgid "Search offers by name, product, category, tag or brand"
+msgstr "Cerca offerte per nome, prodotto, categoria, tag o marca"
+
+msgid "Search offers"
+msgstr "Cerca offerte"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "All types (%s)"
+msgstr "Tutti i tipi (%s)"
+
+msgid "Offers by status"
+msgstr "Offerte per stato"
+
+msgid "Filtering this page. Press Enter to search all %s offers."
+msgstr "Filtro su questa pagina. Premi Invio per cercare in tutte le %s offerte."
+
+msgid "Restore"
+msgstr "Ripristina"
+
+msgid "Pause"
+msgstr "Metti in pausa"
+
+msgid "Run"
+msgstr "Attiva"
+
+msgid "Archive"
+msgstr "Archivia"
+
+msgid "Select every offer on this page"
+msgstr "Seleziona tutte le offerte di questa pagina"
+
+msgid "Select"
+msgstr "Seleziona"
+
+msgid "More for %s"
+msgstr "Altro per %s"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "On/off"
+msgstr "Attiva/pausa"
+
+msgid "Select %s"
+msgstr "Seleziona %s"
+
+msgid "%s offer"
+msgid_plural "%s offers"
+msgstr[0] "%s offerta"
+msgstr[1] "%s offerte"
+
+msgid "Per page"
+msgstr "Per pagina"
+
+msgid "Inside bundles · %d"
+msgid_plural "Inside bundles · %d"
+msgstr[0] "Nei bundle · %d"
+msgstr[1] "Nei bundle · %d"
+
+msgid "A bundle's own Buy X, get Y is set in its Bundle Promotions tab."
+msgstr "Il «Compra X, ottieni Y» di un bundle si imposta nella sua scheda Promozioni del bundle."
+
+msgid "No offers on this page match. Press Enter to search them all."
+msgstr "Nessuna offerta di questa pagina corrisponde. Premi Invio per cercare in tutte."
+
+msgid "No offers match."
+msgstr "Nessuna offerta corrisponde."
+
+msgid "Clear the search to see them all."
+msgstr "Cancella la ricerca per vederle tutte."
+
+msgid "Offers for one product are set on that product, in its BundleBoss tab, and listed here too: pause any of them here."
+msgstr "Le offerte di un solo prodotto si impostano su quel prodotto, nella sua scheda BundleBoss, e compaiono anche qui: puoi mettere in pausa qualsiasi offerta da qui."
+
+msgid "Offers"
+msgstr "Offerte"
+
+msgid "Not running"
+msgstr "Non attiva"
+
+msgid "Set on the product"
+msgstr "Impostata sul prodotto"
+
+msgid "Set here"
+msgstr "Impostata qui"
+
+msgid "That offer is gone. Reload the page."
+msgstr "Quell’offerta non esiste più. Ricarica la pagina."
+
+msgid "Offer deleted."
+msgstr "Offerta eliminata."
+
+msgid "Loading offers…"
+msgstr "Caricamento offerte…"
+
+msgid "Offer badge on shop pages"
+msgstr "Etichetta dell’offerta nelle pagine del negozio"
+
+msgid "Only on products in a running offer, naming the offer."
+msgstr "Solo sui prodotti con un’offerta attiva, con il nome dell’offerta."
+
+msgid "No offers yet"
+msgstr "Ancora nessuna offerta"
+
+msgid "Set an offer on any product, in its BundleBoss tab."
+msgstr "Imposta un’offerta su qualsiasi prodotto, nella sua scheda BundleBoss."
+
+msgid "%d selected"
+msgstr "%d selezionate"
+
+msgid "Press again to delete for good"
+msgstr "Premi di nuovo per eliminare definitivamente"
+
+msgid "Delete %d offers for good?"
+msgstr "Eliminare definitivamente %d offerte?"
+
+msgid "The offer has ended, so the free %s is not in this cart."
+msgstr "L’offerta è terminata, quindi il %s gratuito non è in questo carrello."
+
+msgid "Your free %s: choose its options"
+msgstr "Il tuo %s gratis: scegli le sue opzioni"
+
+msgid "Your %s from the offer: choose its options"
+msgstr "Il tuo %s dell’offerta: scegli le sue opzioni"
+
+msgid "%s is back at its original price."
+msgstr "%s torna al prezzo originale."
+
+msgid "Rebuilt from order #%s at today's prices."
+msgstr "Ricreato dall’ordine #%s ai prezzi di oggi."
+
+msgid "Today's offer is applied again."
+msgstr "L’offerta di oggi è applicata di nuovo."
+
+msgid "Includes the %d in your cart"
+msgid_plural "Includes the %d in your cart"
+msgstr[0] "Include %d articolo del carrello"
+msgstr[1] "Include %d articoli del carrello"
+
+msgid "Add %1$d more %2$s, get it %3$s"
+msgid_plural "Add %1$d more %2$s, get them %3$s"
+msgstr[0] "Aggiungine ancora %1$d in %2$s e prendilo %3$s"
+msgstr[1] "Aggiungine ancora %1$d in %2$s e prendili %3$s"
+
+msgid "Add %1$d more %2$s, %3$d of them %4$s"
+msgstr "Aggiungine ancora %1$d in %2$s, %3$d di questi %4$s"
+
+msgid "Add %1$d more %2$s, one of them %3$s"
+msgstr "Aggiungine ancora %1$d in %2$s, uno di questi %3$s"
+
+msgid "save %s"
+msgstr "risparmia %s"
+
+msgid "Buy %1$d, get %2$s %3$s"
+msgstr "Compra %1$d, ricevi %2$s %3$s"
+
+msgid "Get %1$s %2$s"
+msgstr "Ricevi %1$s %2$s"
+
+msgid "Up to %1$d %2$s per order"
+msgid_plural "Up to %1$d %2$s per order"
+msgstr[0] "Fino a %1$d %2$s per ordine"
+msgstr[1] "Fino a %1$d %2$s per ordine"
+
+msgid "No code needed"
+msgstr "Nessun codice necessario"
+
+msgid "The free %s was removed from your cart because the offer no longer applies."
+msgstr "%s gratis è stato rimosso dal carrello perché l’offerta non vale più."
+
+msgid "The %s was removed from your cart because its offer no longer applies."
+msgstr "%s è stato rimosso dal carrello perché la sua offerta non vale più."
+
+msgid "Charged per item"
+msgstr "A pagamento per articolo"
+
+msgid "Total savings:"
+msgstr "Risparmio totale:"
+
+msgid "If one comes back and the rest no longer make the deal, take %s off its refund."
+msgstr "Se uno viene reso e il resto non soddisfa più l’offerta, detrai %s dal suo rimborso."
+
+msgid "If one item of the deal comes back, its share is %s; any other one, its full price."
+msgstr "Se un articolo dell’offerta viene reso, la sua quota è %s; qualsiasi altro, il prezzo pieno."
+
+msgid "If one item of the deal comes back, its share is %s."
+msgstr "Se un articolo dell’offerta viene reso, la sua quota è %s."
+
+msgid "If you return the %1$s and the rest no longer qualify for the offer, the %2$s saving is deducted from your refund."
+msgstr "Se restituisci %1$s e gli altri non rientrano più nell’offerta, il risparmio di %2$s viene detratto dal rimborso."
+
+msgid "Got it"
+msgstr "Capito"
+
+msgid "Skip tour"
+msgstr "Salta il tour"
+
+msgid "Add a product"
+msgstr "Aggiungi un prodotto"
+
+msgid "BundleBoss is ready. Add a new product, pick the Bundle type, and this short tour will walk you through the rest."
+msgstr "BundleBoss è pronto. Aggiungi un nuovo prodotto, scegli il tipo Bundle, e questo breve tour ti guiderà nel resto."
+
+msgid "Pick the Bundle type"
+msgstr "Scegli il tipo Bundle"
+
+msgid "Choose “Bundle” here. The product data tabs below switch to bundle mode the moment you do."
+msgstr "Scegli “Bundle” qui. Le schede dei dati prodotto qui sotto passano alla modalità bundle nel momento in cui lo fai."
+
+msgid "Add your items"
+msgstr "Aggiungi i tuoi articoli"
+
+msgid "Bundle Items is where the bundle takes shape: search for products, set quantities, and mark items optional if shoppers may leave them out."
+msgstr "Articoli del bundle è dove il bundle prende forma: cerca i prodotti, imposta le quantità e segna come facoltativi gli articoli che il cliente può escludere."
+
+msgid "Decide the price"
+msgstr "Decidi il prezzo"
+
+msgid "Bundle Pricing sets the cost: a percentage off the items added up, a set amount off, or one fixed price for the whole bundle."
+msgstr "Prezzo del bundle stabilisce il costo: una percentuale di sconto sulla somma degli articoli, un importo fisso di sconto, o un unico prezzo per tutto il bundle."
+
+msgid "Publish it"
+msgstr "Pubblicalo"
+
+msgid "That’s it. Publish, and your product page shows the finished bundle automatically. Every screen here has “?” tips when you need detail."
+msgstr "Tutto qui. Pubblica, e la tua pagina prodotto mostra automaticamente il bundle finito. Ogni schermata ha i suggerimenti “?” quando ti serve un dettaglio."
+
+msgid "Pack size"
+msgstr "Dimensione del bundle"
+
+msgid "Selected items"
+msgstr "Articoli selezionati"
+
+msgid "Item"
+msgstr "Articolo"
+
+msgid "Bundle discount"
+msgstr "Sconto del bundle"
+
+msgid "Bundle contents: pick list"
+msgstr "Contenuto del bundle: lista di scelta"
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "download"
+msgstr "download"
+
+msgid "Stock reduced for bundle contents:"
+msgstr "Scorta ridotta per il contenuto del bundle:"
+
+msgid "Stock restored for bundle contents:"
+msgstr "Scorta ripristinata per il contenuto del bundle:"
+
+msgid "Search products"
+msgstr "Cerca prodotti"
+
+msgid "Bundle Items"
+msgstr "Articoli del bundle"
+
+msgid "Bundle Pricing"
+msgstr "Prezzo del bundle"
+
+msgid "Bundle Promotions"
+msgstr "Promozioni del bundle"
+
+msgid "Bundle Display"
+msgstr "Presentazione del bundle"
+
+msgid "Help"
+msgstr "Aiuto"
+
+msgid "Bundle orders so far"
+msgstr "Ordini con bundle finora"
+
+msgid "Your bundles are selling."
+msgstr "I tuoi bundle si vendono."
+
+msgid "If BundleBoss has been good for your shop, a short review on WordPress.org helps other shops find it. If something isn't right, tell us in the support forum and we'll fix it."
+msgstr "Se BundleBoss è stato utile al tuo negozio, una breve recensione su WordPress.org aiuta altri negozi a trovarlo. Se qualcosa non va, diccelo nel forum di supporto e lo sistemeremo."
+
+msgid "Leave a review"
+msgstr "Lascia una recensione"
+
+msgid "Something isn't right"
+msgstr "Qualcosa non va"
+
+msgid "No thanks"
+msgstr "No, grazie"
+
+msgid "Swatch colour"
+msgstr "Colore del campione"
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option."
+msgstr "Facoltativo. Se impostato, BundleBoss mostra un campione colore invece di un'etichetta di testo per questa opzione."
+
+msgid "Optional. When set, BundleBoss shows a colour swatch instead of a text label for this option. Clear the field to go back to text."
+msgstr "Facoltativo. Se impostato, BundleBoss mostra un campione colore invece di un'etichetta di testo per questa opzione. Svuota il campo per tornare al testo."
+
+msgid "Swatch"
+msgstr "Campione"
+
+msgid "No file uploaded."
+msgstr "Nessun file caricato."
+
+msgid "The file is not valid JSON."
+msgstr "Il file non è un JSON valido."
+
+msgid "The link you followed has expired."
+msgstr "Il link che hai seguito è scaduto."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "BundleBoss Tools"
+msgstr "Strumenti di BundleBoss"
+
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+msgid "Import failed."
+msgstr "Importazione non riuscita."
+
+msgid "Import finished: %1$s, %2$s."
+msgstr "Importazione completata: %1$s, %2$s."
+
+msgid "%d bundle created"
+msgid_plural "%d bundles created"
+msgstr[0] "%d bundle creato"
+msgstr[1] "%d bundle creati"
+
+msgid "%d updated"
+msgid_plural "%d updated"
+msgstr[0] "%d aggiornato"
+msgstr[1] "%d aggiornati"
+
+msgid "Back up and move your bundles, and control how they look on your storefront."
+msgstr "Fai il backup dei tuoi bundle, spostali tra siti e controlla come appaiono nel tuo negozio."
+
+msgid "Upgrade to BundleBoss Pro"
+msgstr "Passa a BundleBoss Pro"
+
+msgid "You are on the free version. Pro adds the power features:"
+msgstr "Stai usando la versione gratuita. Pro aggiunge le funzioni avanzate:"
+
+msgid "Step by step and Configurator layouts, and build a box"
+msgstr "Layout Passo dopo passo e Configuratore, e il build-a-box"
+
+msgid "Choice slots with compatibility rules"
+msgstr "Slot di scelta con regole di compatibilità"
+
+msgid "Per-item personalisation and file uploads"
+msgstr "Personalizzazione per articolo e caricamento file"
+
+msgid "The variation quantity grid (order by size and colour)"
+msgstr "La griglia di quantità per variazioni (ordini per taglia e colore)"
+
+msgid "Offers across products (3 for 2 on a category, a free gift) and gift mode"
+msgstr "Offerte su più prodotti (3x2 su una categoria, un omaggio) e la modalità regalo"
+
+msgid "See Pro plans"
+msgstr "Vedi i piani Pro"
+
+msgid "Export"
+msgstr "Esporta"
+
+msgid "bundle on this store"
+msgid_plural "bundles on this store"
+msgstr[0] "bundle in questo negozio"
+msgstr[1] "bundle in questo negozio"
+
+msgid "Download them all as one portable JSON file: items, choice pools, rules, pricing and promotions. Use it as a backup, or to move bundles to another site."
+msgstr "Scaricali tutti in un unico file JSON portatile: articoli, liste di scelta, regole, prezzi e promozioni. Usalo come backup o per spostare i bundle su un altro sito."
+
+msgid "Download export"
+msgstr "Scarica l'esportazione"
+
+msgid "Import"
+msgstr "Importa"
+
+msgid "Upload a BundleBoss export. Existing bundles are updated, new ones are created as drafts."
+msgstr "Carica un'esportazione di BundleBoss. I bundle esistenti vengono aggiornati, i nuovi vengono creati come bozze."
+
+msgid "How matching works"
+msgstr "Come funziona l'abbinamento"
+
+msgid "Bundles are matched by slug: existing ones are updated, new ones are created, and each keeps the status it was exported with (published, draft or private). Products are matched by SKU, then slug. Images are re-linked when the same file exists in this media library (always true when restoring on the same site); they are never downloaded. Anything that cannot be found on this site is reported after the import, never guessed."
+msgstr "I bundle vengono abbinati per slug: quelli esistenti vengono aggiornati, i nuovi vengono creati e ognuno mantiene lo stato con cui è stato esportato (pubblicato, bozza o privato). I prodotti vengono abbinati per SKU e poi per slug. Le immagini vengono ricollegate quando lo stesso file esiste in questa libreria dei media (sempre vero quando si ripristina sullo stesso sito); non vengono mai scaricate. Tutto ciò che non si trova su questo sito viene segnalato dopo l'importazione, mai indovinato."
+
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgid "How your bundle pages look and speak on the storefront."
+msgstr "Come le tue pagine bundle appaiono e parlano nel negozio."
+
+msgid "The accent used across the builder: buttons, highlights and links. Leave it empty for the default, which is built to sit cleanly on any theme."
+msgstr "L'accento usato in tutto il configuratore: pulsanti, evidenziazioni e link. Lascialo vuoto per il predefinito, pensato per integrarsi con qualsiasi tema."
+
+msgid "Bundle word"
+msgstr "Parola per il bundle"
+
+msgid "What your shoppers call one of these: \"box\", \"kit\", \"hamper\", \"case\". Leave empty for automatic: \"box\" for build-a-box bundles, \"bundle\" for everything else."
+msgstr "Come i tuoi clienti chiamano uno di questi: \"box\", \"kit\", \"cesto\", \"cofanetto\". Lascia vuoto per automatico: \"box\" per i bundle build-a-box e \"bundle\" per tutto il resto."
+
+msgid "Singular"
+msgstr "Singolare"
+
+msgid "box"
+msgstr "box"
+
+msgid "Plural"
+msgstr "Plurale"
+
+msgid "boxes"
+msgstr "box"
+
+msgid "Your shoppers see"
+msgstr "I tuoi clienti vedono"
+
+msgid "2+ %s: 10% off"
+msgstr "2+ %s: 10% di sconto"
+
+msgid "Bundle label"
+msgstr "Etichetta bundle"
+
+msgid "The small label that marks a bundle on your shop's product cards and above its title on its own page."
+msgstr "La piccola etichetta che indica un bundle nelle schede prodotto del tuo negozio e sopra il suo titolo nella sua pagina."
+
+msgid "Show it"
+msgstr "Mostrala"
+
+msgid "Rounded"
+msgstr "Arrotondato"
+
+msgid "Friendly, the default"
+msgstr "Amichevole, il predefinito"
+
+msgid "Soft"
+msgstr "Morbido"
+
+msgid "Sits between the two"
+msgstr "A metà strada tra i due"
+
+msgid "Square"
+msgstr "Squadrato"
+
+msgid "Sharp and technical"
+msgstr "Netto e tecnico"
+
+msgid "Corner style"
+msgstr "Stile degli angoli"
+
+msgid "How round the builder's cards, buttons and chips are. Colour swatches stay round whatever you pick."
+msgstr "Quanto sono arrotondati schede, pulsanti e chip del configuratore. I campioni colore restano rotondi qualunque cosa tu scelga."
+
+msgid "Colours from your swatch plugin"
+msgstr "Colori dal tuo plugin di campioni"
+
+msgid "Show the colours you set in Qode or VillaTheme Variation Swatches as dots in your bundles, as on your product pages."
+msgstr "Mostra i colori che hai impostato in Qode o VillaTheme Variation Swatches come pallini nei tuoi bundle, come nelle tue pagine prodotto."
+
+msgid "Show them as dots"
+msgstr "Mostrali come pallini"
+
+msgid "Ready to add again"
+msgstr "Pronto per aggiungere di nuovo"
+
+msgid "Works like any product: a quantity box, the same button after adding, no reload. Item cards stay open."
+msgstr "Funziona come qualsiasi prodotto: un campo quantità, lo stesso pulsante dopo l’aggiunta, nessun ricaricamento. Le schede degli articoli restano aperte."
+
+msgid "List the bundles in the cart"
+msgstr "Elenca i bundle nel carrello"
+
+msgid "Shows the %1$s already in the cart and a %2$s button. Item cards fold."
+msgstr "Mostra i %1$s già nel carrello e un pulsante «%2$s». Le schede degli articoli si chiudono."
+
+msgid "Build a new %s"
+msgstr "Componi un altro %s"
+
+msgid "After adding to the cart"
+msgstr "Dopo l’aggiunta al carrello"
+
+msgid "What the bundle page does once a bundle is in the cart."
+msgstr "Cosa fa la pagina del bundle quando un bundle è nel carrello."
+
+msgid "Optional items"
+msgstr "Articoli facoltativi"
+
+msgid "Items a shopper can leave out of a bundle. Turn this off to start them left out, so shoppers add the ones they want."
+msgstr "Articoli che il cliente può lasciare fuori da un bundle. Disattiva per farli partire esclusi, così i clienti aggiungono quelli che vogliono."
+
+msgid "Start them included"
+msgstr "Falli partire inclusi"
+
+msgid "Data"
+msgstr "Dati"
+
+msgid "Delete all BundleBoss data when the plugin is uninstalled"
+msgstr "Elimina tutti i dati di BundleBoss alla disinstallazione del plugin"
+
+msgid "Off by default. Deactivating or uninstalling normally keeps every bundle safe. Turn this on only if you want uninstalling to permanently remove all bundle products, their configuration and plugin settings."
+msgstr "Disattivato per impostazione predefinita. Disattivare o disinstallare normalmente conserva tutti i bundle. Attivalo solo se vuoi che la disinstallazione elimini per sempre tutti i prodotti bundle, la loro configurazione e le impostazioni del plugin."
+
+msgid "Uninstalling will permanently delete your %d bundle and every setting. Download an export first."
+msgid_plural "Uninstalling will permanently delete all %d bundles and every setting. Download an export first."
+msgstr[0] "La disinstallazione eliminerà per sempre il tuo %d bundle e ogni impostazione. Scarica prima un'esportazione."
+msgstr[1] "La disinstallazione eliminerà per sempre tutti i %d bundle e ogni impostazione. Scarica prima un'esportazione."
+
+msgid "%s (included)"
+msgstr "%s (incluso)"
+
+msgid "Dismiss"
+msgstr "Ignora"
+
+msgid "What's new"
+msgstr "Novità"
+
+msgid "Add to cart like any product"
+msgstr "Aggiungi al carrello come qualsiasi prodotto"
+
+msgid "A quantity box, and the same button after adding. Choose it in Tools > Appearance."
+msgstr "Un campo quantità e lo stesso pulsante dopo l’aggiunta. Sceglilo in Strumenti > Aspetto."
+
+msgid "Free gifts by spend now show at the top of the cart."
+msgstr "I regali gratuiti in base alla spesa ora compaiono in cima al carrello."
+
+msgid "This bundle is currently unavailable."
+msgstr "Questo bundle al momento non è disponibile."
+
+msgid "Sale Ending in"
+msgstr "L'offerta termina tra"
+
+msgid "Days"
+msgstr "Giorni"
+
+msgid "Hrs"
+msgstr "Ore"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Sec"
+msgstr "Sec"
+
+msgid "1 %1$s: %2$s%% off"
+msgstr "1 %1$s: %2$s%% di sconto"
+
+msgid "%s off"
+msgstr "%s di sconto"
+
+msgid "%1$d+ %2$s: %3$s%% off"
+msgstr "%1$d+ %2$s: %3$s%% di sconto"
+
+msgid "In this bundle"
+msgstr "In questo bundle"
+
+msgid "Choose a size · %s"
+msgstr "Scegli una dimensione · %s"
+
+msgid "Choose a size · %1$s to %2$s"
+msgstr "Scegli una dimensione · da %1$s a %2$s"
+
+msgid "Add %1$d to %2$d"
+msgstr "Aggiungi da %1$d a %2$d"
+
+msgid "Add %d"
+msgstr "Aggiungi %d"
+
+msgid "Add at least %d"
+msgstr "Aggiungi almeno %d"
+
+msgid "Add up to %d"
+msgstr "Aggiungi fino a %d"
+
+msgid "Choose 1 option · quantity %d or more"
+msgstr "Scegli 1 opzione · quantità %d o più"
+
+msgid "Choose 1 option · quantity %1$d to %2$d"
+msgstr "Scegli 1 opzione · quantità da %1$d a %2$d"
+
+msgid "Choose 1 option · quantity %d"
+msgstr "Scegli 1 opzione · quantità %d"
+
+msgid "Choose 1 option"
+msgstr "Scegli 1 opzione"
+
+msgid "Choose %d or more"
+msgstr "Scegline %d o più"
+
+msgid "Include %s"
+msgstr "Includi %s"
+
+msgid "Editing %1$d identical %2$s"
+msgstr "Modifica di %1$d %2$s uguali"
+
+msgid "In your %s"
+msgstr "Nel tuo %s"
+
+msgid "What's inside"
+msgstr "Cosa contiene"
+
+msgid "Total"
+msgstr "Totale"
+
+msgid "How many?"
+msgstr "Quanti?"
+
+msgid "Bundle quantity"
+msgstr "Quantità di bundle"
+
+msgid "Start another %s"
+msgstr "Inizia un altro %s"
+
+msgid "Picks cleared"
+msgstr "Selezione cancellata"
+
+msgid "The bundle builder could not load. Please refresh the page; if it keeps happening, get in touch and we will help."
+msgstr "Il configuratore del bundle non si è caricato. Ricarica la pagina; se continua, scrivici e ti aiutiamo."
+
+msgid "This bundle builder needs JavaScript enabled to choose options and add it to your cart."
+msgstr "Questo configuratore richiede JavaScript attivo per scegliere le opzioni e aggiungerlo al carrello."
+
+msgid "You Might Also Like"
+msgstr "Potrebbe piacerti anche"
+
+msgid "Previous"
+msgstr "Precedente"
+
+msgid "Configure →"
+msgstr "Configura →"
+
+msgid "Gift message"
+msgstr "Messaggio regalo"
+
+msgid "Choose an option"
+msgstr "Scegli un'opzione"
+
+msgid "Add gift wrap"
+msgstr "Aggiungi la confezione regalo"
+
+msgid "Personalisation"
+msgstr "Personalizzazione"
+
+msgid "Invalid choice slot."
+msgstr "Slot di scelta non valido."
+
+msgid "%d%% off"
+msgstr "%d%% di sconto"
+
+msgid "Sale"
+msgstr "Offerta"
+
+msgid "Popular"
+msgstr "Popolare"
+
+msgid "Limited to %1$d by your %2$s choice"
+msgstr "Limitato a %1$d dalla tua scelta di %2$s"
+
+msgid "This product is not available for this slot."
+msgstr "Questo prodotto non è disponibile per questo slot."
+
+msgid "%d more item"
+msgid_plural "%d more items"
+msgstr[0] "%d articolo in più"
+msgstr[1] "%d articoli in più"
+
+msgid "Upgrade for %s"
+msgstr "Ingrandisci per %s"
+
+msgid "Upgrade"
+msgstr "Ingrandisci"
+
+msgid "%1$s · %2$s each"
+msgstr "%1$s · %2$s l'uno"
+
+msgid "Your box is full. %s less per item, and your picks stay."
+msgstr "La tua scatola è piena. %s in meno per articolo, e le tue scelte restano."
+
+msgid "%1$s · %2$d more items"
+msgstr "%1$s · %2$d articoli in più"
+
+msgid "Your box is full. Your picks stay."
+msgstr "La tua scatola è piena. Le tue scelte restano."
+
+msgid "%1$s chosen. Pick %2$d more."
+msgstr "Ora: %1$s. Scegline altri %2$d."
+
+msgid "Buy one, get one free"
+msgstr "Prendi due, paghi uno"
+
+msgid "Buy %1$d, get %2$d free"
+msgstr "Compra %1$d e ricevi %2$d in omaggio"
+
+msgid "Buy %1$d, get %2$d at %3$d%% off"
+msgstr "Compra %1$d e ricevi %2$d al %3$d%% di sconto"
+
+msgid "your box"
+msgstr "il tuo box"
+
+msgid "Please choose a size for \"%s\"."
+msgstr "Scegli una dimensione per \"%s\"."
+
+msgid "Please add items to \"%s\"."
+msgstr "Aggiungi articoli a \"%s\"."
+
+msgid "Please add at least %1$d item to \"%2$s\"."
+msgid_plural "Please add at least %1$d items to \"%2$s\"."
+msgstr[0] "Aggiungi almeno %1$d articolo a \"%2$s\"."
+msgstr[1] "Aggiungi almeno %1$d articoli a \"%2$s\"."
+
+msgid "You can add at most %1$d to \"%2$s\"."
+msgstr "Puoi aggiungere al massimo %1$d a \"%2$s\"."
+
+msgid "Please choose at most %1$d different item for \"%2$s\"."
+msgid_plural "Please choose at most %1$d different items for \"%2$s\"."
+msgstr[0] "Scegli al massimo %1$d articolo diverso per \"%2$s\"."
+msgstr[1] "Scegli al massimo %1$d articoli diversi per \"%2$s\"."
+
+msgid "An item chosen for \"%s\" is not available."
+msgstr "Un articolo scelto per \"%s\" non è disponibile."
+
+msgid "You can add at most %1$d of each item to \"%2$s\"."
+msgstr "Puoi aggiungere al massimo %1$d di ogni articolo a \"%2$s\"."
+
+msgid "An item in this box is no longer available. Please refresh the page."
+msgstr "Un articolo di questo box non è più disponibile. Ricarica la pagina."
+
+msgid "Please choose options for \"%s\"."
+msgstr "Scegli le opzioni per \"%s\"."
+
+msgctxt "the size of a build-your-own box (small, medium, large), on its cart line"
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Choose a size to start"
+msgstr "Scegli una dimensione per iniziare"
+
+msgid "%1$s of %2$s kinds"
+msgstr "%1$s di %2$s varietà"
+
+msgid "add %1$s more for %2$s% off"
+msgstr "aggiungine ancora %1$s per il %2$s% di sconto"
+
+msgid "biggest saving"
+msgstr "risparmio massimo"
+
+msgid "%1$s+ items: %2$s%% off"
+msgstr "%1$s+ articoli: %2$s%% di sconto"
+
+msgid "%s%%"
+msgstr "%s%%"
+
+msgid "Choose a size"
+msgstr "Scegli una dimensione"
+
+msgid "Now fill it"
+msgstr "Ora riempilo"
+
+msgid "Search items…"
+msgstr "Cerca tra gli articoli…"
+
+msgid "Search items"
+msgstr "Cerca tra gli articoli"
+
+msgid "View %s larger"
+msgstr "Vedi %s ingrandito"
+
+msgid "Select options for %s"
+msgstr "Scegli le opzioni per %s"
+
+msgid "%s chosen"
+msgid_plural "%s chosen"
+msgstr[0] "%s selezionato"
+msgstr[1] "%s selezionati"
+
+msgid "You’ve picked %1$d of %2$d. Remove one to add another."
+msgstr "Ne hai scelti %1$d su %2$d. Rimuovine uno per aggiungerne un altro."
+
+msgid "Choose options for %s"
+msgstr "Scegli le opzioni per %s"
+
+msgid "Remove one %s"
+msgstr "Togli un %s"
+
+msgid "Quantity of %s"
+msgstr "Quantità di %s"
+
+msgid "Add one %s"
+msgstr "Aggiungi un %s"
+
+msgid "No items match your search."
+msgstr "Nessun articolo corrisponde alla tua ricerca."
+
+msgid "Choose %d"
+msgstr "Scegline %d"
+
+msgid "Choose up to %d"
+msgstr "Scegline fino a %d"
+
+msgid "Choose at least %d"
+msgstr "Scegline almeno %d"
+
+msgid "The choice you picked for \"%s\" is no longer available. Please refresh the page to see the current choices."
+msgstr "L'opzione che hai scelto per \"%s\" non è più disponibile. Ricarica la pagina per vedere le opzioni attuali."
+
+msgid "An invalid option was selected for \"%s\"."
+msgstr "È stata selezionata un'opzione non valida per \"%s\"."
+
+msgid "Your box"
+msgstr "Il tuo box"
+
+msgid "option"
+msgstr "opzione"
+
+msgid "%s added to your cart."
+msgstr "Aggiunto al carrello: %s."
+
+msgid "Choose %s"
+msgstr "Scegli %s"
+
+msgid "You may also like"
+msgstr "Potrebbe piacerti anche"
+
+msgid "Choose"
+msgstr "Scegli"
+
+msgctxt "a list of file types"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgctxt "the last of a list of file types"
+msgid "%1$s or %2$s"
+msgstr "%1$s o %2$s"
+
+msgid "%1$s, up to %2$s MB"
+msgstr "%1$s, fino a %2$s MB"
+
+msgid "Required"
+msgstr "Obbligatorio"
+
+msgid "Width"
+msgstr "Larghezza"
+
+msgid "Height"
+msgstr "Altezza"
+
+msgid "Choose a photo"
+msgstr "Scegli foto"
+
+msgid "Choose file"
+msgstr "Scegli file"
+
+msgid "or drag it here"
+msgstr "o trascinalo qui"
+
+msgid "Download template"
+msgstr "Scarica il template"
+
+msgid "per character"
+msgstr "per carattere"
+
+msgid "per square %s"
+msgstr "al %s quadrato"
+
+msgid "per unit entered"
+msgstr "per unità inserita"
+
+msgid "Your build"
+msgstr "La tua composizione"
+
+msgid "Start choosing"
+msgstr "Inizia a scegliere"
+
+msgid "item in your build"
+msgstr "articolo nella tua composizione"
+
+msgid "items in your build"
+msgstr "articoli nella tua composizione"
+
+msgid "Lowest price"
+msgstr "Prezzo più basso"
+
+msgctxt "shopper price line, as in Save £5"
+msgid "Save"
+msgstr "Risparmia"
+
+msgid "Selected"
+msgstr "Selezionato"
+
+msgid "Bundle steps"
+msgstr "Passaggi del bundle"
+
+msgid "Share this build"
+msgstr "Condividi la tua composizione"
+
+msgid "Please choose a product for \"%s\"."
+msgstr "Scegli un prodotto per \"%s\"."
+
+msgid "The selected product is not available for \"%s\"."
+msgstr "Il prodotto selezionato non è disponibile per \"%s\"."
+
+msgid "Gift"
+msgstr "Regalo"
+
+msgid "Gift recipient"
+msgstr "Destinatario del regalo"
+
+msgid "Gift wrap"
+msgstr "Confezione regalo"
+
+msgid "Gift receipt"
+msgstr "Ricevuta regalo"
+
+msgid "Requested"
+msgstr "Richiesto"
+
+msgid "This is a gift"
+msgstr "È un regalo"
+
+msgid "Add the recipient's name and a message, and we include them with the order."
+msgstr "Aggiungi il nome del destinatario e un messaggio, e li includiamo nell'ordine."
+
+msgid "Recipient name"
+msgstr "Nome del destinatario"
+
+msgid "Include a gift receipt (no prices for the recipient)"
+msgstr "Includi una ricevuta regalo (senza prezzi per il destinatario)"
+
+msgid "Add a run of %s across every colour"
+msgstr "Aggiungi una serie di %s per ogni colore"
+
+msgid "Subtotal"
+msgstr "Subtotale"
+
+msgid "chosen"
+msgstr "scelti"
+
+msgid "%s sold out"
+msgstr "%s esaurito"
+
+msgid "Choose a total of %d"
+msgstr "Scegli un totale di %d"
+
+msgid "Choose %1$d to %2$d in total"
+msgstr "Scegli da %1$d a %2$d in totale"
+
+msgid "Choose up to %d in total"
+msgstr "Scegli fino a %d in totale"
+
+msgid "Choose at least %d in total"
+msgstr "Scegli almeno %d in totale"
+
+msgid "Choose your quantities"
+msgstr "Scegli le quantità"
+
+msgid "Another product"
+msgstr "Un altro prodotto"
+
+msgid "Mix and match"
+msgstr "Combina come vuoi"
+
+msgid "Buy A + B, get C"
+msgstr "Compra A + B, ricevi C"
+
+msgid "Choose a gift"
+msgstr "Scegli un regalo"
+
+msgid "and"
+msgstr "e"
+
+msgid "Free. Options you add are charged as usual."
+msgstr "Gratis. Le opzioni che aggiungi si pagano come sempre."
+
+msgid "Free with %s"
+msgstr "Gratis con %s"
+
+msgid "On offer with %s"
+msgstr "In offerta con %s"
+
+msgid "Add gift"
+msgstr "Aggiungi regalo"
+
+msgid "Choose this"
+msgstr "Scegli questo"
+
+msgid "Added: %s"
+msgstr "Aggiunto: %s"
+
+msgid "Your free %1$s could not be added: %2$s Choose it in your cart."
+msgstr "Il tuo %1$s gratis non è stato aggiunto: %2$s Sceglilo nel carrello."
+
+msgid "Choose your free gift"
+msgstr "Scegli il tuo regalo gratuito"
+
+msgid "Choose your gift"
+msgstr "Scegli il tuo regalo"
+
+msgid "%1$d for %2$d, most expensive product free"
+msgstr "Prendi %1$d paghi %2$d, il prodotto più caro gratis"
+
+msgid "%1$d for %2$d, cheapest product free"
+msgstr "Prendi %1$d paghi %2$d, il prodotto più economico gratis"
+
+msgid "Buy %1$d, get the most expensive %2$s"
+msgstr "Compra %1$d, prendi il più caro %2$s"
+
+msgid "Buy %1$d, get the cheapest %2$s"
+msgstr "Compra %1$d, prendi il più economico %2$s"
+
+msgid "Buy %1$d, get the %2$d most expensive %3$s"
+msgstr "Compra %1$d, prendi i %2$d più cari %3$s"
+
+msgid "Buy %1$d, get the %2$d cheapest %3$s"
+msgstr "Compra %1$d, prendi i %2$d più economici %3$s"
+
+msgid "Buy %1$s, get %2$s %3$s"
+msgstr "Acquista %1$s, ricevi %2$s %3$s"
+
+msgid "Buy %d, choose a free gift"
+msgid_plural "Buy %d, choose a free gift"
+msgstr[0] "Acquistane %d e scegli un regalo gratuito"
+msgstr[1] "Acquistane %d e scegli un regalo gratuito"
+
+msgid "Buy %1$d, choose a gift %2$s"
+msgstr "Acquistane %1$d e scegli un regalo %2$s"
+
+msgid "On selected %s"
+msgstr "Su %s selezionati"
+
+msgid "Your free gift"
+msgstr "Il tuo regalo gratuito"
+
+msgid "Your gift"
+msgstr "Il tuo regalo"
+
+msgid "If you return items from the %s offer and the rest no longer qualify, the saving is deducted from your refund."
+msgstr "Se restituisci articoli dell’offerta %s e gli altri non rientrano più, il risparmio viene detratto dal rimborso."
+
+msgid "If you return the qualifying items, return the %s too."
+msgstr "Se restituisci gli articoli dell’offerta, restituisci anche %s."
+
+msgid "You keep the %s even if you return the qualifying items."
+msgstr "Tieni %s anche se restituisci gli articoli dell’offerta."
+
+msgid "If you return the qualifying items, return the %1$s too, or keep it and %2$s is deducted from your refund."
+msgstr "Se restituisci gli articoli dell’offerta, restituisci anche %1$s, oppure tienilo e %2$s viene detratto dal rimborso."
+
+msgid "Discount codes can’t be used with %s."
+msgstr "I codici sconto non si possono usare con %s."
+
+msgid "%s saves more than this code, so the code was not applied."
+msgstr "%s fa risparmiare più di questo codice, quindi il codice non è stato applicato."
+
+msgid "Code %s saves more, so this offer was not applied."
+msgstr "Il codice %s fa risparmiare di più, quindi questa offerta non è stata applicata."
+
+msgid "Free gift with %s spend"
+msgstr "Regalo gratuito con %s di spesa"
+
+msgid "You’ve qualified for %s."
+msgstr "Hai diritto a %s."
+
+msgid "Choose your gifts"
+msgstr "Scegli i tuoi regali"
+
+msgctxt "an amount still to spend"
+msgid "%s more"
+msgstr "altri %s"
+
+msgid "%1$s of %2$s towards your next free gift"
+msgstr "%1$s di %2$s per il tuo prossimo regalo gratuito"
+
+msgid "You’ve qualified for every free gift."
+msgstr "Hai diritto a tutti i regali gratuiti."
+
+msgid "get your %s gift back"
+msgid_plural "get your %s gifts back"
+msgstr[0] "riavere il tuo regalo da %s"
+msgstr[1] "riavere i tuoi regali da %s"
+
+msgid "choose your next %s"
+msgstr "scegliere %s in più"
+
+msgid "choose %s"
+msgstr "scegliere %s"
+
+msgid "%1$s of %2$s towards a free gift"
+msgstr "%1$s di %2$s per un regalo gratuito"
+
+msgid "Free gift removed: %1$s. Your cart is under %2$s."
+msgid_plural "Free gifts removed: %1$s. Your cart is under %2$s."
+msgstr[0] "Regalo gratuito rimosso: %1$s. Il tuo carrello è sotto %2$s."
+msgstr[1] "Regali gratuiti rimossi: %1$s. Il tuo carrello è sotto %2$s."
+
+msgid "Free gifts removed: %s."
+msgstr "Regali gratuiti rimossi: %s."
+
+msgid "Free gift removed: %s."
+msgstr "Regalo gratuito rimosso: %s."
+
+msgid "Free gifts added back: %s."
+msgstr "Regali gratuiti aggiunti di nuovo: %s."
+
+msgid "Free gift added back: %s."
+msgstr "Regalo gratuito aggiunto di nuovo: %s."
+
+msgid "Not added back: %1$s. Your %2$s gift is already chosen."
+msgid_plural "Not added back: %1$s. Your %2$s gifts are already chosen."
+msgstr[0] "Non aggiunto di nuovo: %1$s. Hai già scelto il tuo regalo con %2$s di spesa."
+msgstr[1] "Non aggiunti di nuovo: %1$s. Hai già scelto i tuoi regali con %2$s di spesa."
+
+msgid "Update gift"
+msgstr "Aggiorna regalo"
+
+msgid "You’ve qualified for a free gift: %1$schoose your gift%2$s."
+msgstr "Hai diritto a un regalo gratuito: %1$sscegli il tuo regalo%2$s."
+
+msgid "You keep the %s even if you return items."
+msgid_plural "You keep the %s even if you return items."
+msgstr[0] "Tieni %s anche se restituisci degli articoli."
+msgstr[1] "Tieni %s anche se restituisci degli articoli."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too:"
+msgstr "Se con un reso il tuo ordine scende sotto la spesa di un regalo, restituisci anche quel regalo:"
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund:"
+msgstr "Se con un reso il tuo ordine scende sotto la spesa di un regalo, restituisci anche quel regalo, oppure tienilo e il suo prezzo viene detratto dal rimborso:"
+
+msgid "%1$s spend: %2$s"
+msgstr "Con %1$s di spesa: %2$s"
+
+msgid "%1$s spend: %2$s (%3$s)"
+msgstr "Con %1$s di spesa: %2$s (%3$s)"
+
+msgid "If a return takes your order below %1$s, return the %2$s too."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too."
+msgstr[0] "Se con un reso il tuo ordine scende sotto %1$s, restituisci anche %2$s."
+msgstr[1] "Se con un reso il tuo ordine scende sotto %1$s, restituisci anche %2$s."
+
+msgid "If a return takes your order below %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgid_plural "If a return takes your order below %1$s, return the %2$s too, or keep them and %3$s is deducted from your refund."
+msgstr[0] "Se con un reso il tuo ordine scende sotto %1$s, restituisci anche %2$s, oppure tienilo e %3$s viene detratto dal rimborso."
+msgstr[1] "Se con un reso il tuo ordine scende sotto %1$s, restituisci anche %2$s, oppure tienili e %3$s viene detratto dal rimborso."
+
+msgid "You keep your free gift even if you return items."
+msgid_plural "You keep your free gifts even if you return items."
+msgstr[0] "Tieni il tuo regalo gratuito anche se restituisci degli articoli."
+msgstr[1] "Tieni i tuoi regali gratuiti anche se restituisci degli articoli."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too."
+msgstr "Se con un reso il tuo ordine scende sotto la spesa di un regalo, restituisci anche quel regalo."
+
+msgid "If a return takes your order below a gift’s spend, return that gift too, or keep it and its price is deducted from your refund."
+msgstr "Se con un reso il tuo ordine scende sotto la spesa di un regalo, restituisci anche quel regalo, oppure tienilo e il suo prezzo viene detratto dal rimborso."
+
+msgid "Free gifts with %1$s or %2$s spend"
+msgstr "Regali gratuiti con %1$s o %2$s di spesa"
+
+msgid " or "
+msgstr " o "
+
+msgid "a free gift"
+msgstr "un regalo gratuito"
+
+msgid "%d free gift"
+msgid_plural "%d free gifts"
+msgstr[0] "%d regalo gratuito"
+msgstr[1] "%d regali gratuiti"
+
+msgid "Spend %1$s to %2$s"
+msgstr "Aggiungi %1$s per %2$s"
+
+msgid "Spend %1$s more to %2$s"
+msgstr "Aggiungi altri %1$s per %2$s"
+
+msgid "free gift"
+msgstr "un regalo gratuito"
+
+msgid "Choose %d free gift"
+msgid_plural "Choose %d free gifts"
+msgstr[0] "Scegli %d regalo gratuito"
+msgstr[1] "Scegli %d regali gratuiti"
+
+msgid "Counted after discounts, before delivery. Free gifts and gift cards don’t count."
+msgstr "Calcolato dopo gli sconti, prima della spedizione. I regali gratuiti e le carte regalo non contano."
+
+msgid "Counted after discounts, before delivery. Free gifts aren’t counted towards the spend."
+msgstr "Calcolato dopo gli sconti, prima della spedizione. I regali gratuiti non vengono conteggiati nella spesa."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts and gift cards don’t count."
+msgstr "Calcolato dopo gli sconti, prima della spedizione e dell’IVA. I regali gratuiti e le carte regalo non contano."
+
+msgid "Counted after discounts, before delivery and VAT. Free gifts aren’t counted towards the spend."
+msgstr "Calcolato dopo gli sconti, prima della spedizione e dell’IVA. I regali gratuiti non vengono conteggiati nella spesa."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts and gift cards don’t count."
+msgstr "Calcolato dopo gli sconti, prima della spedizione e delle imposte. I regali gratuiti e le carte regalo non contano."
+
+msgid "Counted after discounts, before delivery and tax. Free gifts aren’t counted towards the spend."
+msgstr "Calcolato dopo gli sconti, prima della spedizione e delle imposte. I regali gratuiti non vengono conteggiati nella spesa."
+
+msgid "Choose %d more free gift."
+msgid_plural "Choose %d more free gifts."
+msgstr[0] "Scegli ancora %d regalo gratuito."
+msgstr[1] "Scegli ancora %d regali gratuiti."
+
+msgid "Keep your %s gifts, or change them below."
+msgstr "Tieni i regali ottenuti con %s di spesa oppure cambiali qui sotto."
+
+msgid "Keep your %s gift, or change it below."
+msgstr "Tieni il regalo ottenuto con %s di spesa oppure cambialo qui sotto."
+
+msgid "Added: %s. Remove"
+msgstr "Aggiunto: %s. Rimuovi"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Free with %s spend"
+msgstr "Gratis con %s di spesa"
+
+msgid "Change your free gift: %s"
+msgstr "Cambia il tuo regalo gratuito: %s"
+
+msgid "Ready to choose"
+msgstr "Puoi scegliere"
+
+msgid "With %s spend"
+msgstr "Con %s di spesa"
+
+msgid "%1$d of %2$d added"
+msgstr "%1$d di %2$d aggiunti"
+
+msgctxt "the price an offer item sells at"
+msgid "for %s"
+msgstr "a %s"
+
+msgid "Free %s"
+msgstr "%s gratis"
+
+msgid "%1$s with %2$s"
+msgstr "%1$s con %2$s"
+
+msgid "Free %s removed."
+msgstr "%s gratis rimosso."
+
+msgid "Add it back, free"
+msgstr "Aggiungilo di nuovo, gratis"
+
+msgid "Add it back"
+msgstr "Aggiungilo di nuovo"
+
+msgid "Choose its options"
+msgstr "Scegli le sue opzioni"
+
+msgid "Choose your free %s"
+msgstr "Scegli il tuo %s gratis"
+
+msgid "Choose your %s from the offer"
+msgstr "Scegli il tuo %s dell’offerta"
+
+msgid "Choose its options and add it to your cart. It’s free. Options are charged as usual."
+msgstr "Scegli le sue opzioni e aggiungilo al carrello. È gratis. Le opzioni si pagano come sempre."
+
+msgid "Choose its options and add it to your cart. It’s at the offer price. Options are charged as usual."
+msgstr "Scegli le sue opzioni e aggiungilo al carrello. È al prezzo dell’offerta. Le opzioni si pagano come sempre."
+
+msgid "“%s” has already been used with this email. Remove its free item to continue."
+msgstr "«%s» è già stata usata con questa email. Rimuovi il suo articolo gratuito per continuare."
+
+msgid "If you return the %1$s, return the %2$s too."
+msgstr "Se restituisci %1$s, restituisci anche %2$s."
+
+msgid "You keep the %2$s even if you return the %1$s."
+msgstr "Tieni %2$s anche se restituisci %1$s."
+
+msgid "If you return the %1$s, return the %2$s too, or keep it and %3$s is deducted from your refund."
+msgstr "Se restituisci %1$s, restituisci anche %2$s, oppure tienilo e %3$s viene detratto dal rimborso."
+
+msgid "Please choose %1$s for %2$s."
+msgstr "Scegli %1$s per %2$s."
+
+msgid "Please choose %s."
+msgstr "Scegli %s."
+
+msgid "%1$s does not come with the %2$s you chose. Please choose another."
+msgstr "%1$s non è disponibile con la scelta di %2$s che hai fatto. Scegli un'altra opzione."
+
+msgid "Pick at least one"
+msgstr "Scegline almeno una"
+
+msgid "%s included. Add more if you like."
+msgstr "%s incluso. Aggiungine altri se vuoi."
+
+msgid "+%s once"
+msgstr "+%s una volta"
+
+msgid "+%s each"
+msgstr "+%s ciascuno"
+
+msgid "Up to +%s each"
+msgstr "Fino a +%s ciascuno"
+
+msgid "+%1$s to +%2$s each"
+msgstr "da +%1$s a +%2$s ciascuno"
+
+msgid "bundle"
+msgstr "bundle"
+
+msgid "Tick any that apply, for the whole %s."
+msgstr "Spunta quelle che vuoi, per tutto il %s."
+
+msgid "Tick any that apply, for every %1$s in this %2$s."
+msgstr "Spunta quelle che vuoi, per ogni %1$s di questo %2$s."
+
+msgid "Tick any that apply, for every item in this %s."
+msgstr "Spunta quelle che vuoi, per ogni articolo di questo %s."
+
+msgid "One choice for the whole %s."
+msgstr "Una scelta per tutto il %s."
+
+msgid "One choice for every %1$s in this %2$s."
+msgstr "Una scelta per ogni %1$s di questo %2$s."
+
+msgid "One choice for every item in this %s."
+msgstr "Una scelta per ogni articolo di questo %s."
+
+msgid "Tick at least one to add your %s."
+msgstr "Spuntane almeno una per aggiungere il tuo %s."
+
+msgid "Some items in your %s do not come with this choice."
+msgstr "Alcuni articoli del tuo %s non prevedono questa scelta."
+
+msgid "%s in total"
+msgstr "%s in totale"
+
+msgid "Tick any that go together, for every item you pick here."
+msgstr "Spunta quelle che si possono combinare, per ogni articolo selezionato qui."
+
+msgid "Tick any that go together."
+msgstr "Spunta quelle che si possono combinare."
+
+msgid "Tick any that apply, for every item you pick here."
+msgstr "Spunta quelle che vuoi, per ogni articolo selezionato qui."
+
+msgid "Tick any that apply."
+msgstr "Spunta quelle che vuoi."
+
+msgid "One choice for every item you pick here."
+msgstr "Una scelta per ogni articolo selezionato qui."
+
+msgid "Some items here do not come with this choice."
+msgstr "Alcuni di questi articoli non prevedono questa scelta."
+
+msgid "Tick at least one for this item."
+msgstr "Spuntane almeno una per questo articolo."
+
+msgid "Choose one for this item."
+msgstr "Scegline una per questo articolo."
+
+msgid "Add your branding (applies to every item)"
+msgstr "Aggiungi il tuo logo o testo (vale per ogni articolo)"
+
+msgid "Applies to every item"
+msgstr "Vale per tutti gli articoli"
+
+msgid "Please complete \"%s\"."
+msgstr "Completa \"%s\"."
+
+msgid "That is a lot of files at once. Please wait a moment and try again."
+msgstr "Sono molti file in una volta sola. Attendi un momento e riprova."
+
+msgid "No file received."
+msgstr "Nessun file ricevuto."
+
+msgid "This upload field is not available."
+msgstr "Questo campo di caricamento non è disponibile."
+
+msgid "Upload failed, please try again."
+msgstr "Caricamento non riuscito, riprova."
+
+msgid "That file is too large (max %s)."
+msgstr "Il file è troppo grande (max %s)."
+
+msgid "Sorry, that file type is not allowed."
+msgstr "Spiacenti, questo tipo di file non è consentito."
+
+msgid "Could not save the file."
+msgstr "Impossibile salvare il file."
+
+msgid "BundleBoss personalisation"
+msgstr "Personalizzazione BundleBoss"
+
+msgid "applies to all of them"
+msgstr "vale per tutti"
+
+msgid "Personalise this item"
+msgstr "Personalizza questo articolo"
+
+msgid "Personalise all"
+msgstr "Personalizza tutti"
+
+msgid "for each"
+msgstr "per ciascuno"
+
+msgid "once"
+msgstr "una volta"
+
+msgid "per letter"
+msgstr "per lettera"
+
+msgid "Added"
+msgstr "Aggiunto"
+
+msgid "%d added"
+msgstr "%d aggiunti"
+
+msgid "%1$d of %2$d"
+msgstr "%1$d su %2$d"
+
+msgid "You can add up to %d."
+msgstr "Puoi aggiungerne fino a %d."
+
+msgid "your extras"
+msgstr "i tuoi extra"
+
+msgid "Please pick at least %1$d product for \"%2$s\"."
+msgid_plural "Please pick at least %1$d products for \"%2$s\"."
+msgstr[0] "Scegli almeno %1$d prodotto per \"%2$s\"."
+msgstr[1] "Scegli almeno %1$d prodotti per \"%2$s\"."
+
+msgid "You can pick up to %1$d item for \"%2$s\"."
+msgid_plural "You can pick up to %1$d items for \"%2$s\"."
+msgstr[0] "Puoi scegliere fino a %1$d articolo per \"%2$s\"."
+msgstr[1] "Puoi scegliere fino a %1$d articoli per \"%2$s\"."
+
+msgid "\"%s\" is out of stock."
+msgstr "\"%s\" è esaurito."
+
+msgid "Quantity grid (order by colour and size)"
+msgstr "Griglia di quantità (ordina per colore e taglia)"
+
+msgid "biggest saving unlocked"
+msgstr "risparmio massimo sbloccato"
+
+msgid "%1$s+ pieces: %2$s%% off"
+msgstr "%1$s+ pezzi: %2$s%% di sconto"
+
+msgid "must have"
+msgstr "deve includere"
+
+msgid "must not have"
+msgstr "non deve includere"
+
+msgid "can have at most"
+msgstr "può includere al massimo"
+
+msgid "is shown"
+msgstr "viene mostrato"
+
+msgid "is hidden"
+msgstr "viene nascosto"
+
+msgid "May not be compatible with your %s choice"
+msgstr "Potrebbe non essere compatibile con la tua scelta di %s"
+
+msgid "\"%1$s\" (%2$s) %3$s."
+msgstr "\"%1$s\" (%2$s) %3$s."
+
+msgid "%1$s: maximum %2$d with your %3$s choice."
+msgstr "%1$s: massimo %2$d con la tua scelta di %3$s."

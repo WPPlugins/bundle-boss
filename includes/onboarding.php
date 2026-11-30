@@ -121,6 +121,12 @@ function bundle_boss_onboarding_enqueue( $hook ) {
 		array(
 			'pointerId' => BUNDLE_BOSS_TOUR_POINTER,
 			'screen'    => $on_list ? 'list' : 'editor',
+			// A new product starts the tour at its type. An existing product of
+			// another type was opened to edit it, not to make a bundle: the
+			// type step's bubble sat over its own panels (another plugin's
+			// Product options among them), so there the tour waits until the
+			// merchant makes it a Bundle, and picks up at its items.
+			'fresh'     => 'post-new.php' === $hook ? '1' : '',
 			'addNewUrl' => admin_url( 'post-new.php?post_type=product' ),
 			'i18n'      => array(
 				'next'   => __( 'Next', 'bundle-boss' ),
@@ -191,7 +197,7 @@ function bundle_boss_tour_editor_steps(): array {
 				'align' => 'middle',
 			),
 			'title'    => __( 'Publish it', 'bundle-boss' ),
-			'content'  => __( 'That’s it. Publish, and the storefront gets the full bundle configurator automatically. Every screen here has “?” tips when you need detail.', 'bundle-boss' ),
+			'content'  => __( 'That’s it. Publish, and your product page shows the finished bundle automatically. Every screen here has “?” tips when you need detail.', 'bundle-boss' ),
 		),
 	);
 }

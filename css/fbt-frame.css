@@ -1,0 +1,121 @@
+/*
+ * A product's own page inside the window an extra bought together is
+ * answered in (templates/fbt-frame.php): its form, filling the window. The
+ * window's own button adds it, so the form's button, its quantity and any
+ * express pay buttons stand down here.
+ */
+html,
+body.bb-fbt-framed {
+	margin: 0 !important;
+	background: #fff;
+}
+
+body.bb-fbt-framed {
+	padding: 16px !important;
+}
+
+.bb-fbt-framed .bb-fbt-frame,
+.bb-fbt-framed .bb-fbt-frame-product,
+.bb-fbt-framed .bb-fbt-frame .summary {
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* AddOnBoss's receipt prices the item in full; the window's footer is the one
+   price here, the bought-together price with every choice counted. */
+.bb-fbt-framed .bb-standalone-total,
+.bb-fbt-framed form.cart .single_add_to_cart_button,
+.bb-fbt-framed form.cart:not(.grouped_form) .quantity,
+.bb-fbt-framed .bb-st-peek,
+.bb-fbt-framed .bb-tray-peek,
+.bb-fbt-framed .bb-peek-cta,
+.bb-fbt-framed .bb-grid-add-all,
+.bb-fbt-framed .bundle-boss-form .bundle-add-to-cart,
+.bb-fbt-framed .bb-grid-confirm,
+.bb-fbt-framed .bb-grid-refused,
+.bb-fbt-framed #wcpay-payment-request-wrapper,
+.bb-fbt-framed #wcpay-express-checkout-element,
+.bb-fbt-framed .wcpay-express-checkout-wrapper,
+.bb-fbt-framed #wcpay-payment-request-button-separator,
+.bb-fbt-framed #wc-stripe-payment-request-wrapper,
+.bb-fbt-framed #wc-stripe-express-checkout-element,
+.bb-fbt-framed #wc-stripe-payment-request-button-separator,
+.bb-fbt-framed .ppc-button-wrapper,
+.bb-fbt-framed #wc-square-digital-wallet {
+	display: none !important;
+}
+
+/* A product's colours and sizes, one way on every theme: each name above its
+   list, the list the window's width and a finger's height. Themes drew them
+   as a narrow list beside its name (a block theme) or as a table with ruled
+   edges, and WooCommerce's Clear floated beside the last one. In a window
+   the lists themselves change a choice, so Clear stands down. */
+.bb-fbt-framed table.variations,
+.bb-fbt-framed table.variations tbody,
+.bb-fbt-framed table.variations tr,
+.bb-fbt-framed table.variations th,
+.bb-fbt-framed table.variations td {
+	display: block !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	text-align: left !important;
+}
+.bb-fbt-framed table.variations {
+	margin: 0 0 4px !important;
+	border-collapse: separate;
+}
+.bb-fbt-framed table.variations tr + tr {
+	margin-top: 14px !important;
+}
+.bb-fbt-framed table.variations .label,
+.bb-fbt-framed table.variations .label label {
+	margin: 0 0 6px !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+}
+.bb-fbt-framed table.variations select {
+	display: block;
+	width: 100% !important;
+	max-width: none !important;
+	min-height: 44px;
+	margin: 0 !important;
+	font-size: 16px !important;
+	box-sizing: border-box;
+}
+/* A theme's space under the form (38px on a block theme) is an empty band in a window sized to its page. */
+.bb-fbt-framed form.cart,
+.bb-fbt-framed .summary > :last-child {
+	margin-bottom: 0 !important;
+}
+.bb-fbt-framed .reset_variations {
+	display: none !important;
+}
+/* A free gift's page: its own paid price and the room kept for it are not
+   what the shopper pays; the window's heading says it is free. Stock words
+   stay. */
+.bb-fbt-framed-gift .woocommerce-variation-price,
+.bb-fbt-framed-gift .woocommerce-variation-description:empty,
+.bb-fbt-framed-gift form.cart > .price {
+	display: none !important;
+}
+.bb-fbt-framed-gift .single_variation_wrap {
+	margin: 0 !important;
+}
+.bb-fbt-framed-gift .woocommerce-variation {
+	margin: 8px 0 0 !important;
+}
+
+/* What the shop prints at the foot of its pages stays out of the window
+   (templates/fbt-frame.php); its scripts still run. */
+.bb-fbt-frame-rest {
+	display: none !important;
+}

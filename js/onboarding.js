@@ -138,9 +138,22 @@ jQuery( function ( $ ) {
 
     if ( bundleBossTour.screen === 'editor' ) {
         // On a product that's already a bundle, skip straight to the
-        // items step; on a fresh product start from the type selector.
-        var startAt = $( '#product-type' ).val() === 'bundle' ? 1 : 0;
-        showStep( startAt );
+        // items step; on a fresh product start from the type selector. An
+        // existing product of another type was opened to edit it: no bubble
+        // over its panels until the merchant makes it a Bundle, then the
+        // items step.
+        if ( $( '#product-type' ).val() === 'bundle' ) {
+            showStep( 1 );
+        } else if ( bundleBossTour.fresh === '1' ) {
+            showStep( 0 );
+        } else {
+            $( '#product-type' ).on( 'change.bbTourWait', function () {
+                if ( $( this ).val() === 'bundle' ) {
+                    $( '#product-type' ).off( 'change.bbTourWait' );
+                    setTimeout( function () { showStep( 1 ); }, 200 );
+                }
+            } );
+        }
     } else {
         showStep( 0 );
     }
